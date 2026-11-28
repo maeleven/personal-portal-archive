@@ -177,3 +177,45 @@
 - **聊聊对话系统：技术架构**（2022-04-27）
   - 原文：[微信公众号 AINLP](https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650430186&idx=3&sn=f50dfe7f12557792690e7b5044c0c222&chksm=bf482b9808568f210a4622cb4a6795da0ef33f14dd7e95bddc38bf0c4f6c7245c34d7bc84457#rd)
   - 归档目录：`wechat-article/ainlp-dialogue-arch/`（含本地图片与代码高亮）
+
+## ainlp-v100-cuda13 文章归档
+
+- **英伟达 V100 又续命了！九年老卡跑上 CUDA 13**（2026-11-27）
+  - 原文：[微信公众号 AINLP](http://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457739&idx=1&sn=d0550fe5375365ae49f3a7fc7ebf75a6&chksm=bf973b8e1ba6057e9692956fa3b6a58c3b7fd01b1b37f3943dfb255bd4254d9b37a16931d158#rd#rd)
+  - 归档目录：`wechat-article/ainlp-v100-cuda13/`（含本地图片与代码高亮）
+
+
+## ainlp-kimi-distill-qwen 文章归档
+
+- **如何把 Kimi-K3.1-Pro 蒸馏进 Qwen3.8-27B**（2026-11-28）
+  - 原文：[微信公众号 AINLP](http://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457755&idx=1&sn=551e046be66958cccf0bbc385b2fd9ef&chksm=bfd7abb8beba78f91cf5a8523b5fb4ed097ff2b910952bb1947ad6df0bb22cfdabc357344131#rd#rd)
+  - 归档目录：`wechat-article/ainlp-kimi-distill-qwen/`（含本地图片与代码高亮）
+
+
+## ainlp-gemini4-neon-habits 文章归档
+
+- **使用 Gemini 4 Neon 后，我改变的五个习惯**（2026-11-26）
+  - 原文：[微信公众号 AINLP](http://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457651&idx=1&sn=c8e8d0c8c574244198febdd88633d0ca&chksm=bf4b93b4a4b1e145a9e9ae33af3a23a68988530accd6556133b946bf144966886b7f2d2e2cad#rd#rd)
+  - 归档目录：`wechat-article/ainlp-gemini4-neon-habits/`（含本地图片与代码高亮）
+
+
+## ainlp-neuron-safety-audit 文章归档
+
+- **Anthropic 重回神经元：用神经元检测风险与审计模型**（2026-11-28）
+  - 原文：[微信公众号 AINLP](http://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457773&idx=1&sn=b3c3e0f93f5dedaa73b2eb3965bd2ec5&chksm=bf05ed7129f7e9608c486ff2664b13615eeaa6372adb4f8c1b3395ddf84727d59f41844b5f2f#rd#rd)
+  - 归档目录：`wechat-article/ainlp-neuron-safety-audit/`（含本地图片与代码高亮）
+
+
+## ainlp-neuron-interpretability 文章归档
+
+- **Anthropic 重回神经元：回应可解释性的三个质疑**（2026-11-27）
+  - 原文：[微信公众号 AINLP](http://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457740&idx=1&sn=8d871e60836a942bf351868b11929651&chksm=bfa8ea716f47b0fa836ce6f02f9b178e6365d4eadccd697d87ad5d658f585d01bbcf794a1a63#rd#rd)
+  - 归档目录：`wechat-article/ainlp-neuron-interpretability/`（含本地图片与代码高亮）
+
+
+## ainlp-jev-qwen-fingerprint 文章归档
+
+- **延迟不会说谎：Jev 很可能基于 Qwen3.5-35B-A3B**（2026-11-27）
+  - 原文：[微信公众号 AINLP](http://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457726&idx=1&sn=5795411f82bcf9ba0ccf0acae948696d&chksm=bff07caf3409512c863abbced49ccbec84931f73593fb7db9cd9e594bf4a334d5c79f48c6ea6#rd#rd)
+  - 归档目录：`wechat-article/ainlp-jev-qwen-fingerprint/`（含本地图片与代码高亮）
+

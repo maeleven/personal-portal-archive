@@ -97,6 +97,12 @@
       "url": "http://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457726&idx=1&sn=5795411f82bcf9ba0ccf0acae948696d&chksm=bff07caf3409512c863abbced49ccbec84931f73593fb7db9cd9e594bf4a334d5c79f48c6ea6#rd",
       "dir": "wechat-article/ainlp-jev-qwen-fingerprint",
       "date": "2026-11-27"
+    },
+    {
+      "title": "24KB 纯汇编系统，开机直接跑 Qwen3-0.6B",
+      "url": "http://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457821&idx=1&sn=d5c620f921660a0f2ca729db42d4b65c&chksm=bf5a6554805f6c5d20678dc53074e1b80b079a4690fd068670358f645d0fc73e2645ada06dc9#rd",
+      "dir": "wechat-article/ainlp-asm-llm-baremetal",
+      "date": "2026-11-29"
     }
   ],
   "library": {

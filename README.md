@@ -226,3 +226,10 @@ SPC 主题文章完整归档：200 篇独立 HTML，每篇对应一个文档，�
 打开 [](wechat-library/jingjiang-spc/index.html) 浏览目录，文章位于 。
 
 内容仅供学习交流，版权归原作者所有。
+
+
+## ainlp-asm-llm-baremetal 文章归档
+
+- **24KB 纯汇编系统，开机直接跑 Qwen3-0.6B**（2026-11-29）
+  - 原文：[微信公众号 AINLP](http://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457821&idx=1&sn=d5c620f921660a0f2ca729db42d4b65c&chksm=bf5a6554805f6c5d20678dc53074e1b80b079a4690fd068670358f645d0fc73e2645ada06dc9#rd)
+  - 归档目录：`wechat-article/ainlp-asm-llm-baremetal/`（含本地图片与代码高亮）

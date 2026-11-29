@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Web SPC 系统的创新实践与应用</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>Web SPC 系统的创新实践与应用</h1><div class="body">
+<section>在质量管理领域，传统的统计过程控制（SPC）往往面临“数据孤岛”与“分析滞后”的双重挑战。随着工业数字化的深入，我们认为 SPC 不应仅仅是一个画图工具，而应成为连接生产现场与管理决策的实时脉搏。</section>
+<h2><span data-start-index="101">1. 实时化：打破数据与分析的时间差</span></h2>
+<p><span data-start-index="217">系统采用 </span><strong data-start-index="222">B/S 架构</strong><span data-start-index="228">，实现了从数据产生到图表反馈的无缝对接。通过集成的 </span><strong data-start-index="254">HTTP、MQTT、TCP、OPC</strong><span data-start-index="271"> 等多种接口协议，生产线上的传感器或检测设备数据可实时同步至系统。这种机制确保了控制图在页面打开状态下无需手动刷新即可见更新，真正将质量控制从“事后统计”转变为“过程预防”。</span></p>
+<p></p>
+<p> </p>
+<h2><span data-start-index="358">2. 多维看板：构建全方位的监控视野</span></h2>
+<p><span data-start-index="376">为了满足不同层级的质量管理需求，我们设计了三类核心监控看板，支持创建无限数量的展示页面：</span></p>
+<h3>• <strong data-start-index="420">动态看板：</strong><span data-start-index="425"> 专为生产工位设计，通过独立 URL 在车间大屏投放，数据随检测点流入实时跳动，让一线人员即时掌握工序稳定性。</span></h3>
+<p> </p>
+<p><span data-start-index="425"></span></p>
+<p> </p>
+<h3><span data-start-index="425">• <strong data-start-index="480">综合看板：</strong><span data-start-index="485"> 支持跨工序配置，允许将不同检测项目的控制图、彩虹图或直方图自由组合在同一视图中，实现对复杂工艺流程的集中监控。</span></span></h3>
+<p></p>
+<p> </p>
+<h3><span data-start-index="485">• <strong data-start-index="541">统计看板：</strong><span data-start-index="546"> 面向管理层提供数据摘要，直观展示每日告警率、检测项目更新数及异常清单，通过全局维度识别系统性质量风险。</span></span></h3>
+<p> </p>
+<p></p>
+<p> </p>
+<h2>3. 闭环告警：从发现异常到改进记录</h2>
+<p><span data-start-index="616">强大的后台监控服务是系统主动防御的核心。其特色在于</span><strong data-start-index="641">判异规则与告警规则的独立配置：</strong></p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>质检电脑用浏览器访问，Windows、统信或麒麟都不必装客户端。</li><li>拖动规格上下限和过程分布，页面上的CPK会跟着画面一起变。</li><li>上课对着系统菜单，讲判异规则和过程能力在屏幕上该怎么读。</li></ul></aside>
+<h3>• <strong data-start-index="656">全渠道触达：</strong><span data-start-index="662"> 后台实时监控 SPC 判异点及<span style="background-color: #c2e0f4;"> </span></span><span style="background-color: #c2e0f4;"><strong data-start-index="679"><span class="">CPK</span>/PPK 过程能力预警</strong></span><span data-start-index="693">，一旦触发规则，系统可通过邮件、企业微信、钉钉、飞书及 <span class="">MQTT</span> 接口即时推送告警信息。</span></h3>
+<p> </p>
+<p></p>
+<p> </p>
+<h3><span data-start-index="485">• <strong data-start-index="737">管理闭环：</strong><span data-start-index="742"> 接收到告警的人员可直接在系统中登记改进措施。这种从异常发现、消息推送、到处理结果记录的闭环模式，<span style="background-color: #c2e0f4;">确保护理措施有据可查、改进流程清晰透明</span>。</span></span></h3>
+<p> </p>
+<p></p>
+<p> </p>
+<h2><span data-start-index="742">4. 技术深耕：AI 赋能与可靠性保障</span></h2>
+<p> </p>
+<p></p>
+<p> </p>
+<p><span data-start-index="830">在基础统计之外，我们引入了更多前沿工具以深度挖掘数据价值。</span><strong data-start-index="859">MSA（测量系统分析）</strong><span data-start-index="870"> 模块涵盖量具线性和偏倚研究、Gage R&amp;R 研究等，确保统计分析前量具本身的稳定准确。同时，系统创新融合了 </span><strong data-start-index="926"><span class="">ChatGPT</span>、DeepSeek</strong><span data-start-index="942"> 等大模型，能一键对统计结果进行智能解读，辅助质量经理快速分析异常诱因。</span><span data-start-index="981"><br/></span></p>
+<p> </p>
+<p><span data-start-index="981">我们始终致力于以轻量化的架构和极低的技术门槛，帮助企业构建高效的数字化质量体系。通过让数据“开口说话”，让异常“即时感知”，助力中国制造业向高质量发展稳步迈进。</span></p> </div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

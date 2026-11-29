@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新版SPC，PPK=CPK？</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>新版SPC，PPK=CPK？</h1><div class="body">
+<p><img src="../assets/217_img00.png"/></p>
+<p>AIAG VDA SPC 2026中，PPK和CPK计算的通用公式是：</p>
+<p><img src="../assets/217_img01.png"/></p>
+<p>如果数据是正态分布，上述公式其实等同下面的：</p>
+<p><img src="../assets/217_img02.png"/></p>
+<h2>第一：PPK=CPK</h2>
+<p>新版手册已经明确了CPK和PPK的计算公式是一样的，对于一样的数据得到的CPK和PPK是一样一样的。</p>
+<p>为什么一样的公式有CPK PPK两种称呼？</p>
+<p>Cpk表达的是过程能力指数。它以过程处于统计稳定状态为前提，用于评价稳定过程满足规格要求的能力。</p>
+<p>Ppk表达的是过程性能指数。它用于评价所选时间范围内过程实际表现出来的规格符合能力，本身不要求过程已经证明稳定。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>把人、机、料、法、环、测写进每次测量，再对照长期标准和当班排产。</li><li>实验分析留在统计软件里，当班控制图和判异放在车间SPC里看。</li><li>相关系数画成热力图，哪些参数一起变化，可以先从颜色看出来。</li></ul></aside>
+<p>因此，在采用适当分布模型的情况下，任何过程数据都可以计算并称为Ppk；只有当过程已经证明处于统计稳定状态时，这个相同的计算结果才同时具备称为Cpk的资格。</p>
+<p>换句话说：</p>
+<blockquote>
+<p>公式决定计算结果，过程状态决定有没有资格称为Cpk。</p>
+</blockquote>
+<h2>第二： PPK不等同于CPK</h2>
+<p>这里说的“不等同于”，不是指数数值不相等，而是两者表达的统计意义不同。</p>
+<p>对于同一组数据：</p>
+<ul>
+<li>计算公式相同；</li>
+<li>计算结果相同；</li>
+<li>对过程状态的要求不同；</li>
+<li>指标所表达的意义不同。</li>
+</ul>
+<p>Ppk描述过程实际表现出来的性能；Cpk则进一步说明，这个性能来自一个已经证明稳定、具有可预测性的过程。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>线性去势、FFT和自相关，把缓慢漂移和周期性跳动拆成两段。</li><li>从极片做到PACK，各工序数据收成一份可以扫码调出的档案。</li><li>检验规范和判异规则由集团下发，全局看板比较各厂过程能力。</li></ul></aside>
+<p>因此，一个过程可以有Ppk，但不一定有资格报告Cpk。</p>
+<h2>第三：旧版的CPK取消了？</h2>
+<p>新版用Cwk来代替了旧版的Cpk，Cwk主要用于非量产阶段、短期研究或过程内部变差分析，不作为量产过程能力报告的主要结果。</p>
+<p><strong>新版PPK=新版CPK=旧版PPK</strong></p>
+<p><strong>新版Cwk=旧版CPK</strong></p>
+<p>你记住了吗？</p> </div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

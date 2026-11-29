@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>斌果SPC大屏看板功能案例——打造制造现场的质量“驾驶舱”</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>斌果SPC大屏看板功能案例——打造制造现场的质量“驾驶舱”</h1><div class="body">
+<p>在制造业数字化转型的浪潮中，“看得见”的质量管控能力正在成为工厂竞争力的重要一环。传统的质量管理模式下，SPC（统计过程控制）数据往往滞留在质量工程师的个人电脑里，现场操作工、班组长和生产主管无法实时获取质量波动信息，数据滞后导致“不良品做出来了才知道”。斌果SPC（曾用名：简易SPC，海外品牌：NexSPC）推出的大屏看板解决方案，正是为打破这一困局而生——基于纯B/S架构，只要有浏览器，企业就能搭建起全功能的SPC实时大屏监控，质量数据更新毫秒级响应，无需人工刷新。</p>
+<h2><strong>一、五大核心看板引擎，满足全层级监控需求</strong></h2>
+<p>斌果SPC不仅支持无限制数量的看板创建，更内置了丰富多样的看板类型，从产线工位到管理层驾驶舱，覆盖了各类业务视角的监控需求。</p>
+<p><img src="../assets/185_img00.png"/></p>
+<h3>1. 区分维度对比动态看板：根因诊断的“透视镜”</h3>
+<p>面对产品质量波动，如何快速排查是设备、人员还是物料的问题？这一看板类型在同一页面内对同一个检测项目按不同维度（如A机台、B机台、C机台）进行分层过滤展示，平行展示单值（I）控制图和能力分析直方图。管理者可直观对比ABC三台设备生产同一产品的CPK/PPK水平，谁拖了后腿、谁是变差源，一目了然。</p>
+<p>以珠海某注塑公司的实际应用为例，上线斌果SPC后，工艺工程师可以实时监控、平行对比“不同的机器设备”以及“不同的工艺参数配置”对最终产品质量性能的具体影响，实现了从“看结果”到“找根因”的跨越。过去产品尺寸出现波动时，调机往往只能靠老员工凭感觉试错，现在系统把测量结果和当时的机台参数绑定在一起，通过多维对比分析，可以科学地确定问题根源。</p>
+<p><img src="../assets/185_img01.png"/></p>
+<h3>2. 活跃类别动态看板：永远只盯“正在生产”的现场</h3>
+<p>工厂检测项目成千上万，传统死板看板常常被近期未生产的历史项目占满屏幕。斌果SPC支持“基于时间范围活跃度”的智能轮播，系统自动抓取指定目录下本周、本日或最近N天有数据更新的检测项目进行展示，控制图与能力直方图自动切换，确保大屏资源永远服务于“当下最热”的生产现场。这一功能尤其适合多品种、小批量生产的柔性制造场景。</p>
+<h3>3. 综合评估看板：高密度指标的“扫视雷达”</h3>
+<p>当一条产线涵盖几十个关键质量控制点（CTQ）时，常规的“3×3九宫格”动态图形看板过于拥挤。综合评估看板采用高密度卡片或列表视图，实时滚动更新每个检测项目的核心指标，包括异常点数量、CPK值、PPK值及质量评级（A/B/C/D），特别适合线长进行全局扫视与风险速筛。</p>
+<p><img src="../assets/185_img02.png"/></p>
+<h3>4. 混合类型动态看板：千人千面的工位助手</h3>
+<p>不同工艺属性的数据需要不同控制图模型。混合类型动态看板支持在同一页面内混搭Xbar-R、单值控制图、预控制图（彩虹图）等多种图形，满足复杂工位多指标监控需求。系统全面支持I-MR、Xbar-R、Xbar-S、P、U等全品类控制图，内置包含八大判异规则在内的13种SPC判异规则，能够精准适配各类生产过程的质量监控要求。</p>
+<p><img src="../assets/185_img03.png"/></p>
+<h3>5. 高管统计看板：厂级质量的“决策驾驶舱”</h3>
+<p>面向质量总监与厂长，需要脱离单一项目的微观视角，俯瞰全厂质量大盘。高管统计看板支持自定义SQL配置数据源与图形，管理层可定义良率趋势、车间达标对比等宏观图表，真正实现数据驱动决策。系统提供的三类核心监控看板——动态看板、综合看板、统计看板，各自承担不同角色：动态看板专为生产工位设计，通过独立URL在车间大屏投放，数据随检测点流入实时跳动；综合看板支持跨工序配置，将不同检测项目的控制图、彩虹图或直方图自由组合；统计看板面向管理层提供数据摘要，直观展示每日告警率、检测项目更新数及异常清单。</p>
+<p><img src="../assets/185_img04.png"/></p>
+<h2>二、卓越的系统级特性：好用，且安全可靠</h2>
+<p>除了丰富的看板类型，斌果SPC大屏看板在技术层面同样具备突出优势。</p>
+<p><strong>零延迟、自动判异。</strong> 数据源一旦更新，大屏图形自动刷新并重算判异规则。当出现“连续7点上升”等异常时，大屏端与移动端（企业微信、钉钉、邮件）同步告警，确保质量问题第一时间被发现和处理。系统在后台全天候监控SPC判异及CPK/PPK异常，一旦触发规则，立即通过邮件、企业微信、钉钉、飞书、MQTT及接口进行全渠道精准推送，实现质量问题的秒级响应。</p>
+<p><strong>极致视觉，随心所欲。</strong> 每个看板页面自动生成独立URL，支持扫码或链接一键投屏。系统内置20种主题色（含工业风黑色主题、清爽白色主题），可适配不同车间的视觉规范。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>用浏览器投到车间电视上，现场不用再单独安装一套大屏程序。</li><li>边缘节点在厂内做判异和看板，与总部断网时现场监控继续跑。</li><li>回归、T检验和方差分析，直接调用系统里已经入库的历史数据。</li></ul></aside>
+<p><strong>无宕机保障，生产不中断。</strong> 斌果SPC旗舰版引入了“高可用模式”，通过在底层构建双机高可用集群，实现真正意义上的工业级“零宕机”保障。在网络层、数据库层和文件层实现了全面的双机热备与实时双向同步，车间大屏看板与自动化设备数据采集完全不受干扰，前台用户甚至“毫无感知”。</p>
+<p><strong>AI赋能，智能解读。</strong> 系统创新融合了ChatGPT、DeepSeek等大模型技术，能一键对统计结果进行智能解读，辅助质量经理快速分析异常诱因，异常识别准确率达98%，较人工判异效率提升80%</p>
+<h2>三、跨行业落地案例</h2>
+<p>斌果SPC大屏看板已在多个行业得到广泛应用，以下为典型案例：</p>
+<p><strong>制药行业：</strong> 某大型制药企业引入斌果SPC系统，对生产过程中的温度、湿度、pH值、浓度等关键参数进行实时监控。系统自动记录所有数据，生成符合GMP要求的报告。成果显示，产品一致性和纯度显著提高，批次间差异减少，同时满足了FDA和欧盟的监管要求。</p>
+<p><strong>汽车电子SMT行业：</strong> 针对汽车电子SMT车间SPI、AOI每分钟产生海量测量点的痛点，斌果SPC以底层API高并发直连与AI诊断，覆盖“印刷—贴片—回流—检测”全栈监控。系统可实现毫秒级预警，在缺陷产生前及时干预。同时，系统为IATF 16949审核提供了一整套自动化的过程能力历史监控方案，过去需要数天才能整理完成的PPAP能力报告，现在几分钟内即可自动生成。</p>
+<p><strong>注塑行业：</strong> 珠海某注塑公司上线斌果SPC后，全车间的Cpk、控制图实时自动生成，追溯链条清晰。通过实时控制图与趋势预警机制，在模具磨损或工艺参数发生微小漂移、尚未产生超差废品前即可精准干预，大幅减少了批量性不良的发生。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>交给整车厂的数从同一次测量里取出，现场不用再单独抄一份。</li><li>购买之后系统装在企业自己的服务器上，检测数据不上传出厂。</li><li>兴福电子把测量表放到共享目录，表格里一行就是一个测量点。</li></ul></aside>
+<p><strong>食品行业：</strong> 某大型食品加工企业采用斌果SPC系统，对原料处理、加工、包装到仓储的全流程关键参数进行实时监控，系统根据HACCP原则重点监控关键控制点，及时发现并纠正了多起可能导致食品安全问题的隐患。</p>
+<h2>四、极致的成本优势与部署便利性</h2>
+
+<p>数据显示，斌果SPC已获得全国28省600+制造企业的合作，并连续三年被“软服之家”评为推荐SPC软件。</p>
+<p>在制造业追求提质增效、转型升级的今天，斌果SPC大屏看板以其“实时监控、灵活定制、全层级覆盖”的能力，正在帮助越来越多的制造企业将质量管理从“事后补救”转变为“事前预警”，从“被动救火”升级为“主动预防”。无论是车间工位的实时监控、班组长的高效巡线，还是管理层的决策驾驶舱，斌果SPC大屏看板都能提供简单、好用、低成本的全栈解决方案，让质量数据真正“活”起来，让制造现场的过程能力“一目了然”。</p> </div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

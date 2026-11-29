@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>古老的SPC也可以用机器学习（三）-支持向量机算法</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>古老的SPC也可以用机器学习（三）-支持向量机算法</h1><div class="body">
+<p>大家都很清楚SPC的中文叫统计过程控制，它的作用是发现过程数据中的异常行为，SPC有8种以上的判异规则，每一中判异规则对应可能的异常原因，非常实用。</p>
+<p>现在大数据、机器学习应用越来越广泛，而机器学习算法的一个常见应用就算异常检测，本文介绍的是一种叫做二分类支持向量机算法进行异常检测。</p>
+<p>支持向量机简单描述一下，不做过多解释。</p>
+<code>“ 支持向量机（support vector machines, SVM）是一种二分类模型，它的基本模型是定义在特征空间上的间隔最大的线性分类器，间隔最大使它有别于感知机；SVM还包括核技巧，这使它成为实质上的非线性分类器。SVM的的学习策略就是间隔最大化，可形式化为一个求解凸二次规划的问题，也等价于正则化的合页损失函数的最小化问题。SVM的的学习算法就是求解凸二次规划的最优化算法。”</code>
+<h3>二分类支持向量机Python实现算法如下：</h3>
+<p>简单一点，我们用一维数据来演示（检测数据很多是一维的）。</p>
+<h4>1）导入机器学习模块（这里我们使用了scikit-learn的svm中的OneClassSVM模块）</h4>
+<pre>
+	<code>
+from sklearn.svm import OneClassSVM
+import pandas as pd
+</code>
+</pre>
+<h4>2）算法实现</h4>
+<pre>
+	<code>
+y=[470,509,500,511,435,489,483,483,482,483,504,472,464,481,501,581,507,558,569,467,382,464,482,474,482,478,477,536,485,502,489,507,432,507,470,482,485,482,505,470,487,476]
+y = pd.DataFrame(y)
+
+svm = OneClassSVM()
+svm.fit(y)
+y['fcst'] = svm.predict(y)
+</code>
+</pre>
+<p>输入一个y，定义分成两类（自动一类正常，一类不正常），
+
+字段fcst记录了预测的分类结果，有两个分类0和1，但我们不知道哪一类才算正常，我们一个合理的假定，分类中多的是正常的，少的是异常的。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>蓝牙量具、TCP、MQTT和API，都能把实测值直接送进检测项目。</li><li>涂布、卷绕和绕线的连续参数，经MQTT或OPC UA进入SPC。</li><li>原厂人员到现场做过程诊断，专项课题按DMAIC的步骤往下推进。</li></ul></aside>
+<h4>3）异常判定的处理</h4>
+<pre>
+	<code>
+label0 = y[y.fcst==1]['fcst'].count()
+label1 = y[y.fcst==-1]['fcst'].count()
+if label0&gt;label1:#正常的多
+    y.loc[y['fcst'] == 1, 'isAbnormal'] = 0
+    y.loc[y['fcst'] == -1, 'isAbnormal'] = 1
+else:
+    y.loc[y['fcst'] == 1, 'isAbnormal'] = 1
+    y.loc[y['fcst'] == -1, 'isAbnormal'] = 0
+    
+y.columns = ['data','fcst','isAbnormal']
+y['isAbnormal']=y['isAbnormal'].astype(int)
+y = y[['data','isAbnormal']]
+</code>
+</pre>
+<p>记录分类为1的数量和分类为0的数量，最终用字段isAbnormal记录是否异常，0为正常，1为异常。</p>
+<p>结果如下：</p>
+
+<p>至此，我们已经完成了一种机器学习的异常检测。</p>
+<h3>SPC系统实现：</h3>
+<p>接下来看看我们在SPC系统上的实现。</p>
+<p>我们把支持向量机得到的异常点，直接显示在SPC控制图上，请看下图。也可以选择不显示(看起来异常判定结果不太理想)。</p>
+
+<p>这样我们就可以在SPC控制图上显示其他异常判定算法的异常判定结果了。现在知道机器学习怎么和SPC结合在一起如何使用了吧。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>桌面统计软件里做好的项目，可以迁到浏览器，给全厂看当前生产。</li><li>质检电脑用浏览器访问，Windows、统信或麒麟都不必装客户端。</li><li>系统判异后可向印刷机下发暂停指令，避免缺陷板进入回流焊。</li></ul></aside>
+如果你想了解上面的功能的测试，
+
+<p>下方链接可以在线体验和上图完成一样的功能。</p>
+<p>http://www.simplespc.cn/demos/single1.php</p>
+</div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

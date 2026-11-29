@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPC控制图的样品子组大小为什么建议4或者5</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>SPC控制图的样品子组大小为什么建议4或者5</h1><div class="body">
+<p>随着样本量n的增大，控制限会变得越来越窄，这意味着过程稍微有一点波动，就可能会有点落在控制限外，也就是说控制图会变得越来越敏感。小的样本量会降低控制图敏感度，也就是存在过程已经发生偏移却不能被发现的风险。</p>
+<p>下图中从上至下4个图分别模拟了抽样子组 n=1,2,5,12 时，控制图探测异常的敏感度。</p>
+
+<p>图中蓝色曲线表示原过程，红色曲线表示均值发生偏移后的过程。看第一个图我们发现，两条曲线覆盖的面积有比较大的部分是重叠的，也就是说如果对偏移后的过程进行抽样，那么结果有很大几率会落到偏移前过程的控制限内，这就意味着控制图不能发现异常。随着n增大，控制图敏感度上升，但是经济性会下降，所以综合考虑，一般子组大小确定为4或5比较合理。当然，如果需要，完全可以选择更大n值，以提高探测能力，如上面最后一个图所示。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>把人、机、料、法、环、测写进每次测量，再对照长期标准和当班排产。</li><li>系统判异后可向印刷机下发暂停指令，避免缺陷板进入回流焊。</li><li>十三个专题从这里进入：分层排产、大屏、采集、MSA和异常闭环。</li></ul></aside> </div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

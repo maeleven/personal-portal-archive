@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>注塑机温度 200 度和 300 度，如何采集如何分析【珠海精模真实案例】</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>注塑机温度 200 度和 300 度，如何采集如何分析【珠海精模真实案例】</h1><div class="body">
+<p>SECTION 01</p>
+<h2>现场现状</h2>
+<p>珠海市精模有限公司1992年在珠海成立，做精密注塑模具和塑胶件加工，产品覆盖汽车、电器、双色和微型精密件。注塑机从25吨到650吨，质量管理体系包括 IATF 16949 和 ISO 9001。</p>
+<p>公司的注塑机，一段到六段温度都从同一个地方读出来。一台注塑机一般有几个温度区域分别控制，比如一段温度、二段温度等。SCADA 数据采集的结果一般是这样的：</p>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>一段温度</th>
+<th>二段温度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026/10/28 23:51</td>
+<td>201</td>
+<td>303</td>
+</tr>
+<tr>
+<td>2026/10/28 23:52</td>
+<td>201</td>
+<td>311</td>
+</tr>
+<tr>
+<td>2026/10/28 23:54</td>
+<td>199</td>
+<td>298</td>
+</tr>
+<tr>
+<td>2026/10/29 08:51</td>
+<td>101</td>
+<td>403</td>
+</tr>
+<tr>
+<td>2026/10/29 08:51</td>
+<td>98</td>
+<td>401</td>
+</tr>
+</tbody>
+</table>
+<p>大家看出来了吗？</p>
+<p>就看一列「一段温度」，有一些是 200 左右，有一些是 100 左右。它是从一个感应器出来的数据。</p>
+<p>200左右 或者 100左右的温度数据，是因为用户生产不同的东西，调整了设备温度设定值。</p>
+<p>如果把「一段温度」全部采集成一个检测项目，很明显不行，因为都不是一样的数据来源，应该按温度配置分开处理。</p>
+<p>不同配置温度不在同一范围。200 度和 100 度是两套过程，波动范围不一样。混进一张控制图，过程就叠在一起。</p>
+<p>采集按当前生效的配置温度分开建检测项目。运行温度作为检测值画控制图，配置温度留在同一条记录上。设定一变，后续实测进入另一个项目。</p>
+<p>使用的是斌果 SPC，以及现场数据同步程序。</p>
+<p>SECTION 02</p>
+<h2>读取实时温度</h2>
+<p>实时温度已经按设备、感应器可以直接从数据库中获取，是如下的格式：</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>版本升级只在服务器上做一次，各终端下次打开浏览器就是新版本。</li><li>监控告警、质量洞察或人工发起，都会收成一张待处理的处置单。</li><li>涂布、卷绕和绕线的连续参数，经MQTT或OPC UA进入SPC。</li></ul></aside>
+<table>
+<thead>
+<tr>
+<th>设备 ID</th>
+<th>一段温度</th>
+<th>二段温度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a</td>
+<td>201</td>
+<td>303</td>
+</tr>
+<tr>
+<td>a</td>
+<td>201</td>
+<td>311</td>
+</tr>
+<tr>
+<td>a</td>
+<td>199</td>
+<td>298</td>
+</tr>
+<tr>
+<td>b</td>
+<td>101</td>
+<td>403</td>
+</tr>
+<tr>
+<td>b</td>
+<td>98</td>
+<td>401</td>
+</tr>
+</tbody>
+</table>
+<p>当我们读取到温度后，接下来就要确认每个温度（设备感应器）的设定值。</p>
+<p>SECTION 03</p>
+<h2>获取设备温度设定值</h2>
+<p>数据库有一个表会如此记录温度设定值：【设定操作记录表】</p>
+<table>
+<thead>
+<tr>
+<th>设备 ID</th>
+<th>感应器</th>
+<th>时间</th>
+<th>旧值</th>
+<th>新值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a</td>
+<td>一段温度</td>
+<td>2026/08/08 12:00</td>
+<td>200</td>
+<td>100</td>
+</tr>
+<tr>
+<td>a</td>
+<td>一段温度</td>
+<td>2026/08/09 12:00</td>
+<td>100</td>
+<td>300</td>
+</tr>
+</tbody>
+</table>
+<p>现在实时采集的温度，通过和【设定操作记录表】对照，就知道这个实时温度对应的配置温度。</p>
+<p><img src="../assets/244_img00.png"/></p>
+<p>SECTION 04</p>
+<h2>区分数据管理</h2>
+<p>不同设备、不同配置温度，都分别创建一个检测项目，比如：</p>
+<ul>
+<li>a 设备的一段温度 200 度</li>
+<li>b 设备的二段温度 300 度</li>
+</ul>
+<p>不同设备、不同感应器、不同的配置温度，分别记录实际温度。这样才能进行数据分析。</p>
+<p>SECTION 05</p>
+<h2>区分设备状态</h2>
+<p>温度感应器不管设备是否关机、待机、生产中，都能读取到温度，所以还要获取设备的状态。</p>
+<p>有一个设备状态表，会按设备 ID 显示设备的当前状态。我们读取到数据的时候，需要同时获取该设备的状态，来决定数据是否采集。</p>
+<p>SECTION 06</p>
+<h2>写入 SPC</h2>
+<p>一段温度在一种配置温度下对应一个检测项目。项目按机台、温度段、配置温度识别。</p>
+<p>查不到这个项目时先创建。名称带机台、温度段和设定值，类型是单值 I-MR，打开监控，规格限空着。配置温度用来分项。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>判异之后，告警可以经MQTT或API推到MES、安灯和PLC。</li><li>现场过程诊断和软件实施可以写在同一份合同里，一起派人到厂。</li><li>重复性再现性的百分比和有效分辨率，写在同一份MSA报告里。</li></ul></aside>
+<p>配置从 200 改到 240 之后的实测，进入 240 对应的项目，200 的项目不再加点。过后再改回 200，继续写原来那个项目，不新建。</p>
+<p>SECTION 07</p>
+<h2>整体采集流程</h2>
+<p>默认大约 60 秒读一轮，间隔可以改。每一轮看各段当前实时温度。获取的温度，和设备、设备状态、设定操作记录表对比，来确定这个温度如何存放。</p>
+<p><img src="../assets/244_img01.png"/></p>
+<p>SECTION 08</p>
+<h2>解决的问题</h2>
+<p>同一段温度里，200 度左右和 100 度左右来自不同设定。混在一个检测项目里，控制图叠了两套过程，看不出当前这一档稳不稳。</p>
+<p>按机台、温度段、当前设定分开之后，一张图只留一种设定下的运行温度。设定值记在规格中心，图上能看出运行温度离这个设定有多远。上限和下限先空着。</p>
+<p>Ca 和 Ppk 都要有公差。给这个项目补上允许的上限和下限之后，Ca 看平均温度偏离开设定值多少，Ppk 看运行温度落在这组公差里的能力。</p>
+<p>SECTION 09</p>
+<h2>对于珠海精模的意义</h2>
+<p>珠海精模交给客户的零件，背后有一份按产品分开的料筒温度记录。换去做别的产品，不会改写这一份。同一产品再次生产，新的数据回到同一份记录里，前后订单可以对照。</p>
+<p>客户能确认两件事：这批零件用的是约定温度，生产时这档温度守得住。允许范围补上之后，同一份记录还可以说明温度有没有离开约定、有没有守在允许范围内。质量评审和重复下单，都对着这个产品自己的工艺记录。</p> </div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

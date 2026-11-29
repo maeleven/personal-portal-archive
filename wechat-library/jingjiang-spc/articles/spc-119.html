@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>单值检测数据的看板可以玩出什么花样？</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>单值检测数据的看板可以玩出什么花样？</h1><div class="body">
+<section>类似如下的数据，就是一个按时间排序的一维数据，如：</section>
+<ul class="list-paddingleft-1">
+<li>
+<section>一个检测项目一个批次只有一个值</section>
+</li>
+<li>
+<section>一个机器不断采集某个检测参数</section>
+<section></section>
+</li>
+</ul>
+<section>如：
+<p>20.03,20.06,20.03,20.01,20.01,19.98,19.99,20.03,19.96,19.99,19.98,19.98,19.99,20,19.99,20,20.02,19.97,20,19.94,20.01,20.01,</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>还在每台电脑装客户端、按节点加价时，看浏览器方案差在哪里。</li><li>告警发给谁、阈值多少、升级找谁，都可以按检测项目分开设置。</li><li>已经导入过的文件不会再读第二次，同一行测量不会重复入库。</li></ul></aside>
+<p>19.98,20.02,19.98</p>
+<p> </p>
+</section>
+<h2>我们仅仅针对这一个检测项目做一个如下的单值六大控制图看板：</h2>
+<h3> </h3>
+<p></p>
+<p> </p>
+<ul>
+<li>
+<h3>图1：I 控制图</h3>
+</li>
+</ul>
+<p></p>
+<p> </p>
+<p> </p>
+<ul>
+<li>
+<h3>图2：MR控制图</h3>
+</li>
+</ul>
+<p></p>
+<p> </p>
+<p> </p>
+<ul>
+<li>
+<h3>图3：过程能力直方图</h3>
+</li>
+</ul>
+<p></p>
+<p> </p>
+<p> </p>
+<ul>
+<li>
+<h3>图4：<span class="">彩虹图</span></h3>
+</li>
+</ul>
+<p><span class=""></span></p>
+<p> </p>
+<p> </p>
+<ul>
+<li>
+<h3>图5：<span class="">箱线图</span>（按照每分钟分组描绘，可配置）</h3>
+</li>
+</ul>
+<p></p>
+<p> </p>
+<p> </p>
+<ul>
+<li>
+<h3>图6：采样 I 控制图（按照每分钟获取均值作为单值描绘，可配置）</h3>
+</li>
+</ul>
+<p></p>
+<p> </p>
+<p> </p>
+<p> </p> </div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

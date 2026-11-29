@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cpk、Sigma、PPM 到底是什么关系？很多质量人其实没真正搞懂</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>Cpk、Sigma、PPM 到底是什么关系？很多质量人其实没真正搞懂</h1><div class="body">
+<p>做SPC和过程质量管理时，很多客户都会提到几个经典指标：</p>
+<p><strong>Cpk<br/>
+Sigma（σ水平）<br/>
+PPM（缺陷率）</strong></p>
+<p><img src="../assets/168_img00.png"/></p>
+<p>但很多时候，大家只是“会看数字”，却没有真正理解它们之间的关系。</p>
+<p>实际上：</p>
+<blockquote>
+<p>Cpk 本质上衡量的是过程满足规格要求的能力，<br/>
+而 Sigma 与 PPM，则是在描述过程波动与缺陷风险。</p>
+</blockquote>
+<p>这三者，本质上是同一件事的不同表达方式。</p>
+<p><strong>而Cpk与Sigma、PPM的关系用图解演示如下：</strong></p>
+<p><img src="../assets/168_img01.png"/></p>
+<h2>一、为什么客户总要求 Cpk ≥ 1.33？</h2>
+<p>因为不同的 Cpk，对应的缺陷水平差异非常明显：</p>
+<p><img src="../assets/168_img02.png"/></p>
+<p>也就是说：</p>
+<p>当 Cpk 从 1.00 提升到 1.33 时，<br/>
+缺陷率会从 2700 ppm 大幅下降到约 63 ppm。</p>
+<p>这也是为什么，“1.33”逐渐成为制造行业默认的量产能力门槛。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>TRC-200ZM串口送出的字符串带序号和时间，录入页解析出测量值。</li><li>用浏览器投到车间电视上，现场不用再单独安装一套大屏程序。</li><li>购买之后系统装在企业自己的服务器上，检测数据不上传出厂。</li></ul></aside>
+<h2>二、Cpk 高，为什么不代表一定没问题？</h2>
+<p>很多现场会出现一种情况：</p>
+<p>首次打样 Cpk 很漂亮但量产后问题开始增多</p>
+<p>原因在于：真实生产过程并不会永远保持稳定。</p>
+<p>随着：</p>
+<ul>
+<li>人员变化</li>
+<li>设备磨损</li>
+<li>原材料波动</li>
+<li>环境变化</li>
+</ul>
+<p>过程均值可能发生偏移。</p>
+<p>行业里经典的“1.5σ漂移”理论，就是在描述这种长期波动风险。</p>
+<p><strong>所以：Cpk = 1.33，本质上是在给量产过程预留缓冲空间。</strong></p>
+<p><img src="../assets/168_img03.png"/></p>
+<h2>三、为什么 SPC 很重要？</h2>
+<p>因为：</p>
+<blockquote>
+<p>Cpk 只是结果，<br/>
+SPC 才是持续稳定过程的手段。</p>
+</blockquote>
+<p>如果没有持续监控：</p>
+<ul>
+<li>即使初始能力达标</li>
+<li>后续过程仍可能逐渐失控</li>
+</ul>
+<p>因此，真正成熟的质量管理，并不是： “只做一次能力分析”。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>先找和自己工序相近的那一篇，再对照里面的采集方式和判异。</li><li>质检电脑用浏览器访问，Windows、统信或麒麟都不必装客户端。</li><li>服务器授权一次买断，版本升级、定制和上门按合同另行计算。</li></ul></aside>
+<p>而是：</p>
+<p>✅ 持续监控<br/>
+✅ 异常预警<br/>
+✅ 趋势分析<br/>
+✅ 过程改善</p>
+<h2>四、不同 Cpk 水平，意味着什么？</h2>
+<ul>
+<li>Cpk ≥ 1.67<br/>
+过程能力非常优秀，适用于高可靠行业</li>
+<li>1.33 ≤ Cpk &lt; 1.67<br/>
+多数制造企业量产标准区间</li>
+<li>1.00 ≤ Cpk &lt; 1.33<br/>
+存在一定风险，需要持续改善</li>
+<li>Cpk &lt; 1.00<br/>
+过程能力不足，需重点优化</li>
+</ul>
+<p><img src="../assets/168_img04.png"/></p>
+<h1>五、SPC 的核心价值</h1>
+<p>很多时候：客户关注的并不是“一个Cpk数字”，而是在关注：</p>
+<p>✅ 你的过程是否稳定<br/>
+✅ 缺陷风险是否可控<br/>
+✅ 是否具备持续量产能力</p>
+<p>而 SPC 的核心价值，也正在于此。</p> </div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

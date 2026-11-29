@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPC看板详细拆解</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>SPC看板详细拆解</h1><div class="body">
+<p>作为示例，我们就有一个检测项目来做一个看板的不同的图形展示。</p>
+<h2>这个检测项目的数据是每小时一个检测结果，每个检测结果都有</h2>
+<ul>
+<li><strong>时间、批号、</strong></li>
+<li><strong>班组（ABCD四个班组）</strong></li>
+<li><strong>生产设备（ABC三个）</strong></li>
+<li><strong>材料供应司（AB两个）</strong></li>
+</ul>
+<p><img src="../assets/219_img00.png"/></p>
+<h2>我们就用这个检测项目做成了如图的看板：</h2>
+<p><img src="../assets/219_img01.png"/></p>
+<h2>接下来我们拆解一下看板的图形：</h2>
+<h3>检测数据是单值的，就有I-MR控制图、CUSUM控制图、EWMA控制图和Pearson控制图以及彩虹图：</h3>
+<p><img src="../assets/219_img02.png"/></p>
+<p><img src="../assets/219_img03.png"/></p>
+<p><img src="../assets/219_img04.png"/></p>
+<h3>还有能力直方图</h3>
+<ul>
+<li>第一个是不管数据分类属性的，这个检测项目的最后25点的</li>
+<li>第二个是数据分类属性（班组=A）的最后25点的，盯着这个班组的PPK</li>
+</ul>
+<p><img src="../assets/219_img05.png"/></p>
+<h3>看能力的变化，用周期性分析，我们分析：</h3>
+<ul>
+<li>第一个图，每周的PPK趋势图</li>
+<li>第二个图，每周的箱线图</li>
+<li>第三个图，每周每个班组（ABCD四个班组）的PPK对比图</li>
+<li>第四个图：滚动PPK图，就是每25个点（窗口大小）算一个PPK，不断往后移动窗口得到多个PPK做成的图形。这个更能反映近期的变化趋势。</li>
+</ul> </div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

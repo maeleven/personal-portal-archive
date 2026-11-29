@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>什么是SPC参观模式？让客户“看见价值”的智能展示工具</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>什么是SPC参观模式？让客户“看见价值”的智能展示工具</h1><div class="body">
+<p>在工业软件应用过程中，企业常常会遇到这样一个问题：系统已经上线，但在客户参观或内部展示时，很难直观呈现系统价值。</p>
+<p>面对来访客户或管理层时：</p>
+<ul>
+<li>数据复杂，看不懂。</li>
+<li>界面杂乱，不适合展示。</li>
+<li>操作繁琐，不便演示。</li>
+</ul>
+<p>最终导致一个结果：系统很强，但“看起来不强”。</p>
+<h2><strong>一、什么是“参观模式”？</strong></h2>
+<p>“参观模式”是针对展示场景专门设计的一种系统运行状态。</p>
+<p>它的核心目标是：让复杂的质量数据，变得直观、清晰、可展示。</p>
+<p>在参观模式下，系统会：</p>
+<ul>
+<li>自动隐藏非关键操作元素。</li>
+<li>突出核心指标与关键数据。</li>
+<li>优化界面结构，提升视觉体验。</li>
+<li><strong>包括各种看板、SPC报告、列表中</strong>，都会隐藏异常点</li>
+</ul>
+<p><strong>关键设计</strong>：优化展示，不改变数据。</p>
+<p>在参观模式中：系统会对判异规则触发的“异常红点”进行隐藏显示。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>监控告警、质量洞察或人工发起，都会收成一张待处理的处置单。</li><li>每篇写清数据从哪台设备或哪个系统来，最后进了哪个检测项目。</li><li>用浏览器投到车间电视上，现场不用再单独安装一套大屏程序。</li></ul></aside>
+<p><strong>参观模式关闭时：异常红点正常显示。</strong></p>
+<p><img src="../assets/157_img00.png"/></p>
+<p><img src="../assets/157_img01.png"/></p>
+<p><strong>参观模式打开时：异常红点隐藏，不显示。</strong></p>
+<p><img src="../assets/157_img02.png"/></p>
+<p><img src="../assets/157_img03.png"/></p>
+<p>动态看板：</p>
+<p><img src="../assets/157_img04.png"/></p>
+<p>综合看板：</p>
+<p><img src="../assets/157_img05.png"/></p>
+<p>但需要特别强调：</p>
+<ul>
+<li>后台数据不会被删除或修改。</li>
+<li>所有异常记录依然完整保留。</li>
+<li>仅在展示层进行视觉优化。</li>
+</ul>
+<p><strong>异常数据记录仍会在系统中：</strong></p>
+<p><img src="../assets/157_img06.png"/></p>
+<p>其目的不是掩盖问题，而是：减少视觉干扰，让参观者更容易理解整体质量状态</p>
+<p>实时切换：适配不同使用场景。</p>
+<p>参观模式支持：一键开启 / 关闭，实时生效。</p>
+<p>这意味着：</p>
+<ul>
+<li>日常生产监控 ：完整展示所有异常信息。</li>
+<li>对外展示场景 ：切换为优化展示界面。</li>
+<li>无需重启系统，无需额外配置。</li>
+</ul>
+<p><strong>实现：“监控模式”与“展示模式”的灵活切换。</strong></p>
+<h2><strong>二、适用场景与使用边界</strong></h2>
+<p>参观模式的设计初衷是用于展示与沟通场景，例如：</p>
+<p><strong>适用场景：</strong></p>
+<p>✔ 客户参观生产现场</p>
+<p>✔ 同行参观/交流学习</p>
+<p>✔ 内部汇报 / 管理层展示</p>
+<p>✔ 展厅展示 / 数字化工厂展示</p>
+<p><strong>不适用场景（重要说明）：</strong></p>
+<p>不建议用于第三方审核或体系认证等正式评审场景，原因在于：</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>检测数据留在企业自己的服务器上，车间和办公室用浏览器访问。</li><li>异常先通知责任人，OCAP效果验证通过之后，处置单才会关闭。</li><li>回归方程用来看工艺，该先调哪个参数，可以从结果里读出来。</li></ul></aside>
+<ul>
+<li>即使隐藏异常红点。</li>
+<li>专业审核人员仍可通过数据和趋势判断异常情况。</li>
+</ul>
+<p>因此：正式质量审核应使用完整数据展示模式。</p>
+<p>这也体现了：参观模式的本质是“展示优化工具”，而不是“数据处理工具”。</p>
+<h2><strong>三、参观模式解决了什么问题？</strong></h2>
+<ul>
+<li>问题1：界面复杂，不适合展示 ：精简界面，突出关键数据。</li>
+<li>问题2：异常信息干扰理解：隐藏异常红点，减少视觉噪音；让关注点回归整体质量表现。</li>
+<li>问题3：展示依赖人工解释：数据可视化表达，降低讲解难度。</li>
+<li>问题4：展示与监控难以兼顾：通过实时开关机制，实现双模式切换。</li>
+</ul>
+<h2><strong>四、参观模式的核心价值</strong></h2>
+<h3>1. 提升企业数字化形象：从“有系统”到“会展示系统”。</h3>
+<h3>2. 提升参观体验：**信息更清晰，理解更直观。</h3>
+<h3><strong>3. 保证数据真实性与完整性</strong></h3>
+<ul>
+<li>展示优化 ≠ 数据修改。</li>
+<li>既保证真实，又优化呈现。</li>
+</ul>
+<h3><strong>4. 增强沟通效率与信任感</strong></h3>
+<ul>
+<li>在展示场景中：让数据更容易被理解，而不是被误读。</li>
+</ul>
+<p>在工业数字化时代，系统不仅要“能用”，更要“能展示”。斌果SPC的参观模式，让质量数据从“工程语言”，转化为“展示语言”。同时，通过清晰的使用边界，确保在展示体验与数据严谨性之间取得平衡。</p> </div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

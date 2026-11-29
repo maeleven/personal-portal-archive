@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新版AIAG-VDA SPC手册计算CPK的 5 大前提</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>新版AIAG-VDA SPC手册计算CPK的 5 大前提</h1><div class="body">
+<p>为了把CPK弄到1.67以上，多少质量工程师在Excel里凑数据，让CPK达标。但在最新的 AIAG-VDA SPC黄皮书中，已经彻底明确了使用CPK的前提了。</p>
+<p><img src="../assets/130_img00.png"/></p>
+<h2>* 你的尺子准吗？（先做MSA）</h2>
+<p>进行过程能力分析之前，你用的卡尺、三坐标必须先过GR&amp;R（量具重复性和再现性）这关。如果GR&amp;R超过30%，说明你的量具本身就在不稳定。如果你发现这时候算出来的CPK很低，不要马上去指责、折腾生产线，先把那把破尺子修好再说。</p>
+<h2>* 过程受控吗？（再看控制图）</h2>
+<p>CPK是衡量/预测未来过程的稳定性的。如果产线根本不稳定（均值在图上忽上忽下），今天的数据代表不了明天，那你预测什么未来稳定性呢？ 正确做法是：先画I-MR、Xbar-R、Xbar-S控制图。确认没有异常点、没有明显趋势，过程稳定了，才来算CPK。不稳定时硬算出来的那个叫PPK，只代表过去，不代表未来能力。</p>
+<h2>* 正态性检验（分布怎么样）</h2>
+<p>不要以为所有的数据都是完美的正态分布。平面度、圆度天生就是单边分布，刀具磨损也会导致数据跑偏。 计算CPK之前，必须先看数据的正态性。如果不服从正态分布，就不能用CPK。有人说可以做box-cox转换，这里有一个坑，box-cox转换是不能随便用的，留意我们的公众号，下次说。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>版本升级只在服务器上做一次，各终端下次打开浏览器就是新版本。</li><li>SPI和AOI的测量点入库后，用P图、C图和柏拉图看不良波动。</li><li>培训分成三块：一线怎么录数看图，统计归因，以及系统怎么对接。</li></ul></aside>
+<h2>* 数据足够</h2>
+<p>站在机器旁边半小时，连抽30件全测完，然后拿去算CPK？。 手册明文规定，至少得收集25个子组（100个以上数据）。这是因为需要把时间拉长，让白班夜班交接、昼夜温差、设备热机这些日常真实的“普通变异”都跑出来。经得起时间考验的数据，才有说服力。</p>
+<h2>* 记录可追溯</h2>
+<p>整体CPK掉到0.8，你手中如果只有100个光秃秃的尺寸数据（数据没有任何来源、批次批号等），你怎么找原因？ 现在要求，数据产生的时候，必须绑定设备号、模具穴号、班次等“标签（属性）“。有了这些，CPK不及格的时候，才能按设备或穴号去“切片”对比，找出是哪一穴模具磨损，还是哪台设备参数不对。没有追溯的CPK，你如何提高生产质量？</p>
+<h2>最后</h2>
+<h3>总结一下流程：做MSA -&gt; 画控制图看稳定 -&gt; 正态性检验 -&gt;足够的带有追溯信息的至少25组数据 -&gt; 出CPK报告。</h3>
+<p>如果每个零件检测记录都靠手工在Excel和系统间来回倒腾，从人性上就知道数据准确性不高。这就是为什么现在很多工厂都在上 在线的、实时的、灵活数采的纯 Web 版在线斌果SPC系统。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>大版本升级、定制开发以及上门实施，费用在合同里另行约定。</li><li>知识库里每篇只讲一件事：一种控制图，或一种过程能力算法。</li><li>规格限、判异规则和告警人都绑在检测项目上，功能介绍照此展开。</li></ul></aside>
+<p>不管你是连设备自动采集，还是导Excel，数据一进去，后台秒级跑正态性检验、控制图、过程能力。出问题了，点一下鼠标就能按模具、设备进行分层切片分析原因。更爽的是，它是企业级私有化部署，一次性终身买断，不限用户不限点数，彻底告别按年续费的坑。</p>
+<p>别再手工凑数据了，用专业的工具去干专业的活。</p> </div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

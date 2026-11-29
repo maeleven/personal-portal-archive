@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>为什么有些SPC控制图只有UCL上控制限或者LCL下控制限？</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>为什么有些SPC控制图只有UCL上控制限或者LCL下控制限？</h1><div class="body">
+<p>在很多企业的认知中，SPC控制图似乎都应该同时具备：</p>
+<ul>
+<li>上控制限（UCL）</li>
+<li>中心线（CL）</li>
+<li>下控制限（LCL）</li>
+</ul>
+<p>但在真实工业场景中，你会发现：</p>
+<p>有些控制图只有“上控制限”，有些控制图只有“下控制限”</p>
+<p>这并不是系统错误，而是：过程特性本身决定了只需要“单边控制”。</p>
+<p><img src="../assets/171_img00.png"/></p>
+<h2>一、什么是单边控制限？</h2>
+<p>SPC中的控制限，本质上是：用于识别过程异常波动的统计边界。</p>
+<p>像AIAG / Western Electric / Nelson 体系都支持单边逻辑。</p>
+<p>通常情况下：</p>
+<ul>
+<li>偏高异常</li>
+<li>偏低异常</li>
+</ul>
+<p>都可能带来风险，因此采用：双边控制限（UCL + LCL）。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>中文官网不公布人民币标价，国内采购以双方合同约定的价格为准。</li><li>检验规范和判异规则由集团下发，全局看板比较各厂过程能力。</li><li>焊机继续写自己的数据库，现场同步工具按时间窗口读出后再写入。</li></ul></aside>
+<p>但有些过程：只有一个方向会产生风险。</p>
+<p>于是：SPC只需要监控其中一侧。</p>
+<h2>二、什么时候只需要“上控制限（UCL）”？</h2>
+<p>核心逻辑：“过高”会出问题，“偏低”通常没有风险。</p>
+<p><img src="../assets/171_img01.png"/></p>
+<h3>1. 化学浓度 / 毒性控制（最典型）</h3>
+<p>例如：</p>
+<ul>
+<li>重金属含量</li>
+<li>农药残留</li>
+<li>药剂浓度</li>
+<li>食品添加剂</li>
+<li>VOC挥发物</li>
+</ul>
+<p><img src="../assets/171_img02.png"/></p>
+<h3>为什么只有上限？因为，超量可能导致：</h3>
+<ul>
+<li>毒性</li>
+<li>安全风险</li>
+<li>法规不合格</li>
+</ul>
+<p>而“偏低”通常不会带来危险。</p>
+<p><img src="../assets/171_img03.png"/></p>
+<p>因此：SPC只监控上控制限Upper Control Limit（UCL）</p>
+<h3>2. 不良率 / 缺陷率</h3>
+<p>典型控制图：</p>
+<ul>
+<li>P图</li>
+<li>NP图</li>
+<li>C图</li>
+<li>U图</li>
+</ul>
+<p>特点：不良率越高越危险，越低通常越好。</p>
+<p>不可能存在：“良率太高是异常”</p>
+<p>因此：只需要上控制限。</p>
+<h3>3. 污染物 / 洁净度监控</h3>
+<p>例如：</p>
+<ul>
+<li>洁净室颗粒数</li>
+<li>排放污染</li>
+<li>粉尘浓度</li>
+</ul>
+<p>特点：超标才危险，越低越安全。</p>
+<p><img src="../assets/171_img04.png"/></p>
+<h3>4. 延迟 / 响应时间</h3>
+<p>例如：</p>
+<ul>
+<li>API响应时间</li>
+<li>网络延迟</li>
+<li>设备响应时间</li>
+</ul>
+<p>特点：太慢有问题，更快通常不是问题。</p>
+<p>因此：只需要监控UCL。</p>
+<h2>三、什么时候只需要“下控制限（LCL）”？</h2>
+<p>有些过程正好相反： “过低”才危险。</p>
+<p><img src="../assets/171_img05.png"/></p>
+<h3>1. 材料强度</h3>
+<p>例如：</p>
+<ul>
+<li>拉伸强度</li>
+<li>焊接强度</li>
+<li>压力值</li>
+</ul>
+<p>特点：强度不足会失效，更高通常没问题。</p>
+<p>因此：只需要下控制限Lower Control Limit（LCL）。</p>
+<h3>2. 电压 / 气压 / 流量</h3>
+<p>例如：</p>
+<ul>
+<li>真空压力</li>
+<li>供气压力</li>
+<li>液压系统</li>
+</ul>
+<p>特点：压力不足会导致设备异常，略高通常仍可接受。</p>
+<h3>3. 关键性能下限</h3>
+<p>例如：</p>
+<ul>
+<li>电池容量</li>
+<li>马达扭矩</li>
+<li>信号强度</li>
+</ul>
+<p>特点：低于标准会功能失效。</p>
+<h2>四、为什么很多企业误以为必须“双边控制”？</h2>
+<p>因为很多SPC软件默认：</p>
+<p>自动生成：</p>
+<ul>
+<li>UCL</li>
+<li>CL</li>
+<li>LCL</li>
+</ul>
+<p>但实际上：统计方法必须结合过程风险。</p>
+<p>并不是所有过程都需要： “同时监控高和低”。</p>
+<h2>五、单边控制限在SPC中完全合理吗？</h2>
+<p>完全合理。而且很多经典SPC控制图天然就是：单边控制逻辑。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>从开单走到关闭要按预置流程，效果验证通过后这张单才关闭。</li><li>也支持MySQL、MariaDB、PostgreSQL和SQL Server。</li><li>一次勾选多个过程参数，自动遍历滞后期，找出谁在前面起作用。</li></ul></aside>
+<p>例如：</p>
+<p><img src="../assets/171_img06.png"/></p>
+<p>原因很简单：缺陷数不可能小于0。</p>
+<p><img src="../assets/171_img07.png"/></p>
+<h2>六、斌果SPC：支持单边与双边控制限灵活配置</h2>
+<p>[SPC控制限如何设定？自动计算与自定义设置的最佳实践（斌果SPC实践指南）]()</p>
+<h3>1.  双边控制限</h3>
+<p>适用于：尺寸、重量、温度、厚度，等同时关注“偏高”和“偏低”的场景。</p>
+<p><img src="../assets/171_img08.png"/></p>
+<h3>2.  单边控制限</h3>
+<p>支持：仅UCL，仅LCL。</p>
+<p>特别适用于：制药、食品、化工、医疗、半导体、环保监测。</p>
+<p><img src="../assets/171_img09.png"/></p>
+<h3>3.  自定义控制限</h3>
+<p>支持：UCL、CL、LCL的独立配置。</p>
+<p><img src="../assets/171_img10.png"/></p>
+<h3>4.  自动计算 + 自定义双模式</h3>
+<p>企业可以：根据过程特点灵活切换。</p>
+<p><img src="../assets/171_img11.png"/></p>
+<h2>七、真正重要的，不是“有没有上下限”，而是“风险方向”</h2>
+<p>SPC的核心目标不是：让图看起来完整。</p>
+<p>而是：真正识别过程风险。</p>
+<p>因此：单边控制限并不是“少了一条线”。</p>
+<p>而是：更符合真实工业逻辑的统计控制方式。</p>
+<p><img src="../assets/171_img12.png"/></p>
+<h2>很多企业在使用SPC时，仍停留在：“软件默认给什么，就用什么”。</h2>
+<p>但真正成熟的SPC应用应该做到：根据过程特性定义控制策略。</p>
+<p>斌果SPC通过：</p>
+<ul>
+<li>单边 / 双边控制限支持</li>
+<li>自动计算</li>
+<li>自定义配置</li>
+<li>实时预警</li>
+</ul>
+<p>帮助企业真正实现：从“数据记录”走向“过程控制”。</p> </div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

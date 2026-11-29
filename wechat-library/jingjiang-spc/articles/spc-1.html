@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>原来SPC应用如此简单，有了它工作不再困难</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>原来SPC应用如此简单，有了它工作不再困难</h1><div class="body">
+<p>简单说说SPC，SPC控制图建立在数理统计学的基础上，把统计学中的“发现异常”作为控制生产过程中的一种工具。因此，“发现异常”成为SPC控制图的基础。它利用有效数据建立控制界限，一般分上控制限（UCL）和下控制限（LCL），上控制限通常设为控制中心线CL+3σ，σ为标准偏差，下控制限设为CL-3σ。如果该过程不受系统原因影响，那么，得到的观测数据将不会超出控制界限。</p>
+<p>正态分布的图形如下：</p>
+
+<p>正态分布的概率密度函数就可以得出：大概68%的测量数据会在μ-σ和μ+σ这个区间，大概95.5%的测量数据会在μ-2σ和μ+2σ这个区间，大概99.73%的测量数据会在μ-3σ和μ+3σ区间，还有最小的0.135%和最大的0.135%落在了μ-3σ和μ+3σ以外。</p>
+<h3>一、目前SPC系统应用存在的问题</h3>
+<p><b>1、奇丑无比的图表</b></p>
+
+<p>在SPC工具里面，这个图表算好看的了。</p>
+<p><b>2、大部分使用单机版的minitab</b></p>
+<p>单机版需要单独在每一台机器安装并购买许可，数据需要从质量应用系统导出再导入到minitab</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>当班的控制图、判异结果和过程能力，车间用浏览器打开就能看。</li><li>量具研究的样本、测量值和判定都留在系统里，审厂时直接调出。</li><li>按设备、班次和刀具看CPK，用来判断是哪一层把尺寸做超了。</li></ul></aside>
+<p><b>3、专业QMS软件或质量分析软件</b></p><p>带有强大的SPC功能，但不一定每一家公司都采用价格高昂的专业工具，功能强大但用到的常用功能不多，性价比很差。</p>
+<p><b>4、客户端问题</b></p><p>很多需要安装客户端软件，对用户友好性不好，移动端应用不好或没有。</p>
+<p><b>5、价格</b></p><p>无论是单机版的minitab（单机许可）还是专业QMS软件或质量分析软件，价格都非常高，如果你想用简单的SPC就非常不划算，或许根本申请不到费用预算。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>高强度螺栓用I-MR看小样本，硬度计通过API把结果传进来。</li><li>采集、看板、告警、MSA和OCAP，在功能介绍里按模块分开说明。</li><li>量具读数不用再手抄，可以蓝牙直连，也可以走TCP或MQTT进来。</li></ul></aside>
+<h3>二、解决方案</h3>
+<p>我们需要一个方案解决上述的问题，<b>寻求一个简单的、常用的、低成本的解决方案</b>。让我们简单看看一个方案。</p>
+<p><b>简单美观实时：</b></p>
+
+<p>可以灵活拖动数据图放大缩小。</p>
+<p><b>可以自由选择判定规则：</b></p>
+
+<p>选择SPC异常判定规则后，自动更新图表上的异常点显示，关注你只关注的内容。</p>
+<h4>可以解决：</h4>
+<ul>
+<li>任何人都可以远程通过浏览器使用，无需安装任何插件和应用程序</li>
+<li>只解决一个SPC最常用的问题，不需要购买强大的专业工具</li>
+<li><b>成本非常低</b>、部署非常简单、实施周期非常短</li>
+<li>动态美观的控制图</li>
+<li>可以自由选择SPC异常判定规则是否在图表上显示</li>
+<li>自动频率分布直方图</li>
+</ul>
+<h3>三、简单的系统架构</h3>
+<p>只关注单值移动极差控制图，通过B/S浏览器架构，动态显示控制图。通过一个简单的系统架构实现。</p>
+
+</div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

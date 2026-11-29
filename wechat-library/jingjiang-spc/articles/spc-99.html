@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>或许是最强大的相关和回归分析，在SPC软件中实现</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>或许是最强大的相关和回归分析，在SPC软件中实现</h1><div class="body">
+<p>当我们采集了大量的检测数据到业务系统，除了可以做SPC分析，其实还可以做很多事情的。今天就介绍一个强大的相关和回归分析功能。</p>
+<h2><strong>业务场景</strong></h2>
+<p>生产线上有一个搅拌罐，每分钟采集罐子的温度、转速、压强，生产线末端也是每分钟采集产出品的透明度（假如越大越好）和浓度<span data-pm-slice='1 1 ["para",{"tagName":"p","attributes":{},"namespaceURI":"http://www.w3.org/1999/xhtml"}]'>（假如越大越好）。除了我们可以对这五个检测项目做SPC分析外，我们还想知道</span><span data-pm-slice='1 1 ["para",{"tagName":"p","attributes":{},"namespaceURI":"http://www.w3.org/1999/xhtml"}]'>罐子的温度、转速、压强对透明度和浓度有什么样的影响。</span></p>
+<h2><strong>传统分析方法</strong></h2>
+<p>上面的业务场景的数据，我们可以下载到本地，用excel或者minitab一个一个做分析，包括滞后分析，但这样的工作量是很多的，并且这只是一个业务场景。</p>
+<ul class="list-paddingleft-1">
+<li>
+<p>需要手动下载可能相关的数据</p>
+</li>
+<li>
+<p>需要手动做相关和回归分析</p>
+</li>
+<li>
+<p>一般会考虑滞后，这样相关和回归的整理数据过程就更繁琐了</p>
+</li>
+<li>
+<p>业务场景很多的时候，就没有动力去做了</p>
+</li>
+<li>
+<p>就无法发现隐藏的关系来改善生产过程</p>
+</li>
+</ul>
+<h2> </h2>
+<h2><strong>在我们的SPC软件上的实现</strong></h2>
+<p>这些检测数据都已经采集到了SPC系统，我们直接选择<span data-pm-slice='1 1 ["para",{"tagName":"p","attributes":{},"namespaceURI":"http://www.w3.org/1999/xhtml"}]'>罐子的温度、转速、压强和产出品的透明度和浓度，就可以批量做相关和回归了。你也可以选择其他的可能相关的检测项目来做。</span></p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>每篇写清数据从哪里采集、判异之后谁来处理、追溯记到哪一级。</li><li>拆开之后会说明该先查刀具磨损，还是先查工位上的生产节拍。</li><li>读进来的点按产品归入控制图，同时保留批号、流转卡、班次和操作者。</li></ul></aside>
+<p> </p>
+<section data-pm-slice="0 0 []">
+<section>
+<section>
+<h3><strong>选择需要相关和回归分析的检测项目</strong></h3>
+</section>
+</section>
+</section>
+<section></section>
+<section></section>
+<section>
+<section data-pm-slice="0 0 []">
+<section>
+<section>
+<h3><strong>确定滞后期</strong></h3>
+</section>
+</section>
+</section>
+<p>因为经过罐子后，需要2分钟产品才到达浓度和透明度的检测，所以我们选择0~2的滞后期数</p>
+<section></section>
+<section></section>
+<section>
+<section data-pm-slice="0 0 []">
+<section>
+<section>
+<h3>分析结果</h3>
+</section>
+</section>
+</section>
+<p><span data-pm-slice='1 1 ["para",{"tagName":"p","attributes":{},"namespaceURI":"http://www.w3.org/1999/xhtml"}]'>系统会从选择的5个检测项目中抽取2个（共有10种）两两进行相关和回归分析，滞后期0~3共3期，10*3=30个相关和回归分析。</span></p>
+<h4><span data-pm-slice='1 1 ["para",{"tagName":"p","attributes":{},"namespaceURI":"http://www.w3.org/1999/xhtml"}]'>首先我们得到一个相关系数热力图</span></h4>
+</section>
+<section></section>
+<section>
+<p>这个热力图是对角线对称的，我们只需要看一边。</p>
+<p></p>
+<ol class="list-paddingleft-1">
+<li>
+<p><span data-pm-slice='1 1 ["para",{"tagName":"p","attributes":{},"namespaceURI":"http://www.w3.org/1999/xhtml"}]'>浓度、透明度和温度、转速、压强的相关系数，我们看到两个0.8的相关系数，就是温度t-2~透明度t，转速t-2~透明度t</span></p>
+</li>
+<li>
+<p><span data-pm-slice='1 1 ["para",{"tagName":"p","attributes":{},"namespaceURI":"http://www.w3.org/1999/xhtml"}]'>另外我们还发现温度t~转速t，温度t-1~转速t-1，</span><span data-pm-slice='1 1 ["para",{"tagName":"p","attributes":{},"namespaceURI":"http://www.w3.org/1999/xhtml"}]'>温度t-2~转速t-2的相关系数是1</span></p>
+<p><span data-pm-slice='1 1 ["para",{"tagName":"p","attributes":{},"namespaceURI":"http://www.w3.org/1999/xhtml"}]'> </span></p>
+</li>
+</ol>
+<h4><span data-pm-slice='1 1 ["para",{"tagName":"p","attributes":{},"namespaceURI":"http://www.w3.org/1999/xhtml"}]'>从上面两个特征，我们知道：</span></h4>
+<ul class="list-paddingleft-1">
+<li>
+<p><span data-pm-slice='1 1 ["para",{"tagName":"p","attributes":{},"namespaceURI":"http://www.w3.org/1999/xhtml"}]'>温度和转速对透明度有很明显的影响</span></p>
+</li>
+<li>
+<p><span data-pm-slice='1 1 ["list",{"type":"ul","style":"list-style-type: square","class":"list-paddingleft-1"},"listitem",null,"para",{"tagName":"p","attributes":{},"namespaceURI":"http://www.w3.org/1999/xhtml"}]'>温度和转速是强相关的，他们是非独立变量，这里看出来温度是通过调整转速来实现的。</span></p>
+</li>
+<li>
+<p><span data-pm-slice='1 1 ["list",{"type":"ul","style":"list-style-type: square","class":"list-paddingleft-1"},"listitem",null,"para",{"tagName":"p","attributes":{},"namespaceURI":"http://www.w3.org/1999/xhtml"}]'>我们可以通过调整转速来实现提高透明度</span></p>
+</li>
+</ul>
+<p><span data-pm-slice='1 1 ["list",{"type":"ul","style":"list-style-type: square","class":"list-paddingleft-1"},"listitem",null,"para",{"tagName":"p","attributes":{},"namespaceURI":"http://www.w3.org/1999/xhtml"}]'> </span></p>
+<p><span data-pm-slice='1 1 ["list",{"type":"ul","style":"list-style-type: square","class":"list-paddingleft-1"},"listitem",null,"para",{"tagName":"p","attributes":{},"namespaceURI":"http://www.w3.org/1999/xhtml"}]'>越高的转速，我们得到透明度越高，前提是我们的生产工艺、设备允许。</span></p>
+<p> </p>
+</section>
+<section></section>
+</section>
+<section data-pm-slice="0 0 []">
+<section>
+<section>
+<h3><strong>注意点</strong></h3>
+</section>
+</section>
+</section>
+<p><span data-pm-slice='1 1 ["list",{"type":"ul","style":"list-style-type: square","class":"list-paddingleft-1"},"listitem",null,"para",{"tagName":"p","attributes":{},"namespaceURI":"http://www.w3.org/1999/xhtml"}]'>调高转速，会有其他影响吗？</span></p>
+<section></section>
+<p><span data-pm-slice='1 1 ["list",{"type":"ul","style":"list-style-type: square","class":"list-paddingleft-1"},"listitem",null,"para",{"tagName":"p","attributes":{},"namespaceURI":"http://www.w3.org/1999/xhtml"}]'>我们看各个滞后期对浓度的影响，如上图，相关系数很小。很明显，我们调整转速、温度，并不会改变浓度。所有我们可以放心的调整转速来实现温度的调整从而得到更好的透明度。</span></p>
+<section data-pm-slice="0 0 []">
+<section>
+<section>
+<h3><strong>确定关系</strong></h3>
+</section>
+</section>
+</section>
+<p>我们现在确定了【转速t-2~透明度t】的相关系数很大，接下来我们看看这两个变量的回归分析，在这个界面下拉找到</p>
+<section></section>
+<p><span data-pm-slice='1 1 ["para",{"tagName":"p","attributes":{},"namespaceURI":"http://www.w3.org/1999/xhtml"}]'>可以看出来，我们只要每提高转速1，透明度就会提高0.96，这样就可以指导我们如何提高生产质量了。</span></p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>采集支持HTTP、MQTT、TCP、OPC UA、Modbus和共享目录。</li><li>这项解析是针对该设备的定制开发，不是所有CanNeed设备的内置功能。</li><li>军工和半导体可以把整套SPC放在纯内网，服务器不连接外网。</li></ul></aside>
+<h2><strong>更进一步</strong></h2>
+<p>我们确定了这个相关性，并没有对浓度有影响，但我们可以进一步分析，增加滞后期数，看看滞后3期、滞后4期或者更多，确认温度、转速没有对更后续的浓度产品不良的影响。</p>
+<p>另外，我们可以增加更多的检测项目，来确认我们调整转速、温度有没有对其他的检测项目会产生影响。</p>
+<p> </p>
+<p>这个相关和回归分析，本身就不是一个非常复杂的分析，但我们结合系统数据，可以批量去分析，这个才是这个案例的强大之处。</p> </div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

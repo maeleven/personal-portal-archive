@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPC判异规则使用越多越好吗</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>SPC判异规则使用越多越好吗</h1><div class="body">
+<p>一、规则越多，反而可能造成问题</p>
+<p><img src="../assets/227_img00.png"/></p>
+<p>如果一个生产过程稳定，数据服从正态分布，采用传统的±3σ控制限，那么单点超出上下控制限的概率为：</p>
+<p><strong>P = 0.27%</strong></p>
+<p>意思是说，即使过程完全受控，依然存在约0.27%的概率出现超出控制限的数据点。</p>
+<p>这就是统计学中的<strong>第一类错误</strong>，也就是<strong>过程实际上没有发生异常，但控制图却发出了异常信号。</strong></p>
+<p>这是统计监控无法完全避免的。</p>
+<p>当增加连续同侧、持续上升、连续交替、N点中有m点超出某条σ线等判异规则时，每增加一条规则，都会增加触发报警的机会。</p>
+<p>真正的问题不是误报警率是否增加，而是增加的检出能力能否抵消额外的误报警成本。</p>
+<p>如果报警频繁，并且没有实际的指导作用和行动计划，就容易出现报警疲劳，甚至导致质量人员对SPC失去信任。</p>
+<p><strong>一般建议优先使用这三条规则：</strong></p>
+<p><img src="../assets/227_img01.png"/></p>
+<ul>
+<li>1点超出±3σ</li>
+<li>连续9点位于中心线同侧</li>
+<li>连续6点递增或递减</li>
+</ul>
+<p>这三条规则各自的误报警概率相加约为<strong>0.94%</strong>（并不是严格计算出来的联合误报警率，这里只是为了简单说明）。</p>
+<h2>二、这里要引入一个概念：ARL</h2>
+<p><strong>ARL（Average Run Length），平均运行长度。</strong></p>
+<p>它表示控制图从开始监控到首次发出报警，平均需要多少个数据点。</p>
+<p>ARL通常分为两种。</p>
+<p><strong>ARL₀：过程受控时的平均运行长度。</strong></p>
+<p>ARL₀ = 370：就是一个过程完全稳定，控制图平均每监控370个数据点发生一次误报警。</p>
+<p><strong>ARL₁：过程失控时的平均运行长度。</strong></p>
+<p>ARL₁ = 10：例如过程均值发生了1σ的偏移，控制图平均再经过10个数据点就发出报警。</p>
+<p>ARL₁越小，说明控制图发现真实异常的速度通常越快。</p>
+<p><img src="../assets/227_img02.png"/></p>
+<p>我们希望ARL₀尽可能大，又希望ARL₁尽可能小，但这两个目标通常存在冲突，很难同时达到最优。</p>
+<p><strong>增加判异规则一般会降低ARL₀，同时也可能降低ARL₁。</strong></p>
+<p><img src="../assets/227_img03.png"/></p>
+<p>也就是说，虽然更容易出现误报警，但也可能更快发现真实异常。</p>
+<p>对于质量要求较高的制造过程，每一次SPC报警都可能需要进行评价、调查、分析和改进。如果控制图频繁报警，就会消耗大量的人力资源。</p>
+<p>特别是规则5和规则6，更容易识别一些细微的过程偏移，但同时也增加了误报警的概率。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>客户来审厂或在展厅参观时，可以一键隐藏控制图上的异常红点。</li><li>注塑机一段到六段的温度从同一个地址读出，再按段送进检测项目。</li><li>回归、T检验和方差分析，直接调用系统里已经入库的历史数据。</li></ul></aside>
+<ul>
+<li>连续3点中至少2点位于同侧2σ之外。</li>
+<li>连续5点中至少4点位于同侧1σ之外。</li>
+</ul>
+<p>规则4、7、8也存在类似的问题。</p>
+<p>所以，我认为<strong>不应该把全部八条规则作为默认配置，而应该根据实际过程特点选择。</strong></p>
+<p>不过，这不代表规则4—8没有价值。</p>
+<p>例如，两台设备交替生产，可能产生周期性变化；不同工艺状态混合，可能产生特殊的数据分布。</p>
+<p>在这些场景下，相应的判异规则仍然可能有用。</p>
+<h2>三、不同行业，应该使用匹配的判异规则</h2>
+<p><img src="../assets/227_img04.png"/></p>
+<p>普通尺寸加工：偶尔出现轻微均值偏移，并不会立即造成不合格品。</p>
+<p>高价值半导体制造：一个很小的工艺偏移，就可能造成大量产品报废。</p>
+<p>这两个过程，对误报警和漏报警的容忍程度显然不同。</p>
+<p>对于普通尺寸加工，可能更希望减少不必要的报警。</p>
+<p>对于高价值半导体制造，可能宁愿增加一些误报警，也要尽早发现真实异常。</p>
+<p>因此，<strong>判异规则的选择，应该考虑过程风险、异常类型、检测能力和报警处理成本，而不是简单地认为八条规则全部开启就是最好的。</strong></p>
+<h2>四、数据要求</h2>
+<p>前面讨论的0.27%、0.94%等概率，都建立在特定统计条件之上。</p>
+<p>但实际制造过程未必满足这些条件。</p>
+<p><img src="../assets/227_img05.png"/></p>
+<h3><strong>第一，数据存在自相关。</strong></h3>
+<p>如果相邻数据存在明显正自相关，连续多个点位于中心线同侧的概率可能显著增加。</p>
+<p>这时，即使过程没有发生特殊原因变化，也可能频繁触发连续同侧规则。</p>
+<h3><strong>第二，数据不服从正态分布。</strong></h3>
+<p>对于明显偏态或重尾的过程，传统3σ控制限之外的概率可能不再是0.27%。</p>
+<p>因此，即使只使用第一条规则，实际误报警率也可能与理论值明显不同。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>按设备、班次和模具把过程能力拆开，先看是哪一层把整体拉低。</li><li>服务器一次买断，不限用户和检测点，升级和上门在合同里另计。</li><li>用浏览器投到车间电视上，现场不用再单独安装一套大屏程序。</li></ul></aside>
+<h3><strong>第三，控制限使用少量历史数据估计。</strong></h3>
+<p>实际SPC控制限通常不是根据已知的总体参数计算，而是通过历史数据估计。</p>
+<p>如果只有20个、25个数据，控制限估计就可能存在较大的不确定性。</p>
+<p>所以，不能认为只要使用3σ控制限，就一定能够保证ARL₀约为370。</p>
+<p>这些问题有时候比开启几条判异规则更加重要。</p>
+<h2>五、SPC八大判异规则到底应该开启几条？</h2>
+<p>我认为，不应该简单地认为全部开启就是最好，也不应该认为只开启三条就一定更合理。</p>
+<p>对于汽车、半导体、新能源等行业，过程风险、监控频率、异常模式和响应要求可能完全不同。</p>
+<p>从统计学角度看，真正值得关注的不是规则数量，而是：</p>
+<ul>
+<li><strong>ARL₀是否足够大，ARL₁是否足够小，以及检测出来的异常是否具有实际工程意义。</strong></li>
+<li>增加规则可以提高对某些异常的检出能力，但也会增加误报警负担。</li>
+<li>减少规则可以降低误报警负担，但也可能错过一些早期异常信号。</li>
+</ul>
+<p>SPC的目的不是让控制图尽可能多地报警，而是尽可能准确、及时地识别有实际意义的过程异常，并采取有效措施。</p>
+<p><strong>最后留一个问题：你所在的工厂，SPC控制图默认开启几条判异规则？有没有遇到过报警太频繁，最后没人认真处理的情况？</strong></p> </div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

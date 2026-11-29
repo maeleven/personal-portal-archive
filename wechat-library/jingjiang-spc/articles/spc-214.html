@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPC分析你就仅仅看控制图有没有异常，CPK有没有达标？</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>SPC分析你就仅仅看控制图有没有异常，CPK有没有达标？</h1><div class="body">
+<p>做SPC分析仅仅看控制图有没有异常，CPK有没有达标我认为是不够的，我把SPC应用水平分成下面的三个阶段，看每个阶段是如何看CPK的，对比看看你们现在是如何做的。</p>
+<h3><strong>手工阶段</strong></h3>
+<p>对重要的检测项，手工用excel、minitab等工具去做SPC分析，每次都去业务系统捞数据，整理数据，填写到excel、minitab，选择控制图、能力分析，就得到一个检测项目的SPC分析报告。</p>
+<p>你可以深入调整算法参数，深入研究数据</p>
+<p>但如果检测项目多，检测数据更新快，这样的手工做SPC分析只能选取重要的项目偶尔做一下，无法做到全面过程质量控制</p>
+<p><img src="../assets/214_img00.png"/></p>
+<p>这个阶段依然很多企业在做。</p>
+<h3><strong>自动阶段</strong></h3>
+<p>采用专业的实时SPC软件通过批量导入数据、各种采集数据的实现控制图的异常自动监控、SPC自动检测、自动告警、实时SPC看板。</p>
+<ul>
+<li>无需手工处理，可以实现全面过程质量监控</li>
+<li>控制图异常、CPK异常，可以推送到邮件、企业微信等等</li>
+</ul>
+<p><img src="../assets/214_img01.png"/></p>
+<p>这是现在最流行的阶段，大量企业正在使用或者准备使用。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>办公室和现场用同一个网址进入，控制图在浏览器里自动更新。</li><li>兴福电子把测量表放到共享目录，表格里一行就是一个测量点。</li><li>从极片做到PACK，各工序数据收成一份可以扫码调出的档案。</li></ul></aside>
+<h3><strong>洞察阶段</strong></h3>
+<p>自动阶段的控制图有没有异常，CPK、PPK有没有达标，都是看当前的，或者历史统计的，没有自动化洞察发现问题。</p>
+<ul>
+<li>滚动CPK PPK 标准差、均值是否有突然变化，是否有下降趋势（即使当前都是达标的）</li>
+<li>周期CPK PPK 标准差、均值是否突然变化，是否有下降趋势（即使当前都是达标的）</li>
+<li>检测的ABCD时间分布模型是否转变，A变成B？</li>
+<li>如果有变化，哪些因素影响了变化？是不同的机台、班组、产线等哪些方面的影响？</li>
+</ul>
+<p><img src="../assets/214_img02.png"/></p>
+<p><img src="../assets/214_img03.png"/></p>
+<p>不需要关注看板、不需要关注告警，自动洞察你需要关注的内容去分析去改进即可。</p>
+<p>斌果SPC已经走在自动洞察的路上很远很远了。你们呢？</p> </div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

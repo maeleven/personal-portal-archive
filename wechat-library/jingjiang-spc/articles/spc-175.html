@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPC告警的6种通知渠道</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>SPC告警的6种通知渠道</h1><div class="body">
+<p>SPC监控着车间过程质量，大量的过程数据监控，如果发生异常，在不打开SPC软件的前提下，我们如何收到通知？</p>
+<h2>邮件渠道</h2>
+<h3>单项目<strong>控制图</strong>异常</h3>
+<p><img src="../assets/175_img00.png"/></p>
+<h3>单项目<strong>过程能力</strong>异常</h3>
+<p><img src="../assets/175_img01.png"/></p>
+<h3>所有异常清单邮件</h3>
+<p><img src="../assets/175_img02.png"/></p>
+<h2>企业微信渠道</h2>
+<p><img src="../assets/175_img03.png"/></p>
+<p><img src="../assets/175_img04.png"/></p>
+<h2>钉钉渠道</h2>
+<p><img src="../assets/175_img05.png"/></p>
+<h2>飞书渠道</h2>
+<p><img src="../assets/175_img06.png"/></p>
+<p>以上的通知渠道，都是面向人阅读的</p>
+<p>以下渠道都是面向程序读取的，一般是其他业务系统读取接口/订阅MQTT</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>判异之后进入OCAP，记录留到IATF16949审核要核对的追溯里。</li><li>服务器一次买断，不限用户和检测点，升级和上门在合同里另计。</li><li>读进来的点按产品归入控制图，同时保留批号、流转卡、班次和操作者。</li></ul></aside>
+<p>收到告警，其他业务系统处理判断是否中止订单业务流程、是否车间现场亮红灯、车间设备是否停机等等。</p>
+<h2>接口渠道</h2>
+<p><img src="../assets/175_img07.png"/></p>
+<h2>MQTT推送渠道</h2>
+<p><img src="../assets/175_img08.png"/></p> </div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

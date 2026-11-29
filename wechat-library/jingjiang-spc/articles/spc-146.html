@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新版SPC的ABCD分布判断逻辑（导图和表格）</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>新版SPC的ABCD分布判断逻辑（导图和表格）</h1><div class="body">
+<p>在传统的SPC里，我们经常会认为大部分的数据都应该是一个完美的钟形曲线。其实只要你真正在车间里做过，就会知道大部分都不是这样的！刀具会磨损，批次会更换……</p>
+<h2>AIAG-VDA SPC 手册（2026版）最大变化，就是正视了这些“不完美”，并用一个表格，把所有的时间分布模型分成了 A、B、C、D四大门派。</h2>
+<p><img src="../assets/146_img00.png"/></p>
+<p>用最通俗的语言，带你拆解这张表格，并梳理出一套清晰的“判断树”思维导图。</p>
+<h2>A、B、C、D 四大门派</h2>
+<p>要判断过程属于哪个门派，只要抓三个核心：过程变差、过程位置和分布模型。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>淬火硬度出现异常可以进入停炉OCAP，验证通过之后才关闭。</li><li>短视频演示怎么录入数据、怎么看控制图，以及车间看板怎么配。</li><li>重复性再现性的百分比和有效分辨率，写在同一份MSA报告里。</li></ul></aside>
+<h3>A 派：理想的“好学生”（变差恒定，位置恒定）</h3>
+<p>散差稳定，均值也不跑偏。</p>
+<ul>
+<li>A1（正态分布）：教科书级别的完美状态。所有的点都乖乖地围绕中心线呈正态波动。</li>
+<li>A2（非正态分布）：虽然不是正态（比如受物理极限限制的表面粗糙度、圆度，只能是单峰偏态），但它依然是稳定且受控的！</li>
+</ul>
+<h3>C 派：情有可原的“游荡者”（变差恒定，位置非恒定）</h3>
+<p>这是最常见的状态！过程本身的加工精度（变差）没问题，但中心位置（均值）在漂移。</p>
+<ul>
+<li>C1 / C2（随机游荡）：均值在随机波动。如果最后叠加出来的结果是正态的，就是C1；如果叠出来是非正态的，就是C2。</li>
+<li>C3（系统性趋势）：最典型的就是“刀具磨损”。随着加工进行，尺寸一点点变大或变小，呈现明显的斜线趋势。</li>
+<li>C4（阶跃跳动）：比如“换刀”、“换批次”。前一个小时稳定在一个值，换了一批料后，突然跳到了另一个值继续稳定。这会导致结果出现多峰。</li>
+</ul>
+<h3>B 派与 D 派：头疼的“捣蛋分子”（变差非恒定）</h3>
+<p>一旦“变差”不恒定（控制图上极差R或标准差S失控），就意味着过程的离散程度在忽大忽小。</p>
+<ul>
+<li>B：虽然中心均值没变，但胖瘦不定（比如多轴机床的主轴磨损不一致）。</li>
+<li>D：最差的状态。中心乱跑，变差也忽大忽小，完全是一锅粥的多流过程。处于D状态，算任何Cpk都是自欺欺人！</li>
+</ul>
+<p><img src="../assets/146_img01.png"/></p>
+<p>把时间模型分得这么细，是为了更精准地指导实际生产。比如，一旦系统识别出你的过程是 C3（比如刀具磨损），我们就不能再用传统的公式死算 Cpk 了，而是要围绕趋势线去计算，否则就会得出“能力不足”的误判。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>47项按手册逐条自评，这份对照供内部核对，不能当作认证文件。</li><li>读进来的点按产品归入控制图，同时保留批号、流转卡、班次和操作者。</li><li>军工和半导体可以把整套SPC放在纯内网，服务器不连接外网。</li></ul></aside>
+<p>好消息是，你不需要背这些复杂的判断逻辑和底层公式！<strong>斌果SPC 即将全面支持这一全新的 AIAG-VDA 2026 判断逻辑。</strong></p>
+<p>系统会自动分析你的检测数据，系统秒级识别出过程究竟属于 A、B、C、D 中的哪一种，并自动匹配最符合新版标准的 Cpk/Ppk 计算公式。让最前沿的质量标准，真正化为提升工厂良率的数字化利器！</p> </div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

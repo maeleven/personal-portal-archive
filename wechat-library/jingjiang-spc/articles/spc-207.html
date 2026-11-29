@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>“你们SPC支持PPAP吗？”别急着回答，先搞懂这两个东西</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>“你们SPC支持PPAP吗？”别急着回答，先搞懂这两个东西</h1><div class="body">
+<p><strong>很多企业在导入SPC时都会遇到一个问题：</strong></p>
+<blockquote>
+<p>“我们客户要求做PPAP，你们的SPC软件支持PPAP吗？”</p>
+</blockquote>
+<p>这个问题看起来是在问软件功能，实际上背后涉及的是两个不同的质量管理概念：</p>
+<p><strong>SPC是什么？PPAP又是什么？SPC和PPAP到底是什么关系？</strong></p>
+<p>更重要的是：</p>
+<p><strong>如果SPC软件本身不具备PPAP管理功能，SPC还能不能用于PPAP？</strong></p>
+<p>答案是：<strong>可以。</strong></p>
+<p><strong>SPC与PPAP</strong>两者相互关联，但承担的任务完全不同。如果没有理解两者的区别，很容易出现：</p>
+<ul>
+<li>把SPC当成PPAP系统；</li>
+<li>认为有Cpk报告就是完成PPAP；</li>
+<li>认为PPAP完成后SPC就没有作用。</li>
+</ul>
+<p>这些理解其实都不准确。</p>
+<h1>一句话理解SPC和PPAP</h1>
+<p>简单来说：</p>
+<h2>SPC解决：</h2>
+<blockquote>
+<p><strong>生产过程是否稳定？是否具备持续生产合格产品的能力？</strong></p>
+</blockquote>
+<h2>PPAP解决：</h2>
+<blockquote>
+<p><strong>企业是否能够证明这个产品和制造过程满足客户要求，并获得批准？</strong></p>
+</blockquote>
+<p>换句话说：</p>
+<p><strong>SPC关注“过程控制”，PPAP关注“客户批准”。</strong></p>
+<p>两者不是替代关系，而是协同关系。</p>
+<p><img src="../assets/207_img00.png"/></p>
+<h2>一、SPC是什么？</h2>
+<p><strong>SPC：</strong>Statistical Process Control</p>
+<p>中文：统计过程控制。</p>
+<p>它通过收集生产过程中的数据，利用统计方法判断过程状态。</p>
+<p>例如：某汽车零件关键尺寸：</p>
+<p>规格：50.00±0.05mm</p>
+<p>生产过程中持续测量：49.99、50.01、50.00、50.02、50.01</p>
+<p>这些数据进入SPC系统后，可以分析：</p>
+<h3>1. 过程是否稳定？</h3>
+<p>通过控制图：</p>
+<ul>
+<li>I-MR、Xbar-R、Xbar-S、P/Np/C/U控制图</li>
+</ul>
+<p>判断过程是否存在异常波动。</p>
+<h3>2. 过程能力是否满足要求？</h3>
+<p>通过：</p>
+<ul>
+<li>Cp、Cpk、Pp、Ppk</li>
+</ul>
+<p>评价过程能力。</p>
+<p>例如：Cpk=1.67</p>
+<p>说明：过程具有较好的满足规格能力。</p>
+<h3>3. 是否能够提前发现异常？</h3>
+<p>传统质量管理：生产 → 检验 → 发现不良 → 处理</p>
+<p>SPC：生产 → 数据变化 → 趋势异常 → 提前改善</p>
+<p>这也是SPC最大的价值：从“发现问题”变成“预防问题”。</p>
+<h2>二、PPAP是什么？</h2>
+<p><strong>PPAP：</strong>Production Part Approval Process</p>
+<p>中文：生产件批准程序。</p>
+<p>PPAP不是一种统计分析方法。它是一套：</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>目录里可以翻到C图、CPK和判异规则，按条目把算法和叫法对齐。</li><li>分层CPK、相关回归和当班数据放在一起看，找出该调整的参数。</li><li>广州天赐的检验计划和检测数据从SAP接入，进入浏览器里的过程监控。</li></ul></aside>
+<p><strong>证明产品和生产过程满足客户要求的批准流程。</strong></p>
+<p>通常包括：</p>
+<ul>
+<li>设计记录</li>
+<li>工程变更记录</li>
+<li>DFMEA</li>
+<li>PFMEA</li>
+<li>过程流程图</li>
+<li>Control Plan</li>
+<li>MSA</li>
+<li>尺寸结果</li>
+<li>材料性能测试</li>
+<li>初始过程研究</li>
+<li>外观批准</li>
+<li>样件</li>
+<li>PSW等</li>
+</ul>
+<p>简单理解，PPAP是在回答：“为什么客户可以放心让你批量生产？”</p>
+<h2>三、SPC和PPAP有什么区别？</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>SPC</th>
+<th>PPAP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>中文</td>
+<td>统计过程控制</td>
+<td>生产件批准程序</td>
+</tr>
+<tr>
+<td>目的</td>
+<td>控制和改善过程</td>
+<td>获得客户批准</td>
+</tr>
+<tr>
+<td>核心</td>
+<td>数据分析</td>
+<td>质量证明</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>控制图、Cpk、异常分析</td>
+<td>PPAP提交文件</td>
+</tr>
+<tr>
+<td>使用阶段</td>
+<td>试生产、量产全过程</td>
+<td>项目批准阶段</td>
+</tr>
+<tr>
+<td>关注点</td>
+<td>过程稳定性</td>
+<td>产品和过程符合性</td>
+</tr>
+</tbody>
+</table>
+<p>所以：</p>
+<h3>Cpk报告 ≠ PPAP</h3>
+<h3>控制图 ≠ PPAP</h3>
+<h3>SPC软件 ≠ PPAP系统</h3>
+<blockquote>
+<p>但是：SPC分析结果可以成为PPAP的重要数据依据。</p>
+</blockquote>
+<h2>四、SPC和PPAP到底谁先谁后？</h2>
+<p>很多企业认为：PPAP完成以后才需要SPC。</p>
+<p>其实不是。更合理的质量流程：</p>
+<p><img src="../assets/207_img01.png"/></p>
+<h1>五、SPC如何帮助PPAP？</h1>
+<p>PPAP需要证明：“这个过程可以稳定生产合格产品。”</p>
+<p>那么证据从哪里来？答案：来自生产过程数据。</p>
+<p>例如，客户要求：某尺寸10±0.02mm；</p>
+<p>企业采集生产数据：100组数据。</p>
+<p>通过SPC分析：控制图，过程稳定；Cpk：1.67。</p>
+<p>那么这些分析结果：就可以作为过程能力证明的一部分。</p>
+<p>逻辑：</p>
+<p><img src="../assets/207_img02.png"/></p>
+<h2>六、为什么斌果SPC不做PPAP管理？</h2>
+<p>这里需要明确，两个方向是不同的。</p>
+<p><strong>PPAP本质上是：项目文件管理 + 审核流程 + 客户提交管理。</strong></p>
+<p><strong>而SPC软件主要解决：生产数据采集 + 统计分析 + 过程监控。</strong></p>
+<p>因此：斌果SPC目前专注于SPC统计过程控制，不提供PPAP文件编制、审批和提交管理功能。</p>
+<p>但是：这并不影响企业使用斌果SPC支持PPAP过程。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>数据写入检测项目之后，控制图、判异标记和过程能力一起重算。</li><li>共享文件夹默认每60秒轮询一次，确认写完之后才解析入库。</li><li>高强度螺栓用I-MR看小样本，硬度计通过API把结果传进来。</li></ul></aside>
+<p>因为，PPAP需要的数据正是SPC系统的核心能力：</p>
+<ul>
+<li>控制图</li>
+<li>Cpk/Ppk</li>
+<li>过程稳定性分析</li>
+<li>异常分析</li>
+</ul>
+<h2>七、斌果SPC如何配合PPAP？（企业实际应用流程）</h2>
+<h3>第1步. 根据客户要求确定关键特性</h3>
+
+<h3>第2步. 在斌果SPC建立检测项目</h3>
+<p>设置：产品特性、规格上下限、控制图类型、判异规则、采样方式</p>
+<h3>第3步. 采集生产数据</h3>
+<p>支持：手工录入、Excel导入、多种自动采集方式</p>
+<h3>第4步. SPC分析</h3>
+<p>获得：控制图、Cpk/Ppk、数据分布、异常趋势</p>
+<h3>第5步. 输出分析结果</h3>
+<p>作为：PPAP过程能力资料依据。</p>
+<h3>第6步. PPAP批准后继续使用SPC</h3>
+<p>持续监控量产过程。</p>
+<h2>八、SPC与PPAP结合的意义</h2>
+<p>在现代制造业中，SPC不是PPAP阶段的一次性工具，而应该成为企业持续质量管理的重要基础。</p>
+<p>PPAP帮助企业获得客户认可；SPC帮助企业持续保持制造能力。</p>
+<p>两者结合，才能真正实现从“满足客户要求”到“持续稳定制造”的质量闭环。</p>
+<p><strong>斌果SPC，专注于统计过程控制、过程能力分析、实时质量监控与智能异常管理，让生产数据真正成为质量改善的驱动力。</strong></p> </div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

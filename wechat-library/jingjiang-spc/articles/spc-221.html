@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>检测项目一多就乱？看看这个</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>检测项目一多就乱？看看这个</h1><div class="body">
+<p>SPC做到后面，最烦的往往不是画图，是找项目。</p>
+<p>刚开始几十个项目，谁建的谁心里有数。等到几百、上千了，质量按产品找，车间按产线找，工艺又按工序记——同一个尺寸，系统里能翻出好几个名字差不多的。谁也不敢删，越积越多，越找越慢。</p>
+<p>所以检测项目管理这块，我们后来想明白一件事：别指望一种目录打天下。项目得挂清楚，还得让不同的人，用各自习惯的方式找得回来。</p>
+<h3>主目录：项目的“户口”</h3>
+<p><img src="../assets/221_img00.png"/></p>
+<p><strong>主目录</strong>就是检测项目真正挂靠的地方。新建、挪分类、复制，都在这儿干。</p>
+<p><strong>分类</strong>能拖、能改名，空的也能删掉。<strong>权限</strong>也可以按分类给，该看的看、不该动的别乱进。</p>
+<p><img src="../assets/221_img01.png"/></p>
+<p>有个规矩挺死的：想新建项目，得切回主目录。产品目录、组织目录看着方便，但不能在那儿建——怕的就是同一项目在不同树上建重了，后面更乱。</p>
+<p><strong>日常维护，基本就守着主目录就行。</strong></p>
+<h3>产品目录：品质同事更爱用这个</h3>
+<p>品质那边开口经常是：“这个产品要控哪些尺寸？”</p>
+<p>产品管理打开之后，左侧可以切到产品目录。按产品分类点进去，或者直接点某个产品，下面就是绑到这产品上的检测项目。列表里也能看到产品路径，批量编辑的时候还能统一绑产品、或者清掉。</p>
+<p><img src="../assets/221_img02.png"/></p>
+<p><strong>产品要是挂了图纸，树上会有个小标识，跟图纸那边也能对上。</strong></p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>视频、知识库和产品文档分开入口，分别看操作、术语和功能说明。</li><li>每篇写清数据从哪里采集、判异之后谁来处理、追溯记到哪一级。</li><li>车间大屏同时看控制图、能力对比，以及当前正在生产的项目。</li></ul></aside>
+<p>注意啊，这儿不能新建项目，也不会动你主目录的结构。它就是换个角度看——按产品把相关项目拢一拢。</p>
+<p>你可以这么记：<strong>主目录管“项目归哪一类”，产品目录管“这产品牵扯哪些项目”。</strong></p>
+<h3>组织目录：车间、产线那边更顺手</h3>
+<p><strong>现场的人</strong>想法又不一样。他们不太问产品树，更常问：这车间、这产线、这班组，手头管哪些项目？</p>
+<p>组织管理开了以后，就能按组织节点去看已经绑过组织的项目，列表带组织路径，批量也能绑。跟产品目录一个道理：是视角，不是第二套户口。</p>
+<p><img src="../assets/221_img03.png"/></p>
+<p>很多厂会这么用——主目录按工艺或者特性搭骨架，产品目录给品质，组织目录给车间。三套可以同时开着，顶上切一下就行，上次点到哪也还记得，不用每次从头展开。</p>
+<h3>自定义字段：别什么都往名字里塞</h3>
+<p><strong>项目自带的那些字段，规格、单位、负责人、数据类型</strong>啥的，通用场景够用。可厂跟厂差太大了：有的要记设备型号，有的要记客户件号，有的还要记内部等级……</p>
+<p>这些要是全塞进项目名称里，短期能凑合，时间一长名字又臭又长，搜起来也难受。</p>
+<p><img src="../assets/221_img04.png"/></p>
+<p>所以弄了自定义字段。文本、下拉、是否都能配，别名、必填也行。列表直接出列，新建编辑会跟着校验；全库搜索能搜到；Excel进出也带着；复制项目的时候字段值一起走。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>新版手册的Cwk、加权移动平均、累积和与OCAP，这里逐项对照。</li><li>SPI和AOI的测量点入库后，用P图、C图和柏拉图看不良波动。</li><li>一次采集同时做厂内控制图，并向一汽-大众SQPRO准备质量数据。</li></ul></aside>
+<p>在系统里自己配就完了，不用为每个厂改程序。开几个、叫啥名，按现场定。</p>
+<p><img src="../assets/221_img05.png"/></p>
+<p>再说一句容易混的：录入数据那边还有一套<strong>字段别名，管的是批号、供应商这种检测值上的东西</strong>，跟项目主数据上的自定义字段不是一回事，别搞混了。</p>
+<h3>三组标签：目录搞不定的交叉，交给它</h3>
+<p><strong>目录适合比较固定的结构，标签适合老要交叉查的那些维度。</strong></p>
+<p>最多三组标签，名字能改。比如一组叫工序，一组叫客户，一组叫产线；你叫来料/成品、设备类型、责任班组也行，现场听得懂就行。不用的组关掉，界面上就不出来，清净点。</p>
+<p><img src="../assets/221_img06.png"/></p>
+<p><strong>打标签</strong>也还算省事：列表行里直接加，勾一批批量绑，新建编辑的时候也能选。颜色能设，左边还有个标签云，后面跟了关联项目数，点一下就能筛。</p>
+<p><img src="../assets/221_img07.png"/></p>
+<p><strong>筛选逻辑</strong>也挺贴近人话的：同一组里多个标签是“或者”，不同组之间是“并且”。比方说工序里勾了来料或成品，再叠上产线A——就是这两类工序里、落在产线A上的那些项目。</p>
+<p><img src="../assets/221_img08.png"/></p>
+<p><strong>目录管纵的，标签管横的。</strong>两边一起用，比硬在目录里挖七八层要舒服得多。</p>
+<h3>管项目，其实不只是建个名字</h3>
+<p>目录、字段、标签理顺了，项目本身也得扛得住后面那套SPC：多语言名称、规格和控制限、按生效日期切的规格版本、特殊/关键特性、监控状态、判异告警绑定、复制移动、Excel批量建改……这些都在同一套管理里。</p>
+<p><img src="../assets/221_img09.png"/></p>
+<p><img src="../assets/221_img10.png"/></p>
+<p><img src="../assets/221_img11.png"/></p>
+<p><img src="../assets/221_img12.png"/></p>
+<p><img src="../assets/221_img13.png"/></p>
+<p><img src="../assets/221_img14.png"/></p>
+<p>使用侧更偏干活：批量录入、相关分析、下载、比较、进仪表盘。管理页能改标签，使用页多半是点着筛——职责分开一点，现场也不容易手滑改错。</p>
+<h2>如何管理检测项目，是没有标准答案，需要根据企业的实际情况来设计。</h2> </div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

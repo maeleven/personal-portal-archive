@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>斌果SPC系统业务流程图</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>斌果SPC系统业务流程图</h1><div class="body">
+
+<p><strong>一次性买断不限用户数、不限点数、不限看板数量</strong></p>
+<p>全员通过浏览器即可访问，真正做到“人手一个minitab”。</p>
+<h2>SPC业务流程图</h2>
+<p><img src="../assets/134_img00.png"/></p>
+<h2><strong>多元数据接入</strong>与<strong>MSA基座</strong></h2>
+<p>系统有很灵活的开放性，除了手工和Excel导入，还支持HTTP、TCP、MQTT、OPC等多种协议接口自动采集数据。结合内置的MSA（测量系统分析）模块和11种语言版本，为跨国工厂及自动化车间奠定可靠的数据基石。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>想先看界面怎么操作，从视频入口进，对照屏幕把录入和看图走一遍。</li><li>采购前先确认部署边界：服务器放在厂内，车间用浏览器访问。</li><li>交给整车厂的数从同一次测量里取出，现场不用再单独抄一份。</li></ul></aside>
+<h2><strong>深度分析与无限可视化</strong></h2>
+<p>系统支持I-MR、Xbar-R等全套经典控制图，全面兼容标准8大及自定义判异规则。其亮点在于<strong>一键直出全面SPC分析报告</strong>，不仅包含彩虹图、箱线图、正态性检验等，更创新融入了<strong>大模型解读</strong>。同时，用户可创建无限数量的<strong>动态/综合/统计大屏看板</strong>，控制图实时自动更新，完美适配车间大屏看板展示。</p>
+<h2><strong>实时监控与全渠道告警</strong></h2>
+<p>后台全天候监控SPC判异及CPK/PPK异常。一旦触发规则，系统会立即通过邮件、企业微信、钉钉、飞书、MQTT及接口进行全渠道精准推送，实现质量问题的秒级响应。</p>
+<p>同时配合丰富的统计工具（T检验、回归分析等）及开放的API接口，斌果SPC以极低的门槛帮助企业快速构建自动化质量管理闭环。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>实验分析留在统计软件里，当班控制图和判异放在车间SPC里看。</li><li>CPK和判异由统计引擎计算，大模型只根据结果写解读和根因。</li><li>淬火硬度出现异常可以进入停炉OCAP，验证通过之后才关闭。</li></ul></aside>
+
+ </div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

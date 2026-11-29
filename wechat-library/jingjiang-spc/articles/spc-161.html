@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>为什么你的SPC一直在报警，却没人处理？SPC的报警要怎么解决呢？</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>为什么你的SPC一直在报警，却没人处理？SPC的报警要怎么解决呢？</h1><div class="body">
+<p>在很多企业中，SPC系统已经上线多年：</p>
+<ul>
+<li>控制图在跑</li>
+<li>数据在更新</li>
+<li>报警也在不断弹出</li>
+</ul>
+<p>但现场却出现一个很现实的情况：报警越来越多，但处理的人越来越少。</p>
+<p>甚至到最后：大家开始“忽略报警”。</p>
+<p>这并不是个别现象，而是很多企业在SPC应用中的共同困境。</p>
+<p><img src="../assets/161_img00.png"/></p>
+<h2><strong>一、问题的本质：不是没有SPC，而是SPC“失效了”</strong></h2>
+<p>很多企业认为：有控制图 + 有报警 = 已经在做SPC</p>
+<p>但实际情况是：</p>
+<ul>
+<li><strong>SPC没有真正发挥“预警作用”</strong></li>
+<li>真正有效的SPC应该是：</li>
+<li><strong>报警 → 分析 → 处理 → 改进</strong></li>
+</ul>
+<p>而现实却变成：报警 → 忽略</p>
+<h2>二、为什么SPC报警会被“忽略”？</h2>
+<h3><strong>1. 报警太多，逐渐“失去意义”</strong></h3>
+<p>当系统频繁报警时：</p>
+<ul>
+<li>操作人员会产生“疲劳感”</li>
+<li>工程师无法逐条分析</li>
+<li>管理层开始不再关注</li>
+</ul>
+<p>最终形成： <strong>“狼来了效应”。</strong></p>
+<p>斌果SPC支持自定义通知人员组的设定，同时将异常明细直接标记，无需过多人工判断。</p>
+<p><img src="../assets/161_img01.png"/></p>
+<h3><strong>2. 判异规则设置不合理</strong></h3>
+<p>常见问题：</p>
+<ul>
+<li>所有规则一次性全部开启</li>
+<li>参数过于敏感</li>
+<li>不同工艺使用同一规则</li>
+</ul>
+<p>结果：大量“无效报警”</p>
+<p>斌果SPC支持全局规则组和单个检测项目专属规则组。</p>
+<p>关联文章：SPC判异规则详解：如何实现更精准的过程预警？（斌果SPC实践指南）</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>一次勾选多个过程参数，自动遍历滞后期，找出谁在前面起作用。</li><li>跨区域的多家工厂可以集中部署，也可以各厂本地跑、集团看汇总。</li><li>物料号对照和每一次外部访问都留有记录，事后能核对谁看过。</li></ul></aside>
+<h3><strong>3. 控制图选错</strong></h3>
+<p>例如：</p>
+<ul>
+<li>单值数据用Xbar-R</li>
+<li>计数数据用计量图</li>
+</ul>
+<p>会直接导致：误判或过度报警。</p>
+<p>斌果SPC自动判断数据类型，筛选后出现可选用控制图类型，避免了选错控制图的问题，且可以是否根据控制图出现了异常点进行设定。</p>
+<p><img src="../assets/161_img02.png"/></p>
+<h3><strong>4. 没有责任机制</strong></h3>
+<p>很多企业没有明确：</p>
+<ul>
+<li>谁负责处理报警</li>
+<li>多久必须响应</li>
+<li>如何记录处理结果</li>
+</ul>
+<p>结果：报警没人负责，自然没人处理</p>
+<p>斌果SPC支持对告警进行处理措施的登记、回溯。</p>
+<p><img src="../assets/161_img03.png"/></p>
+<h3><strong>5. 报警只是“提示”，不是“流程”</strong></h3>
+<p>如果SPC系统只是：弹出一个红点</p>
+<p>但没有：</p>
+<ul>
+<li>处理流程</li>
+<li>问题闭环</li>
+<li>改进机制</li>
+</ul>
+<p>那么报警就只是：“提醒信息”，而不是“管理动作”。</p>
+<p><img src="../assets/161_img04.png"/></p>
+<h2><strong>三、真正的问题：报警“没有价值”</strong></h2>
+<p>很多企业的问题不是报警多，而是：报警没有区分“重要性”。</p>
+<p>如果系统无法区分：</p>
+<ul>
+<li>严重异常</li>
+<li>轻微波动</li>
+</ul>
+<p>那么所有报警看起来都一样：最终结果就是全部被忽略。</p>
+<h2>四、如何让SPC报警“重新有用”？</h2>
+<h3><strong>1. 优化判异规则（关键）：不要一次性全开。</strong></h3>
+<p>建议：</p>
+<ul>
+<li>初期：启用核心规则（超限 / 趋势 / 偏移）</li>
+<li>稳定后：逐步增加规则</li>
+</ul>
+<p>同时：根据工艺或现场调整参数（非常关键）。</p>
+<p><img src="../assets/161_img05.png"/></p>
+<h3><strong>2. 引入更完整的判异体系</strong></h3>
+<p>传统的8大规则，在复杂场景下能力有限。</p>
+<p>例如：</p>
+<ul>
+<li>周期性波动（班次/设备）</li>
+<li>多来源数据混合（多机/多批）</li>
+</ul>
+<p>这些问题：需要更高级的规则识别。</p>
+<p>这也是为什么：斌果SPC扩展到11条判异规则。</p>
+<p>实现：从“点异常” → “结构异常”识别。</p>
+<h3><strong>3. 实现规则“按场景配置”</strong></h3>
+<p>不同检测项目：</p>
+<ul>
+<li>波动不同</li>
+<li>风险不同</li>
+<li>要求不同</li>
+</ul>
+<p>因此：不能用一套规则打天下。</p>
+<p><img src="../assets/161_img06.png"/></p>
+<p>斌果SPC支持：</p>
+<ul>
+<li>全局规则组（统一管理）</li>
+<li>检测项目专属规则组（精细控制）</li>
+</ul>
+<p>实现：更精准的报警机制</p>
+<h3><strong>4. 让报警“进入流程”</strong></h3>
+<p>报警必须绑定：</p>
+<ul>
+<li>责任人</li>
+<li>处理流程</li>
+<li>闭环记录</li>
+</ul>
+<p>从：“系统提醒”</p>
+<p>升级为：<strong>“管理动作”</strong></p>
+<h3><strong>5. 控制报警数量，提高质量</strong></h3>
+<p>目标不是“多报警”，而是：“每一个报警都有意义”</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>量具研究的样本、测量值和判定都留在系统里，审厂时直接调出。</li><li>采购前先确认部署边界：服务器放在厂内，车间用浏览器访问。</li><li>等文件写完再读，按项目名、上下限和目标值自动建立检测项目。</li></ul></aside>
+<h2><strong>五、从“报警系统”到“预警系统”</strong></h2>
+<p>很多企业的SPC，还停留在：报警系统。</p>
+<p>而真正成熟的SPC应该是：预警系统。</p>
+<p>区别在于：</p>
+<p><img src="../assets/161_img07.png"/></p>
+<p>判异规则 + 参数优化 + 系统化管理，才能真正实现升级。</p>
+<h2><strong>如果你的SPC出现：</strong></h2>
+<ul>
+<li>报警很多</li>
+<li>无人处理</li>
+<li>逐渐被忽略</li>
+</ul>
+<p>那问题不是“人不重视”，而是：系统没有提供“有价值的报警”。</p>
+<p>通过斌果SPC：</p>
+<ul>
+<li>更完整的11条判异规则</li>
+<li>可调参数</li>
+<li>全局 + 检测项目的专属规则组</li>
+<li>实时自动判异+控制图展示+现场看板同步</li>
+<li>异常告警+异常处理登记+告警通知送达</li>
+</ul>
+<p>才能实现：让每一个报警，都值得被处理，这才是SPC真正的价值。</p> </div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新版SPC的PPK.G CPK.G公式很简单吗？</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>新版SPC的PPK.G CPK.G公式很简单吗？</h1><div class="body">
+<p><img src="../assets/218_img00.png"/></p>
+<p>上面的是新版SPC的PPK.G CPK.G的计算公式，熟悉数学的人一眼就看出来如何计算的，很简单：</p>
+<ul>
+<li>分子：就是规格上下限和中位数的距离</li>
+<li>分母：就是99.865%、0.135%分位数和中位数的距离</li>
+</ul>
+<p>这种算法称之为<strong>“经验分位”</strong>算法</p>
+<p>很简单吧</p>
+<p><strong>但是，但是...</strong></p>
+<p>如果我们的spc分析报告上的数据点只有25点（如果是单值就是25个检测结果，如果子组=5，就有5*25=125个检测结果），这样：<img src="../assets/218_img01.png"/>和  <img src="../assets/218_img02.png"/> 都是非常靠近分布两端的极端分位数。</p>
+<p>在样本的前后端，连一个完整的数据都没有。</p>
+<p>即使通过样本分位数算法进行插值，得到的结果也几乎完全由最小值和最大值决定，不能可靠地反映总体分布的两端。</p>
+<p>所以，小样本的问题不仅是“插值偏差较大”，而是样本中根本没有足够的尾部数据，无法直接、可靠地估计<img src="../assets/218_img03.png"/> 和 <img src="../assets/218_img04.png"/>  这两个极端分位数。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>和按用户、按检测点收费的产品，放在同一张表里比较授权方式。</li><li>知识库里每篇只讲一件事：一种控制图，或一种过程能力算法。</li><li>200℃和100℃是两套过程，按当前生效的设定温度分开建立项目。</li></ul></aside>
+<h2>那么手册中是如何解决这个问题的呢？</h2>
+<p>1、如果数据点数大于2000点，可以直接使用上述公式计算<strong>（经验分位）</strong></p>
+<p>2、如果数据点数小于2000点，比如25点，就需要拟合分布，从拟合分布中计算分位数来确定PPK.G、CPK.G，不能依靠实际数据估计两个极端分位数<strong>（ 拟合分布）</strong></p>
+<p>先根据样本数据拟合合适的概率分布，例如：</p>
+<ul>
+<li>正态分布；</li>
+<li>对数正态分布；</li>
+<li>Weibull分布；</li>
+<li>Gamma分布；</li>
+<li>其他适合该过程数据的分布。</li>
+</ul>
+<p>确定拟合分布及其参数以后，再从拟合得到的理论分布中计算：</p>
+<p><img src="../assets/218_img05.png"/> <img src="../assets/218_img06.png"/> <img src="../assets/218_img07.png"/></p>
+<h3>最后代入通用公式，计算PPK.G、CPK.G。</h3>
+<h2>如何拟合分布？</h2>
+<p>这个就有点复杂了，简单一点的流程就是：</p>
+<p>样本数据 → 候选分布 → 参数估计 → 拟合优度评价 → 确定分布 → 反累积分布函数计算分位数</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>线性去势、FFT和自相关，把缓慢漂移和周期性跳动拆成两段。</li><li>授权离线完成，隔离网里就能做采集、控制图监控和分析报告。</li><li>巡检会看备份是否成功、访问并发和数据库，做完给出书面报告。</li></ul></aside>
+<p>根据样本数据，尝试拟合正态、对数正态、Weibull、Gamma等多种候选分布，并采用最大似然法估计各分布的参数。</p>
+<p>然后结合拟合优度检验、概率图及AIC等指标，选择与数据最吻合且符合过程特征的分布。</p>
+<p>确定分布后，通过其反累积分布函数计算<img src="../assets/218_img08.png"/> <img src="../assets/218_img09.png"/> <img src="../assets/218_img10.png"/>，再代入通用公式计算Ppk；如果过程稳定，同一结果也可以称为Cpk。</p>
+<ul>
+<li>所有大样本（大于2000点）的PPK.G、CPK.G的计算确实非常简单，</li>
+<li>但小样本（小于2000点）计算就非常复杂了，最好的方法是采用斌果SPC这类专业的、匹配最新版本SPC的专业SPC软件来计算。</li>
+</ul> </div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>浏览器就能搞定的全功能SPC看板</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>浏览器就能搞定的全功能SPC看板</h1><div class="body">
+<p>一个好用的SPC软件，SPC监控看板是必不可少的。</p>
+<p>1、能方便的用浏览器打开，这样看板就不需要专门的显示设备</p>
+<p>2、各种图形、配色、风格、过滤等丰富的配置。</p>
+<p>下面给大家看看我们的几种看板</p>
+<h2>区分维度对比动态看板</h2>
+<p><strong>下面的看板的六个图形都是同一个检测项目的</strong></p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>版本升级只在服务器上做一次，各终端下次打开浏览器就是新版本。</li><li>重复性再现性的百分比和有效分辨率，写在同一份MSA报告里。</li><li>从极片做到PACK，各工序数据收成一份可以扫码调出的档案。</li></ul></aside>
+<p>图形第一列是过滤了这个检测项目数据中的设备=A的生产出来的产品的检测项目重量的数据的I控制图和能力分析直方图。</p>
+<p>第二列是过滤设备等于B的</p>
+<p>第三列是过滤设备等于C的</p>
+<p><strong>这样就很直观看到分别用三种机器ABC生产出来的产品的重量的CPK的对比。</strong></p>
+<p><img src="../assets/139_img00.png"/></p>
+<h2><strong>不同的类型图的动态看板</strong></h2>
+<p>这个看板展示了各种类型的检测数据的看板，比如没有子组的I控制图等，有子组的xbar-r控制图等等</p>
+<p><img src="../assets/139_img01.png"/></p>
+<p>上述两种看板都是同一类型的看板，你可以为每个图形配置不同的检测项目和合适的图形，看板要看什么检测项目自行选择。</p>
+<p>上述的看板，每个图形都是你选择的检测项，如果检测项目很久没有更新数据，也会一直在这个图形上的，如果我们想看看某个类别下只有有更新的检测项目，就不适用了。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>质检电脑用浏览器访问，Windows、统信或麒麟都不必装客户端。</li><li>写进报告的能力指数和判异结果，都来自SPC引擎已经算好的数。</li><li>采集包括共享文件、数据库直读、SAP检验计划，以及按设定温度分项。</li></ul></aside>
+<h2>类别动态看板</h2>
+<p>配置如下</p>
+<p><img src="../assets/139_img02.png"/></p>
+<p>我们就是希望在指定目录下的<strong>本月（本周、最近N天等等）有更新的检测项目的看板</strong>，可以是统一用控制图或者能力直方图</p>
+<p>效果如下</p>
+<p><img src="../assets/139_img03.png"/></p>
+<p><img src="../assets/139_img04.png"/></p>
+<h2>综合看板</h2>
+<p>动态看板可以直接看到<strong>图形在动的</strong>，只要数据有更新，并且可以指定条件过滤做图，但是这样的看板最多3*3=9个，太多就太挤了。如果我们仅仅希望看<strong>每一个检测项目的控制图异常点数量、CPK和PPK的大小和ABCD级别，综合看板就更适合了</strong>。</p>
+<p><img src="../assets/139_img05.png"/></p>
+<h2>统计看板</h2>
+<p>综合看板和动态看板都是每个检测项目看的，<strong>适合车间监控</strong>，但作为管理层，需要知道整个工厂的质量水平，那么就用统计看板。</p>
+<p><img src="../assets/139_img06.png"/></p>
+<p>统计看板很强大，可以通过SQL自定义数据配置图形，SQL的可玩性就强太多了。</p>
+<p><img src="../assets/139_img07.png"/></p>
+ </div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

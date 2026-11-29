@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我劝你还是不要再搞SPC了</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>我劝你还是不要再搞SPC了</h1><div class="body">
+<p>各位质量人，今天我说句得罪人的大实话：如果你还没想通下面我要说的，趁早别搞SPC了！</p>
+<p>很多领导报表，某关键特性的Cpk等于1.33就很开心。但你知道Cpk 1.33到底意味着什么吗？</p>
+<p>这意味着你产品的测量值，正乖乖地躺在公差<strong>四分之三的中心区域</strong>，对应的不良率不到63个PPM。也就是说，做100万个产品，不良数连63个都不到，非常厉害吧。</p>
+<p><img src="../assets/137_img00.png"/></p>
+<p><strong>这时候最荒谬的事来了：</strong>你跑到车间去抽检1000个，90%以上的概率连<strong>一个不良都看不到</strong>。辛辛苦苦搞的首检、自检、巡检、专检，拿着卡尺量半天，最后全在表格上打个“√”，这叫“检了个寂寞”！</p>
+<p><strong>有的厂更猛，推行6sigma。</strong>6sigma水平意味着特性值全挤在<strong>公差一半的区域里</strong>。如果这时候，你现场检验的标准依然还是老掉牙的“合格与不合格”……，更是<strong>“检了个寂寞”</strong></p>
+<p><img src="../assets/137_img01.png"/></p>
+<p><strong>那我真劝你一句：</strong>这种你搞你的SPC、他推他的6sigma，趁早停了吧。因为现场根本没感觉，该怎么干还是怎么干！</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>系统只发出标准告警信号，亮灯或停机由现场的MES和PLC执行。</li><li>实验室检验和产线过程参数，准备放进同一套浏览器监控里一起看。</li><li>迁到企业自己的服务器之后，增加用户和检测点不再另外加价。</li></ul></aside>
+<p>为什么？因为很多企业把SPC当成了“事后”的检验工具。</p>
+<p>你的制程能力（Cpk）已经这么高了，去盯“超没超差”毫无意义。真正的高手盯的是“变差”和“趋势”！哪怕这1000个全合格，但只要均值悄悄偏移了，或者连续几个点往一侧跑，<strong>这可能就是设备在求救！</strong></p>
+<p><img src="../assets/137_img02.png"/></p>
+<p>靠工人肉眼看表格能看出趋势偏移？那是无稽之谈。</p>
+<p>真正懂行的，早就摒弃了纸质表格，直接上专业的<strong>SPC软件</strong>。<strong>SPC软件</strong>的核心根本不是事后算个Cpk糊弄客户，而是“实时预警”。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>写进报告的能力指数和判异结果，都来自SPC引擎已经算好的数。</li><li>47项按手册逐条自评，这份对照供内部核对，不能当作认证文件。</li><li>计量型量具R&amp;R、线性偏倚和属性Kappa，按AIAG手册出报告。</li></ul></aside>
+<p>测量数据直接秒传进<strong>SPC软件</strong>，系统自动画控制图。只要波动趋势不对劲，哪怕离产生废品还十万八千里，<strong>SPC软件</strong>立马报警！把你从无用的“打勾检验”里拉出来，直接去查刀具磨损、查参数漂移。</p>
+<p><img src="../assets/137_img03.png"/></p>
+<p>别再搞自欺欺人的形式主义了。把防线建在机器运转的每一秒里，这才是真正的质量控制。如果你还没有想通，还是不要搞SPC了。</p>
+<p>觉得戳中痛点的，点赞转发，咱们评论区见！</p> </div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

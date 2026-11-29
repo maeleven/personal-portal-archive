@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPC数据采集最常用的方式：实时采集共享目录数据excel文件</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>SPC数据采集最常用的方式：实时采集共享目录数据excel文件</h1><div class="body">
+<p>很多检测设备（比如三坐标）把结果写在本机上，文件一般是 csv、xls、xlsx。SPC 分析要用的数，就在这些文件里。</p>
+<p>把这些文件自动采进系统，比人工拷贝、再手工录入要稳得多。现场要先做两件事：统一格式，再集中存放。</p>
+<h2>一、统一格式</h2>
+<p>设备导出的表头各不相同。采集要稳定，先把格式定下来。常见有两条路。</p>
+<h3>转成斌果SPC标准模版</h3>
+<p>把检测文件转成模版1或模版2的 xlsx。设备和转换程序把转好的文件放到共享目录即可。一条采集配置只认一种模版，和放进去的文件要一致。</p>
+<p><strong>模版1</strong></p>
+<p><img src="../assets/240_img00.png"/></p>
+<p><strong>模版2</strong></p>
+<p><img src="../assets/240_img01.png"/></p>
+<p>采集只处理 <code>.xlsx</code>。csv、xls 要先转成模版文件。</p>
+<h3>设备侧统一一种格式，再单独写解析</h3>
+<p>把各台设备的导出改成同一种表头，再为这一种格式单独写解析程序。设备多、但能统一导出时，走这条路。</p>
+<h2>二、集中存放</h2>
+<p>检测文件散在各台电脑上。如果 SPC 去扫很多个共享目录，局域网一抖，采集就容易断。</p>
+<p>各台电脑把文件人工或自动同步到一个共享盘，或者同步到 SPC 服务器本机目录。采集只对着这一个地方扫。</p>
+<h2>三、采集</h2>
+<p>格式统一了，文件也集中了，斌果SPC按设定的时间去读这些文件，把检测数据写入软件。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>斌果 SPC智能体按当前登录用户权限查询检测项目，Agent 查询功能保持只读。</li><li>想先看界面怎么操作，从视频入口进，对照屏幕把录入和看图走一遍。</li><li>计量型量具R&amp;R、线性偏倚和属性Kappa，按AIAG手册出报告。</li></ul></aside>
+<p>配置在「网络共享文件配置」。页面顶部打开「启用共享盘采集」。关掉后，下面的配置还在，采集暂停。</p>
+<p><img src="../assets/240_img02.png"/></p>
+<p><strong>添加一条配置</strong></p>
+<p><img src="../assets/240_img03.png"/></p>
+<p><strong>网络文件夹地址：</strong>共享路径，例如 <code>\\server\share</code> 或 <code>//server/share</code>。设备和程序只要把转好的模版文件放到这个路径（含子目录）即可。</p>
+<p>这个目录路径可以是网络共享目录，也可以是spc服务器本机目录，如/home/spc/share 或者 e:\spc\share 之类</p>
+<p><strong>模版类型：模版1 或 模版2。</strong>一条配置只用一种模版，和放进去的文件一致。如果是额外开发的模版，这里就会出现模版3等等或者用专用的名称。</p>
+<p><strong>用户名、密码：</strong>访问共享盘需要账号时填写。编辑已有配置时，密码留空表示不修改。</p>
+<p><strong>采集频率：</strong>单位是秒，默认 60。到点扫一次这个文件夹。文件刚写完、创建或修改时间距今不足约 10 秒的，这一轮先跳过，避免读到半截文件。</p>
+<p><strong>重复日期时间的数据：</strong>表里的时间和系统里已有记录相同时，怎么处理。</p>
+<ul>
+<li>不导入</li>
+<li>更新</li>
+<li>按顺序增加时间间隔。选这项后，再选间隔：1分钟、1秒、0.1秒、0.01秒</li>
+</ul>
+<p>描述：给这条配置写说明，可选。</p>
+<p><img src="../assets/240_img04.png"/></p>
+<p>列表里可以看到路径、模版、重复时间、用户名、采集频率、状态。每条可以单独启用或禁用。禁用的那条不参与采集。</p>
+<p>同一份文件的内容和修改时间没变，下一轮不再导入。改过文件、过了静默期之后，再按上面的重复时间规则处理。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>服务器可以部署在银河麒麟上，数据库侧支持使用达梦DM8。</li><li>报告里可以附上文字解读，也能按维度切片之后导出Excel。</li><li>200℃和100℃是两套过程，按当前生效的设定温度分开建立项目。</li></ul></aside>
+<p>行上有「调试」，用来测试这条路径能不能访问，以及访问方式是共享账号还是本机路径。</p>
+<h2>四、模版</h2>
+<p>现场设备导出的检测文件，格式通常和模版1、模版2对不上，不能直接放进共享盘。</p>
+<p>一种是自己写程序（例如 VBA）转成标准模版；一种是按这台设备的文件单独做解析，不再走标准模版。</p>
+<p>模版1、模版2都要求检测项目已经在系统里。模版1用项目 ID 或 Rel_ID 对上已有项目；对不上的行不会自动建项，记失败，其他文件继续采。</p>
+<h2>五、案例</h2>
+<p>理想汽车常州、北京等制造基地的产线上，检测机台持续把尺寸和性能结果写成 Excel，存到车间共享文件夹。以前质检员用 U 盘拷贝，或打开共享目录再手工誊进质量系统，分析跟不上线；每天量大了，也容易抄错、漏行。</p>
+<p>接入共享文件采集后，系统默认每 60 秒扫描一次共享目录。文件写完并静默约 10 秒再抓取解析，用路径、修改时间和文件内容判断要不要再导，避免重复写入，也避免漏传。数据写入后，控制图和报告跟着更新。Cpk 下降或出现连续异常点时，可以按项目上的监控规则告警。现场不再手工录入。</p> </div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

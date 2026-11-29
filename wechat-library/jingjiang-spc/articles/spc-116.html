@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>看不见的波动，决定良率：SPC在半导体制造中的应用实践</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>看不见的波动，决定良率：SPC在半导体制造中的应用实践</h1><div class="body">
+<h3 class="MsoNormal"><strong><span style="font-family: 仿宋;">·面向高良率与稳定量产的过程控制方法：谁能更早发现制程漂移，谁就能守住良率与长期竞争力。</span></strong></h3>
+<p> </p>
+<h2 class="MsoNormal"><strong><span style="font-family: 仿宋;">一、半导体制造中，真正危险的是什么？</span></strong></h2>
+<p class="MsoNormal"><span style="font-family: 仿宋;">在半导体制造中，最危险的往往不是一次明显的超差，而是<strong>看不见、却持续存在的制程波动</strong>。</span></p>
+<p class="MsoNormal"><span style="font-family: 仿宋;">晶圆制造涉及数百到上千道工序，制程窗口极窄、参数高度耦合。任何一次微小偏移，都可能在后续工序中被不断放大，最终体现为：</span></p>
+<ul style="margin-top: 0cm;" type="disc">
+<li class="MsoNormal" style="mso-list: l0 level1 lfo1; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">良率下降</span></li>
+<li class="MsoNormal" style="mso-list: l0 level1 lfo1; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">参数分布漂移</span></li>
+<li class="MsoNormal" style="mso-list: l0 level1 lfo1; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">高价值晶圆批量报废</span></li>
+</ul>
+<p class="MsoNormal"><span style="font-family: 仿宋;">这决定了半导体行业<strong>无法依赖事后检验来保障质量</strong>，而必须在制程过程中，持续确认：</span></p>
+<p class="MsoNormal"><span style="font-family: 仿宋;">制程是否稳定？是否仍然处于可控状态？</span></p>
+<p class="MsoNormal"><span lang="EN-US" style="font-family: 仿宋;">SPC</span><span style="font-family: 仿宋;">（<span lang="EN-US">Statistical Process Control</span>，统计过程控制）正是为解决这一问题而存在，并已成为半导体制造中<strong>不可或缺的基础能力</strong>。</span></p>
+<p class="MsoNormal"><span lang="EN-US" style="font-family: 仿宋;"> </span></p>
+<h2 class="MsoNormal"><strong><span style="font-family: 仿宋;">二、<span lang="EN-US">SPC</span>在半导体行业中的角色定位</span></strong></h2>
+<p class="MsoNormal"><span style="font-family: 仿宋;">与传统制造不同，在半导体行业中，<span lang="EN-US">SPC</span>并不仅仅是质量部门使用的统计工具，而是：</span></p>
+<ul style="margin-top: 0cm;" type="disc">
+<li class="MsoNormal" style="mso-list: l2 level1 lfo2; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">制程工程师的日常监控手段</span></li>
+<li class="MsoNormal" style="mso-list: l2 level1 lfo2; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">设备与工艺状态判断的重要依据</span></li>
+<li class="MsoNormal" style="mso-list: l2 level1 lfo2; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">良率管理与量产放行的关键参考</span></li>
+</ul>
+<p class="MsoNormal"><span style="font-family: 仿宋;">在实际应用中，<span lang="EN-US">SPC</span>通常与 <strong><span lang="EN-US">MES / EAP / FDC / APC</span></strong> 等系统协同，构成完整的制程控制体系，用于：</span></p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>和按用户、按检测点收费的产品，放在同一张表里比较授权方式。</li><li>项目里已经有历史检测数据，点一次就能生成控制图和能力报告。</li><li>桌面统计软件里做好的项目，可以迁到浏览器，给全厂看当前生产。</li></ul></aside>
+<ul style="margin-top: 0cm;" type="disc">
+<li class="MsoNormal" style="mso-list: l1 level1 lfo3; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">识别制程漂移趋势</span></li>
+<li class="MsoNormal" style="mso-list: l1 level1 lfo3; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">提前触发异常处置</span></li>
+<li class="MsoNormal" style="mso-list: l1 level1 lfo3; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">支撑工艺与设备决策</span></li>
+</ul>
+<p></p>
+<h2 class="MsoNormal"><strong><span style="font-family: 仿宋;">三、<span lang="EN-US">SPC</span>在半导体制造中的典型应用场景</span></strong></h2>
+<h3 class="MsoNormal"><strong><span lang="EN-US" style="font-family: 仿宋;">1. </span></strong><strong><span style="font-family: 仿宋;">光刻（<span lang="EN-US">Lithography</span>）：制程窗口的核心控制</span></strong></h3>
+<p class="MsoNormal"><span style="font-family: 仿宋;">光刻是决定芯片性能与良率的关键工序之一，<span lang="EN-US">SPC</span>常用于监控：</span></p>
+<ul style="margin-top: 0cm;" type="disc">
+<li class="MsoNormal" style="mso-list: l2 level1 lfo1; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">关键尺寸（<span lang="EN-US">CD</span>）</span></li>
+<li class="MsoNormal" style="mso-list: l2 level1 lfo1; tab-stops: list 36.0pt;"><span lang="EN-US" style="font-family: 仿宋;">Overlay </span><span style="font-family: 仿宋;">偏移</span></li>
+<li class="MsoNormal" style="mso-list: l2 level1 lfo1; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">曝光能量（<span lang="EN-US">Dose</span>）</span></li>
+<li class="MsoNormal" style="mso-list: l2 level1 lfo1; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">焦距（<span lang="EN-US">Focus</span>）</span></li>
+</ul>
+<p class="MsoNormal"><span style="font-family: 仿宋;">由于光刻参数对良率极为敏感，半导体行业更关注<strong>微小趋势性偏移</strong>，常结合：</span></p>
+<ul style="margin-top: 0cm;" type="disc">
+<li class="MsoNormal" style="mso-list: l8 level1 lfo2; tab-stops: list 36.0pt;"><span lang="EN-US" style="font-family: 仿宋;">I-MR </span><span style="font-family: 仿宋;">控制图</span></li>
+<li class="MsoNormal" style="mso-list: l8 level1 lfo2; tab-stops: list 36.0pt;"><span lang="EN-US" style="font-family: 仿宋;">EWMA / CUSUM </span><span style="font-family: 仿宋;">趋势控制方法</span></li>
+</ul>
+<p class="MsoNormal"><span style="font-family: 仿宋;">以实现对<span lang="EN-US">“</span>慢性失控<span lang="EN-US">”</span>的提前识别。</span></p>
+<p class="MsoNormal"><span lang="EN-US" style="font-family: 仿宋;"> </span></p>
+<h3 class="MsoNormal"><strong><span lang="EN-US" style="font-family: 仿宋;">2. </span></strong><strong><span style="font-family: 仿宋;">蚀刻（<span lang="EN-US">Etch</span>）：均匀性与稳定性的保障</span></strong></h3>
+<p class="MsoNormal"><span style="font-family: 仿宋;">在蚀刻工序中，<span lang="EN-US">SPC</span>主要用于监控：</span></p>
+<ul style="margin-top: 0cm;" type="disc">
+<li class="MsoNormal" style="mso-list: l3 level1 lfo3; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">蚀刻深度</span></li>
+<li class="MsoNormal" style="mso-list: l3 level1 lfo3; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">线宽变化</span></li>
+<li class="MsoNormal" style="mso-list: l3 level1 lfo3; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">晶圆内<span lang="EN-US"> / </span>晶圆间均匀性</span></li>
+</ul>
+<p class="MsoNormal"><span style="font-family: 仿宋;">通过持续的<span lang="EN-US">SPC</span>监控，可有效识别：</span></p>
+<ul style="margin-top: 0cm;" type="disc">
+<li class="MsoNormal" style="mso-list: l4 level1 lfo4; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">腔体状态变化</span></li>
+<li class="MsoNormal" style="mso-list: l4 level1 lfo4; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">耗材老化与污染风险</span></li>
+<li class="MsoNormal" style="mso-list: l4 level1 lfo4; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">工艺参数漂移</span></li>
+</ul>
+<p class="MsoNormal"><span style="font-family: 仿宋;">从而降低批量异常风险。</span></p>
+<p class="MsoNormal"><span lang="EN-US" style="font-family: 仿宋;"> </span></p>
+<h3 class="MsoNormal"><strong><span lang="EN-US" style="font-family: 仿宋;">3. </span></strong><strong><span style="font-family: 仿宋;">薄膜沉积（<span lang="EN-US">CVD / PVD / ALD</span>）：一致性管理</span></strong></h3>
+<p class="MsoNormal"><span style="font-family: 仿宋;">沉积工序常见的<span lang="EN-US">SPC</span>监控指标包括：</span></p>
+<ul style="margin-top: 0cm;" type="disc">
+<li class="MsoNormal" style="mso-list: l9 level1 lfo5; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">膜厚</span></li>
+<li class="MsoNormal" style="mso-list: l9 level1 lfo5; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">折射率</span></li>
+<li class="MsoNormal" style="mso-list: l9 level1 lfo5; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">电阻率</span></li>
+<li class="MsoNormal" style="mso-list: l9 level1 lfo5; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">均匀性</span></li>
+</ul>
+<p class="MsoNormal"><span lang="EN-US" style="font-family: 仿宋;">SPC</span><span style="font-family: 仿宋;">不仅用于单台设备稳定性控制，也广泛应用于：</span></p>
+<ul style="margin-top: 0cm;" type="disc">
+<li class="MsoNormal" style="mso-list: l1 level1 lfo6; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">多台设备一致性（<span lang="EN-US">Tool Matching</span>）</span></li>
+<li class="MsoNormal" style="mso-list: l1 level1 lfo6; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">设备清洗与维护时机判断</span></li>
+</ul>
+<p class="MsoNormal"><span lang="EN-US" style="font-family: 仿宋;"> </span></p>
+<h3 class="MsoNormal"><strong><span lang="EN-US" style="font-family: 仿宋;">4. CMP</span></strong><strong><span style="font-family: 仿宋;">（化学机械抛光）：防止过抛与欠抛</span></strong></h3>
+<p class="MsoNormal"><span lang="EN-US" style="font-family: 仿宋;">CMP</span><span style="font-family: 仿宋;">工序工艺噪声大、参数耦合复杂，<span lang="EN-US">SPC</span>主要关注：</span></p>
+<ul style="margin-top: 0cm;" type="disc">
+<li class="MsoNormal" style="mso-list: l11 level1 lfo7; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">去除速率（<span lang="EN-US">RR</span>）</span></li>
+<li class="MsoNormal" style="mso-list: l11 level1 lfo7; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">表面粗糙度</span></li>
+<li class="MsoNormal" style="mso-list: l11 level1 lfo7; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">平坦度指标</span></li>
+</ul>
+<p class="MsoNormal"><span style="font-family: 仿宋;">通过<span lang="EN-US">SPC</span>，可以区分随机波动与系统性偏移，避免长期累积带来的良率损失。</span></p>
+<p class="MsoNormal"><span lang="EN-US" style="font-family: 仿宋;"> </span></p>
+<h3 class="MsoNormal"><strong><span lang="EN-US" style="font-family: 仿宋;">5. </span></strong><strong><span style="font-family: 仿宋;">电性测试与良率监控</span></strong></h3>
+<p class="MsoNormal"><span style="font-family: 仿宋;">在前段制程中，<span lang="EN-US">SPC</span>不仅用于工艺参数控制，也被广泛应用于：</span></p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>同一个检测项目同时只留一张未关闭的单，新事件挂到这张单上。</li><li>按用户或按年付费时，每增加一名用户都要另算授权，这里和买断对照。</li><li>实验室检验和产线过程参数，准备放进同一套浏览器监控里一起看。</li></ul></aside>
+<ul style="margin-top: 0cm;" type="disc">
+<li class="MsoNormal" style="mso-list: l5 level1 lfo8; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">关键电性参数监控</span></li>
+<li class="MsoNormal" style="mso-list: l5 level1 lfo8; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">良率指标趋势分析</span></li>
+</ul>
+<p class="MsoNormal"><span style="font-family: 仿宋;">帮助工程师将良率异常<strong>向前追溯至具体制程环节</strong>。</span></p>
+<p class="MsoNormal"><span lang="EN-US" style="font-family: 仿宋;"> </span></p>
+<h2 class="MsoNormal"><strong><span style="font-family: 仿宋;">四、半导体<span lang="EN-US">SPC</span>的典型特征</span></strong></h2>
+<p class="MsoNormal"><span style="font-family: 仿宋;">相较于传统制造，半导体<span lang="EN-US">SPC</span>呈现出明显差异：</span></p>
+<h3 class="MsoNormal"><strong><span lang="EN-US" style="font-family: 仿宋;">1. </span></strong><strong><span style="font-family: 仿宋;">高频、小样本、大数据量</span></strong></h3>
+<ul style="margin-top: 0cm;" type="disc">
+<li class="MsoNormal" style="mso-list: l6 level1 lfo9; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">单点或少量采样</span></li>
+<li class="MsoNormal" style="mso-list: l6 level1 lfo9; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">高频率监控</span></li>
+</ul>
+<h3 class="MsoNormal"><strong><span lang="EN-US" style="font-family: 仿宋;">2. </span></strong><strong><span style="font-family: 仿宋;">数据分布复杂</span></strong></h3>
+<ul style="margin-top: 0cm;" type="disc">
+<li class="MsoNormal" style="mso-list: l10 level1 lfo10; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">非正态分布普遍存在</span></li>
+<li class="MsoNormal" style="mso-list: l10 level1 lfo10; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">偏态、长尾特征明显</span></li>
+</ul>
+<p class="MsoNormal"><span style="font-family: 仿宋;">因此在实际应用中，往往需要结合：</span></p>
+<ul style="margin-top: 0cm;" type="disc">
+<li class="MsoNormal" style="mso-list: l7 level1 lfo11; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">数据变换方法</span></li>
+<li class="MsoNormal" style="mso-list: l7 level1 lfo11; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">趋势型控制图</span></li>
+<li class="MsoNormal" style="mso-list: l7 level1 lfo11; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">非正态分析策略</span></li>
+</ul>
+<p class="MsoNormal"><span lang="EN-US" style="font-family: 仿宋;"> </span></p>
+<h3 class="MsoNormal"><strong><span lang="EN-US" style="font-family: 仿宋;">3. </span></strong><strong><span style="font-family: 仿宋;">更关注趋势，而非单点越界</span></strong></h3>
+<p class="MsoNormal"><span style="font-family: 仿宋;">在半导体制造中，真正的风险往往来源于：</span></p>
+<p class="MsoNormal"><span style="font-family: 仿宋;">长期、缓慢、持续的制程偏移</span></p>
+<p class="MsoNormal"><span style="font-family: 仿宋;">因此，<span lang="EN-US">SPC</span>的核心价值在于<strong>提前识别趋势变化</strong>，而不是等参数越界后才采取行动。</span></p>
+<p class="MsoNormal"><span lang="EN-US" style="font-family: 仿宋;"> </span></p>
+<h2 class="MsoNormal"><strong><span style="font-family: 仿宋;">五、<span lang="EN-US">SPC</span>为半导体企业带来的核心价值</span></strong></h2>
+<ul style="margin-top: 0cm;" type="disc">
+<li class="MsoNormal" style="mso-list: l0 level1 lfo12; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">提前发现制程失控，保护良率</span></li>
+<li class="MsoNormal" style="mso-list: l0 level1 lfo12; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">降低高价值晶圆报废风险</span></li>
+<li class="MsoNormal" style="mso-list: l0 level1 lfo12; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">支撑设备维护与工艺优化决策</span></li>
+<li class="MsoNormal" style="mso-list: l0 level1 lfo12; tab-stops: list 36.0pt;"><span style="font-family: 仿宋;">提升多设备、多产线的一致性与稳定性</span></li>
+</ul>
+<p><span style="font-size: 11.0pt; mso-bidi-font-size: 12.0pt; line-height: 115%; font-family: 仿宋; mso-bidi-font-family: 'Times New Roman'; mso-bidi-theme-font: minor-bidi; mso-ansi-language: EN-US; mso-fareast-language: ZH-CN; mso-bidi-language: AR-SA;">在先进制程中，<span lang="EN-US">SPC</span>已经成为<strong>制程放行与量产稳定的重要依据之一</strong>。</span></p>
+<p><span style="font-size: 11.0pt; mso-bidi-font-size: 12.0pt; line-height: 115%; font-family: 仿宋; mso-bidi-font-family: 'Times New Roman'; mso-bidi-theme-font: minor-bidi; mso-ansi-language: EN-US; mso-fareast-language: ZH-CN; mso-bidi-language: AR-SA;"></span></p>
+<p class="MsoNormal"> </p>
+<h2 class="MsoNormal"><strong><span style="font-family: 仿宋;">六、结语：<span lang="EN-US">SPC</span>是半导体制造的<span lang="EN-US">“</span>隐形防线<span lang="EN-US">”</span></span></strong></h2>
+<p class="MsoNormal"><span style="font-family: 仿宋;">在半导体行业：</span></p>
+<p class="MsoNormal"><span style="font-family: 仿宋;">看不见的波动，往往才是最大的风险。</span></p>
+<p class="MsoNormal"><strong><span lang="EN-US" style="font-family: 仿宋;">SPC</span><span style="font-family: 仿宋;">不是简单的统计图表，而是一套用于以下三种的的核心过程控制方法。</span></strong></p>
+<ul style="margin-top: 0cm;" type="disc">
+<li class="MsoNormal" style="font-weight: bold;"><strong><span style="font-family: 仿宋;">持续监控制程状态</span></strong></li>
+<li class="MsoNormal" style="font-weight: bold;"><strong><span style="font-family: 仿宋;">提前识别异常趋势</span></strong></li>
+<li class="MsoNormal" style="font-weight: bold;"><strong><span style="font-family: 仿宋;">保障良率与稳定量产</span></strong></li>
+</ul>
+<h3 class="MsoNormal"><strong><span style="font-family: 仿宋;">谁能更早发现制程漂移，谁就能守住良率与长期竞争力。</span></strong></h3> </div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

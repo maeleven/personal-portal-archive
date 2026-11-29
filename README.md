@@ -219,3 +219,10 @@
   - 原文：[微信公众号 AINLP](http://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457726&idx=1&sn=5795411f82bcf9ba0ccf0acae948696d&chksm=bff07caf3409512c863abbced49ccbec84931f73593fb7db9cd9e594bf4a334d5c79f48c6ea6#rd#rd)
   - 归档目录：`wechat-article/ainlp-jev-qwen-fingerprint/`（含本地图片与代码高亮）
 
+## 精讲SPC 文章归档
+
+SPC 主题文章完整归档：200 篇独立 HTML，每篇对应一个文档，正文图片全部本地化（599 张），已去除二维码、引导关注、联系方式等广告段落，不含作者与出处链接。
+
+打开 [](wechat-library/jingjiang-spc/index.html) 浏览目录，文章位于 。
+
+内容仅供学习交流，版权归原作者所有。

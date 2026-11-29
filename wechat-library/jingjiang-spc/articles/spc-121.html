@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>深入解析 SPC 的异常判定逻辑</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>深入解析 SPC 的异常判定逻辑</h1><div class="body">
+<p>在统计过程控制（SPC）中，控制图不仅是数据的记录仪，更是制程稳定性的“预警机”。异常判定的准确性与灵活性，直接决定了质量预防体系的有效性。在斌果公司自研的 Web SPC 系统中，我们将统计学原理与工业实战需求结合，构建了一套多维、动态的判异体系。</p>
+<p> </p>
+<h2>1. 统计学底色：捕捉极低概率事件</h2>
+<p>判异规则的本质是监测数据中的“小概率事件”。在正态分布下，超出 ±3σ（三倍标准差）的概率仅为 0.3%。</p>
+<p><span style="color: #3598db;">斌果 SPC 完整支持标准的 <span class="">Nelson</span> 八大判异准则（尼尔森规则），并将其扩展至 11 种判异规则，覆盖了从“点出界”到“趋势不随机”的所有典型异常模式。</span></p>
+<p></p>
+<p> </p>
+<h3>常见规则包括：</h3>
+<ul class="list-paddingleft-1">
+<li>
+<h3>点出界： 1个点远离中心线 3 倍标准差。</h3>
+</li>
+<li>
+<h3>偏移性： 连续 9 个点在中心线同一侧。</h3>
+</li>
+<li>
+<h3>趋势性： 连续 6 个点持续上升或下降。</h3>
+</li>
+<li>
+<h3>交互性： 连续 14 个点交互升降。</h3>
+</li>
+<li>
+<h3>区域性： 连续 3 点中有 2 点远离中心线 2 倍标准差等。</h3>
+<p> </p>
+</li>
+</ul>
+<h3>判异规则的参数自定义</h3>
+<p>每种判异规则的参数（如连续多少个点，多少倍标准差等）都可以用户自定义，更适合要求更严格（更宽松）的业务场景。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>十三个专题从这里进入：分层排产、大屏、采集、MSA和异常闭环。</li><li>控制图和过程能力在企业服务器上计算，浏览器走厂内地址访问。</li><li>还在每台电脑装客户端、按节点加价时，看浏览器方案差在哪里。</li></ul></aside>
+<p> </p>
+<p> </p>
+<p> </p>
+<h2>2. 柔性配置：三级规则组优先级逻辑</h2>
+<p>不同行业、不同工序对波动极其敏感度的要求各不相同。为了解决“通用规则不适用”的痛点，系统引入了判异规则组的概念，支持分层管理：</p>
+<ul class="list-paddingleft-1">
+<li>
+<h3>系统级规则： 设定全公司统一的质量底线。</h3>
+</li>
+<li>
+<h3>用户级规则： 满足不同质量工程师的研究偏好。</h3>
+</li>
+<li>
+<h3>检测项目级规则： 优先级最高，针对特定核心特性（如关键孔径、厚度）定制专属判定策略。</h3>
+<p> </p>
+</li>
+</ul>
+<p>这种设计确保了系统既能执行统一标准，又能灵活应对如芯片底板长宽、设备运行温度等差异化场景。</p>
+<p> </p>
+<p> </p>
+<p> </p>
+<h2>3. 实时触达：从数据录入到红点标注</h2>
+<p>判异不再是“事后分析”。只要检测数据通过手动录入、Excel 上传、或者工业协议（TCP、MQTT、OPC、WEB API、CSV）实时流入，前端控制图会在页面打开的状态下无需刷新自动跳动，并将异常点实时描红。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>刀具磨损这类基线变化，和工位节拍引起的震荡，分成两段看。</li><li>采集包括共享文件、数据库直读、SAP检验计划，以及按设定温度分项。</li><li>给客户参观时打开这个模式，大屏和看板、分析报告都不标红点。</li></ul></aside>
+<h3>这种“边录入边判异”的机制，缩短了从发现波动到采取措施的时间窗。</h3>
+<p> </p>
+<p></p>
+<p> </p>
+<p> </p>
+<p> </p>
+<h2>4. 进化：机器学习与 AI 智能解读</h2>
+<p>除了传统的统计准则，斌果 SPC 还在判异领域融入了前沿技术：</p>
+<ul class="list-paddingleft-1">
+<li>
+<p>机器学习判异： 集成了孤立森林（<span class="">Isolation Forest</span>）、K-Means 等算法，作为传统 SPC 判异的补充，特别是在处理复杂多维数据时表现更灵敏。</p>
+</li>
+<li>
+<p>AI 大模型解读： 创新融合 ChatGPT、DeepSeek 等模型。当系统判定异常发生后，可一键获取大模型的智能解读建议，辅助质量人员快速定位是“<span class="">人机料法环</span>”中的哪个环节点出了问题。</p>
+</li>
+</ul>
+<p> </p>
+<p></p>
+<p> </p>
+<p>判异规则是 SPC 系统的灵魂。通过标准化、自定义与智能化的融合，我们致力于让每一条质量曲线都能“开口说话”，在次品产生前发出警报。</p>
+<p> </p> </div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

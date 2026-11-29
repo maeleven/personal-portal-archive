@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPC控制图-缺陷数控制图（C控制图）</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>SPC控制图-缺陷数控制图（C控制图）</h1><div class="body">
+<p><strong>缺陷数控制图（C控制图）</strong>用于监控工艺过程中产生的缺陷数的变化情况，特别适用于每批检测对象数目相同的情况。</p>
+<p>确定缺陷数控制图（C控制图）的控制限的原则是3σ方法，由于一般情况下缺陷数服从泊松分布，如果已知泊松分布的参数λ，泊松分布的均值等于λ，标准偏差为λ的平方根，因此缺陷数控制图的控制限为：</p>
+
+<p>一般情况下我们并不知道参数λ，可以按照下面的方法，根据采集的数据计算λ的估计值：设一共检验m批产品，每一批产品中的缺陷数分别为c<sub>i</sub>,i=1,2,3,4...,m，则可以用这些缺陷数的平均值作为λ的估计值。</p>
+
+<p>由此得到控制限为：</p>
+
+<p>由于缺陷数不可能为负值，如果LCL为负值，则LCL=0。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>线性去势、FFT和自相关，把缓慢漂移和周期性跳动拆成两段。</li><li>注塑机的设定温度一改，后面读到的实测值就进入另一个检测项目。</li><li>客户来审厂或在展厅参观时，可以一键隐藏控制图上的异常红点。</li></ul></aside>
+<p>点击这里查看我们的缺陷数控制图（C控制图）的demo演示</p> </div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

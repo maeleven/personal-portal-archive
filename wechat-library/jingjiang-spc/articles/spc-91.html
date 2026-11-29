@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPC监控：我需要定期获取所有有异常的检测项目清单告警</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>SPC监控：我需要定期获取所有有异常的检测项目清单告警</h1><div class="body">
+<p>对于某一个检测项目发生异常告警，之前我们有这样的通知</p>
+<p>SPC判异告警</p>
+<p></p>
+<p>能力不足的告警</p>
+<p></p>
+<p>但上面的SPC通知都是针对一个检测项目的，如果很多告警就会收到很多邮件，这样不方便领导统一了解所有告警，并且可能会错误某些告警。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>对比表按浏览器访问、数据放在哪里，以及用户和检测点怎么计价。</li><li>判异之后进入OCAP，记录留到IATF16949审核要核对的追溯里。</li><li>告警发给谁、阈值多少、升级找谁，都可以按检测项目分开设置。</li></ul></aside>
+<p><strong>我们需要一个SPC异常的清单的告警通知<br/></strong></p>
+<p>当检测项目有数据修改、新数据插入，就会自动按照配置的规则来判断控制图是否有异常（红点），CPK和PPK能力是否不足，可以在系统中查看到异常清单</p>
+<p></p>
+<p>如果我们配置了监控功能中的异常清单通知</p>
+<p></p>
+<p>就可以收到如下的邮件（每天、每周或者每月，根据配置）</p>
+<p></p>
+<p>这样领导就不用看大屏，也不用看一个一个的检测项目的告警通知了，领导只需要定期接收这个异常的检测项目清单邮件即可。</p>
+<p><strong>想你所想，做你所做</strong>，也是我们的SPC创新理念。</p> </div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

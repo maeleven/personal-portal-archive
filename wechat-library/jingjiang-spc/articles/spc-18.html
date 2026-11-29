@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>回归分析与业务系统整合设计、实现和DEMO</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>回归分析与业务系统整合设计、实现和DEMO</h1><div class="body">
+<p>回归分析在各行各业的数据分析中有很重要的作用，可以确定自变量和因变量之间的关系，分析出影响性能的关键因素。在机器学习领域，回归算法也是非常重要的。这里我们分享一种统计学意义上的回归分析。</p>
+<h4>回归分析一般人的用法是这样的：</h4>
+<ul>
+<li>从业务系统导出数据并整理</li>
+<li>放到excel或者minitab中进行回归分析</li>
+<li>剔除不显著的自变量，添加新的自变量，不断重复</li>
+<li>确定显著的自变量，完成回归分析</li>
+</ul>
+<h4>这样的分析没问题，但存在几个问题：</h4>
+<ul>
+<li>效率比较低下</li>
+<li>不同的人使用的回归参数不一样也会导致结果不一样</li>
+<li>大量的业务数据，如此手工分析无法面面俱到</li>
+<li>对使用回归分析的人的能力要求较高</li>
+</ul>
+<p>为此，我们对回归分析如何整合到业务系统中进行快捷的分析，我们做了这样的设计：</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>原厂人员到现场做过程诊断，专项课题按DMAIC的步骤往下推进。</li><li>焊机继续写自己的数据库，现场同步工具按时间窗口读出后再写入。</li><li>按手头的事选专题：看监控、做采集、出报告，或把异常收到关闭。</li></ul></aside>
+<h3>设计：</h3>
+<p>如何能快速的进行类似的分析呢？可以这样设计：</p>
+<ul>
+<li>前端通过应用服务器提取参数信息供用户选择分析项目</li>
+<li>用户选择后，通过应用服务器提取生产数据库的数据，提交到计算服务器</li>
+<li>计算服务器把计算结果返回给应用服务器</li>
+<li>应用服务器把结果整理格式显示在前端。</li>
+</ul>
+<h4>系统架构图：</h4>
+
+
+
+
+实现：
+<h4>前端设计：</h4>
+<ul>
+<li>通过web服务器，访问业务数据库，获取设备之类的信息</li>
+<li>用户选择设备自动带出相关数据供用户选择，还可以提供时间、数据点的选项。</li>
+</ul>
+
+<h4>分析结果：</h4>
+<p>分析结果直接返回一个回归分析表，和一个json的回归分析结果，可以在其他系统调用json。<p>
+
+<h3>设计方案难点：</h3>
+<ul>
+<li>业务分析，用户需要清楚知道需要进行的业务分析，不然随便分析也没有什么能用的结果</li>
+<li>数据整理，如何整理能让用户选择的数据，数据需要对齐（x-y对齐），对于复杂的业务和IT系统，整理数据需要花费很多业务人员和IT人员的时间</li>
+</ul>
+<h3>体验：</h3>
+<p>上面的方案设计的实现，请看下方的链接：<p>
+http://www.simplespc.cn/demos/analytics02.php
+推荐一个培训：Python统计技术在企业供应链大数据中的实战应用
+<ul>
+<li>从理论基础、业务设计到计算机实现，全面了解流行的数据分析应用</li>
+<li>有别于其他数据分析课程一直适用python，我们通过python和业务系统整合，让你的数据分析应用实现自动化</li>
+<li>可以让你有的放矢的知道数据分析（大数据）的领域需要哪些知识，针对自身优势进行选择深入学习</li>
+</ul>
+</p></p></p></p></div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

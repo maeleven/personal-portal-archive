@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>为什么行业默认要求 Cpk ≥ 1.33？</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>为什么行业默认要求 Cpk ≥ 1.33？</h1><div class="body">
+<p>做质量的朋友一定对这个数字很熟：Cpk ≥ 1.33</p>
+<p>但你有没有认真想过：</p>
+<p>为什么偏偏是 1.33？<br/>
+为什么不是 1.0、1.5，或者更高？</p>
+<p>很多客户把它当“硬指标”，但真正理解背后逻辑的人并不多。</p>
+<p><img src="../assets/167_img00.png"/></p>
+<h2>一、先看 Cpk 和缺陷率的关系</h2>
+<p>不同的 Cpk，对应的质量水平差异其实非常大：</p>
+<p>📊 Cpk = 1.0<br/>
+合格率约 99.73%，缺陷率约 2700 ppm</p>
+<p>📊 Cpk = 1.33<br/>
+合格率约 99.994%，缺陷率仅约 63 ppm</p>
+<p>📊 Cpk = 1.67<br/>
+缺陷率约 0.57 ppm（通常已接近航空、医疗等高可靠行业水平）</p>
+<p>从 2700 ppm 降到 63 ppm，缺陷减少了 40 多倍。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>服务器一次买断，不限用户和检测点，升级和上门在合同里另计。</li><li>从开单走到关闭要按预置流程，效果验证通过后这张单才关闭。</li><li>巡检会看备份是否成功、访问并发和数据库，做完给出书面报告。</li></ul></aside>
+<p>而与此同时，制造成本仍然处于大多数企业可接受范围内。</p>
+<p>这也是为什么：1.33 被认为是“质量与成本之间的平衡点”。</p>
+<p><img src="../assets/167_img01.png"/></p>
+<h2>二、为什么行业普遍采用 1.33？</h2>
+<p>这一标准并不是随意制定的。</p>
+<p>在汽车行业质量体系发展过程中，QS9000（后来的 IATF 16949）逐渐将：</p>
+<p>✅ Cpk ≥ 1.33</p>
+<p>作为供应商量产能力的重要门槛。</p>
+<p>后来，这一标准又被：</p>
+<ul>
+<li>汽车制造</li>
+<li>电子行业</li>
+<li>精密加工</li>
+<li>通用制造业</li>
+</ul>
+<p>广泛采用，逐渐成为行业默认标准。</p>
+<p><img src="../assets/167_img02.png"/></p>
+<h2>三、还有一个关键原因：过程会“漂移”</h2>
+<p>很多人忽略了一个现实问题：量产后的过程，并不会永远保持理想状态。</p>
+<p>随着：</p>
+<ul>
+<li>人员变化</li>
+<li>设备磨损</li>
+<li>原材料波动</li>
+<li>环境变化</li>
+</ul>
+<p>过程均值往往会发生偏移。</p>
+<p>行业里有一个经典假设：过程可能发生约 1.5σ 的长期漂移。</p>
+<p>这意味着：即使理论上 Cpk = 1.33，长期运行后，实际能力也可能下降。</p>
+<p>而 1.33 本身，就是给生产过程预留的一道“安全缓冲”。</p>
+<p><img src="../assets/167_img03.png"/></p>
+<h2>四、总结</h2>
+<p>所以，Cpk ≥ 1.33 的背后，本质上是：</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>供应商端暂时离线时，厂内监控继续用本地数据，现场不中断。</li><li>已公开七家：理想汽车、天赐材料、一汽-大众供应商、沃德、兴福、精模、山东铭冠。</li><li>按设备、班次和模具把过程能力拆开，先看是哪一层把整体拉低。</li></ul></aside>
+<p>✅ 足够低的缺陷率<br/>
+✅ 可接受的制造成本<br/>
+✅ 对长期波动的容忍能力<br/>
+✅ 行业标准化要求</p>
+<p>低于 1.33，质量风险会明显增加；<br/>
+而高于 1.67，对于大多数行业来说，又可能意味着过高成本。</p>
+<p>这也是为什么： “1.33”逐渐成为制造业默认的过程能力门槛。</p>
+<p>你们公司目前对 Cpk 的要求是多少？<br/>
+欢迎一起交流讨论。</p> </div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

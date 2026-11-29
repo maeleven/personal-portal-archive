@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPC能力分析，只看最近25点的Cpk就够了吗</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>SPC能力分析，只看最近25点的Cpk就够了吗</h1><div class="body">
+<p>分析报告上的 Cpk，多半是最近 25 个点算出来的。按日、周、月再看一遍，用滚动窗口盯当前趋势，再按班组和设备拆开，过程能力才对得上现场。</p>
+<p>质量例会上，报告翻到能力这一页。Cpk 1.36，目标 1.33。这一项过了。</p>
+<p><img src="../assets/249_img00.png"/></p>
+<p>这个 1.36 算的是最近 25 个点。25 是很多检测项的默认点数。它描述的是眼下这一小段：中心在哪，波动有多大，离规格还剩多少余量。</p>
+<p>数据还在继续进来。上一周是不是已经在掉，夜班是不是被白班的好数据盖住了，这一页上看不见。同一批检测值，换一种切法，会算出另一组 Cpk。</p>
+<h2><strong>一、按天、按周、按月，各算一个 Cpk</strong></h2>
+<p>把检测时间按日历切开。每一天、每一周、每一个月，用这一段里的点单独算一个 Cpk。</p>
+<p><img src="../assets/249_img01.png"/></p>
+<p>看板上要盯一条曲线，用动态看板的<strong>折线图</strong>。分析维度选日、周或月，显示项里勾上 CPK。最新点个数填要看几个周期，最近 12 周就填 12。折线上每一个点，是那一天、那一周或那一个月的 Cpk。数据比较密的项目，分析维度还可以选小时。</p>
+<p>要一次对很多检测项、拉一张表，用分析工具里的<strong>历史分析</strong>。选好时间范围和检测项，分析维度同样选日、周或月，分析项目勾上 Cpk。出来的表，一行是一个检测项上的一项指标，一列是一个周期。季度回顾用这张表，比对着报告上最新 25 点的那一个数更合适。历史分析里还可以按季、按两月来切。</p>
+<p>一个周期里的点太少，这一格会空着。空着就说明这段没有足够数据，不要把它读成 Cpk 等于 0。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>这一页是培训用的交互动画，产线上的CPK在控制图和看板里看。</li><li>给客户参观时打开这个模式，大屏和看板、分析报告都不标红点。</li><li>高强度螺栓用I-MR看小样本，硬度计通过API把结果传进来。</li></ul></aside>
+<h2><strong>二、窗口宽度不变，每次只往前挪一条</strong></h2>
+<p>周期 Cpk 按日历切，一天一个数，这一天里的点全部算进去。滚动 Cpk 不看日历。窗口宽度固定，每进来新的检测值，窗口就往前挪。</p>
+<p><img src="../assets/249_img02.png"/></p>
+<p>图上点数，是折线上画几个点。计算点数，是每个点用多少条检测值。每个点都用 25 条检测值算 Cpk。</p>
+<p>这条图每次只错开 1 条检测值。20 个点里，相邻两点有 24 条是同一批数据。新进来一个差点、丢掉窗口最旧的一条，线就会动。不用等这一天结束，也不用再攒够 25 个全新的点。</p>
+<p>这种滚动图是很缓慢的变化的，可以精密监控细微的波动。</p>
+<h2><strong>三、同一个检测项，班组和设备分开算</strong></h2>
+<p>报告上的 Cpk 把这一窗里的点放在一起算。白班、夜班、1 号机、3 号机，A班组、BCD班组，只要都记在这个检测项下，就进同一个数。</p>
+<p><img src="../assets/249_img03.png"/></p>
+<p>总的 Cpk 1.33，A班组可能是 0.92，B班组可能是 0.88。合在一起看，过程刚刚达标。拆开看，该查的是某一个班，或某一台设备。</p>
+<p>检测数据上如果带了班组、设备这类字段，有两个地方可以拆。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>蓝牙量具、TCP、MQTT和API，都能把实测值直接送进检测项目。</li><li>过程监控留在供应商自己的SPC里，控制图按厂内检测项目来看。</li><li>分层锁定变差来源之后，用来决定哪台机、哪套模具优先排产。</li></ul></aside>
+<p>要放在一张图上比，用动态看板的<strong>多折线对比图</strong>。属性维度选班组或设备，分析项目选 CPK。分析维度还可以再选周或月，每条线就是一个班组或一台设备在各周期上的 Cpk。哪一条在哪一周掉下去，图上直接分开。</p>
+<p>属性来自录入时带上的字段。检测记录里没有班组、没有设备，这两个入口都拆不开。</p>
+<h2><strong>四、四种角度放在一起看</strong></h2>
+<p>打开一个你已经在跟的检测项。报告上最近 25 点的 Cpk 留着。再看它最近 12 周各是多少，最近 20 个宽度为 25 的滚动窗口往哪边走，以及夜班、白班各自是多少。</p>
+<p>四种角度讲的是同一个故事，这个 1.36 就能代表当前过程。讲的不是同一个故事，你就知道先问哪一周、哪一个窗口、哪一班。</p>
+<p>最后我们可以把这些图形放在一个看板上看：</p>
+<p><img src="../assets/249_img04.png"/></p> </div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

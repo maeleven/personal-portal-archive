@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPC控制图为什么是±3σ而不是±2σ或者±4σ</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>SPC控制图为什么是±3σ而不是±2σ或者±4σ</h1><div class="body">
+<p>SPC控制图就是一个预警系统，预警系统都存在两类风险：第一类风险是误报警风险（第一类错误）α，第二类风险是漏报警风险（第二类错误）β。<br/></p><p>α风险：即使过程时候处于受控状态，由于偶然原因也可能有某些点落在控制限之外，如果判断为异常，那么这个判断是错误的，其发生概率为α。在3σ方式下，α=0.27%。如下图所示。</p>
+
+<p>β风险：如果过程是异常，但也会有部分点位于控制界限内，如果抽取到这样的产品，就会被判断为正常，从而犯了第二类错误，即漏发警报。犯第二类错误的概率记为β。如下图所示。</p>
+
+<p>如何减少两类错误所造成的损失？调整UCL与LCL之间的距离可以增加或减少α和β。若此距离增加则α减少，β增大；反之则α，增大，β减少，请参考上述两个图。</p><p>举例来说，我们按照μ±3σ的规则，如果发现数据点在μ±3σ之外，我们认为这个数据点是异常的，但我们这个判定是错误的概率是α，即0.27%，少于统计学中的5%的显著性水平。</p><p>一个解决方案是：根据使两种错误造成的总损失最小的原则来确定UCL与LCL二者之间的最优间隔距离。经验证明：休哈特所提出的3σ方式较好，在不少情况下， 3σ方式都接近最优间隔距离。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>从极片做到PACK，各工序数据收成一份可以扫码调出的档案。</li><li>可接入DeepSeek或ChatGPT，让模型写过程能力诊断。</li><li>边缘节点在厂内做判异和看板，与总部断网时现场监控继续跑。</li></ul></aside><p>下图列出μ±nσ的1-α的概率。</p>
+
+<p>因为常规控制图的设计思想是先确定犯第一类错误的概率α，再确定犯第二类错误的概率β。</p><p>按照3σ方式确定CL、UCL、LCL就等于确定了α =0.27%；在统计中通常采用α=1%，5%，10%三级，但休哈特为了增加使用者的信心，<b>把常规控制图的α取的特别的小，这样β就比较大</b>，这就需要增加第二类判异准则，即便点在控制限内，但当点排列不随机也表示存在异常因素。</p><p>这就是为什么常规控制图的异常判定准则有两类，即：点超出控制限就判异和控制限内点排列不随机判异两类。</p> </div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

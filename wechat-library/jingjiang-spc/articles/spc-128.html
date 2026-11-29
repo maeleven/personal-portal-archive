@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPC抽样，为什么样本数偏偏“死磕”25？</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>SPC抽样，为什么样本数偏偏“死磕”25？</h1><div class="body">
+<p>在制造业的日常质量管理中，无论是做过程能力分析（CPK）还是做SPC控制图，打开的SPC分析模版都是25组样本，连网上提供的SPC模版也是25组样本的。</p>
+<p>认真工作的人，可能心里都会有一个问号：<strong>为什么非得是25？24不行吗？或者收集500个不是更准吗？</strong></p>
+<p>其实，这个“25”并不是拍脑袋拍出来的，是隐藏着工程与统计逻辑。今天我们用最直白的方式解开这个质量密码。</p>
+<p></p>
+<p> </p>
+<h2>25组数据，是“看清真实”的底线</h2>
+<p>很多人计算CPK就是把数据套进公式里算出来的结果就完事。实际上，在算这个CPK之前，我们必须要先弄清楚一件事：<strong>这个生产过程，随着时间推移，到底有多稳定？</strong></p>
+<p>真实生产中的产品尺寸或特性，不是固定不变的。每一次抽样，我们都会得到这组样件的“均值”（代表整体水平偏不偏），以及一个“离散统计量”（比如极差或标准差，代表产品之间集中程度）。</p>
+<ul class="list-paddingleft-1">
+<li>
+<section>当你收集了 25 组样本，你就攒下了 25 个均值和 25 个离散统计量。</section>
+</li>
+<li>
+<section>这 25 组数据随时间的变化轨迹（折线图），就构成了我们观察“过程真实行为”的基础。</section>
+</li>
+</ul>
+<p>在长期的统计实践中，<strong>25 被公认为是一个经验下限</strong>。如果样本组数再少，比如只有 5 组或 10 组，你看到的波动很可能只是偶然的“假象”，据此做出的任何判断都会变得极其不可靠。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>兴福电子把测量表放到共享目录，表格里一行就是一个测量点。</li><li>链主按授权查看供应商的CPK和控制图，数据仍留在对方服务器。</li><li>规格和规则先绑在检测项目上，分析、监控和看板用的是同一批数。</li></ul></aside>
+<p> </p>
+<h3>25这个数字是<strong>统计学精度与工程实用性的最佳平衡点</strong>：</h3>
+<ul class="list-paddingleft-1">
+<li>
+<p>在数学层面，25组数据是自由度收敛的关键门槛，它能确保推算出的标准差和控制限足够精准，从而将控制图的“假警报（误判）”和“漏报警（漏判）”概率降至最低；</p>
+</li>
+<li>
+<p>在工程现场层面，收集25组样本所跨越的时间周期，刚好足够涵盖车间里因昼夜温差、人员交接或设备磨损等带来的真实“普通原因变异”，避免了短时间密集抽样造成的“完美假象”，从而确保计算出的CPK和控制图能真实反映生产线的动态全貌。  </p>
+</li>
+</ul>
+<p>所以，要求至少 25 个样本，目的是为了让你手里有足够的数据，去真正理解生产线在时间长河里的真实表现。</p>
+<p> </p>
+<h2>既然越多越好，那用500个样本画控制图行不行？</h2>
+<h3>既然 25 只是下限，追求完美的人可能会问：“我一口气拿 500 个样本来做SPC控制图，数据量越大，分析不是越精准吗？”</h3>
+<p><br/> 这就涉及到了质量管理中非常致命的一个环节：<strong>异常追溯</strong>。</p>
+<p>做SPC控制图的终极目的，是为了在发现异常波动时，立刻冲到现场去“抓现行”，找出问题的根源。如果你把 500 个点密密麻麻地画在一张控制图上，<strong>这可能跨越了几个月的时间长度</strong>。</p>
+<p>当你盯着图表，发现两个月前的某个点“失控”了，你兴冲冲地跑去车间调查，结果让你崩溃的：</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>项目里已经有历史检测数据，点一次就能生成控制图和能力报告。</li><li>按设备、班次和刀具看CPK，用来判断是哪一层把尺寸做超了。</li><li>客户来审厂或在展厅参观时，可以一键隐藏控制图上的异常红点。</li></ul></aside>
+<ul class="list-paddingleft-1">
+<li>
+<section><strong>人：当时的白班师傅早就换成夜班新手了。</strong></section>
+</li>
+<li>
+<section><strong>机：设备的刀具、夹具参数早被调过好几轮了。</strong></section>
+</li>
+<li>
+<section><strong>料：当时的那个批次的原材料早就用得一干二净。</strong></section>
+</li>
+<li>
+<section><strong>法/环：当时的温度、湿度、操作手法，现在全成了死无对证的悬案。</strong></section>
+</li>
+</ul>
+<p>现场就像一个被彻底破坏的案发现场，你根本找不到真正的原因。</p>
+<p> </p>
+<h2>统计和工程的完美平衡</h2>
+<h3>25 个样本的设定，是统计学与质量管理的一个平衡。</h3>
+<p>它既保证了我们对过程分布的判断不会因为数据太少而失真，又确保了当系统出现异常时，“案发现场”还没凉透，我们还能顺藤摸瓜，及时查清“人、机、料、法、环”的真相。</p>
+<p>SPC（统计过程控制）不是为了统计而统计，它是为了发现问题、解决问题。数据太多或太少都会有问题。</p>
+</div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

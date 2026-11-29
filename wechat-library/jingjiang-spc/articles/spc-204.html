@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPC控制图八大判异准则：口诀+原因分析＋措施，一次性讲透</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>SPC控制图八大判异准则：口诀+原因分析＋措施，一次性讲透</h1><div class="body">
+<p>在质量管理中，SPC控制图是监控生产过程是否稳定的核心工具。很多刚接触质量控制的朋友能熟练背诵</p>
+<p>1A外，23B，45C，66D，8无C，9一边，14T，15C</p>
+<p>的口诀，但在现场看到异常点时，往往不知道该如何排查和处理。</p>
+<p>本文结合车间一线经验，将这八大准则的判定逻辑、底层原因及排查方案进行通俗化拆解，并总结出一套规范的异常处置流程。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>从按节点收费改成服务器授权一次买断，用户和检测点不再加价。</li><li>授权离线完成，隔离网里就能做采集、控制图监控和分析报告。</li><li>中文官网不公布人民币标价，国内采购以双方合同约定的价格为准。</li></ul></aside>
+<h2>一、 控制图的判定逻辑</h2>
+<p>控制图上的上限（UCL）与下限（LCL）是基于正态分布的 ±3σ（标准差）计算得出的。</p>
+<ul>
+<li><strong>正常状态</strong>：当生产过程处于受控状态时，只有随机因素在起作用，<strong>99.73%</strong> 的数据点会落在上下控制限内，且呈现无规律的随机分布。</li>
+<li><strong>异常状态</strong>：一旦数据触发了任何一条判异准则，说明过程受到了特殊因素（系统性原因）的干扰，必须立刻停机隔离、排查原因。</li>
+</ul>
+<blockquote>
+<p><strong>控制图分区说明（从中心线CL向两侧延伸）：</strong></p>
+<ul>
+<li><strong>C区</strong>：中心线与 ±1σ 之间的区域</li>
+<li><strong>B区</strong>：±1σ 与 ±2σ 之间的区域</li>
+<li><strong>A区</strong>：±2σ 与 ±3σ 之间的区域</li>
+</ul>
+</blockquote>
+<h2>二、 八大判异准则拆解与排查指南</h2>
+<h3>1. 1A外：1个点落在A区以外（超越控制限）</h3>
+<p><img src="../assets/204_img00.png"/></p>
+<ul>
+<li><strong>直观现象</strong>：点位直接冲出上下控制界限。</li>
+<li><strong>原因分析</strong>：典型的突发性重大异常。常见原因包括设备撞刀、工装松动夹具移位、关键工序漏做、混入异物或批次错误物料。</li>
+<li><strong>现场处理</strong>：立即停机并隔离该时段的所有在制品。核对设备换刀/换型记录及物料台账，锁定异常发生的时间段，对相关批次产品进行 100% 全检筛选。</li>
+</ul>
+<h3>2. 23B：连续3点中有2点落在B区以外（同侧）</h3>
+<p><img src="../assets/204_img01.png"/></p>
+<ul>
+<li><strong>直观现象</strong>：点位向某一侧偏离，频繁触及或跨越 ±2σ。</li>
+<li><strong>原因分析</strong>：过程均值发生了小幅度的持续性偏移。多由刀具轻微磨损、主轴间隙变大、定位销磨损导致的定位偏差引起。</li>
+<li><strong>现场处理</strong>：无需等待产品超差报废，应立即抽样复测，检查刀具磨损量与治具定位情况，对工艺参数进行微调，将尺寸拉回中心线附近。</li>
+</ul>
+<h3>3. 45C：连续5点中有4点落在C区以外（同侧）</h3>
+<p><img src="../assets/204_img02.png"/></p>
+<ul>
+<li><strong>直观现象</strong>：绝大多数点位远离中心线，偏向某一侧。</li>
+<li><strong>原因分析</strong>：属于缓慢积累的渐变性问题。例如刀具均匀磨损、设备随运行时间延长而发热变形、车间环境温度变化或电压波动。</li>
+<li><strong>现场处理</strong>：重点检查设备冷却系统与车间温湿度，缩短巡检采样间隔，在产品出现超差前提前干预。</li>
+</ul>
+<h3>4. 66D：连续6个点持续上升或持续下降</h3>
+<p><img src="../assets/204_img03.png"/></p>
+<ul>
+<li><strong>直观现象</strong>：点位呈现明显的单向线性趋势。</li>
+<li><strong>原因分析</strong>：存在连续消耗或累积变化的因素。如模具逐步磨损老化、电极/砂轮持续消耗、液压系统缓慢漏油、切削液/电镀液浓度衰减。</li>
+<li><strong>现场处理</strong>：根据点位上升或下降的斜率预判失效时间，提前安排换刀、补液或更换备件，实现预防性维护。</li>
+</ul>
+<h3>5. 8无C：连续8个点分布在中心线两侧，但无一点落在C区（中间空心）</h3>
+<p><img src="../assets/204_img04.png"/></p>
+<ul>
+<li><strong>直观现象</strong>：数据点向上下两侧分散，中心区域（±1σ 内）没有点。</li>
+<li><strong>原因分析</strong>：典型的数据混合/未分层问题。通常由于两台设备（或两个工位）的数据混在一起绘制、两名操作工手法差异巨大，或来料品质呈两极分化。</li>
+<li><strong>现场处理</strong>：按“人、机、料”对数据进行分层，分别绘制独立的控制图；统一不同班组的操作标准；若系来料质量不均，及时反馈供应商改善。</li>
+</ul>
+<h3>6. 9一边：连续9个点落在中心线的同一侧</h3>
+<p><img src="../assets/204_img05.png"/></p>
+<ul>
+<li><strong>直观现象</strong>：数据整体偏向中心线的上方或下方。</li>
+<li><strong>原因分析</strong>：过程均值发生了整体性改变。常见于更换了新批次原料、设备维修后未校准零点、夹具垫片磨损更换、量具基准偏移或私自调整了工艺参数。</li>
+<li><strong>现场处理</strong>：核查近期换型、维修与量具校准记录，重新校验测量基准与工装装夹精度，确认现场工艺参数是否与SOP一致。</li>
+</ul>
+<h3>7. 14T：连续14个点上下交替波动</h3>
+<p><img src="../assets/204_img06.png"/></p>
+<ul>
+<li><strong>直观现象</strong>：点位呈现极具规律的高低交替锯齿状。</li>
+<li><strong>原因分析</strong>：过程受到了周期性的交互干扰。如传动丝杠间隙过大、液压压力周期性波动、双工位治具交替加工存在尺寸差、昼夜温差影响或交接班操作习惯不一。</li>
+<li><strong>现场处理</strong>：排查机械传动部件的间隙，检查双工位夹具的等高与平行度，规范交接班操作流程，消除周期性干扰源。</li>
+</ul>
+<h3>8. 15C：连续15个点全部落在C区以内（±1σ 范围内）</h3>
+<p><img src="../assets/204_img07.png"/></p>
+<ul>
+<li><strong>直观现象</strong>：数据高度集中在中心线两侧，波动范围极小。</li>
+<li><strong>原因分析</strong>：表面看似稳定性极好，实则是数据真实性或测量系统异常。常见原因包括测量仪器分辨率不足（读数不敏感）、员工伪造数据或抄写近似值、人为挑选合格品测量、或者频繁手动微调设备强行拉平数据。</li>
+<li><strong>现场处理</strong>：优先对测量系统进行MSA（测量系统分析）；深入现场核查实际测量与记录过程；严禁操作人员对稳定运行的设备进行过度调整。</li>
+</ul>
+<h2>三、 现场异常标准化处置流程</h2>
+<p>当控制图触发异常时，应遵循以下四个步骤进行标准化处理：</p>
+<pre><code>[1. 隔离锁定] ──&gt; [2. 5M1E排查] ──&gt; [3. 整改验证] ──&gt; [4. 标准化固化]</code></pre>
+<ol>
+<li><strong>隔离锁定</strong><br/>
+发现异常后，第一时间隔离相关批次产品并贴上标识。保持现场设备参数、工装及物料状态不变，切忌在未查明原因前盲目调整参数，以免破坏现场证据。</li>
+<li><strong>5M1E分层排查</strong><br/>
+从人、机、料、法、环、测六个维度展开排查。例如，9点同侧优先排查定位基准与参数变更；15点集中C区优先检查测量工具与记录真实性。</li>
+<li><strong>整改验证</strong><br/>
+实施改善措施后，重新抽样并连续绘制控制图。只有当后续点位不再触发任何判异准则、重新恢复随机分布时，才可判定整改有效。</li>
+<li><strong>标准化固化</strong><br/>
+将验证有效的解决方案更新至SOP（标准作业程序）、设备点检表或作业指导书中，并对相关岗位人员进行培训，防止同类问题再次发生。</li>
+</ol>
+<h2>总结</h2>
+<p>SPC控制图的价值在于<strong>事前预防</strong>而非事后检验。理解并熟练运用八大判异准则，能够帮助生产与质量人员及时捕捉过程中的微小异常，在产生批量不良前消除隐患，从而降低质量成本与返工风险。</p> </div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

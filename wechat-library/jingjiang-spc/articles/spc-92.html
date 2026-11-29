@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPC中单值类型的数据如何做箱线图？</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>SPC中单值类型的数据如何做箱线图？</h1><div class="body">
+<p>计量型的检测数据有两种，一种是有子组大小的检测数据，即每批次检测值有多个，如：</p>
+<p></p>
+<p>对于这样的数据，我们可以做出如图的箱线图：</p>
+<p></p>
+<p>但对于子组大小是1的（也就是单值类型的），如下图的数据，如何做箱线图呢？</p>
+<p></p>
+<p>我们一般是这样处理的，我们看我们的数据，每个固定的时间间隔内有多点，我们就可以按住固定的时间间隔作为一组来做箱线图。</p>
+<p>比如上图，我们每个小时有几百个点，那么我们就用小时间隔来做箱线图：</p>
+<p></p>
+<p>数据比较集中，但最大最小值比较分散，就会出现上面的箱线图。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>原厂人员到现场做过程诊断，专项课题按DMAIC的步骤往下推进。</li><li>回归、T检验和方差分析，直接调用系统里已经入库的历史数据。</li><li>培训分成三块：一线怎么录数看图，统计归因，以及系统怎么对接。</li></ul></aside>
+<p>也可以选择日、周等区分来做箱线图，我们换一个检测项目的数据来看看效果：</p>
+<p></p>
+<p>并且我们可以选择检测数据的属性来区分做图，下面的检测项目数据的车间字段有两个：一车间和二车间，这样就可以区分车间来做箱线图了。</p>
+<p></p> </div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

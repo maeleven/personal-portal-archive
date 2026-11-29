@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPC的八大判异规则到底怎么用？</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>SPC的八大判异规则到底怎么用？</h1><div class="body">
+<p>SPC控制图的八大判异规则我们经常说，但SPC的八大判异规则是不是在所有的控制图都使用的呢？估计很多人都不清楚，甚至很多人认为每种SPC控制图都可以用这SPC八大判异规则。今天我们就说清楚哪些SPC控制图可以用哪些判异规则的。</p>
+<p> </p>
+<p><strong>可以使用八大判异规则的SPC控制图：</strong></p>
+<p><strong>单值控制图、均值控制图<br/></strong></p>
+<p>下面两个截图是minitab的单值控制图和Xbar控制图的界面，可以看出到，判异规则是可以选择八大判异规则的，所以这两种控制图适用。</p>
+<p></p>
+<p></p>
+<p> </p>
+<p><strong>不能八大判异规则的SPC控制图：</strong></p>
+<p><strong>单值移动极差控制图、有子组的极差控制图、标准差控制图、P控制图、NP控制图、C控制图、U控制图（所有计数型控制图）</strong></p>
+<p> </p>
+<p></p>
+<p> </p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p> </p>
+<p>上面所有的截图都是minitab中各种SPC控制图</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>取出历史数据，一次生成控制图、CPK/PPK、正态性和方差分析。</li><li>每篇写清数据从哪台设备或哪个系统来，最后进了哪个检测项目。</li><li>检验规范和判异规则由集团下发，全局看板比较各厂过程能力。</li></ul></aside>
+<p> </p>
+<p><strong>八大判异规则的适用性差异原因</strong></p>
+<p>主要有以下几点：</p>
+<p><strong>分布特性</strong></p>
+<p>单值控制图和均值控制图的数据通常符合正态分布，其他类型控制图的数据分布就不一样：</p>
+<ul class="list-paddingleft-1">
+<li>
+<p>P图、NP图：二项分布</p>
+</li>
+<li>
+<p>C图、U图：泊松分布</p>
+</li>
+<li>
+<p>极差图、标准差图：偏态分布</p>
+<p> </p>
+</li>
+</ul>
+<p><strong>统计特性</strong></p>
+<ul class="list-paddingleft-1">
+<li>
+<p>正态分布的3σ原则是八大判异规则的理论基础</p>
+</li>
+<li>
+<p>其他分布不满足正态分布的对称性和概率分布特征</p>
+</li>
+</ul>
+<p> </p>
+<p><strong>为什么其他控制图只能使用前四条规则</strong></p>
+<p><strong>前四条规则主要关注：</strong></p>
+<ul class="list-paddingleft-1">
+<li>
+<p>点超出控制限</p>
+</li>
+<li>
+<p>连续7点在中心线同一侧</p>
+</li>
+<li>
+<p>连续7点递增或递减</p>
+</li>
+<li>
+<p>连续7点交替上下波动</p>
+</li>
+</ul>
+<p>这些规则相对基础，主要判断明显的失控趋势，对数据分布的要求较低。</p>
+<p><strong>而后四条规则：</strong></p>
+<ul class="list-paddingleft-1">
+<li>
+<p>需要更严格的正态分布假设</p>
+</li>
+<li>
+<p>涉及更复杂的统计概率计算</p>
+</li>
+<li>
+<p>对非正态分布数据使用可能导致误判</p>
+</li>
+</ul>
+<p> </p> </div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

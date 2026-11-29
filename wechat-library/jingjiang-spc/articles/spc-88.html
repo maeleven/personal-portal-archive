@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同一产品同一检测项目不同来源的SPC历史分析</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>同一产品同一检测项目不同来源的SPC历史分析</h1><div class="body">
+<p>有这样的一个需求：<strong>同一个产品同一个检测项目</strong>如何对不同来源的SPC分析？</p>
+<p><strong> </strong></p>
+<p><strong>一、数据<br/></strong></p>
+<p>举例说明，我的一个A口服液：</p>
+<ul class="list-paddingleft-1">
+<li>
+<p>生产来自一车间和二车间</p>
+</li>
+<li>
+<p>两个车间都有生产线类型有人工线和自动线</p>
+</li>
+</ul>
+<p> </p>
+<p>A口服液有一个最重要的检测项目，PH值，每天生产多批，每批检测值有一个，部分数据是这样的：</p>
+<p></p>
+<p>这个数据从2024年1月1日到2024年12月31日，每天有5~6个批次（对应上表就是5~6行）。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>桌面统计软件里做好的项目，可以迁到浏览器，给全厂看当前生产。</li><li>TRC-200ZM串口送出的字符串带序号和时间，录入页解析出测量值。</li><li>直接提问今天有哪些异常项目，再继续追问能力、规格和历史趋势。</li></ul></aside>
+<p> </p>
+<p><strong>二、历史分析</strong></p>
+<p>我们需要统计分析：</p>
+<p><strong>每个月每个车间、每种生产线生产出来的产品的PH值的CPK、PPK和使用八大判异规则计算的异常点数量</strong></p>
+<p>如何快速实现？我们分几种维度看看分析结果：</p>
+<p><strong>1、只看车间维度的<br/></strong></p>
+<p></p>
+<p><strong>2、只看生产线维度的</strong></p>
+<p></p>
+<p><strong>3、同时区分生产线和车间维度</strong></p>
+<p>分析结果记录数就很多了，就不做图了，主要是看数据</p>
+<p></p>
+<p><strong>4、两个检测项目一起看</strong></p>
+<p>另一个检测项目是没有区车间和生产线的，看看一起做出来的分析结果是怎么展示的</p>
+<p></p>
+<p> </p>
+<p><strong>三、总结</strong></p>
+<ul class="list-paddingleft-1">
+<li>
+<p>只要检测的数据有属性区分（如上述的车间、生产线类型），可以区分属性批量进行历史分析</p>
+</li>
+<li>
+<p>多个检测项目可以同时分析</p>
+</li>
+<li>
+<p>分析项可以包括：CPK、PPK、SPC异常点、均值、标准差等等</p>
+</li>
+<li>
+<p>时间维度可以：按季度、每两个月、月、周、日</p>
+</li>
+<li>
+<p>分析结果可以在线作图，也可以下载到excel中再认真作图</p>
+</li>
+</ul>
+<p> </p> </div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

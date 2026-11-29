@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>古老的SPC也可以用机器学习（一）-k均值算法</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>古老的SPC也可以用机器学习（一）-k均值算法</h1><div class="body">
+<p>大家都很清楚SPC的中文叫统计过程控制，它的作用是发现过程数据中的异常行为，SPC有8种以上的判异规则，每一中判异规则对应可能的异常原因，非常实用。</p>
+<p>现在大数据、机器学习应用越来越广泛，而机器学习算法的一个常见应用就算异常检测，接下来的一系列内容的更新都会分别介绍不同的机器学习算法来进行异常检测，包括算法基本原理、系统实现和应用。</p>
+<p>注意：SPC是异常判定的一种方法，其他机器学习同样可以做异常判定，不要认为标题的K均值算法是SPC哦，标题而已。但我们可以把其他异常判定算法的异常判定结果放到SPC控制图中。
+</p>
+<p>本文介绍的是一种叫做K-mean（k均值）的聚类分析方法。</p>
+<code>“ 聚类分析（英语：Cluster analysis）亦称为群集分析，是对于统计数据分析的一门技术，在许多领域受到广泛应用，包括机器学习，数据挖掘，模式识别，图像分析以及生物信息，顾客分类，文章分类等。聚类是把相似的对象通过静态分类的方法分成不同的组别或者更多的子集（subset），这样让在同一个子集中的成员对象都有相似的一些属性，常见的包括在坐标系中更加短的空间距离等。一般把数据聚类归纳为一种非监督式学习。”</code>
+<h3>K均值算法过程如下：</h3>
+<ul>
+<li>首先我们选择一些类/组，并随机初始化它们各自的中心点。中心点是与每个数据点向量长度相同的位置。这需要我们提前预知类的数量(即中心点的数量)。</li>
+<li>计算每个数据点到中心点的距离，数据点距离哪个中心点最近就划分到哪一类中。</li>
+<li>计算每一类中中心点作为新的中心点。	</li>
+<li>重复以上步骤，直到每一类中心在每次迭代后变化不大为止。也可以多次随机初始化中心点，然后选择运行结果最好的一个。</li>
+</ul>
+
+<p>随机选择2个点（k=2）C1和C2,将剩下的所有点,根据距离C1和C2的距离的远近，划分给C1或者C2</p>
+
+<p>根据获得的两类点，重新计算两类点中的质心（到该类所有点的距离最短）重新将所有的点归到两个新的质心的其中之一。
+重复上面的过程，直到每一类中心在每次迭代后变化不大为止。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>从开单走到关闭要按预置流程，效果验证通过后这张单才关闭。</li><li>还在每台电脑装客户端、按节点加价时，看浏览器方案差在哪里。</li><li>山东铭冠用CanNeed ZM-370测金属片的长度、宽度和直角度。</li></ul></aside>
+<h3>k均值Python实现算法如下：</h3>
+<p>简单一点，我们用一维数据来演示（检测数据很多是一维的）。</p>
+<h4>1）导入机器学习模块（这里我们使用了scikit-learn）</h4>
+<pre>
+	<code>
+import pandas as pd
+import numpy as np
+from sklearn.cluster import KMeans
+</code>
+</pre>
+<h4>2）算法实现</h4>
+<pre>
+	<code>
+y =[470,509,500,511,435,489,483,483,482,483,504,472,464,481,501,581,507,558,569,467,382,464,482,474,482,478,477,536,485,502,489,507,432,507,470,482,485,482,505,470,487,476]
+km = KMeans(n_clusters=2)
+km.fit(y)
+y['fcst'] = km.predict(y)
+</code>
+</pre>
+<p>输入一个y，定义分成两类（自动一类正常，一类不正常），
+
+字段fcst记录了预测的分类结果，有两个分类0和1，但我们不知道哪一类才算正常，我们一个合理的假定，分类中多的是正常的，少的是异常的。</p>
+<h4>3）异常判定的处理</h4>
+<pre>
+	<code>
+label0 = y[y.fcst==0]['fcst'].count()
+label1 = y[y.fcst==1]['fcst'].count()
+if label1&lt;=label0:
+    y['isAbnormal ']=y['fcst']
+else:
+    y.loc[y['fcst'] == 0, 'isAbnormal'] = 1
+    y.loc[y['fcst'] == 1, 'isAbnormal'] = 0
+    
+y.columns = ['data','fcst','isAbnormal']
+y['isAbnormal']= y['isAbnormal'].astype(int)
+y = y[['data','isAbnormal']]
+</code>
+</pre>
+<p>记录分类为1的数量和分类为0的数量，最终用字段isAbnormal记录是否异常，0为正常，1为异常。</p>
+<p>结果如下：</p>
+
+<p>至此，我们已经完成了一种机器学习的异常检测。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>对比表按浏览器访问、数据放在哪里，以及用户和检测点怎么计价。</li><li>高强度螺栓用I-MR看小样本，硬度计通过API把结果传进来。</li><li>计量型量具R&amp;R、线性偏倚和属性Kappa，按AIAG手册出报告。</li></ul></aside>
+<h3>SPC系统实现：</h3>
+<p>接下来看看我们在SPC系统上的实现。</p>
+<p>我们把K均值算法得到的异常点，直接显示在SPC控制图上，请看下图。也可以选择不显示。</p>
+
+<p>这样我们就可以在SPC控制图上显示其他异常判定算法的异常判定结果了。现在知道机器学习怎么和SPC结合在一起如何使用了吧。</p>
+如果你想了解上面的功能的测试，
+
+<p>下方链接可以在线体验和上图完成一样的功能。</p>
+<p>http://www.simplespc.cn/demos/single1.php</p>
+</div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

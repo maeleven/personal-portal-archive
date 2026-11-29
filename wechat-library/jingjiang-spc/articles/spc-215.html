@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新版SPC到底如何选择控制图？</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>新版SPC到底如何选择控制图？</h1><div class="body">
+<p>新版SPC对于不同类型的数据采用的控制图，如下：</p>
+<p><img src="../assets/215_img00.png"/></p>
+<p>但往往上述分类还不够的，我们根据<strong>不同的ABCD分布模型来看看如何选择控制图</strong>。</p>
+<p><img src="../assets/215_img01.png"/></p>
+<h2>我们先从最简单的A1开始。</h2>
+<h3><strong>A1就是我们最熟悉的状态：</strong>过程的位置基本稳定，波动也基本稳定，而且数据近似正态。</h3>
+<p>对于这种过程，新版的选择其实很清楚。</p>
+<ul>
+<li>如果是单值采样，就用I-MR。</li>
+<li>如果子组样本量是2～4，一般用均值-极差图，也就是Xbar-R。</li>
+<li>如果子组样本量达到5以上，新版更推荐Xbar-S。</li>
+</ul>
+<h2>如果时间分布模型是A2</h2>
+<h3>A2和A1最大的区别是：</h3>
+<p>A2的位置和波动基本上还是稳定的，但是瞬时分布不是正态，而通常是单峰偏态分布。</p>
+<p>这种情况当然可以考虑Box-Cox、Johnson等方法，把数据转换成接近正态以后，再使用普通的控制图。</p>
+<p>但是新版专门给了另外一个很重要的工具，就是Pearson控制图。</p>
+<ul>
+<li>Pearson控制图不要求硬把这个偏态分布变成正态，而是直接按照适合这个偏态分布的分位数来建立控制界限。</li>
+<li>尤其是单值控制，或者子组样本量小于9的时候，新版更推荐Pearson控制图。</li>
+<li>如果子组非常大，根据中心极限定理，子组均值本身会逐渐趋近正态，这时候Xbar-S也可能得到不错的效果。</li>
+</ul>
+<p>但是要注意，是子组均值趋近正态，并不是原始数据突然变成正态了。</p>
+<h2>如果分布是B型的</h2>
+<h3><strong>B的特点是位置基本不变，但是波动在变化。</strong></h3>
+<p>这个时候问题已经不是单纯的正态不正态了，而是过程本身的波动在随时间变化。</p>
+<p>所以新版对B型过程建议采用更大的子组，以便更可靠地识别波动变化。</p>
+<p>用于现场实时SPC控制时，可以使用普通控制图；而在回顾性过程分析中，新版给出的示例是Pearson控制图。</p>
+<h2>最后就是C和D。</h2>
+<h3>C的特点是波动基本稳定，但是过程位置在变化。</h3>
+<p>比如最典型的刀具磨损，均值会随着加工时间慢慢往一个方向移动。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>采购前先确认部署边界：服务器放在厂内，车间用浏览器访问。</li><li>告警发给谁、阈值多少、升级找谁，都可以按检测项目分开设置。</li><li>单机物理隔离时，控制图、判异和报告都在这台服务器上运行。</li></ul></aside>
+<h3>D更复杂，位置和波动都可能发生变化。</h3>
+<p>对于这种过程，如果拿传统控制图去分析，很容易把本来属于过程固有的、可预期的漂移全部判成失控。</p>
+<p>所以新版引入了扩展的控制图，如CUSUM控制图、EWMA控制图。</p>
+<p>它会把这些已知的、过程固有的位置变化考虑到控制界限里面。</p>
+<p>因此对于C、D型过程做历史分析、稳定性评价时，扩展控制图非常重要。</p>
+<p>但是如果真正拿来做现场实时控制，新版给出的典型方案则是验收控制图。</p>
+<p>既然这个过程的位置本来就允许在一定范围内移动，那么现场真正关心的问题，就不再是“均值有没有移动”，而是“它移动到什么程度以后必须干预”。</p>
+<p>验收控制图就是根据公差、允许超差比例以及干预概率来确定这个干预边界。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>计量型量具R&amp;R、线性偏倚和属性Kappa，按AIAG手册出报告。</li><li>每块板的追溯记到序列号，审厂时按VDA6.3调取当时的记录。</li><li>回归、T检验和方差分析，直接调用系统里已经入库的历史数据。</li></ul></aside>
+<p>当然，这里也有一个值得讨论的问题。</p>
+<p>验收控制图本质上是公差相关控制图，它的设计里面存在允许超差比例p。</p>
+<p>而汽车行业强调的是零缺陷导向。</p>
+<p>所以我个人认为，在汽车行业使用这类控制图应该非常谨慎，不能简单理解成“只要还没有超过这个不良率，就允许过程继续跑”。</p>
+<p>更合理的理解应该是：它是一种针对具有固有漂移过程的控制策略工具，而不是放松质量要求的工具。</p>
+<p>所以新版真正重要的变化，不是告诉我们以后统一用哪一种控制图。</p>
+<p>而是告诉我们：</p>
+<p><strong>先理解过程属于A1、A2、B、C还是D，再根据它的时间行为、分布形状、子组大小以及到底是做历史分析还是现场控制，选择不同的控制图。</strong></p>
+<p>这才是新版SPC和过去最大的区别之一。</p> </div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

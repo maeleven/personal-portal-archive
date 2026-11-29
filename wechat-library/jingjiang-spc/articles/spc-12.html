@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>原来古老的SPC控制图可以这样玩创新的</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+h1{font-size:25px;line-height:1.45;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-size:15px;overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.body p{margin:12px 0}.body h2,.body h3{color:var(--accent);margin-top:26px}
+.body pre{background:var(--code,#f2f4f7);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.post{padding:20px}h1{font-size:20px}}
+</style></head><body><div class="wrap"><article class="post">
+<h1>原来古老的SPC控制图可以这样玩创新的</h1><div class="body">
+<p>发明了几十年的SPC控制图，基本上没有什么创新的了，大家都是用minitab慢慢的去做分析图，效率低下也没有任何新的东西。</p><p>最近一直在想，一个异常点，它可能同时满足多个异常判定规则，如它是一个远离3倍标准差的点，又是连续8个在平均数一侧的点，但传统控制图不能看出来这个，甚至一个点它满足了8个判异规则我们也不知道，但这种异常点确非常的重要，如何能直观的看出来这样的判异规则呢。</p><p><h3>1、满足异常规则的直观显示</h3></p><p>我把一个数据点，它满足1个判异规则，我就在异常点的下方堆叠一个点，满足多少个判异规则，数据点的下方就堆叠起来多少个不一样的点（我用方形表示），并且同一种判异规则的点用同一种颜色表示。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>巡检会看备份是否成功、访问并发和数据库，做完给出书面报告。</li><li>广州天赐的检验计划和检测数据从SAP接入，进入浏览器里的过程监控。</li><li>按用户或按年付费时，每增加一名用户都要另算授权，这里和买断对照。</li></ul></aside><p>从下面可以看到第三个异常点，它同时满足3个判异规则，有三种颜色，你只要记住三种颜色，一眼就知道它是满足哪三种判异规则，也很直观的看到堆叠的高度就知道异常点满足多少个规则。</p>
+
+<p><h3>2、可以选择关注的判异规则</h3></p><p>如下图，可以在所有出现的异常判定规则中，选择你关注的判异规则，只有满足你关注的判异规则的数据点才会在SPC图上显示异常点。</p>
+
+<p><h3>3、各类标记随意增减</h3></p><p>在图标上方，可以选是否显示观测值、异常点、项目标准、异常点堆叠，这样方便你查看和截图做报告。</p>
+
+<p><h3>4、直接连接业务系统</h3></p><p>实时链接到业务系统，直接在图表上方选择产品-项目既可查看SPC控制图。</p>
+
+<p><h3>5、全平台支持</h3></p><p>通过js图表在浏览器实现了SPC控制图，可以在PC端、iMac、平板电脑、手机查看。</p>
+<p><h3>6、动态SPC控制台</h3></p><p>可以配置你关注的产品-项目到控制图，它会定期去你的业务系统提取数据，动态的在控制台上显示，由于新的数据点的进入，图表上的异常点还会自动更新。</p><p>把控制图放在质量管理办公室、实验室的走廊、各类需要监控的设备旁边的电视屏上，也可以放在工厂参观走廊上提高参观的震撼力。</p>
+
+</div>
+</article></div><button class="back" onclick="scrollTo(0,0)" title="回到顶部">↑</button></body></html>

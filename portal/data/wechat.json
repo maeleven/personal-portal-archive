@@ -1,0 +1,39 @@
+{
+  "total": 527,
+  "repo": "https://github.com/maeleven/personal-portal-archive",
+  "index": "https://github.com/maeleven/personal-portal-archive/tree/main/wechat-archive",
+  "collections": [
+    {
+      "id": "mes",
+      "name": "半导体 MES/CIM 资料库",
+      "source": "公众号「滚滚的全栈运动场」",
+      "count": 46,
+      "desc": "半导体制造执行系统与 CIM 专题历史文章，图文本地化，支持标题与全文搜索。",
+      "url": "https://github.com/maeleven/personal-portal-archive/tree/main/wechat-library"
+    },
+    {
+      "id": "ainlp",
+      "name": "AINLP 公众号历史文章",
+      "source": "公众号「AINLP」",
+      "count": 256,
+      "desc": "NLP / AI 工程实践文章，按 24 个主题分类，2968 张图片全部本地化。",
+      "url": "https://github.com/maeleven/personal-portal-archive/tree/main/wechat-library/ainlp"
+    },
+    {
+      "id": "spc",
+      "name": "精讲 SPC 文章归档",
+      "source": "SPC 质量工程专题",
+      "count": 200,
+      "desc": "SPC / 质量工程专题文章，独立 HTML 归档，正文图片本地化，已去除广告内容。",
+      "url": "https://github.com/maeleven/personal-portal-archive/tree/main/wechat-library/jingjiang-spc"
+    },
+    {
+      "id": "single",
+      "name": "单篇精选文章",
+      "source": "多个技术公众号",
+      "count": 25,
+      "desc": "Filee、AI Agent Handbook、billion-context 等单篇文章完整图文归档。",
+      "url": "https://github.com/maeleven/personal-portal-archive/tree/main/wechat-article"
+    }
+  ]
+}

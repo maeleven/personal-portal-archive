@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 const links = [
   { href: "/", label: "首页" },
   { href: "/works", label: "二开作品" },
+  { href: "/wechat", label: "文章归档" },
   { href: "/github", label: "GitHub 关注" },
   { href: "/about", label: "关于" },
   { href: "/tasks", label: "任务中心" },

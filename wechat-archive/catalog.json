@@ -1,0 +1,3226 @@
+{
+  "generated_at": "2026-11-30T21:36:27",
+  "total": 527,
+  "collections": [
+    {
+      "id": "MES/CIM",
+      "short": "MES/CIM",
+      "name": "半导体 MES/CIM 资料库",
+      "desc": "公众号「滚滚的全栈运动场」历史文章，图文本地化，支持全文搜索。",
+      "count": 46,
+      "index": "../wechat-library/index.html"
+    },
+    {
+      "id": "AINLP",
+      "short": "AINLP",
+      "name": "AINLP 公众号历史文章",
+      "desc": "256 篇 NLP / AI 工程实践文章，按 24 个主题分类，图片全部本地化。",
+      "count": 256,
+      "index": "../wechat-library/ainlp/index.html"
+    },
+    {
+      "id": "精讲SPC",
+      "short": "精讲SPC",
+      "name": "精讲 SPC 文章归档",
+      "desc": "SPC / 质量工程专题文章，独立 HTML，正文图片本地化，已去除广告。",
+      "count": 200,
+      "index": "../wechat-library/jingjiang-spc/index.html"
+    },
+    {
+      "id": "单篇精选",
+      "short": "单篇精选",
+      "name": "单篇精选归档",
+      "desc": "Filee、AI Agent Handbook、billion-context 等单篇文章完整图文归档。",
+      "count": 25,
+      "index": "../wechat-article/"
+    }
+  ],
+  "articles": [
+    {
+      "title": "不生产芯片，却守护芯片良率：揭秘 FAB 里的 Monitor Wafer",
+      "url": "../wechat-library/index.html#art-0",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "拿错一盒晶圆，MES 如何识别并拦截？—FAB 源晶圆 RFID 防错机制",
+      "url": "../wechat-library/index.html#art-1",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "一个 FOUP 从 Stocker 到 Process Tool，FAB 的 Full Auto 搬送到底经历了什么？",
+      "url": "../wechat-library/index.html#art-2",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "不生产芯片的晶圆有哪些？一文看懂 12 寸 FAB 里的 NPW 分类",
+      "url": "../wechat-library/index.html#art-3",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "晶圆厂的“洗牌魔术”：为什么芯片制造要故意打乱晶圆顺序？",
+      "url": "../wechat-library/index.html#art-4",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "Reticle Inspection 自动化改造：从固定时间规则到 EAP 执行闭环",
+      "url": "../wechat-library/index.html#art-5",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "机台明明已经空了，为什么还不能 JobIn？揭秘 FAB Internal Buffer 的状态残留问题",
+      "url": "../wechat-library/index.html#art-6",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "发现异常就全盘 Hold？深度拆解 FAB MES 的 4 种 OCAP 控制流",
+      "url": "../wechat-library/index.html#art-7",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "同一个 FOUP 里的几个 Lot，凭什么一人生病，全家吃药？",
+      "url": "../wechat-library/index.html#art-8",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "炉管量测：生产不能等结果，异常却必须拦得住—— 从 A/B Batch Control 到量测异常的批次 Hold 闭环",
+      "url": "../wechat-library/index.html#art-9",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "炉管里的 3 个 Zone， 为什么绝对不能画在同一张 SPC 图里？—— 从一条不起眼的 SPACE 需求，看透半导体 CIM 统计建模的真正边界",
+      "url": "../wechat-library/index.html#art-10",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "给半导体 AI 泼盆冷水：代码写得越快，FAB 项目为什么越容易失控？",
+      "url": "../wechat-library/index.html#art-11",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "一台炉管，两个 Tube： MES 为什么不能只管整机？—— 从 FUR-ND-01 的真实场景，拆解 Mainframe / Tube 以及 CIM 三大系统的协同设计",
+      "url": "../wechat-library/index.html#art-12",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "FML 为什么既要管 Boat Position，又要做前量绑定？",
+      "url": "../wechat-library/index.html#art-13",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "Furnace Batch JobPrep：从 Lot 排序到 Recipe 轮换，生产准备究竟要校验什么？",
+      "url": "../wechat-library/index.html#art-14",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "Chamber 数量一多， Chamber Flow 就开始“爆炸”？—— 从 Recipe Parameter，看懂 MultiChamber 机台的参数化设计",
+      "url": "../wechat-library/index.html#art-15",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "FAB 机台 Season，时间到了就该做吗？  -从加工片数到设备状态，揭秘 Wet 机台 Season 的触发逻辑",
+      "url": "../wechat-library/index.html#art-16",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "子批已经 Merge，为什么异常处置还会失败？—— 从 SRC 子批生命周期、CDW PA 异常到 MES 风险处置闭环",
+      "url": "../wechat-library/index.html#art-17",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "同时触发两个 Season，到底该跑哪个？",
+      "url": "../wechat-library/index.html#art-18",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "Recipe 不是想跑就能跑：聊聊 Auto Control Recipe 的执行条件—— 从设备 Idle 到 Lot Pre-Hold，MES 如何控制 Recipe 执行准入？",
+      "url": "../wechat-library/index.html#art-19",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "碎片 Wafer 为什么要先做账分批，再走 Sorter？—— 从 Scrap 优化看 MES 的账务与物理协同",
+      "url": "../wechat-library/index.html#art-20",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "为什么量测站点的 OOC/OOS Hold，不能随便 Release？",
+      "url": "../wechat-library/index.html#art-21",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "为什么 LITHO 的 Rework 需要按 Loop 卡控？",
+      "url": "../wechat-library/index.html#art-22",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "设备已经联网，MES 为什么还是“指挥不动”？一文讲透 SECS/GEM",
+      "url": "../wechat-library/index.html#art-23",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "Litho 机台 Down 机后切 Idle， 为什么一定要处理 Current Lot？—— 看懂 FAB 里“物理状态 ≠ 数字状态”有多危险",
+      "url": "../wechat-library/index.html#art-24",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "半导体 MES/CIM 新人必备：入职后到底先学什么？——一张图建立 FAB 数字制造全景",
+      "url": "../wechat-library/index.html#art-25",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "Q-Time 快超时了， 为什么 MES 可以自动 Skip 一个量测 Step？—— 从 RQT Auto Skip，看懂 MES 动态工艺路线决策",
+      "url": "../wechat-library/index.html#art-26",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "MES 允许 Add Meas， 为什么还要设置每日总量上限？—— 从量测操作的受控链路，看懂 MES 的配额管控设计",
+      "url": "../wechat-library/index.html#art-27",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "Report：从“报表展示”到“制造数据可信闭环”—— 一套真实 FAB/AT 生产报表系统功能需求背后的数据架构推演",
+      "url": "../wechat-library/index.html#art-28",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "AMS：从“报警消息”到“异常响应闭环”—— 一套真实 FAB/AT Alarm功能架构推演",
+      "url": "../wechat-library/index.html#art-29",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "PMS：从“设备保养计划”到“设备健康生态闭环”—— 一份 功能需求清单背后的系统架构推演",
+      "url": "../wechat-library/index.html#art-30",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "Furnace 没有 Production Lot， 为什么还能发车？—— 一条真实需求，拆解 MES 如何完成 Zero-Production Job",
+      "url": "../wechat-library/index.html#art-31",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "KLARF 到底是什么？— 从 ADC 缺陷分类到 Inspection Result：一文看懂半导体缺陷数据如何被结构化表达",
+      "url": "../wechat-library/index.html#art-32",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "ADC 如何从硬件采图 走到软件分类？—— 从 Camera、Optics 到 Defect Class：一文看懂 Automatic Defect Classification 的完整数据链",
+      "url": "../wechat-library/index.html#art-33",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "FDC 与 ADC， 到底有什么区别？—— 从“设备发生了什么”到“晶圆到底坏在哪里”一文讲透本质",
+      "url": "../wechat-library/index.html#art-34",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "RTD-Full Auto：从“派工决策”到“制造物流自动驾驶闭环”—— 真实 FAB Full Auto / FAM 自动化执行背后的编排架构推演",
+      "url": "../wechat-library/index.html#art-35",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "RMS：从“Recipe上传下载”到“设备执行可信闭环”—— 一套真实 EAP RMS 功能需求背后的 Recipe & Parameter Control 架构推演",
+      "url": "../wechat-library/index.html#art-36",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "半导体 Pilot 线的核心使命 跨越研发与量产的\"死亡之谷\"",
+      "url": "../wechat-library/index.html#art-37",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "半导体 MES 测试环境体系 UAT 与 Pi-run：生产上线前的\"排雷阵\"",
+      "url": "../wechat-library/index.html#art-38",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "CIM 性能压测怎么做 从月产能,反推系统要扛住多大并发",
+      "url": "../wechat-library/index.html#art-39",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "CIM 体系 Error Code 编码规范 让每一个错误码,都能自己说清\"我是谁\"",
+      "url": "../wechat-library/index.html#art-40",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "半导体 Fab 工程师入门 工种 · 工艺 · 技能,一篇看懂这个行业",
+      "url": "../wechat-library/index.html#art-41",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "半导体 MES 新人入职培训体系 怎么让一个新人,快速接住这套复杂系统",
+      "url": "../wechat-library/index.html#art-42",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "软件工作量评估 人天估算,怎么从\"拍脑袋\"变得有据可依",
+      "url": "../wechat-library/index.html#art-43",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "MES 制造执行系统 -CIM 的执行核心,工厂运转的心脏",
+      "url": "../wechat-library/index.html#art-44",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "半导体 CIM 平台能力全景 -从设备层到决策层的五层架构",
+      "url": "../wechat-library/index.html#art-45",
+      "collection": "MES/CIM",
+      "category": "MES/CIM 专题"
+    },
+    {
+      "title": "\"自动作诗机\"上线，代码和数据都是公开的",
+      "url": "../wechat-library/ainlp/index.html#a3e4db39416ba",
+      "collection": "AINLP",
+      "category": "自动对联及作诗机"
+    },
+    {
+      "title": "仅供娱乐，藏尾诗生成器来了",
+      "url": "../wechat-library/ainlp/index.html#a3eb38df3dc85",
+      "collection": "AINLP",
+      "category": "自动对联及作诗机"
+    },
+    {
+      "title": "用 GPT-2 自动写诗，从五言绝句开始",
+      "url": "../wechat-library/ainlp/index.html#a9d45bbd0c611",
+      "collection": "AINLP",
+      "category": "自动对联及作诗机"
+    },
+    {
+      "title": "自动作诗机&藏头诗生成器：五言、七言、绝句、律诗全了",
+      "url": "../wechat-library/ainlp/index.html#afe654b06dbe0",
+      "collection": "AINLP",
+      "category": "自动对联及作诗机"
+    },
+    {
+      "title": "自动对联活动获奖结果以及机器对联赏析",
+      "url": "../wechat-library/ainlp/index.html#ac2375ddfe9cf",
+      "collection": "AINLP",
+      "category": "自动对联及作诗机"
+    },
+    {
+      "title": "风云三尺剑，花鸟一床书---对联数据集和自动对联机器人",
+      "url": "../wechat-library/ainlp/index.html#a56f1120cae4a",
+      "collection": "AINLP",
+      "category": "自动对联及作诗机"
+    },
+    {
+      "title": "鼠年春节，用 GPT-2 自动写对联和对对联",
+      "url": "../wechat-library/ainlp/index.html#a4bb7e28f3fb4",
+      "collection": "AINLP",
+      "category": "自动对联及作诗机"
+    },
+    {
+      "title": "12个NLP预训练模型的学习笔记",
+      "url": "../wechat-library/ainlp/index.html#acdaa367b0be2",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "ALBERT 告诉了我们什么？",
+      "url": "../wechat-library/ainlp/index.html#ab087810aa714",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "BERT 的演进和应用",
+      "url": "../wechat-library/ainlp/index.html#ae0c66d5de56a",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "BERT/注意力机制/Transformer/迁移学习NLP资源大列表：awes",
+      "url": "../wechat-library/ainlp/index.html#a4c1d7213b92c",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "BERT_Paper_Chinese_Translation: BERT论文中文",
+      "url": "../wechat-library/ainlp/index.html#a78ddb6b03dc4",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "BERT时代与后时代的NLP",
+      "url": "../wechat-library/ainlp/index.html#ad1dc0e4e201b",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "BERT源码分析PART I",
+      "url": "../wechat-library/ainlp/index.html#abfb7ac136802",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "BERT源码分析PART II",
+      "url": "../wechat-library/ainlp/index.html#a4b1a740ed860",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "BERT源码分析PART III",
+      "url": "../wechat-library/ainlp/index.html#a4767064573dc",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "BERT论文笔记",
+      "url": "../wechat-library/ainlp/index.html#a248b6008bc13",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "Bert 之后：预训练语言模型与自然语言生成",
+      "url": "../wechat-library/ainlp/index.html#a179ae90d6fcb",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "Bert 改进： 如何融入知识",
+      "url": "../wechat-library/ainlp/index.html#a55fbc18a2e49",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "Bert时代的创新（应用篇）：Bert在NLP各领域的应用进展",
+      "url": "../wechat-library/ainlp/index.html#ae3fe63dd15f8",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "CLUECorpus2020：可能是史上最大的开源中文语料库以及高质量中文预训练",
+      "url": "../wechat-library/ainlp/index.html#a18a40ceb6239",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "DistilBERT Understanding",
+      "url": "../wechat-library/ainlp/index.html#a2d0dd39c4616",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "Dive into BERT：语言模型与知识",
+      "url": "../wechat-library/ainlp/index.html#a9d2c8dc66819",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "ERNIE Tutorial（论文笔记 + 实践指南）",
+      "url": "../wechat-library/ainlp/index.html#a1e3ec2279813",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "NLP - 基于 BERT 的中文命名实体识别（NER)",
+      "url": "../wechat-library/ainlp/index.html#a43ac319fb9a8",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "NLP中的词向量对比：word2vec/glove/fastText/elmo/",
+      "url": "../wechat-library/ainlp/index.html#a9c6b9275992e",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "Nvidia League Player：来呀比到天荒地老",
+      "url": "../wechat-library/ainlp/index.html#a2fad33426126",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "Reformer: The Efficient Transformer",
+      "url": "../wechat-library/ainlp/index.html#a0b458604855d",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "RoBERTa for Chinese：大规模中文预训练RoBERTa模型",
+      "url": "../wechat-library/ainlp/index.html#a930528ac3121",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "XLNet 论文笔记",
+      "url": "../wechat-library/ainlp/index.html#ad7bf6db516b9",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "XLNet:运行机制及和Bert的异同比较",
+      "url": "../wechat-library/ainlp/index.html#a050daf0c01e7",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "transformer-XL与XLNet笔记",
+      "url": "../wechat-library/ainlp/index.html#a041f7400fc36",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "【Github】BERT-NER-Pytorch：三种不同模式的BERT中文NE",
+      "url": "../wechat-library/ainlp/index.html#a008b27af32dd",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "【Github】BERT-train2deploy：BERT模型从训练到部署",
+      "url": "../wechat-library/ainlp/index.html#a2b4b25b292c7",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "【NLP】ALBERT粗读",
+      "url": "../wechat-library/ainlp/index.html#a0ff0a6731be9",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "一步步理解BERT",
+      "url": "../wechat-library/ainlp/index.html#a464663acd03e",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "中文语言理解基准测评(chineseGLUE)来了，公开征集数据集进行中",
+      "url": "../wechat-library/ainlp/index.html#ae16b976b286d",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "中文预训练ALBERT模型来了：小模型登顶GLUE，Base版模型小10倍速度快",
+      "url": "../wechat-library/ainlp/index.html#a8341ca6ad312",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "中文预训练模型ERNIE超详细使用指南",
+      "url": "../wechat-library/ainlp/index.html#af173bc9394a2",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "从Word Embedding到Bert模型—自然语言处理中的预训练技术发展史",
+      "url": "../wechat-library/ainlp/index.html#a88d6b16d5da5",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "听说你还没读过 Bert 源码？",
+      "url": "../wechat-library/ainlp/index.html#a1ee4bba9fa1f",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "就最近看的paper谈谈预训练语言模型发展",
+      "url": "../wechat-library/ainlp/index.html#a8ad75b598280",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "当BERT遇上知识图谱",
+      "url": "../wechat-library/ainlp/index.html#a5c375f5dd2f5",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "放弃幻想，全面拥抱Transformer：自然语言处理三大特征抽取器（CNN/R",
+      "url": "../wechat-library/ainlp/index.html#a8a6d8099f17e",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "效果惊人的GPT 2.0模型：它告诉了我们什么",
+      "url": "../wechat-library/ainlp/index.html#a1f320f0077eb",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "最新语言表示方法XLNet",
+      "url": "../wechat-library/ainlp/index.html#aa9f645af485f",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "最简单的BERT模型调用方法",
+      "url": "../wechat-library/ainlp/index.html#a2c9f1866809d",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "模型压缩实践收尾篇——模型蒸馏以及其他一些技巧实践小结",
+      "url": "../wechat-library/ainlp/index.html#a079b5bb5f764",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "模型压缩实践系列之——bert-of-theseus，一个非常亲民的bert压缩",
+      "url": "../wechat-library/ainlp/index.html#aa5f6437b32ff",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "模型压缩实践系列之——layer dropout",
+      "url": "../wechat-library/ainlp/index.html#ad367d8d24010",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "深度剖析知识增强语义表示模型——ERNIE",
+      "url": "../wechat-library/ainlp/index.html#a9d054f0dfec9",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "站在BERT肩膀上的NLP新秀们（PART III）",
+      "url": "../wechat-library/ainlp/index.html#a17300b65250a",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "站在BERT肩膀上的NLP新秀们（PART II）",
+      "url": "../wechat-library/ainlp/index.html#a78494eae472b",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "站在BERT肩膀上的NLP新秀们（PART I）",
+      "url": "../wechat-library/ainlp/index.html#ac642e1375d19",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "简单高效的Bert中文文本分类模型开发和部署",
+      "url": "../wechat-library/ainlp/index.html#ab94b74ee9a80",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "详解BERT阅读理解",
+      "url": "../wechat-library/ainlp/index.html#ab09ac601c269",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "谷歌BERT模型深度解析",
+      "url": "../wechat-library/ainlp/index.html#a81d3e3f42f8e",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "超小型bert横空出世：训练和预测提速10倍",
+      "url": "../wechat-library/ainlp/index.html#ac91cef315c15",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "逆向而行，中文轻量级预训练模型的探索之路",
+      "url": "../wechat-library/ainlp/index.html#a3dc1cff4fc13",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "预训练在自然语言处理的发展:  从Word Embedding到BERT模型",
+      "url": "../wechat-library/ainlp/index.html#a35565067a834",
+      "collection": "AINLP",
+      "category": "BERT及预训练模型相关文章"
+    },
+    {
+      "title": "14种模式解决面试算法编程题（PART II）",
+      "url": "../wechat-library/ainlp/index.html#a57117e93888e",
+      "collection": "AINLP",
+      "category": "求职相关"
+    },
+    {
+      "title": "14种模式解决面试算法编程题（PART I）",
+      "url": "../wechat-library/ainlp/index.html#a04ec1fac34e8",
+      "collection": "AINLP",
+      "category": "求职相关"
+    },
+    {
+      "title": "2020秋招总结：凡是过往，皆为序章",
+      "url": "../wechat-library/ainlp/index.html#ae5de0436cd22",
+      "collection": "AINLP",
+      "category": "求职相关"
+    },
+    {
+      "title": "2021 校招算法岗， 劝退还是继续",
+      "url": "../wechat-library/ainlp/index.html#a8f7f035bd5cb",
+      "collection": "AINLP",
+      "category": "求职相关"
+    },
+    {
+      "title": "EE转CS，拿了多个行业offer，最终选择NLP算法岗的同学的秋招总结",
+      "url": "../wechat-library/ainlp/index.html#af79b2d88268b",
+      "collection": "AINLP",
+      "category": "求职相关"
+    },
+    {
+      "title": "【Github】ML-NLP：机器学习、NLP面试中常考到的知识点和代码实现",
+      "url": "../wechat-library/ainlp/index.html#a8cb6ce3b828a",
+      "collection": "AINLP",
+      "category": "求职相关"
+    },
+    {
+      "title": "【Github】NLPer-Interview: NLP 算法工程师相关的面试题",
+      "url": "../wechat-library/ainlp/index.html#a3aecb2b78a9e",
+      "collection": "AINLP",
+      "category": "求职相关"
+    },
+    {
+      "title": "200行写一个自动微分工具",
+      "url": "../wechat-library/ainlp/index.html#a02ca52381669",
+      "collection": "AINLP",
+      "category": "其他相关文章"
+    },
+    {
+      "title": "A/B测试的数学原理与深入理解",
+      "url": "../wechat-library/ainlp/index.html#adfed012836d8",
+      "collection": "AINLP",
+      "category": "其他相关文章"
+    },
+    {
+      "title": "AINLP-DBC GPU 使用体验指南",
+      "url": "../wechat-library/ainlp/index.html#af27d8b47efb4",
+      "collection": "AINLP",
+      "category": "其他相关文章"
+    },
+    {
+      "title": "GPU 显存不足怎么办？",
+      "url": "../wechat-library/ainlp/index.html#add556c00b0d5",
+      "collection": "AINLP",
+      "category": "其他相关文章"
+    },
+    {
+      "title": "Gilbert Strang教授的MIT公开课：数据分析、信号处理和机器学习中的",
+      "url": "../wechat-library/ainlp/index.html#a5cd5e189d3a8",
+      "collection": "AINLP",
+      "category": "其他相关文章"
+    },
+    {
+      "title": "Hands-on Machine Learning with Scikit-Le",
+      "url": "../wechat-library/ainlp/index.html#ab0bc1232a68e",
+      "collection": "AINLP",
+      "category": "其他相关文章"
+    },
+    {
+      "title": "Python 网页爬虫 & 文本处理 & 科学计算 &",
+      "url": "../wechat-library/ainlp/index.html#ace2c272ad8b0",
+      "collection": "AINLP",
+      "category": "其他相关文章"
+    },
+    {
+      "title": "fastText原理及实践",
+      "url": "../wechat-library/ainlp/index.html#abb3b4bf32eac",
+      "collection": "AINLP",
+      "category": "其他相关文章"
+    },
+    {
+      "title": "polyglot：Pipeline 多语言NLP工具",
+      "url": "../wechat-library/ainlp/index.html#a4e7c5f8c62a2",
+      "collection": "AINLP",
+      "category": "其他相关文章"
+    },
+    {
+      "title": "中国科学技术大学计算机学院课程资源：USTC-CS-Courses-Resour",
+      "url": "../wechat-library/ainlp/index.html#a148262c9f241",
+      "collection": "AINLP",
+      "category": "其他相关文章"
+    },
+    {
+      "title": "大幅减少GPU显存占用：可逆残差网络(The Reversible Residu",
+      "url": "../wechat-library/ainlp/index.html#aea014640406a",
+      "collection": "AINLP",
+      "category": "其他相关文章"
+    },
+    {
+      "title": "如何计算两个文档的相似度一",
+      "url": "../wechat-library/ainlp/index.html#a6fa68448896d",
+      "collection": "AINLP",
+      "category": "其他相关文章"
+    },
+    {
+      "title": "如何计算两个文档的相似度三",
+      "url": "../wechat-library/ainlp/index.html#a2b248e151c09",
+      "collection": "AINLP",
+      "category": "其他相关文章"
+    },
+    {
+      "title": "如何计算两个文档的相似度二",
+      "url": "../wechat-library/ainlp/index.html#a64512948b0e4",
+      "collection": "AINLP",
+      "category": "其他相关文章"
+    },
+    {
+      "title": "定个小目标，发它一个亿条微博语料",
+      "url": "../wechat-library/ainlp/index.html#a2ce95e12f834",
+      "collection": "AINLP",
+      "category": "其他相关文章"
+    },
+    {
+      "title": "微软深度学习入门教程更新",
+      "url": "../wechat-library/ainlp/index.html#af2f3d6ae589a",
+      "collection": "AINLP",
+      "category": "其他相关文章"
+    },
+    {
+      "title": "感知智能到认知智能中对知识的思考",
+      "url": "../wechat-library/ainlp/index.html#a882da53e37b8",
+      "collection": "AINLP",
+      "category": "其他相关文章"
+    },
+    {
+      "title": "推荐两份NLP读书笔记和一份NLTK书籍代码中文注释版",
+      "url": "../wechat-library/ainlp/index.html#a8e47964a1f2a",
+      "collection": "AINLP",
+      "category": "其他相关文章"
+    },
+    {
+      "title": "用 SQL 而不是 Python 处理文本数据",
+      "url": "../wechat-library/ainlp/index.html#aa61fcc56af4d",
+      "collection": "AINLP",
+      "category": "其他相关文章"
+    },
+    {
+      "title": "神经网络佛系炼丹手册",
+      "url": "../wechat-library/ainlp/index.html#a3d37f1b9f9ce",
+      "collection": "AINLP",
+      "category": "其他相关文章"
+    },
+    {
+      "title": "详解TensorFlow™ GPU 安装",
+      "url": "../wechat-library/ainlp/index.html#a3a88b4113778",
+      "collection": "AINLP",
+      "category": "其他相关文章"
+    },
+    {
+      "title": "通过Docker部署深度学习项目环境",
+      "url": "../wechat-library/ainlp/index.html#a7fd43fcaaff0",
+      "collection": "AINLP",
+      "category": "其他相关文章"
+    },
+    {
+      "title": "那些值得推荐和收藏的线性代数学习资源",
+      "url": "../wechat-library/ainlp/index.html#a307621aec46f",
+      "collection": "AINLP",
+      "category": "其他相关文章"
+    },
+    {
+      "title": "2015-2019年摘要模型（Summarization Model）发展综述（",
+      "url": "../wechat-library/ainlp/index.html#ae01136370fb3",
+      "collection": "AINLP",
+      "category": "文本摘要"
+    },
+    {
+      "title": "2015-2019年摘要模型（Summarization Model）发展综述（",
+      "url": "../wechat-library/ainlp/index.html#a2185662850b9",
+      "collection": "AINLP",
+      "category": "文本摘要"
+    },
+    {
+      "title": "BottleSum——文本摘要论文系列解读",
+      "url": "../wechat-library/ainlp/index.html#a29ff4671029e",
+      "collection": "AINLP",
+      "category": "文本摘要"
+    },
+    {
+      "title": "抛开模型，探究文本自动摘要的本质——ACL2019 论文佳作研读系列",
+      "url": "../wechat-library/ainlp/index.html#addf527cf58ac",
+      "collection": "AINLP",
+      "category": "文本摘要"
+    },
+    {
+      "title": "文本摘要(text summarization)最新研究热点、发展趋势，里程碑论",
+      "url": "../wechat-library/ainlp/index.html#aa3066a5a96d9",
+      "collection": "AINLP",
+      "category": "文本摘要"
+    },
+    {
+      "title": "文本自动摘要任务的“不完全”心得总结",
+      "url": "../wechat-library/ainlp/index.html#a1064b93a22e3",
+      "collection": "AINLP",
+      "category": "文本摘要"
+    },
+    {
+      "title": "文本自动摘要任务的“不完全”心得总结番外篇——submodular函数优化",
+      "url": "../wechat-library/ainlp/index.html#a846ce8702901",
+      "collection": "AINLP",
+      "category": "文本摘要"
+    },
+    {
+      "title": "真正理解指针生成网络——Summarization with Pointer-G",
+      "url": "../wechat-library/ainlp/index.html#ab8166a8b0286",
+      "collection": "AINLP",
+      "category": "文本摘要"
+    },
+    {
+      "title": "2019斯坦福CS224n深度学习自然语言处理课程视频和相关资料分享",
+      "url": "../wechat-library/ainlp/index.html#a04a9130ee478",
+      "collection": "AINLP",
+      "category": "公开课、开源书籍或者学习笔记等"
+    },
+    {
+      "title": "400页《TensorFlow 2.0 深度学习算法实战》中文版教材免费下载（附",
+      "url": "../wechat-library/ainlp/index.html#ad3cb19ec4aaf",
+      "collection": "AINLP",
+      "category": "公开课、开源书籍或者学习笔记等"
+    },
+    {
+      "title": "86岁MIT教授Gilbert Strang的线性代数小课：2020新视野下的线",
+      "url": "../wechat-library/ainlp/index.html#a7de2d2c53bed",
+      "collection": "AINLP",
+      "category": "公开课、开源书籍或者学习笔记等"
+    },
+    {
+      "title": "CS224N 2019最全20视频分享：斯坦福大学深度学习自然语言处理课程资源索",
+      "url": "../wechat-library/ainlp/index.html#a27c2979b477d",
+      "collection": "AINLP",
+      "category": "公开课、开源书籍或者学习笔记等"
+    },
+    {
+      "title": "【新书】从Word2Vec到BERT的自然语言处理嵌入进展，附下载",
+      "url": "../wechat-library/ainlp/index.html#ab61e7a49dc14",
+      "collection": "AINLP",
+      "category": "公开课、开源书籍或者学习笔记等"
+    },
+    {
+      "title": "全了！CMU-2020最新《神经网络自然语言处理》课程视频+课件+代码分享（附下",
+      "url": "../wechat-library/ainlp/index.html#a91a315bfc064",
+      "collection": "AINLP",
+      "category": "公开课、开源书籍或者学习笔记等"
+    },
+    {
+      "title": "图文并茂！746页机器学习笔记等你领取（附下载）",
+      "url": "../wechat-library/ainlp/index.html#a8ba7f2022dec",
+      "collection": "AINLP",
+      "category": "公开课、开源书籍或者学习笔记等"
+    },
+    {
+      "title": "太赞了！Springer面向公众开放电子书籍，附65本数学、编程、机器学习、深度",
+      "url": "../wechat-library/ainlp/index.html#af915e02d3e47",
+      "collection": "AINLP",
+      "category": "公开课、开源书籍或者学习笔记等"
+    },
+    {
+      "title": "宅家追课正当时，李宏毅老师2020新课深度学习与人类语言处理正式开放上线",
+      "url": "../wechat-library/ainlp/index.html#af68f6f65d366",
+      "collection": "AINLP",
+      "category": "公开课、开源书籍或者学习笔记等"
+    },
+    {
+      "title": "强化学习圣经：《强化学习导论》第二版（附PDF下载）",
+      "url": "../wechat-library/ainlp/index.html#a919e7ee3fb62",
+      "collection": "AINLP",
+      "category": "公开课、开源书籍或者学习笔记等"
+    },
+    {
+      "title": "新书下载 | 面向机器学习的数学（Mathematics for Machine",
+      "url": "../wechat-library/ainlp/index.html#a16f452c86425",
+      "collection": "AINLP",
+      "category": "公开课、开源书籍或者学习笔记等"
+    },
+    {
+      "title": "机器学习数学全书，1900 页 PDF 下载",
+      "url": "../wechat-library/ainlp/index.html#ae742d502fdf7",
+      "collection": "AINLP",
+      "category": "公开课、开源书籍或者学习笔记等"
+    },
+    {
+      "title": "李航老师《统计学习方法（第二版）》清华大学课件完整版下载！",
+      "url": "../wechat-library/ainlp/index.html#af795bd231c21",
+      "collection": "AINLP",
+      "category": "公开课、开源书籍或者学习笔记等"
+    },
+    {
+      "title": "注意注意！2020最新版《神经网络与深度学习》中文版更新完毕，pdf开放下载",
+      "url": "../wechat-library/ainlp/index.html#a550b6cc8ba74",
+      "collection": "AINLP",
+      "category": "公开课、开源书籍或者学习笔记等"
+    },
+    {
+      "title": "自然语言处理经典《Speech and Language Processing》",
+      "url": "../wechat-library/ainlp/index.html#a95f2d9e1d162",
+      "collection": "AINLP",
+      "category": "公开课、开源书籍或者学习笔记等"
+    },
+    {
+      "title": "认真推荐一份深度学习笔记：简约而不简单",
+      "url": "../wechat-library/ainlp/index.html#afc6135b1f1b4",
+      "collection": "AINLP",
+      "category": "公开课、开源书籍或者学习笔记等"
+    },
+    {
+      "title": "2019法研杯比赛--阅读理解任务第4名团队参赛总结",
+      "url": "../wechat-library/ainlp/index.html#ad1e3d36ad214",
+      "collection": "AINLP",
+      "category": "竞赛相关"
+    },
+    {
+      "title": "AI Challenger 2017 奇遇记",
+      "url": "../wechat-library/ainlp/index.html#a9561e50bea47",
+      "collection": "AINLP",
+      "category": "竞赛相关"
+    },
+    {
+      "title": "AI Challenger 2018 冠军代码分享---细粒度情感分析赛道",
+      "url": "../wechat-library/ainlp/index.html#ad0b3be6b8034",
+      "collection": "AINLP",
+      "category": "竞赛相关"
+    },
+    {
+      "title": "AI Challenger 2018 简记",
+      "url": "../wechat-library/ainlp/index.html#ae43e9bf86a7d",
+      "collection": "AINLP",
+      "category": "竞赛相关"
+    },
+    {
+      "title": "AI Challenger_2018英中文本机器翻译_参赛小结",
+      "url": "../wechat-library/ainlp/index.html#ab220d2ec5d4e",
+      "collection": "AINLP",
+      "category": "竞赛相关"
+    },
+    {
+      "title": "CCF BDCI2019 金融信息负面及主体判定 冠军方案解析",
+      "url": "../wechat-library/ainlp/index.html#a204bfc4ddc01",
+      "collection": "AINLP",
+      "category": "竞赛相关"
+    },
+    {
+      "title": "FlyAI算法竞赛平台初体验",
+      "url": "../wechat-library/ainlp/index.html#af6baccb2e7d6",
+      "collection": "AINLP",
+      "category": "竞赛相关"
+    },
+    {
+      "title": "flyai医疗智能问答比赛小结",
+      "url": "../wechat-library/ainlp/index.html#a4a5f20c0287d",
+      "collection": "AINLP",
+      "category": "竞赛相关"
+    },
+    {
+      "title": "【Github】2019年达观信息提取比赛第九名代码和答辩PPT",
+      "url": "../wechat-library/ainlp/index.html#aa3b622a89f3a",
+      "collection": "AINLP",
+      "category": "竞赛相关"
+    },
+    {
+      "title": "【Github】Data Competition Top Solution: 数",
+      "url": "../wechat-library/ainlp/index.html#a921ebf8475d4",
+      "collection": "AINLP",
+      "category": "竞赛相关"
+    },
+    {
+      "title": "提供一个10分钟跑通 AI Challenger 细粒度用户评论情感分析的fas",
+      "url": "../wechat-library/ainlp/index.html#a8c628de5e919",
+      "collection": "AINLP",
+      "category": "竞赛相关"
+    },
+    {
+      "title": "法研杯cail2019阅读理解比赛记录（第5名团队分享）",
+      "url": "../wechat-library/ainlp/index.html#a90f6f642a0ab",
+      "collection": "AINLP",
+      "category": "竞赛相关"
+    },
+    {
+      "title": "法研杯要素识别第二名方案总结：多标签分类实践与效果对比",
+      "url": "../wechat-library/ainlp/index.html#aebd99f8e1570",
+      "collection": "AINLP",
+      "category": "竞赛相关"
+    },
+    {
+      "title": "5个例子，秒懂分类算法（达观数据王子豪）",
+      "url": "../wechat-library/ainlp/index.html#a8799c59c2fcb",
+      "collection": "AINLP",
+      "category": "文本分类/情感分析"
+    },
+    {
+      "title": "NLP - 15 分钟搭建中文文本分类模型",
+      "url": "../wechat-library/ainlp/index.html#a830dcbd3decb",
+      "collection": "AINLP",
+      "category": "文本分类/情感分析"
+    },
+    {
+      "title": "【论文串烧】基于特定实体的文本情感分类总结（PART I）",
+      "url": "../wechat-library/ainlp/index.html#a3c94cdfde0d7",
+      "collection": "AINLP",
+      "category": "文本分类/情感分析"
+    },
+    {
+      "title": "几个可作为Baseline的文本分类模型",
+      "url": "../wechat-library/ainlp/index.html#a4efeb33d89c9",
+      "collection": "AINLP",
+      "category": "文本分类/情感分析"
+    },
+    {
+      "title": "基于特定实体的文本情感分类总结（PART III）",
+      "url": "../wechat-library/ainlp/index.html#aa23922f90c0c",
+      "collection": "AINLP",
+      "category": "文本分类/情感分析"
+    },
+    {
+      "title": "基于特定实体的文本情感分类总结（PART II）",
+      "url": "../wechat-library/ainlp/index.html#aee87e95cee95",
+      "collection": "AINLP",
+      "category": "文本分类/情感分析"
+    },
+    {
+      "title": "深度学习实践：从零开始做电影评论文本情感分析",
+      "url": "../wechat-library/ainlp/index.html#a13e99081c5d9",
+      "collection": "AINLP",
+      "category": "文本分类/情感分析"
+    },
+    {
+      "title": "清华THUNLP多标签分类论文笔记：基于类别属性的注意力机制解决标签不均衡和标签",
+      "url": "../wechat-library/ainlp/index.html#ad68cd8a4e295",
+      "collection": "AINLP",
+      "category": "文本分类/情感分析"
+    },
+    {
+      "title": "AI Challenger 2018 文本挖掘类竞赛相关代码及解决方案汇总",
+      "url": "../wechat-library/ainlp/index.html#a3f1cd5c8f92b",
+      "collection": "AINLP",
+      "category": "其他资源关键字"
+    },
+    {
+      "title": "BERT相关论文、文章和代码资源汇总",
+      "url": "../wechat-library/ainlp/index.html#a63527117fabb",
+      "collection": "AINLP",
+      "category": "其他资源关键字"
+    },
+    {
+      "title": "AINLP公众号新增\"狗屁不通文章生成器\"接口",
+      "url": "../wechat-library/ainlp/index.html#a5dde51d7d159",
+      "collection": "AINLP",
+      "category": "夸夸聊天机器人及其他技能"
+    },
+    {
+      "title": "一行Python代码实现夸夸聊天机器人",
+      "url": "../wechat-library/ainlp/index.html#ace1708c724ae",
+      "collection": "AINLP",
+      "category": "夸夸聊天机器人及其他技能"
+    },
+    {
+      "title": "为了夸夸聊天机器人，爬了一份夸夸语料库",
+      "url": "../wechat-library/ainlp/index.html#a2b13a0e3dd89",
+      "collection": "AINLP",
+      "category": "夸夸聊天机器人及其他技能"
+    },
+    {
+      "title": "夸夸聊天机器人升级：从随机到准个性化",
+      "url": "../wechat-library/ainlp/index.html#aa4b943d674de",
+      "collection": "AINLP",
+      "category": "夸夸聊天机器人及其他技能"
+    },
+    {
+      "title": "推荐一份中文数据，来试试汉字、词语、成语、歇后语在线检索",
+      "url": "../wechat-library/ainlp/index.html#a9d650a2e9bff",
+      "collection": "AINLP",
+      "category": "夸夸聊天机器人及其他技能"
+    },
+    {
+      "title": "来，试试彩虹屁生成器",
+      "url": "../wechat-library/ainlp/index.html#ab90f3d565353",
+      "collection": "AINLP",
+      "category": "夸夸聊天机器人及其他技能"
+    },
+    {
+      "title": "来，试试成语接龙",
+      "url": "../wechat-library/ainlp/index.html#a4d4b97969cd7",
+      "collection": "AINLP",
+      "category": "夸夸聊天机器人及其他技能"
+    },
+    {
+      "title": "来，试试语音（识别）聊天（机器人）",
+      "url": "../wechat-library/ainlp/index.html#ab0834a59c9ae",
+      "collection": "AINLP",
+      "category": "夸夸聊天机器人及其他技能"
+    },
+    {
+      "title": "AINLP公众号新增SnowNLP情感分析模块",
+      "url": "../wechat-library/ainlp/index.html#a0109a6bb4949",
+      "collection": "AINLP",
+      "category": "NLP相关工具及在线测试（公众号对话测试）"
+    },
+    {
+      "title": "Python中文分词工具大合集：安装、使用和测试",
+      "url": "../wechat-library/ainlp/index.html#a6a8b72265c16",
+      "collection": "AINLP",
+      "category": "NLP相关工具及在线测试（公众号对话测试）"
+    },
+    {
+      "title": "中文分词工具在线PK新增：FoolNLTK、LTP、StanfordCoreNL",
+      "url": "../wechat-library/ainlp/index.html#a0894c3997483",
+      "collection": "AINLP",
+      "category": "NLP相关工具及在线测试（公众号对话测试）"
+    },
+    {
+      "title": "中文命名实体识别工具（NER）哪家强？",
+      "url": "../wechat-library/ainlp/index.html#a7965df9f1aae",
+      "collection": "AINLP",
+      "category": "NLP相关工具及在线测试（公众号对话测试）"
+    },
+    {
+      "title": "五款中文分词工具在线PK: Jieba, SnowNLP, PkuSeg, TH",
+      "url": "../wechat-library/ainlp/index.html#a2fef75c9f336",
+      "collection": "AINLP",
+      "category": "NLP相关工具及在线测试（公众号对话测试）"
+    },
+    {
+      "title": "八款中文词性标注工具使用及在线测试",
+      "url": "../wechat-library/ainlp/index.html#ab404e1195c88",
+      "collection": "AINLP",
+      "category": "NLP相关工具及在线测试（公众号对话测试）"
+    },
+    {
+      "title": "斯坦福大学NLP组Python深度学习自然语言处理工具Stanza试用",
+      "url": "../wechat-library/ainlp/index.html#a73c35a60fd84",
+      "collection": "AINLP",
+      "category": "NLP相关工具及在线测试（公众号对话测试）"
+    },
+    {
+      "title": "来，试试百度的深度学习情感分析工具",
+      "url": "../wechat-library/ainlp/index.html#a9a953170245a",
+      "collection": "AINLP",
+      "category": "NLP相关工具及在线测试（公众号对话测试）"
+    },
+    {
+      "title": "百度深度学习中文词法分析工具LAC试用之旅",
+      "url": "../wechat-library/ainlp/index.html#a1d7235051509",
+      "collection": "AINLP",
+      "category": "NLP相关工具及在线测试（公众号对话测试）"
+    },
+    {
+      "title": "AI算法工程师手册",
+      "url": "../wechat-library/ainlp/index.html#a1b2d940c6f60",
+      "collection": "AINLP",
+      "category": "开源项目及资源"
+    },
+    {
+      "title": "Awesome-Chinese-NLP：中文自然语言处理相关资料",
+      "url": "../wechat-library/ainlp/index.html#ae025fd6fd173",
+      "collection": "AINLP",
+      "category": "开源项目及资源"
+    },
+    {
+      "title": "CLUEDatasetSearch：搜索所有中文数据集，附常用英文数据集",
+      "url": "../wechat-library/ainlp/index.html#a1041a5a8505e",
+      "collection": "AINLP",
+      "category": "开源项目及资源"
+    },
+    {
+      "title": "Jiagu：中文深度学习自然语言处理工具",
+      "url": "../wechat-library/ainlp/index.html#ac971ce96f8c1",
+      "collection": "AINLP",
+      "category": "开源项目及资源"
+    },
+    {
+      "title": "NLP 2018 Highlights：2018自然语言处理技术亮点汇总",
+      "url": "../wechat-library/ainlp/index.html#a79cc3766af78",
+      "collection": "AINLP",
+      "category": "开源项目及资源"
+    },
+    {
+      "title": "NLP Chinese Corpus项目：大规模中文自然语言处理语料",
+      "url": "../wechat-library/ainlp/index.html#a120cc5957928",
+      "collection": "AINLP",
+      "category": "开源项目及资源"
+    },
+    {
+      "title": "NLP学习新资料：旧金山大学2019夏季自然语言处理课程",
+      "url": "../wechat-library/ainlp/index.html#ab015d70f0d90",
+      "collection": "AINLP",
+      "category": "开源项目及资源"
+    },
+    {
+      "title": "NeuralNLP-NeuralClassifier：腾讯开源深度学习文本分类工",
+      "url": "../wechat-library/ainlp/index.html#a298741a536f6",
+      "collection": "AINLP",
+      "category": "开源项目及资源"
+    },
+    {
+      "title": "funNLP: 从文本中抽取结构化信息的超级资源包",
+      "url": "../wechat-library/ainlp/index.html#ac95518193ab4",
+      "collection": "AINLP",
+      "category": "开源项目及资源"
+    },
+    {
+      "title": "lazynlp：构建大规模语料库的\"懒人\"工具箱",
+      "url": "../wechat-library/ainlp/index.html#aca68d3b3c077",
+      "collection": "AINLP",
+      "category": "开源项目及资源"
+    },
+    {
+      "title": "【Github】All4NLP：自然语言处理相关资源整理",
+      "url": "../wechat-library/ainlp/index.html#af3fa3c7e109d",
+      "collection": "AINLP",
+      "category": "开源项目及资源"
+    },
+    {
+      "title": "【Github】Chinese-poetry: 最全中华古诗词数据库",
+      "url": "../wechat-library/ainlp/index.html#a1c8798f585f5",
+      "collection": "AINLP",
+      "category": "开源项目及资源"
+    },
+    {
+      "title": "【Github】GPT2-Chinese：中文的GPT2训练代码",
+      "url": "../wechat-library/ainlp/index.html#af33b1985e06d",
+      "collection": "AINLP",
+      "category": "开源项目及资源"
+    },
+    {
+      "title": "【Github】ML-NOTE：注重数学推导的机器学习算法整理",
+      "url": "../wechat-library/ainlp/index.html#a3efac2381504",
+      "collection": "AINLP",
+      "category": "开源项目及资源"
+    },
+    {
+      "title": "【Github】TextCluster：短文本聚类预处理模块 Short tex",
+      "url": "../wechat-library/ainlp/index.html#a71722ed5c0c5",
+      "collection": "AINLP",
+      "category": "开源项目及资源"
+    },
+    {
+      "title": "【Github】nlp-journey: NLP相关代码、书目、论文、博文、算法",
+      "url": "../wechat-library/ainlp/index.html#ab39a1fc96905",
+      "collection": "AINLP",
+      "category": "开源项目及资源"
+    },
+    {
+      "title": "【Github】nlp-paper: 按主题分类的自然语言处理文献大列表",
+      "url": "../wechat-library/ainlp/index.html#a3457e193049a",
+      "collection": "AINLP",
+      "category": "开源项目及资源"
+    },
+    {
+      "title": "【Github】nlp-roadmap：自然语言处理路相关路线图（思维导图）和关",
+      "url": "../wechat-library/ainlp/index.html#a8f11976da626",
+      "collection": "AINLP",
+      "category": "开源项目及资源"
+    },
+    {
+      "title": "【Github】nlp-tutorial：TensorFlow 和 PyTorc",
+      "url": "../wechat-library/ainlp/index.html#af2991b2be4c2",
+      "collection": "AINLP",
+      "category": "开源项目及资源"
+    },
+    {
+      "title": "【数据集】OCR_DataSet：有关OCR的数据集并统一标注格式",
+      "url": "../wechat-library/ainlp/index.html#a7fcbe9e2db3d",
+      "collection": "AINLP",
+      "category": "开源项目及资源"
+    },
+    {
+      "title": "上百种预训练中文词向量：Chinese-Word-Vectors",
+      "url": "../wechat-library/ainlp/index.html#a705282d29bb2",
+      "collection": "AINLP",
+      "category": "开源项目及资源"
+    },
+    {
+      "title": "中文歌词生成，缺不缺语料？这里有一个开源项目值得推荐",
+      "url": "../wechat-library/ainlp/index.html#a0a5fea8a69cd",
+      "collection": "AINLP",
+      "category": "开源项目及资源"
+    },
+    {
+      "title": "中文自然语言处理数据集：ChineseNLPCorpus",
+      "url": "../wechat-library/ainlp/index.html#ab3a86dc0a847",
+      "collection": "AINLP",
+      "category": "开源项目及资源"
+    },
+    {
+      "title": "中文自然语言处理相关的开放任务，数据集，以及当前最佳结果",
+      "url": "../wechat-library/ainlp/index.html#abc837d66ca1e",
+      "collection": "AINLP",
+      "category": "开源项目及资源"
+    },
+    {
+      "title": "关于聊天机器人，这里有一份中文聊天语料库资源",
+      "url": "../wechat-library/ainlp/index.html#ac68921462bb2",
+      "collection": "AINLP",
+      "category": "开源项目及资源"
+    },
+    {
+      "title": "基于Netty的联机版坦克大战",
+      "url": "../wechat-library/ainlp/index.html#a73ee6cbbac6a",
+      "collection": "AINLP",
+      "category": "开源项目及资源"
+    },
+    {
+      "title": "复旦NLP实验室NLP上手教程",
+      "url": "../wechat-library/ainlp/index.html#a2383a51a30ca",
+      "collection": "AINLP",
+      "category": "开源项目及资源"
+    },
+    {
+      "title": "深度学习资源大列表：关于深度学习你需要了解的一切",
+      "url": "../wechat-library/ainlp/index.html#afa39172365ef",
+      "collection": "AINLP",
+      "category": "开源项目及资源"
+    },
+    {
+      "title": "用于中文闲聊的GPT2模型：GPT2-chitchat",
+      "url": "../wechat-library/ainlp/index.html#a541fdaf870f5",
+      "collection": "AINLP",
+      "category": "开源项目及资源"
+    },
+    {
+      "title": "CLUENER2020：中文细粒度命名实体识别数据集来了",
+      "url": "../wechat-library/ainlp/index.html#a295ad2e495ec",
+      "collection": "AINLP",
+      "category": "命名实体识别"
+    },
+    {
+      "title": "【论文笔记】命名实体识别论文",
+      "url": "../wechat-library/ainlp/index.html#ad550ca5c6a0d",
+      "collection": "AINLP",
+      "category": "命名实体识别"
+    },
+    {
+      "title": "一文详解深度学习在命名实体识别(NER)中的应用",
+      "url": "../wechat-library/ainlp/index.html#af6b5fd79d9ee",
+      "collection": "AINLP",
+      "category": "命名实体识别"
+    },
+    {
+      "title": "中文NER任务实验小结报告——深入模型实现细节",
+      "url": "../wechat-library/ainlp/index.html#a55c45ffcb6ad",
+      "collection": "AINLP",
+      "category": "命名实体识别"
+    },
+    {
+      "title": "From Word Embeddings To Document Distanc",
+      "url": "../wechat-library/ainlp/index.html#a973f1e42ac40",
+      "collection": "AINLP",
+      "category": "论文笔记"
+    },
+    {
+      "title": "Meta-Learning：Learning to Learn and Appl",
+      "url": "../wechat-library/ainlp/index.html#a5c1e82299561",
+      "collection": "AINLP",
+      "category": "论文笔记"
+    },
+    {
+      "title": "Node2Vec 论文+代码笔记",
+      "url": "../wechat-library/ainlp/index.html#a6b43e82daed1",
+      "collection": "AINLP",
+      "category": "论文笔记"
+    },
+    {
+      "title": "使用Python复现SIGKDD2017的PAMAE算法(并行k-medoids",
+      "url": "../wechat-library/ainlp/index.html#a2fd68a78c276",
+      "collection": "AINLP",
+      "category": "论文笔记"
+    },
+    {
+      "title": "可解释性论文阅读笔记1-Tree Regularization",
+      "url": "../wechat-library/ainlp/index.html#a8d55d55ac014",
+      "collection": "AINLP",
+      "category": "论文笔记"
+    },
+    {
+      "title": "可解释性论文阅读笔记2-Leveraging Language Models",
+      "url": "../wechat-library/ainlp/index.html#a655655f2be1b",
+      "collection": "AINLP",
+      "category": "论文笔记"
+    },
+    {
+      "title": "用腻了 CRF，试试 LAN 吧？",
+      "url": "../wechat-library/ainlp/index.html#a52fe157ded21",
+      "collection": "AINLP",
+      "category": "论文笔记"
+    },
+    {
+      "title": "NLP is hard! 自然语言处理太难了系列",
+      "url": "../wechat-library/ainlp/index.html#a38b2af0be9cf",
+      "collection": "AINLP",
+      "category": "如何学习NLP和NLP相关资源"
+    },
+    {
+      "title": "NLP研究入门之道：NLP推荐书目",
+      "url": "../wechat-library/ainlp/index.html#a537ba0b12c83",
+      "collection": "AINLP",
+      "category": "如何学习NLP和NLP相关资源"
+    },
+    {
+      "title": "NLP研究入门之道：如何写一篇合格的学术论文",
+      "url": "../wechat-library/ainlp/index.html#a3c1bfbdf53a6",
+      "collection": "AINLP",
+      "category": "如何学习NLP和NLP相关资源"
+    },
+    {
+      "title": "NLP研究入门之道：如何通过文献掌握学术动态",
+      "url": "../wechat-library/ainlp/index.html#a5ce7c7d7ad7b",
+      "collection": "AINLP",
+      "category": "如何学习NLP和NLP相关资源"
+    },
+    {
+      "title": "NLP研究入门之道：本科生如何开始科研训练",
+      "url": "../wechat-library/ainlp/index.html#a519342ed2f02",
+      "collection": "AINLP",
+      "category": "如何学习NLP和NLP相关资源"
+    },
+    {
+      "title": "NLP研究入门之道：自然语言处理简介",
+      "url": "../wechat-library/ainlp/index.html#ad4ef7d6aa7e4",
+      "collection": "AINLP",
+      "category": "如何学习NLP和NLP相关资源"
+    },
+    {
+      "title": "NLP研究入门之道：走近NLP学术界",
+      "url": "../wechat-library/ainlp/index.html#a81b72392c6e2",
+      "collection": "AINLP",
+      "category": "如何学习NLP和NLP相关资源"
+    },
+    {
+      "title": "从老宋的角度看，自然语言处理领域如何学习？",
+      "url": "../wechat-library/ainlp/index.html#a133e5e1cf6cf",
+      "collection": "AINLP",
+      "category": "如何学习NLP和NLP相关资源"
+    },
+    {
+      "title": "你是如何了解或者进入NLP这个领域的？",
+      "url": "../wechat-library/ainlp/index.html#a1f3233de0f4d",
+      "collection": "AINLP",
+      "category": "如何学习NLP和NLP相关资源"
+    },
+    {
+      "title": "初入NLP领域的一些小建议",
+      "url": "../wechat-library/ainlp/index.html#a9cc8fa2f3858",
+      "collection": "AINLP",
+      "category": "如何学习NLP和NLP相关资源"
+    },
+    {
+      "title": "听说你急缺论文大礼包？",
+      "url": "../wechat-library/ainlp/index.html#ab5765a48a72e",
+      "collection": "AINLP",
+      "category": "如何学习NLP和NLP相关资源"
+    },
+    {
+      "title": "好的研究想法从哪里来",
+      "url": "../wechat-library/ainlp/index.html#aadd111c21f1c",
+      "collection": "AINLP",
+      "category": "如何学习NLP和NLP相关资源"
+    },
+    {
+      "title": "如何学习自然语言处理：NLP领域经典《自然语言处理综论》英文版第三版更新",
+      "url": "../wechat-library/ainlp/index.html#ae8c46a34c5c3",
+      "collection": "AINLP",
+      "category": "如何学习NLP和NLP相关资源"
+    },
+    {
+      "title": "如何学习自然语言处理：一本书和一门课",
+      "url": "../wechat-library/ainlp/index.html#a3521ebbf51d8",
+      "collection": "AINLP",
+      "category": "如何学习NLP和NLP相关资源"
+    },
+    {
+      "title": "学自然语言处理，其实更应该学好英语",
+      "url": "../wechat-library/ainlp/index.html#afc6bbf8c78e2",
+      "collection": "AINLP",
+      "category": "如何学习NLP和NLP相关资源"
+    },
+    {
+      "title": "数学之美中盛赞的 Michael Collins 教授，他的NLP课程要不要收藏",
+      "url": "../wechat-library/ainlp/index.html#a1cb9a940fb82",
+      "collection": "AINLP",
+      "category": "如何学习NLP和NLP相关资源"
+    },
+    {
+      "title": "自然语言理解难在哪儿？",
+      "url": "../wechat-library/ainlp/index.html#a3296b58b5485",
+      "collection": "AINLP",
+      "category": "如何学习NLP和NLP相关资源"
+    },
+    {
+      "title": "这门斯坦福大学自然语言处理经典入门课，我放到B站了",
+      "url": "../wechat-library/ainlp/index.html#acf0279e0e39f",
+      "collection": "AINLP",
+      "category": "如何学习NLP和NLP相关资源"
+    },
+    {
+      "title": "Philipp Koehn大神的神经网络机器翻译学习资料：NMT Book",
+      "url": "../wechat-library/ainlp/index.html#ae8df3d76bcee",
+      "collection": "AINLP",
+      "category": "机器翻译"
+    },
+    {
+      "title": "机器翻译中的强化学习：优点、缺点以及不足",
+      "url": "../wechat-library/ainlp/index.html#add94c2c820e3",
+      "collection": "AINLP",
+      "category": "机器翻译"
+    },
+    {
+      "title": "清华大学NLP组整理的机器翻译论文阅读清单",
+      "url": "../wechat-library/ainlp/index.html#aba7aeeb618ae",
+      "collection": "AINLP",
+      "category": "机器翻译"
+    },
+    {
+      "title": "QA问答系统中的深度学习技术实现",
+      "url": "../wechat-library/ainlp/index.html#a0acffc331b41",
+      "collection": "AINLP",
+      "category": "对话系统/对话系统/聊天机器人"
+    },
+    {
+      "title": "Rasa介绍：对话系统、产品与技术",
+      "url": "../wechat-library/ainlp/index.html#a922ed774cb9c",
+      "collection": "AINLP",
+      "category": "对话系统/对话系统/聊天机器人"
+    },
+    {
+      "title": "从互联网爬虫、自动驾驶到对话机器人，什么是Semantic（语义）？",
+      "url": "../wechat-library/ainlp/index.html#a8ea920889cd5",
+      "collection": "AINLP",
+      "category": "对话系统/对话系统/聊天机器人"
+    },
+    {
+      "title": "从产品完整性的角度浅谈chatbot",
+      "url": "../wechat-library/ainlp/index.html#a3569dec16118",
+      "collection": "AINLP",
+      "category": "对话系统/对话系统/聊天机器人"
+    },
+    {
+      "title": "做对话机器人的各家企业，都在关注哪些问题",
+      "url": "../wechat-library/ainlp/index.html#a926fac2200f4",
+      "collection": "AINLP",
+      "category": "对话系统/对话系统/聊天机器人"
+    },
+    {
+      "title": "基于RASA的task-orient对话系统解析（一）",
+      "url": "../wechat-library/ainlp/index.html#a907945faa8c3",
+      "collection": "AINLP",
+      "category": "对话系统/对话系统/聊天机器人"
+    },
+    {
+      "title": "基于RASA的task-orient对话系统解析（三）——基于rasa的会议室预",
+      "url": "../wechat-library/ainlp/index.html#a3b4d1db2bdcd",
+      "collection": "AINLP",
+      "category": "对话系统/对话系统/聊天机器人"
+    },
+    {
+      "title": "基于RASA的task-orient对话系统解析（二）——对话管理核心模块",
+      "url": "../wechat-library/ainlp/index.html#a73e40bc66ed1",
+      "collection": "AINLP",
+      "category": "对话系统/对话系统/聊天机器人"
+    },
+    {
+      "title": "来谈谈那些很棒的检索式Chatbots论文（一）",
+      "url": "../wechat-library/ainlp/index.html#aa4e4e016a50b",
+      "collection": "AINLP",
+      "category": "对话系统/对话系统/聊天机器人"
+    },
+    {
+      "title": "来谈谈那些很棒的检索式Chatbots论文（二）",
+      "url": "../wechat-library/ainlp/index.html#a35a6619f15f2",
+      "collection": "AINLP",
+      "category": "对话系统/对话系统/聊天机器人"
+    },
+    {
+      "title": "生成式对话seq2seq：从rnn到transformer",
+      "url": "../wechat-library/ainlp/index.html#a08b6329a4fa1",
+      "collection": "AINLP",
+      "category": "对话系统/对话系统/聊天机器人"
+    },
+    {
+      "title": "谈谈文本匹配和多轮检索",
+      "url": "../wechat-library/ainlp/index.html#a7cf78affdbaf",
+      "collection": "AINLP",
+      "category": "对话系统/对话系统/聊天机器人"
+    },
+    {
+      "title": "“原子”因果常识图谱",
+      "url": "../wechat-library/ainlp/index.html#a4ac60401bcd6",
+      "collection": "AINLP",
+      "category": "知识图谱"
+    },
+    {
+      "title": "知识图谱从哪里来：实体关系抽取的现状与未来",
+      "url": "../wechat-library/ainlp/index.html#ae6cb8270be66",
+      "collection": "AINLP",
+      "category": "知识图谱"
+    },
+    {
+      "title": "知识图谱存储与查询：自然语言记忆模块（NLM）",
+      "url": "../wechat-library/ainlp/index.html#a64e5a685d8e6",
+      "collection": "AINLP",
+      "category": "知识图谱"
+    },
+    {
+      "title": "【Github】深度学习在推荐系统中的应用及论文小结",
+      "url": "../wechat-library/ainlp/index.html#aeaf1daf60cbc",
+      "collection": "AINLP",
+      "category": "推荐系统"
+    },
+    {
+      "title": "受限玻尔兹曼机原理及在推荐系统中的应用",
+      "url": "../wechat-library/ainlp/index.html#af69b4af2c83d",
+      "collection": "AINLP",
+      "category": "推荐系统"
+    },
+    {
+      "title": "当我们谈论“推荐系统”时在谈论什么？",
+      "url": "../wechat-library/ainlp/index.html#a80d123f7760e",
+      "collection": "AINLP",
+      "category": "推荐系统"
+    },
+    {
+      "title": "推荐系统中的矩阵分解技术",
+      "url": "../wechat-library/ainlp/index.html#accc4fb7b446e",
+      "collection": "AINLP",
+      "category": "推荐系统"
+    },
+    {
+      "title": "推荐系统召回四模型之二：沉重的FFM模型",
+      "url": "../wechat-library/ainlp/index.html#af372ee68df09",
+      "collection": "AINLP",
+      "category": "推荐系统"
+    },
+    {
+      "title": "推荐系统召回四模型之：全能的FM模型",
+      "url": "../wechat-library/ainlp/index.html#aaa882c800cb6",
+      "collection": "AINLP",
+      "category": "推荐系统"
+    },
+    {
+      "title": "推荐系统技术演进趋势：从召回到排序再到重排",
+      "url": "../wechat-library/ainlp/index.html#aee3128df1526",
+      "collection": "AINLP",
+      "category": "推荐系统"
+    },
+    {
+      "title": "【论文】Awesome Relation Classification Pape",
+      "url": "../wechat-library/ainlp/index.html#afd32098711e2",
+      "collection": "AINLP",
+      "category": "关系提取"
+    },
+    {
+      "title": "【论文】Awesome Relation Classification Pape",
+      "url": "../wechat-library/ainlp/index.html#a03c952da447e",
+      "collection": "AINLP",
+      "category": "关系提取"
+    },
+    {
+      "title": "【论文】Awesome Relation Extraction Paper（关系",
+      "url": "../wechat-library/ainlp/index.html#a7f5f198bc427",
+      "collection": "AINLP",
+      "category": "关系提取"
+    },
+    {
+      "title": "【论文】Awesome Relation Extraction Paper（关系",
+      "url": "../wechat-library/ainlp/index.html#ad7ae6eda99f7",
+      "collection": "AINLP",
+      "category": "关系提取"
+    },
+    {
+      "title": "【论文】Awesome Relation Extraction Paper（关系",
+      "url": "../wechat-library/ainlp/index.html#a0bc74949b969",
+      "collection": "AINLP",
+      "category": "关系提取"
+    },
+    {
+      "title": "中文分词工具评估：chinese-segmentation-evaluation",
+      "url": "../wechat-library/ainlp/index.html#ab86e7c52f75a",
+      "collection": "AINLP",
+      "category": "中文分词"
+    },
+    {
+      "title": "中文分词文章索引和分词数据资源分享",
+      "url": "../wechat-library/ainlp/index.html#ad20bab5bc819",
+      "collection": "AINLP",
+      "category": "中文分词"
+    },
+    {
+      "title": "简单有效的多标准中文分词",
+      "url": "../wechat-library/ainlp/index.html#abac57a64ebf1",
+      "collection": "AINLP",
+      "category": "中文分词"
+    },
+    {
+      "title": "自然语言理解太难了之中文分词八级测试",
+      "url": "../wechat-library/ainlp/index.html#a9c53b4fb70e7",
+      "collection": "AINLP",
+      "category": "中文分词"
+    },
+    {
+      "title": "玩转腾讯词向量：Game of Words（词语的加减游戏）",
+      "url": "../wechat-library/ainlp/index.html#af5497be59d22",
+      "collection": "AINLP",
+      "category": "腾讯词向量和相似词、相似度、词语游戏系列"
+    },
+    {
+      "title": "玩转腾讯词向量：词语相似度计算和在线查询",
+      "url": "../wechat-library/ainlp/index.html#a9a45472b50b5",
+      "collection": "AINLP",
+      "category": "腾讯词向量和相似词、相似度、词语游戏系列"
+    },
+    {
+      "title": "相似词查询：玩转腾讯 AI Lab 中文词向量",
+      "url": "../wechat-library/ainlp/index.html#ab3985e13d821",
+      "collection": "AINLP",
+      "category": "腾讯词向量和相似词、相似度、词语游戏系列"
+    },
+    {
+      "title": "相似词检索，近义词查询，同义词大全，这里不仅仅限于中文",
+      "url": "../wechat-library/ainlp/index.html#a7c6349889869",
+      "collection": "AINLP",
+      "category": "腾讯词向量和相似词、相似度、词语游戏系列"
+    },
+    {
+      "title": "腾讯 800 万中文词向量 API Demo 搭建",
+      "url": "../wechat-library/ainlp/index.html#aecea04a92f1e",
+      "collection": "AINLP",
+      "category": "腾讯词向量和相似词、相似度、词语游戏系列"
+    },
+    {
+      "title": "腾讯词向量实战：通过Annoy进行索引和快速查询",
+      "url": "../wechat-library/ainlp/index.html#af6bb5ea7f7d4",
+      "collection": "AINLP",
+      "category": "腾讯词向量和相似词、相似度、词语游戏系列"
+    },
+    {
+      "title": "词向量游戏：梅西-阿根廷+葡萄牙=?",
+      "url": "../wechat-library/ainlp/index.html#a1a63057513b6",
+      "collection": "AINLP",
+      "category": "腾讯词向量和相似词、相似度、词语游戏系列"
+    },
+    {
+      "title": "电脑也能写出连贯的文章吗?",
+      "url": "../wechat-library/ainlp/index.html#a9f5776552284",
+      "collection": "AINLP",
+      "category": "文本生成"
+    },
+    {
+      "title": "阅读理解之（bidaf）双向注意力流网络",
+      "url": "../wechat-library/ainlp/index.html#ab9d08699e3f7",
+      "collection": "AINLP",
+      "category": "阅读理解"
+    },
+    {
+      "title": "陈丹琦博士论文翻译：神经阅读理解与超越（Neural Reading Compr",
+      "url": "../wechat-library/ainlp/index.html#a7d7c88dafe63",
+      "collection": "AINLP",
+      "category": "阅读理解"
+    },
+    {
+      "title": "原来SPC应用如此简单，有了它工作不再困难",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-1.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "这才是你理想中的SPC软件",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-2.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC控制图为什么是±3σ而不是±2σ或者±4σ",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-6.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC控制图的样品子组大小为什么建议4或者5",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-7.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "中心极限定理的最最通俗解释",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-9.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "强力推荐：实时动态多SPC大屏控制台实",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-10.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "古老的SPC也可以用机器学习（一）-k均值算法",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-11.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "原来古老的SPC控制图可以这样玩创新的",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-12.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "古老的SPC也可以用机器学习（二）-孤立森林算法",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-13.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "录入最新检测值，判断是否触发SPC判异规则",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-14.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "制造业生产质量业务大数据设计方案分享",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-15.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "古老的SPC也可以用机器学习（三）-支持向量机算法",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-16.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "如何选择合适的SPC软件",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-17.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "回归分析与业务系统整合设计、实现和DEMO",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-18.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "在线一键分析报告",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-19.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "如何正确选择合适的SPC控制图",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-20.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC控制图-缺陷数控制图（C控制图）",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-21.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC控制图-不合格品数控制图（np图）",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-22.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC8大判异规则的概率计算 和如何自定义SPC判异规则让SPC控制图更敏感",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-23.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "全新的简易SPC软件产品即将发布",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-24.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "全新的简易SPC系统发布",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-25.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC是什么意思？通俗一点告诉你",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-26.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC统计过程控制 精选评论，启发SPC灵感",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-69.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "全网第一个讲清楚CPK如何计算的，Step by step，Excel和Python同时实现",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-71.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "100%全检了，还需要SPC分析折折磨质量人吗？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-72.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC是制造领域最容易实施、最有效果、最能体现工作业绩的一个分析工具",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-73.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "电子企业如何快速实施SPC软件，详尽的SPC企业实施案例",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-74.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "如何利用SPC系统快速找到检测项目之间隐藏的相关性？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-75.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "很多人都不知道！SPC控制图居然有两个阶段？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-76.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "判断批次是否和标准一致，用SPC还是用其他？推荐一个分析方法",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-77.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC分析中，有子组的Xbar-R、Xbar-S控制图的控制限怎么计算，两种图怎么用",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-78.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "单边 or 双边：深入探讨SPC分析中的规格限和控制限、及其对指标的影响",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-79.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC质量分析中的特殊特性识别",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-80.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "CPK与PPK：质量面试必考题，你真的理解了吗？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-81.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "简易SPC2.0发布，功能升级 性能优化",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-82.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "关于SPC产品研发中的一些感悟",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-83.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "灵活又强大的SPC判异规则配置方案",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-84.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "关于SPC分析中的子组大小，看这一篇足够",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-85.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "minitab如何编制“子组大小不固定”的SPC控制图？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-86.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "在研发SPC产品中的一些感悟",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-87.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "同一产品同一检测项目不同来源的SPC历史分析",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-88.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC的八大判异规则到底怎么用？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-89.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "不一样的SPC监控看板",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-90.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC监控：我需要定期获取所有有异常的检测项目清单告警",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-91.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC中单值类型的数据如何做箱线图？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-92.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "在线SPC工具推荐，记得收藏哦",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-93.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "如何整合大模型做SPC分析",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-95.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "基于人工智能的 SPC 分析方法 (AI-SPC)",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-96.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC如何搭上deepseek这趟大模型快车？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-97.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "在SPC中做相关分析，很多人都想不到可以这样做的",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-98.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "或许是最强大的相关和回归分析，在SPC软件中实现",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-99.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC八大判异规则 适用每一种控制图吗？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-100.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "对于有子组的检测数据可以做什么控制图？不同控制图的应用场景和差异是什么？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-101.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "支持邮件、企业微信、钉钉、飞书、MQTT、接口的SPC告警软件",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-102.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "如何对任意多个检测项目进行SPC分析对比？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-103.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC的数据采集方式和案例汇总",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-104.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC控制图上的红点到底怎么标红？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-105.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC为何在企业中难“血肉丰满”？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-106.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "为什么有人用±2σ做SPC分析？怎么做？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-107.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC控制图异常后，如何查找原因？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-108.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "汽车制造如何提前发现风险？——SPC应用实践分享",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-109.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "Web SPC 系统的创新实践与应用",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-110.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "客户审厂要求尽快实施SPC过程控制，怎么办",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-111.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "斌果SPC 第三次被软服之家评为“2025年度SPC统计过程控制软件”",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-112.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "用数据守住安全底线：SPC在医药行业的应用实践",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-113.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "斌果SPC 4.0 正式发布：更完善，更高效",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-114.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "新版本SPC 4.0 详细介绍",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-115.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "看不见的波动，决定良率：SPC在半导体制造中的应用实践",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-116.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "五年沉淀：近千页SPC技术干货PDF合集",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-117.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "子组数量不固定怎么办？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-118.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "单值检测数据的看板可以玩出什么花样？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-119.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "子组类检测项目的看板可以做什么图形？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-120.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "深入解析 SPC 的异常判定逻辑",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-121.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "深度解读：2026 AIAG-VDA SPC 最新准则｜从工具手册到全球统一实践标准",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-122.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC成败关键之一：数据结构",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-124.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "新版AIAG SPC手册：8种过程模型解读",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-125.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "没有过程控制的质量数字化，其实只是在加速确认损失",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-126.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "统计学：质量管理的科学密码",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-127.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC抽样，为什么样本数偏偏“死磕”25？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-128.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC：智能制造真正的“底层操作系统”",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-129.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "新版AIAG-VDA SPC手册计算CPK的 5 大前提",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-130.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "是时候放弃用minitab做SPC分析了",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-131.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "审核时被质疑“没有使用所有的SPC判异规则”，怎么办？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-132.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "是时候淘汰嵌入式SPC工作站了 | 设备自带SPC vs 中心化Web SPC",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-133.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "斌果SPC系统业务流程图",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-134.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "【SPC案例】中国珠海市某注塑公司采用斌果SPC案例",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-135.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "做了那么多6Sigma，为什么质量能力还是没沉淀？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-136.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "我劝你还是不要再搞SPC了",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-137.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "CPK造假真的不能怪我",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-138.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "浏览器就能搞定的全功能SPC看板",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-139.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "AIAG-VDA-SPC-2026控制图选择流程图【中文版】",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-140.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "斌果SPC从4.0到4.3的进化",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-141.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "Pmk和Ppk是一样的吗？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-142.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "汽车/电子/芯片行业如何评上智能工厂卓越级（三级）？ AI-SPC 软件选型与落地方案",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-143.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "冲击智能工厂卓越级？为什么 SPC 系统是绕不开的“硬指标”",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-144.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "智能工厂梯度培育：SPC 可以获得多少 AI 应用场景比例？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-145.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "新版SPC的ABCD分布判断逻辑（导图和表格）",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-146.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "新版SPC的ABCD分布判断逻辑（导图和表格）",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-147.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "【一键直出】全面的SPC分析报告",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-148.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC八大判异规则还可以这样用？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-149.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "打破传统软件订阅陷阱：Minitab与InfinityQS等遗留系统的现代Web端替代方案",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-150.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "消除手工录入的隐患：如何利用IoT与开放API实现SPC数据的全自动化采集",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-151.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "应对复杂制程能力分析：半导体SPC中的非正态分布与LLM智能诊断",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-152.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "应对IATF 16949审核：基于斌果SPC的PPAP报告自动化与MSA应用实践",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-153.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "Pmk是什么？一文讲清设备性能指数的本质与应用",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-154.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "斌果SPC/NEXSPC | 极速部署 + 终身授权 + AI 赋能 + 全球适配",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-155.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC看板：打造智能化工厂的实时监控中枢",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-156.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "什么是SPC参观模式？让客户“看见价值”的智能展示工具",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-157.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC判异规则详解：如何实现更精准的过程预警？（斌果SPC实践指南）",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-158.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "CPK很小怎么办？基于“人机料法环”的SPC分层分析与实战破局",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-159.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "CPK计算还在用Excel？Out了！3分钟出图+自动判异，斌果SPC火了",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-160.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "为什么你的SPC一直在报警，却没人处理？SPC的报警要怎么解决呢？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-161.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "斌果SPC4.4 发布",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-162.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC控制限如何设定？自动计算与自定义设置的最佳实践（斌果SPC实践指南）",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-163.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC的自相关检测，发现更深层次规律",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-164.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "重塑SPC分析：基线与震荡分离诊断",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-165.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "用“滑动窗口极值”判异规则，重塑 SPC 对高频数据的判异",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-166.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "为什么行业默认要求 Cpk ≥ 1.33？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-167.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "Cpk、Sigma、PPM 到底是什么关系？很多质量人其实没真正搞懂",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-168.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "谁动了我的SPC？为什么越来越多工厂开始重视日志追溯功能",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-169.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "一次买断，终身受益？深度解析斌果SPC价格策略背后的制造业“降本密码”",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-170.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "为什么有些SPC控制图只有UCL上控制限或者LCL下控制限？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-171.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "为什么带MSA功能的SPC，才是真正完整的SPC？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-172.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "想要这样的SPC看板吗？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-173.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC到底是什么？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-174.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC告警的6种通知渠道",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-175.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC落地90%的难题，都卡在数据采集！斌果SPC全场景采集方式切底破局",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-176.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "【客户案例】某汽车零部件加工厂的 SPC 数字化升级实践",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-177.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "不让SPC监控中断1分钟！斌果SPC旗舰版实现SPC 0 宕机",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-178.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "4大电子行业真实案例！SPC如何帮工厂稳良率、省百万成本？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-179.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "从数据采集到异常预警：斌果SPC如何构建制造现场的全过程质量控制体系",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-180.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "海外客户死盯Cpk，国内零部件厂该如何接招？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-181.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "三句话讲清楚什么是SPC控制图",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-182.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC软件有哪些分类？为何选择WEB SPC？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-183.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "为什么“正态分布”是SPC分析的重要基础？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-184.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "斌果SPC大屏看板功能案例——打造制造现场的质量“驾驶舱”",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-185.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "更详尽的SPC分析报告拆解",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-186.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "花了十几万买SPC系统，验厂时审计员只问了一个问题，全场质量人静默了",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-187.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "设备修了 3 遍SPC控制图还在报警？真凶其实在第 4 个工位",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-188.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "9 个分析视角的 SPC 看板让你一次看透",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-189.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "实战中更灵活的SPC判异逻辑",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-190.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "根因分析：一招挖出影响质量的隐形因果链",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-191.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "斌果SPC正式支持CPK.G和时间依赖模型ABCD判定",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-192.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "使用盗版SPC软件的五大风险：企业质量管理不可忽视的隐患",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-193.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "一文讲透 2026半SPC中的Cpk.G到底是个啥？什么时候用CPK或者CPK.G??",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-194.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "QMS是成本，SPC才是“印钞机”！你老板相信吗？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-195.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "想见效快投入低，还得是SPC！",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-196.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "支持AI的SPC体验是如何的？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-197.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "AIAG-VDA新版SPC手册发布：你的SPC软件，还跟得上吗？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-198.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "生产制造企业如何把SPC真正用起来",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-199.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "为什么 Cpk 明明有 1.67，客户还是投诉？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-200.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC控制图到底怎么选？一张流程图讲明白所有控制图（建议收藏）",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-201.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "2026新版SPC来了，分布模型怎么判定？用EXCEL？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-202.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "用excel手搓cusum控制图（提供excel文件）",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-203.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC控制图八大判异准则：口诀+原因分析＋措施，一次性讲透",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-204.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "Ppk、Cpk都很好，为什么控制图还是有异常？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-205.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "控制图轻微漂移，EWMA和CUSUM是怎么发现的？用Excel一步一步算给你看",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-206.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "“你们SPC支持PPAP吗？”别急着回答，先搞懂这两个东西",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-207.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "比minitab六合图更全面的SPC，CPK工具",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-208.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "一个比六合图强的SPC，CPK分析工具（子组）",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-209.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "2026新版SPC变了什么？你可能算错什么、有什么后果、质量部要改哪些文件？01",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-210.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "新版SPC一个容易被忽略的变化：SPC到底应该从哪里开始？02",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-211.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "新版SPC：过程还没稳定，就别急着说“能力达标” 03",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-212.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "当工厂有几千个检测项目，SPC还能靠人一个个看吗？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-213.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC分析你就仅仅看控制图有没有异常，CPK有没有达标？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-214.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "新版SPC到底如何选择控制图？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-215.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC看板，11种图表展示",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-216.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "新版SPC，PPK=CPK？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-217.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "新版SPC的PPK.G CPK.G公式很简单吗？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-218.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC看板详细拆解",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-219.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "气泡图纸和SPC软件的结合",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-220.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "检测项目一多就乱？看看这个",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-221.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC告警了，怎么把和OCAP串起来 ？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-222.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC除了控制图、能力分析，还能怎么玩？ 01",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-223.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC除了控制图、能力分析，还能怎么玩？ 02 用FFT寻找隐藏的周期性",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-224.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC 除了控制图和 Cpk，还能做什么？斌果SPC 5.0 发布",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-225.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC除了控制图、能力分析，还能怎么玩？ 03 快速原因分析和如何利用不同的CPK来提高客户服务水平",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-226.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC判异规则使用越多越好吗",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-227.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC除了控制图、能力分析，还能怎么玩？ 04 快速寻找检测项之间的相关影响来调整参数优化检测结果",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-228.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "玩转SPC系列05：SPC如何结合AI大模型",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-229.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "Cpk算出来1.35，就能说过程能力达到1.33吗？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-230.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "半导体最新研究：能不能根据Cpk变化决定什么时候换刀？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-231.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC判异准则与OCAP异常处理全解析",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-232.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "海量数据下，SPC报警太多怎么办？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-233.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "一汽大众“供应商三化”检测数据同步开箱即用",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-234.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "国内SPC玩法大全",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-235.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "我见过的最牛的SPC体系",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-236.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "最完美的SPC看板，图表逐个看",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-237.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "某头部新能源汽车：100多台三坐标数据采集做SPC监控看板",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-238.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "已实施了QMS，还有必要单独实施SPC吗？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-239.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC数据采集最常用的方式：实时采集共享目录数据excel文件",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-240.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "不做实验，也能做DOE？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-241.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC软件可以免费试用？这几类企业，真的值得先体验一下！",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-242.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "实时SPC数据采集，可能比你想象的简单",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-243.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "注塑机温度 200 度和 300 度，如何采集如何分析【珠海精模真实案例】",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-244.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC智能体Agent",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-245.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "为什么三种正态性检验，得出的结果可能不一样？看懂P值，不要再误判数据是否正态！",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-246.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "最完美的SPC看板，图表逐个看(2)",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-247.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "回归分析到底有什么用？从生产参数到产品质量，如何用数据找到影响因素？",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-248.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "SPC能力分析，只看最近25点的Cpk就够了吗",
+      "url": "../wechat-library/jingjiang-spc/articles/spc-249.html",
+      "collection": "精讲SPC",
+      "category": "SPC 系列"
+    },
+    {
+      "title": "装上这个开源 Skill，AI 画图按 Nature 标准来",
+      "url": "../wechat-article/academic-figure-skill/index.html",
+      "collection": "单篇精选",
+      "category": "单篇精选",
+      "slug": "academic-figure-skill"
+    },
+    {
+      "title": "10.6 万 star 的 agent 编排台：把一群 agent 组织成一家公司",
+      "url": "../wechat-article/agent-orchestrator/index.html",
+      "collection": "单篇精选",
+      "category": "单篇精选",
+      "slug": "agent-orchestrator"
+    },
+    {
+      "title": "阿里云开源了一本《AI Agent Handbook》，系统讲解 AI Agent 工程实践",
+      "url": "../wechat-article/ai-agent-handbook/index.html",
+      "collection": "单篇精选",
+      "category": "单篇精选",
+      "slug": "ai-agent-handbook"
+    },
+    {
+      "title": "首发！Agent Skills实战指南：从 PPT 生成到自动发推文，源码级复刻",
+      "url": "../wechat-article/ainlp-agent-skills-guide/index.html",
+      "collection": "单篇精选",
+      "category": "单篇精选",
+      "slug": "ainlp-agent-skills-guide"
+    },
+    {
+      "title": "如何与 AI 协作，让每次工作都产生复利",
+      "url": "../wechat-article/ainlp-ai-collaboration/index.html",
+      "collection": "单篇精选",
+      "category": "单篇精选",
+      "slug": "ainlp-ai-collaboration"
+    },
+    {
+      "title": "24KB 纯汇编系统，开机直接跑 Qwen3-0.6B",
+      "url": "../wechat-article/ainlp-asm-llm-baremetal/index.html",
+      "collection": "单篇精选",
+      "category": "单篇精选",
+      "slug": "ainlp-asm-llm-baremetal"
+    },
+    {
+      "title": "三万八千八，DeepSeek带回家",
+      "url": "../wechat-article/ainlp-deepseek-38800/index.html",
+      "collection": "单篇精选",
+      "category": "单篇精选",
+      "slug": "ainlp-deepseek-38800"
+    },
+    {
+      "title": "聊聊对话系统：技术架构",
+      "url": "../wechat-article/ainlp-dialogue-arch/index.html",
+      "collection": "单篇精选",
+      "category": "单篇精选",
+      "slug": "ainlp-dialogue-arch"
+    },
+    {
+      "title": "领域自适应之继续预训练 demo",
+      "url": "../wechat-article/ainlp-domain-adaptive-pretrain/index.html",
+      "collection": "单篇精选",
+      "category": "单篇精选",
+      "slug": "ainlp-domain-adaptive-pretrain"
+    },
+    {
+      "title": "使用 Gemini 4 Neon 后，我改变的五个习惯",
+      "url": "../wechat-article/ainlp-gemini4-neon-habits/index.html",
+      "collection": "单篇精选",
+      "category": "单篇精选",
+      "slug": "ainlp-gemini4-neon-habits"
+    },
+    {
+      "title": "延迟不会说谎：Jev 很可能基于 Qwen3.5-35B-A3B",
+      "url": "../wechat-article/ainlp-jev-qwen-fingerprint/index.html",
+      "collection": "单篇精选",
+      "category": "单篇精选",
+      "slug": "ainlp-jev-qwen-fingerprint"
+    },
+    {
+      "title": "如何把 Kimi-K3.1-Pro 蒸馏进 Qwen3.8-27B",
+      "url": "../wechat-article/ainlp-kimi-distill-qwen/index.html",
+      "collection": "单篇精选",
+      "category": "单篇精选",
+      "slug": "ainlp-kimi-distill-qwen"
+    },
+    {
+      "title": "指导性语言生成模型之数据增强",
+      "url": "../wechat-article/ainlp-lm-data-aug/index.html",
+      "collection": "单篇精选",
+      "category": "单篇精选",
+      "slug": "ainlp-lm-data-aug"
+    },
+    {
+      "title": "从 RNN 到循环 Transformer：跨越 80 年的循环历史",
+      "url": "../wechat-article/ainlp-looped-transformer/index.html",
+      "collection": "单篇精选",
+      "category": "单篇精选",
+      "slug": "ainlp-looped-transformer"
+    },
+    {
+      "title": "Anthropic 重回神经元：回应可解释性的三个质疑",
+      "url": "../wechat-article/ainlp-neuron-interpretability/index.html",
+      "collection": "单篇精选",
+      "category": "单篇精选",
+      "slug": "ainlp-neuron-interpretability"
+    },
+    {
+      "title": "Anthropic 重回神经元：用神经元检测风险与审计模型",
+      "url": "../wechat-article/ainlp-neuron-safety-audit/index.html",
+      "collection": "单篇精选",
+      "category": "单篇精选",
+      "slug": "ainlp-neuron-safety-audit"
+    },
+    {
+      "title": "基于预训练和对比学习的新意图发现",
+      "url": "../wechat-article/ainlp-new-intent/index.html",
+      "collection": "单篇精选",
+      "category": "单篇精选",
+      "slug": "ainlp-new-intent"
+    },
+    {
+      "title": "NLU 落地场景：智能对话交互",
+      "url": "../wechat-article/ainlp-nlu-dialogue/index.html",
+      "collection": "单篇精选",
+      "category": "单篇精选",
+      "slug": "ainlp-nlu-dialogue"
+    },
+    {
+      "title": "一文讲清 Skills 概念与 OpenClaw 运作机制",
+      "url": "../wechat-article/ainlp-skills-openclaw/index.html",
+      "collection": "单篇精选",
+      "category": "单篇精选",
+      "slug": "ainlp-skills-openclaw"
+    },
+    {
+      "title": "英伟达 V100 又续命了！九年老卡跑上 CUDA 13",
+      "url": "../wechat-article/ainlp-v100-cuda13/index.html",
+      "collection": "单篇精选",
+      "category": "单篇精选",
+      "slug": "ainlp-v100-cuda13"
+    },
+    {
+      "title": "billion-context：让编码 Agent 会话连跑数月不崩的本地上下文折叠代理",
+      "url": "../wechat-article/billion-context/index.html",
+      "collection": "单篇精选",
+      "category": "单篇精选",
+      "slug": "billion-context"
+    },
+    {
+      "title": "这个最无敌：GitHub 3万 Star，270 种格式，完全免费，还不用联网",
+      "url": "../wechat-article/filee/index.html",
+      "collection": "单篇精选",
+      "category": "单篇精选",
+      "slug": "filee"
+    },
+    {
+      "title": "GitHub 上开源不到 7 天拿下 7000 Star，让 AI 给旧项目性能提速。",
+      "url": "../wechat-article/rust-anything/index.html",
+      "collection": "单篇精选",
+      "category": "单篇精选",
+      "slug": "rust-anything"
+    },
+    {
+      "title": "微软开源了个省钱插件：让 Claude Code、Codex 越用越省钱",
+      "url": "../wechat-article/tokeneconomizer/index.html",
+      "collection": "单篇精选",
+      "category": "单篇精选",
+      "slug": "tokeneconomizer"
+    },
+    {
+      "title": "",
+      "url": "../wechat-article/index.html",
+      "collection": "单篇精选",
+      "category": "单篇精选"
+    }
+  ]
+}

@@ -1,5 +1,22 @@
 [
   {
+    "id": "wechat-archive",
+    "name": "微信公众号文章归档",
+    "summary": "把 527 篇公众号文章完整图文本地化并统一归档：MES/CIM 46 篇、AINLP 256 篇、精讲 SPC 200 篇、单篇精选 25 篇；提供统一总目录、分类导航与全文检索。",
+    "baseProject": "微信公众号历史文章与专题文章",
+    "changes": [
+      "建立统一总目录，可按分类筛选并检索全部文章标题",
+      "文章正文与 3600+ 张图片全部本地化，永久可访问",
+      "按来源与主题重组目录结构，去除二维码、引导关注等广告内容",
+      "保留 Git 历史并创建回退标签，所有整理均可一键还原"
+    ],
+    "tech": ["HTML", "JavaScript", "Git Data API", "GitHub"],
+    "accent": "#ef4444",
+    "url": "https://github.com/maeleven/personal-portal-archive/tree/main/wechat-archive",
+    "repo": "https://github.com/maeleven/personal-portal-archive",
+    "year": "2026"
+  },
+  {
     "id": "inkblog",
     "name": "InkBlog",
     "summary": "一个偏阅读体验的个人博客主题，从开源主题 fork 后做了大量本地化与功能增强。",

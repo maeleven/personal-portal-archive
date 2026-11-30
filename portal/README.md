@@ -18,6 +18,7 @@ pnpm dev
 |---|---|
 | `/` | 首页：简介、统计、闭环说明、最近任务、精选作品 |
 | `/works` | 二次开发作品：上游项目、主要改动、技术栈、链接 |
+| `/wechat` | 微信公众号文章归档：527 篇文章的分类导航与统一总目录入口 |
 | `/github` | GitHub 关注项目：支持搜索与语言筛选 |
 | `/about` | 关于我 |
 | `/tasks` | 任务中心：按状态筛选，自动刷新 |
@@ -39,7 +40,8 @@ pnpm dev
 
 ## 数据文件
 
-- `data/works.json`：二次开发作品，可直接编辑
+- `data/works.json`：二次开发作品，可直接编辑（首项为「微信公众号文章归档」项目）
+- `data/wechat.json`：文章归档分类清单，供 `/wechat` 页面使用
 - `data/github.json`：关注项目，正式版可改为调用 GitHub API 拉取 Starred 仓库
 - `data/tasks.json`：运行时生成的任务（已加入 `.gitignore`）
 

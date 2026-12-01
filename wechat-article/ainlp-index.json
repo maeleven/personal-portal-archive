@@ -103,6 +103,27 @@
       "url": "http://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457821&idx=1&sn=d5c620f921660a0f2ca729db42d4b65c&chksm=bf5a6554805f6c5d20678dc53074e1b80b079a4690fd068670358f645d0fc73e2645ada06dc9#rd",
       "dir": "wechat-article/ainlp-asm-llm-baremetal",
       "date": "2026-11-29"
+    },
+    {
+      "title": "DeepSeek 开源昇腾生产代码，国产算力跑出 138 Tokens/s",
+      "date": "2026-12-01",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457945&idx=1&sn=4c0fa767128f4d1246081e468673d993&chksm=bf9bfcc197a87c1fcbf81ac93f6d9f8a1372f22646a4c94699813caa7abbc629f251853d10ab#rd",
+      "dir": "wechat-article/deepseek-ascend/",
+      "category": "DeepSeek · 国产算力"
+    },
+    {
+      "title": "Claude 挖出18年老漏洞，操作系统还没启动就能被攻破",
+      "date": "2026-12-01",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457927&idx=1&sn=6f7505007d871b7823238713377f95e1&chksm=bf8363c590636865ceaf3a2be54f20003660506f335e38c23bc60a3e506788b578b8ae799f57#rd",
+      "dir": "wechat-article/claude-firmware/",
+      "category": "AI 安全 · 漏洞发现"
+    },
+    {
+      "title": "ChatGPT：原来才过去四年！！",
+      "date": "2026-11-30",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457876&idx=1&sn=6927687bab2b15afc5ed8f4c7a535227&chksm=bf958ac32437b5e9b433b1292f9febb5d63afe05848fe404de4cabb49ab54663e850fdc04241#rd",
+      "dir": "wechat-article/chatgpt-four-years/",
+      "category": "大模型 · 行业观察"
     }
   ],
   "library": {

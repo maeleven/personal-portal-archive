@@ -1,24 +1,24 @@
 # personal-portal-archive
 
-个人门户源码与**微信公众号文章归档**仓库。这里统一收录了 **527 篇文章**，全部图文本地化、按来源与主题分类，并提供统一总目录与标题检索。
+个人门户源码与**微信公众号文章归档**仓库。这里统一收录了 **530 篇文章**，全部图文本地化、按来源与主题分类，并提供统一总目录与标题检索。
 
 ## 快速入口
 
 | 入口 | 说明 |
 |---|---|
-| [微信公众号文章总目录](wechat-archive/index.html) | 527 篇文章统一索引，支持分类筛选与关键词搜索 |
+| [微信公众号文章总目录](wechat-archive/index.html) | 530 篇文章统一索引，支持分类筛选与关键词搜索 |
 | [个人门户源码](portal/) | Next.js 14 + React 18 + TypeScript + Tailwind CSS |
 | [半导体 MES/CIM 资料库](wechat-library/index.html) | 46 篇历史文章，图文本地化 |
 | [AINLP 历史文章库](wechat-library/ainlp/index.html) | 256 篇文章，24 个主题，2968 张本地图片 |
 | [精讲 SPC 文章库](wechat-library/jingjiang-spc/index.html) | 200 篇文章，正文图片本地化，已去除广告 |
-| [单篇精选归档](wechat-article/) | 25 篇独立文章完整图文归档 |
+| [单篇精选归档](wechat-article/) | 28 篇独立文章完整图文归档 |
 
 ## 目录结构
 
 ```
 wechat-archive/          统一总目录（catalog.json + index.html）
 portal/                  个人门户完整源码
-wechat-article/          25 篇单篇精选文章归档
+wechat-article/          28 篇单篇精选文章归档
 wechat-library/
   index.html             MES/CIM 资料库（46 篇）
   ainlp/                 AINLP 历史文章库（256 篇）
@@ -26,15 +26,15 @@ wechat-library/
   fmea/                  AIAG 第五版 FMEA 手册 PDF → HTML（239 页，扩展资料）
 ```
 
-## 微信公众号文章归档（共 527 篇）
+## 微信公众号文章归档（共 530 篇）
 
 | 分类 | 数量 | 本地图片 | 说明 |
 |---|---:|---:|---|
 | 半导体 MES/CIM | 46 | 109 | 公众号「滚滚的全栈运动场」历史文章 |
 | AINLP | 256 | 2968 | NLP / AI 工程实践，按 24 个主题分类 |
 | 精讲 SPC | 200 | 599 | SPC / 质量工程专题，已去除二维码与引导关注 |
-| 单篇精选 | 25 | 按篇本地化 | Filee、AI Agent Handbook、billion-context 等 |
-| **合计** | **527** | **3600+** | 统一总目录见 `wechat-archive/index.html` |
+| 单篇精选 | 28 | 按篇本地化 | Filee、AI Agent Handbook、billion-context 等 |
+| **合计** | **530** | **3600+** | 统一总目录见 `wechat-archive/index.html` |
 
 此外 `wechat-library/fmea/` 收录 AIAG 第五版 FMEA 中文版 239 页 PDF 的 HTML 数字化版本（非公众号文章，作为扩展资料）。
 
@@ -68,3 +68,27 @@ git checkout backup-before-wechat-reorg-20261130
 ## 声明
 
 所有归档内容仅供学习交流，版权归原作者所有。
+
+## deepseek-ascend 文章归档
+
+- **标题**：DeepSeek 开源昇腾生产代码，国产算力跑出 138 Tokens/s
+- **发布日期**：2026-12-01
+- **分类**：DeepSeek · 国产算力
+- **原文**：[微信公众号 AINLP](https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457945&idx=1&sn=4c0fa767128f4d1246081e468673d993&chksm=bf9bfcc197a87c1fcbf81ac93f6d9f8a1372f22646a4c94699813caa7abbc629f251853d10ab#rd)
+- **归档路径**：`wechat-article/deepseek-ascend/index.html`（含本地化图片与完整代码块）
+
+## claude-firmware 文章归档
+
+- **标题**：Claude 挖出18年老漏洞，操作系统还没启动就能被攻破
+- **发布日期**：2026-12-01
+- **分类**：AI 安全 · 漏洞发现
+- **原文**：[微信公众号 AINLP](https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457927&idx=1&sn=6f7505007d871b7823238713377f95e1&chksm=bf8363c590636865ceaf3a2be54f20003660506f335e38c23bc60a3e506788b578b8ae799f57#rd)
+- **归档路径**：`wechat-article/claude-firmware/index.html`（含本地化图片与完整代码块）
+
+## chatgpt-four-years 文章归档
+
+- **标题**：ChatGPT：原来才过去四年！！
+- **发布日期**：2026-11-30
+- **分类**：大模型 · 行业观察
+- **原文**：[微信公众号 AINLP](https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457876&idx=1&sn=6927687bab2b15afc5ed8f4c7a535227&chksm=bf958ac32437b5e9b433b1292f9febb5d63afe05848fe404de4cabb49ab54663e850fdc04241#rd)
+- **归档路径**：`wechat-article/chatgpt-four-years/index.html`（含本地化图片与完整代码块）

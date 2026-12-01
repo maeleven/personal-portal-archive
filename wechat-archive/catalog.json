@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-30T21:36:27",
-  "total": 527,
+  "generated_at": "2026-12-01T23:16:05",
+  "total": 530,
   "collections": [
     {
       "id": "MES/CIM",
@@ -31,7 +31,7 @@
       "short": "单篇精选",
       "name": "单篇精选归档",
       "desc": "Filee、AI Agent Handbook、billion-context 等单篇文章完整图文归档。",
-      "count": 25,
+      "count": 28,
       "index": "../wechat-article/"
     }
   ],
@@ -3221,6 +3221,27 @@
       "url": "../wechat-article/index.html",
       "collection": "单篇精选",
       "category": "单篇精选"
+    },
+    {
+      "title": "DeepSeek 开源昇腾生产代码，国产算力跑出 138 Tokens/s",
+      "url": "../wechat-article/deepseek-ascend/index.html",
+      "collection": "单篇精选",
+      "category": "单篇精选",
+      "slug": "deepseek-ascend"
+    },
+    {
+      "title": "Claude 挖出18年老漏洞，操作系统还没启动就能被攻破",
+      "url": "../wechat-article/claude-firmware/index.html",
+      "collection": "单篇精选",
+      "category": "单篇精选",
+      "slug": "claude-firmware"
+    },
+    {
+      "title": "ChatGPT：原来才过去四年！！",
+      "url": "../wechat-article/chatgpt-four-years/index.html",
+      "collection": "单篇精选",
+      "category": "单篇精选",
+      "slug": "chatgpt-four-years"
     }
   ]
 }

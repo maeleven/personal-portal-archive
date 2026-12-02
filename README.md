@@ -92,3 +92,11 @@ git checkout backup-before-wechat-reorg-20261130
 - **分类**：大模型 · 行业观察
 - **原文**：[微信公众号 AINLP](https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457876&idx=1&sn=6927687bab2b15afc5ed8f4c7a535227&chksm=bf958ac32437b5e9b433b1292f9febb5d63afe05848fe404de4cabb49ab54663e850fdc04241#rd)
 - **归档路径**：`wechat-article/chatgpt-four-years/index.html`（含本地化图片与完整代码块）
+
+## ainlp-buffett-96years 文章归档
+
+- **标题**：巴菲特的96年，股神谢幕。
+- **发布日期**：2026-12-02
+- **分类**：人物 · 随笔
+- **原文**：[微信公众号 AINLP](https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457975&idx=1&sn=c8518ec6421b47434e0491d835a6ea1d&chksm=bf0df028be1084c4c6b9d6346667c34c92bbd9dd77627de5d6e1ede44a96fdfd8e8293403b73)
+- **归档路径**：`wechat-article/ainlp-buffett-96years/index.html`（含 34 张本地化图片，正文完整保留）

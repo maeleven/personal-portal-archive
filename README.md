@@ -100,3 +100,23 @@ git checkout backup-before-wechat-reorg-20261130
 - **分类**：人物 · 随笔
 - **原文**：[微信公众号 AINLP](https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457975&idx=1&sn=c8518ec6421b47434e0491d835a6ea1d&chksm=bf0df028be1084c4c6b9d6346667c34c92bbd9dd77627de5d6e1ede44a96fdfd8e8293403b73)
 - **归档路径**：`wechat-article/ainlp-buffett-96years/index.html`（含 34 张本地化图片，正文完整保留）
+
+## minimax-m4 文章归档
+
+- [深度拆解MiniMax M4：用国产算力突围](wechat-article/minimax-m4/index.html)  
+  发布日期：2026-12-04 · 来源：AINLP（nlpjob）
+
+## step5-first 文章归档
+
+- [第一次用 Step 5，真的可以！！](wechat-article/step5-first/index.html)  
+  发布日期：2026-12-03 · 来源：AINLP（nlpjob）
+
+## looped-qwen-deepseek 文章归档
+
+- [Qwen3.8 和 DeepSeek-V4.1 被改成循环模型，更强还省 Token](wechat-article/looped-qwen-deepseek/index.html)  
+  发布日期：2026-12-03 · 来源：AINLP（nlpjob）
+
+## langchain-trace-finetune 文章归档
+
+- [LangChain：用文档 Agent 的运行轨迹微调GLM 5.3 Flash](wechat-article/langchain-trace-finetune/index.html)  
+  发布日期：2026-12-04 · 来源：AINLP（nlpjob）

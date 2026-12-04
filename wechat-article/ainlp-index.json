@@ -130,6 +130,34 @@
       "date": "2026-12-02",
       "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457975&idx=1&sn=c8518ec6421b47434e0491d835a6ea1d&chksm=bf0df028be1084c4c6b9d6346667c34c92bbd9dd77627de5d6e1ede44a96fdfd8e8293403b73",
       "dir": "wechat-article/ainlp-buffett-96years"
+    },
+    {
+      "title": "深度拆解MiniMax M4：用国产算力突围",
+      "date": "2026-12-04",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650458178&idx=1&sn=469011c1755d06241cb922c8891f109d&chksm=bf9a132162667554dd61a12981ac45b7bb38141b78dd108ce33209bb446323704d1c1b3a3499#rd",
+      "dir": "wechat-article/minimax-m4",
+      "category": "大模型 · 国产算力"
+    },
+    {
+      "title": "第一次用 Step 5，真的可以！！",
+      "date": "2026-12-03",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650458114&idx=1&sn=fcce44f43bb340501db312a8dd3c6ade&chksm=bfdb7f52a8cc0c662cb59b56422ba97eb1333cbc014f3e3f7e46f57a30f7d92b8efc2f5c407a#rd",
+      "dir": "wechat-article/step5-first",
+      "category": "大模型 · 实测体验"
+    },
+    {
+      "title": "Qwen3.8 和 DeepSeek-V4.1 被改成循环模型，更强还省 Token",
+      "date": "2026-12-03",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650458037&idx=1&sn=c2db679fe71b160af4d91940b6c85696&chksm=bf1c40b856e47c0807bca789334d231eb0ea09ff0dbc9a2bda752a988fd9a9bd9e20c5a0b58a#rd",
+      "dir": "wechat-article/looped-qwen-deepseek",
+      "category": "大模型 · 循环推理"
+    },
+    {
+      "title": "LangChain：用文档 Agent 的运行轨迹微调GLM 5.3 Flash",
+      "date": "2026-12-04",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650458142&idx=1&sn=0b2d05544e3178ca713d19b90e511aa9&chksm=bf6f757705e5d66e482a826772ba87b4080720463ba96d06071f1149707db0dd4c57d9e10ff7#rd",
+      "dir": "wechat-article/langchain-trace-finetune",
+      "category": "Agent · 微调实践"
     }
   ],
   "library": {

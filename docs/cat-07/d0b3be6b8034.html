@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Challenger 2018 冠军代码分享---细粒度情感分析赛道</title><style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb;--code:#f2f4f7}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff;--code:#262a32}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+.post-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.post-meta{font-size:13px;color:var(--sub);margin-bottom:8px}
+.post h1{font-size:25px;margin:0 0 10px;line-height:1.45}
+.post-body{font-size:15px;overflow-wrap:anywhere}
+.post-body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.post-body p{margin:12px 0}.post-body strong{color:var(--accent)}
+.post-body a{color:var(--accent)}.post-body pre{background:var(--code);border-radius:8px;padding:14px;font-size:13px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;line-height:1.6;border:1px solid var(--line)}
+.post-body code{background:var(--code);border-radius:4px;padding:2px 5px;font-size:13px}
+.post-body h2,.post-body h3{color:var(--accent);margin-top:26px}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:14px}
+.crumb a{color:var(--accent);text-decoration:none}
+@media(max-width:640px){.post{padding:20px}.post h1{font-size:20px}}
+</style></head><body><div class="wrap">
+<div class="crumb"><a href="../../index.html">返回目录</a> / 竞赛相关</div>
+<article class="post"><div class="post-head"><div class="post-meta">AINLP · 竞赛相关 · 全文归档（含图）</div>
+<h1>AI Challenger 2018 冠军代码分享---细粒度情感分析赛道</h1></div>
+<div class="post-body"><div class="rich_media_content js_underline_content" id="js_content" style="visibility: hidden; opacity: 0; "><p><span style="font-size: 16px;">昨天分享了阁子大神的PPT：<span style='background-color: rgb(255, 255, 255);color: rgb(51, 51, 51);font-family: -apple-system-font, system-ui, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", Arial, sans-serif;letter-spacing: 0.544px;'><a data-linktype="2" href="http://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&amp;mid=2650408922&amp;idx=1&amp;sn=b15de65f00006b094a6eaaff99330bdf&amp;chksm=becd818089ba08963ea1b2767580fc497ac7d56e02c0f92f1c29654d4fccd287d51f51a9a7a4&amp;scene=21#wechat_redirect" target="_blank">AI Challenger 2018 冠军 PPT 分享---细粒度情感分析赛道</a> ，今天他就在 AI Challenger 细粒度比赛群里公布了的代码，不过有几句补充：</span></span></p><p><span style='font-size: 16px;background-color: rgb(255, 255, 255);color: rgb(51, 51, 51);font-family: -apple-system-font, system-ui, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", Arial, sans-serif;letter-spacing: 0.544px;'><br/></span></p><p><span style='background-color: rgb(255, 255, 255);color: rgb(51, 51, 51);font-family: -apple-system-font, system-ui, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", Arial, sans-serif;letter-spacing: 0.544px;font-size: 16px;'>开源了所有代码但是我最近没有时间整理流程 估计复现会有困难 仅供参考；我这个比较乱如果看的话 参考一下 algos tf模型 torch-algos pyt模型就可以了 fast elmo参考 torch-lm-train.py 我这边都是先生成tfrecord 那部分代码在prepare 需要先转简体 再分好词 整体复现比较麻烦 ；python path需要设置 下载路径utils 这样能找到下面的melt等路径</span></p><p><span style='background-color: rgb(255, 255, 255);color: rgb(51, 51, 51);font-family: -apple-system-font, system-ui, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", Arial, sans-serif;letter-spacing: 0.544px;font-size: 16px;'><br/></span></p><p><span style="color:#444444;font-family:Helvetica, Arial, sans-serif;"><span style="letter-spacing: 0.544px;background-color: rgb(255, 255, 255);font-size: 16px;">Github链接：https://github.com/chenghuige/wenzheng/tree/master/projects/ai2018/sentiment</span></span></p><p><span style="color:#444444;font-family:Helvetica, Arial, sans-serif;"><span style="letter-spacing: 0.544px;background-color: rgb(255, 255, 255);font-size: 16px;"><br/></span></span></p><p><span style="color:#444444;font-family:Helvetica, Arial, sans-serif;"><span style="letter-spacing: 0.544px;background-color: rgb(255, 255, 255);">点击“阅读原文”可直达，有心的同学赶紧学习吧，这可是价值千金的实战学习资料，感谢阁子无私的分享。</span></span></p></div></div>
+<div class="post-meta" style="margin-top:22px;padding-top:14px;border-top:1px solid var(--line)">原文：<a href="https://mp.weixin.qq.com/s/NHhY2pD4DtyFMbUN3RljJQ" target="_blank" rel="noopener">mp.weixin.qq.com</a></div>
+</article></div><button class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到顶部">↑</button>
+</body></html>

@@ -1,25 +1,17 @@
-# personal-portal-archive
+# AINLP 公众号历史文章归档
 
-AINLP 微信公众号历史文章归档：256 篇全文与图片本地化
+共 256 篇文章、2971 张图片，全部图文本地化。来源：AINLP（微信号 nlpjob）。
 
-## 精讲SPC 文章归档
+## 入口
 
-本目录归档「精讲SPC」公众号的历史文章，共 **200** 篇，包含完整正文与图片。
+| 入口 | 说明 |
+|---|---|
+| [总目录](index.html) | 按 24 个主题浏览，支持标题关键词筛选 |
+| [文档目录](docs/) | 256 篇独立 HTML，每篇含完整文字与本地图片 |
+| [图片目录](images/) | 2971 张本地图片 |
 
-- 目录页：[wechat-library/jingjiang-spc/index.html](wechat-library/jingjiang-spc/index.html)
-- 清单：[wechat-library/jingjiang-spc/manifest.json](wechat-library/jingjiang-spc/manifest.json)
-- 文章：`wechat-library/jingjiang-spc/articles/spc-<id>.html`
-- 图片：`wechat-library/jingjiang-spc/assets/`
+## 说明
 
-所有页面均为站内相对链接，支持响应式布局、暗色模式与回到顶部。
-
-## 硅基火花 文章归档
-
-本目录归档「硅基火花」公众号的历史文章，共 **69** 篇，包含完整正文与图片。
-
-- 目录页：[wechat-library/guiji-huohua/index.html](wechat-library/guiji-huohua/index.html)
-- 清单：[wechat-library/guiji-huohua/manifest.json](wechat-library/guiji-huohua/manifest.json)
-- 文章：`wechat-library/guiji-huohua/articles/spc-<mid>.html`
-- 图片：`wechat-library/guiji-huohua/assets/`
-
-所有页面均为站内相对链接，支持响应式布局、暗色模式与回到顶部。
+- 每篇文章为独立 HTML，保留原文代码块（pre/code）、完整正文与图片。
+- 已移除资料卡、广告与引导关注段落。
+- 每篇页脚保留指向微信原文的链接。

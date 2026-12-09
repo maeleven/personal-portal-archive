@@ -35,3 +35,24 @@
 - `wechat-library/guiji-huohua/assets/`：481 张本地图片。
 
 所有页面均为站内相对链接，支持响应式布局、暗色模式与回到顶部。
+
+
+## idea-internship 文章归档
+
+- 文章：《论文科研实习生-知识驱动大模型方向+IDEA研究院内推》（2023-12-25）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650440318&idx=3&sn=f29fb11ea812ecd7547228a5dd788597&chksm=bf22383747bfcff2bd0f6066d0f3fdd39cce3a55866fc1dbf4acd87a701619c58fb47b9b7138
+- 目录：`wechat-article/idea-internship/`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## sfr-emnlp2026 文章归档
+
+- 文章：《EMNLP 2026 | 腾讯微信团队提出 SFR：用训练期流匹配缓解大模型多风格坍缩》（2026）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650453788&idx=1&sn=002d36edb2c62b2008cebf0e571737b0&chksm=bf2aaca98f0a2896cfb98b64670e70e29cbc2821b108cfed241e732d19987743474034effe6e
+- 目录：`wechat-article/sfr-emnlp2026/`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## openclaw-agent 文章归档
+
+- 文章：《李宏毅老师深度解剖小龙虾：以 OpenClaw 为例介绍 AI Agent 的运作原理》（2026）
+- 原文：https://mp.weixin.qq.com/s/cfXgUt3MG9RzladiIWnDsw
+- 目录：`wechat-article/openclaw-agent/`（正文 HTML + assets/ 本地图片，含代码块）

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>控制图轻微漂移，EWMA和CUSUM是怎么发现的？用Excel一步一步算给你看</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+body[data-theme="dark"]{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}
+body[data-theme="light"]{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow)}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.topbar .actions{display:flex;gap:8px}
+button{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 11px;font-size:13px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.wrap{max-width:860px;margin:24px auto;padding:0 16px}
+h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+.article{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:24px 28px;box-shadow:var(--shadow)}
+.article p,.article section,.article li,.article blockquote{margin:0 0 16px}
+.article h2{font-size:21px;margin:28px 0 14px;padding-left:10px;border-left:4px solid var(--accent)}
+.article h3,.article h4{font-size:18px;margin:24px 0 12px}
+.article ul,.article ol{padding-left:24px}
+.article li{margin-bottom:8px}
+.article blockquote{border-left:4px solid var(--accent);background:var(--code-bg);padding:12px 16px;border-radius:0 6px 6px 0;color:var(--muted)}
+.article img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.article pre{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+.article code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+.article :not(pre)>code{background:var(--code-bg);padding:2px 5px;border-radius:4px;font-size:13.5px}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.article th,.article td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+.article th{background:var(--code-bg)}
+#toTop{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:18px;background:var(--accent);color:#fff;border:none;box-shadow:var(--shadow)}
+#toTop.show{display:flex}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin:28px 0}
+@media(max-width:600px){.article{padding:16px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="../index.html">← 返回目录</a>
+  <div class="actions">
+    <button onclick="toggleTheme()" id="themeBtn">切换主题</button>
+  </div>
+</div>
+<div class="wrap">
+  <h1>控制图轻微漂移，EWMA和CUSUM是怎么发现的？用Excel一步一步算给你看</h1>
+  <div class="article">
+<div class="timeline-body">
+<p>做 SPC 的时候，有一种情况其实挺让人头疼。</p>
+<p>过程没有突然出现一个特别离谱的数据，每一个点单独看好像都还正常，但最近的数据就是感觉有点不对：</p>
+<p>连续高了一点，或者连续低了一点。</p>
+<p>问题是，这个“一点”可能真的很小。</p>
+<p>小到 Xbar-R、I-MR 这样的常规控制图一时还看不出来。</p>
+<p>等控制图终于报警的时候，过程可能已经偏了一段时间了。</p>
+<p>有没有办法把这种很小、但持续存在的变化早点找出来？</p>
+<p>有。</p>
+<p>这就是今天要讲的两种<strong>时间加权控制图：EWMA 和 CUSUM</strong>。</p>
+<p>而且这篇不准备只讲概念。</p>
+<p>我们直接用 Excel 把它们算出来。</p>
+<h2>一、为什么还需要时间加权控制图？</h2>
+<p>先从普通控制图说起。</p>
+<p>以最常见的 I-MR 控制图为例，一个新的测量值进来以后，我们主要看这个点在什么位置，有没有超过控制限，有没有触发连续点、趋势之类的判异规则。</p>
+<p>这种方法当然很好用。</p>
+<p>但是它有一个特点：</p>
+<p><strong>当前点就是当前点。</strong></p>
+<p>假设一个稳定过程的中心是 100，正常波动大概是：</p>
+<p>100.2、99.7、100.4、99.6、100.1……</p>
+<p>突然来了一个 103。</p>
+<p>这种异常，常规控制图很容易发现。</p>
+<p>但如果过程变成：</p>
+<p>100.2、100.3、100.4、100.3、100.5、100.6、100.5……</p>
+<p>每个点都不夸张。</p>
+<p>可是如果原来的过程长期稳定在 100 附近，我们真正想知道的是：</p>
+<p><strong>它是不是已经开始慢慢往上走了？</strong></p>
+<p>这正是 EWMA 和 CUSUM 擅长的事情。</p>
+<p>它们并不只看当前这个点。</p>
+<p><strong>它们会把历史带进来。</strong></p>
+<p>所以才叫“时间加权控制图”。</p>
+<h2>二、先做 EWMA：越近的数据，权重越大</h2>
+<p>EWMA 的全称是 Exponentially Weighted Moving Average，指数加权移动平均控制图。</p>
+<p>名字有点长，其实思想并不复杂。</p>
+<p>它的核心公式只有一个：</p>
+<p><strong>Zt = λXt + (1－λ)Zt-1</strong></p>
+<p>其中：</p>
+<ul>
+<li>Xt：当前数据</li>
+<li>Zt：当前 EWMA 值</li>
+<li>Zt-1：上一个 EWMA 值</li>
+<li>λ：平滑参数</li>
+</ul>
+<p>比如 λ=0.2。</p>
+<p>那么：</p>
+<p><strong>今天的数据占 20%，过去累计的信息占 80%。</strong></p>
+<p>下一次再计算的时候，又加入新的数据。</p>
+<p>所以越久以前的数据，影响会越来越小，但不会突然消失。</p>
+<p>这就是“指数加权”。</p>
+<h2>三、用 Excel 做单值 EWMA</h2>
+<p><img alt="image.png" loading="lazy" src="../assets/206_img01.png"/></p>
+<p>我们先从最简单的单值数据开始。</p>
+<p>假设原始数据放在 A 列：</p>
+<p>A1 输入：data</p>
+<p>A2 开始放测量值。</p>
+<p>首先计算过程均值：</p>
+<p><code>=AVERAGE(A2:A30)</code></p>
+<p>接下来还需要估计过程标准差。</p>
+<p>单值数据没有子组标准差，所以这里采用移动极差估计。</p>
+<p>从第二个数据开始：</p>
+<p><code>MR = |Xi－Xi-1|</code></p>
+<p>Excel 可以写成：</p>
+<p><code>=ABS(A3-A2)</code></p>
+<p>一直向下填充。</p>
+<p>然后计算平均移动极差 MRbar。</p>
+<p>当移动极差长度为 2 时：</p>
+<p><strong>σ = MRbar / 1.128</strong></p>
+<p>Excel 中就是：</p>
+<p><code>=AVERAGE(G3:G30)/1.128</code></p>
+<p>到这里，过程均值和 Sigma 都有了。</p>
+<h2>四、开始计算 EWMA</h2>
+<p>这里取：</p>
+<p><strong>λ = 0.2</strong></p>
+<p>控制限宽度：</p>
+<p><strong>L = 3</strong></p>
+<p>第一个 EWMA 值可以写成：</p>
+<p><code>=0.2*A2+(1-0.2)*Mean</code></p>
+<p>后面的数据递推：</p>
+<p><code>=0.2*A3+(1-0.2)*前一个EWMA</code></p>
+<p>再一直向下填充。</p>
+<p>这时候会发现一个挺有意思的现象：</p>
+<p>原始数据可能上上下下跳得比较厉害，但是 EWMA 曲线明显平滑很多。</p>
+<p>但千万不要因此理解成：</p>
+<blockquote>
+<p>EWMA 只是给控制图做了一条移动平均线。</p>
+</blockquote>
+<p>不是。</p>
+<p>真正重要的是它后面的<strong>控制限</strong>。</p>
+<h2>五、EWMA 的控制限为什么一开始是收窄的？</h2>
+<p>EWMA 第 t 个点的控制限为：</p>
+<p><strong>UCL = μ + Lσ√[λ/(2－λ) × (1－(1－λ)^(2t))]</strong></p>
+<p><strong>CL = μ</strong></p>
+<p><strong>LCL = μ－Lσ√[λ/(2－λ) × (1－(1－λ)^(2t))]</strong></p>
+<p>Excel 里完全可以直接写这个公式。</p>
+<p>例如我们已经把：</p>
+<ul>
+<li>λ 放在 I1</li>
+<li>L 放在 I2</li>
+<li>Mean 放在 I3</li>
+<li>Sigma 放在 I4</li>
+<li>t 放在 F 列</li>
+</ul>
+<p>那么 UCL 可以写成：</p>
+<p><code>=$I$3+$I$2*$I$4*SQRT($I$1/(2-$I$1)*(1-(1-$I$1)^(2*F2)))</code></p>
+<p>LCL 同理。</p>
+<p>把公式向下拉，再把 EWMA、UCL、CL、LCL 做成折线图，一张完整的 EWMA 控制图就出来了。</p>
+<p>这里第一次自己用 Excel 做的人，经常会发现一个奇怪现象：</p>
+<p><strong>为什么 EWMA 的控制限不是两条平行直线？</strong></p>
+<p>因为刚开始的时候，历史信息还很少。</p>
+<p>随着 t 不断增加：</p>
+<p><code>(1－λ)^(2t)</code></p>
+<p>会越来越接近 0。</p>
+<p>控制限也就逐渐趋于稳定。</p>
+<p>所以 EWMA 前面的控制限比较窄，后面逐渐展开，最后接近稳定值。</p>
+<p>这不是 Excel 算错了。</p>
+<p>EWMA 本来就是这样的。</p>
+<h2>六、如果数据是子组，千万别直接照搬单值公式</h2>
+<p><img alt="image.png" loading="lazy" src="../assets/206_img02.png"/></p>
+<p>这一步很容易算错。</p>
+<p>假设每次抽取 5 个产品：</p>
+<p>X1、X2、X3、X4、X5。</p>
+<p>这时候 EWMA 监控的已经不是单个测量值，而是：</p>
+<p><strong>每个子组的 Xbar。</strong></p>
+<p>所以第一步先计算每组均值：</p>
+<p><code>=AVERAGE(A2:E2)</code></p>
+<p>然后 EWMA 对这个 Xbar 进行递推。</p>
+<p>但是还有一个更容易忽略的问题：</p>
+<p><strong>控制限不能直接使用单个产品的过程标准差。</strong></p>
+<p>我们先通过各子组内部的离差计算合并标准差。</p>
+<p>每组计算：</p>
+<p><code>=DEVSQ(A2:E2)</code></p>
+<p>把所有子组的组内平方和加起来，再除以总的组内自由度，由此得到合并标准差。</p>
+<p>但这个 Sigma 表示的是：</p>
+<p><strong>单个观测值的过程标准差。</strong></p>
+<p>而现在 EWMA 监控的是 Xbar。</p>
+<p>所以真正进入控制限公式的应该是：</p>
+<p><strong>σXbar = σ / √n</strong></p>
+<p>假设每组 n=5：</p>
+<p><code>=Sigma/SQRT(5)</code></p>
+<p>这一点很重要。</p>
+<p>我们自己用 Excel 和 Minitab 对结果的时候，一开始就遇到了这个问题：</p>
+<p><strong>合并标准差已经和 Minitab 一模一样，但 UCL、LCL 就是对不上。</strong></p>
+<p>最后发现原因就是这里。</p>
+<p>Sigma 对了，但控制限里面少除了一个 √n。</p>
+<p>补上以后，结果就一致了。</p>
+<p>这也是自己动手做一遍控制图的价值。</p>
+<p>很多公式看起来都懂，真正做到 Excel 里面，才会发现自己到底有没有理解它。</p>
+<p>EXCEL中的合并标准差如何计算，请看&lt;<strong>全网第一个讲清楚CPK**</strong>如何计算的，Step by step<strong>**，Excel和Python同时实</strong>现&gt;</p>
+<h2>七、EWMA 到底强在哪里？</h2>
+<p>EWMA 最大的价值，不是让曲线变平滑。</p>
+<p>而是：</p>
+<p><strong>让最近一段时间连续出现的小偏移逐渐积累成一个可以识别的信号。</strong></p>
+<p>λ 越小，历史的影响越大，曲线越平滑，对持续小偏移越敏感；</p>
+<p>λ 越大，当前数据的影响越大，反应更快，也越来越接近常规控制图的思路。</p>
+<p>实际使用中，λ=0.2 是一个很常见的选择。</p>
+<p>但 EWMA 不是唯一的方法。</p>
+<p>还有一种方法更加直接：</p>
+<p><strong>你偏一点，我就记一点；你继续偏，我继续往上加。</strong></p>
+<p>这就是 CUSUM。</p>
+<h1>八、CUSUM：一个点不明显，那就把偏差累加起来</h1>
+<p>CUSUM 是 Cumulative Sum Control Chart，累积和控制图。</p>
+<p>它和 EWMA 的思想不完全一样。</p>
+<p>EWMA 是加权。</p>
+<p>CUSUM 是累积。</p>
+<p>假设过程目标均值为 μ。</p>
+<p>每来一个数据 Xi，我们先计算：</p>
+<p><strong>Ci = Xi－μ</strong></p>
+<p>如果数据围绕目标值随机波动：</p>
+<p>一会儿正，一会儿负。</p>
+<p>这些偏差不会长期朝同一个方向累积。</p>
+<p>但假设过程均值真的向上移动了一点。</p>
+<p>例如每次平均只高 0.3σ。</p>
+<p>单独看 0.3σ 根本不算什么。</p>
+<p>但是：</p>
+<p>第一次 +0.3<br/>
+第二次 +0.3<br/>
+第三次 +0.3<br/>
+第四次又 +0.3……</p>
+<p>CUSUM 就会越来越大。</p>
+<p>所以它对<strong>持续的小幅均值偏移</strong>非常敏感。</p>
+<h2>九、用 Excel 做 CUSUM</h2>
+<p><img alt="image.png" loading="lazy" src="../assets/206_img03.png"/></p>
+<p>这里采用常见的表格式 CUSUM，也就是同时计算：</p>
+<p><strong>C+：向上的累积偏差</strong></p>
+<p>和</p>
+<p><strong>C-：向下的累积偏差</strong></p>
+<p>先设定两个参数：</p>
+<p><strong>k = 0.5</strong></p>
+<p><strong>h = 4</strong></p>
+<p>其中 k 是参考值，h 是决策区间参数。</p>
+<p>如果过程标准差为 σ，那么：</p>
+<p><strong>K = kσ</strong></p>
+<p>决策限为：</p>
+<p><strong>H = hσ</strong></p>
+<h2>十、先算单值 CUSUM</h2>
+<p>假设数据在 B 列，目标均值为 μ。</p>
+<p>先计算每个点相对于目标值的偏差：</p>
+<p><strong>Ci = Xi－μ</strong></p>
+<p>Excel：</p>
+<p><code>=B2-$L$1</code></p>
+<p>然后计算向上的累积：</p>
+<p><strong>C+i = MAX(0，Ci－K+C+i-1)</strong></p>
+<p>Excel：</p>
+<p><code>=MAX(0,C3-$L$4+D2)</code></p>
+<p>向下累积：</p>
+<p><strong>C-i = MIN(0，Ci+K+C-i-1)</strong></p>
+<p>Excel：</p>
+<p><code>=MIN(0,C3+$L$4+E2)</code></p>
+<p>这里有一个设计很巧妙的地方。</p>
+<p>C+ 不允许低于 0。</p>
+<p>如果向上的趋势消失了，它会回到 0，重新开始累计。</p>
+<p>C- 则相反，不允许高于 0。</p>
+<p>所以：</p>
+<p><strong>C+ 专门盯着过程往上偏。</strong></p>
+<p><strong>C- 专门盯着过程往下偏。</strong></p>
+<p>最后设置：</p>
+<p><strong>UCL = hσ</strong></p>
+<p><strong>LCL = -hσ</strong></p>
+<p>只要 C+ 超过 UCL，或者 C- 低于 LCL，就产生信号。</p>
+<h2>十一、子组 CUSUM 怎么算？</h2>
+<p><img alt="image.png" loading="lazy" src="../assets/206_img04.png"/></p>
+<p>如果每次不是测量一个，而是抽取一个子组，比如每组 5 个数据，道理和刚才的 EWMA 一样。</p>
+<p>先计算：</p>
+<p><strong>Xbar</strong></p>
+<p>然后：</p>
+<p><strong>Ci = Xbar－μ</strong></p>
+<p>接下来再计算 C+ 和 C-。</p>
+<p>这里同样有一个非常重要的地方：</p>
+<p>如果我们通过组内数据计算出来的是过程的合并标准差 σ，那么 CUSUM 监控 Xbar 时应该使用：</p>
+<p><strong>σXbar = σ / √n</strong></p>
+<p>而不是直接拿单个观测值的 σ 去计算 K 和 H。</p>
+<p>所以子组 CUSUM 的：</p>
+<p><strong>K = k × σXbar</strong></p>
+<p><strong>H = h × σXbar</strong></p>
+<p>这一点和子组 EWMA 的逻辑其实完全一样。</p>
+<p>只要记住一句话：</p>
+<p><strong>你控制图上画的统计量是谁，控制限使用的标准误就应该对应谁。</strong></p>
+<p>画单值，用单值的 σ。</p>
+<p>画 Xbar，就要考虑 √n。</p>
+<h2>十二、EWMA 和 CUSUM，到底选哪个？</h2>
+<p>讲到这里，很多人自然会问：</p>
+<p>既然两个都是发现小偏移，那到底应该用谁？</p>
+<p>其实没必要非得分个高下。</p>
+<p>它们解决的是非常相近的问题，只是处理历史信息的方法不同。</p>
+<p>EWMA 是：</p>
+<p><strong>给过去的数据逐渐降低权重。</strong></p>
+<p>CUSUM 是：</p>
+<p><strong>把持续同方向的偏差累积起来。</strong></p>
+<p>从图形上看，EWMA 更像我们熟悉的传统控制图。</p>
+<p>一条统计量曲线，在上下控制限之间运行。</p>
+<p>所以实际现场使用时，EWMA 往往比较直观。</p>
+<p>CUSUM 则更像是在看：</p>
+<p><strong>过程到底欠了多少“偏差账”。</strong></p>
+<p>一次小偏差没关系。</p>
+<p>连续很多次朝同一个方向偏，这笔账就越积越多，最后触发报警。</p>
+<p>因此 CUSUM 对持续的小均值变化非常敏感。</p>
+<h2>十三、有了 EWMA 和 CUSUM，是不是就不用 Xbar-R、I-MR 了？</h2>
+<p>当然不是。</p>
+<p>这可能反而是使用时间加权控制图时最应该注意的问题。</p>
+<p>EWMA 和 CUSUM 并不是为了淘汰传统控制图。</p>
+<p>如果过程突然出现一个非常大的异常点，传统 Shewhart 控制图本身就非常有效，而且图形简单、原因容易解释。</p>
+<p>EWMA、CUSUM 真正擅长的是另一类问题：</p>
+<p><strong>幅度不大，但是持续存在的过程变化。</strong></p>
+<p>所以更准确的理解应该是：</p>
+<p>Shewhart 控制图擅长发现<strong>较大的突然变化</strong>；</p>
+<p>EWMA、CUSUM擅长发现<strong>较小但持续的变化</strong>。</p>
+<p>它们是互补关系。</p>
+<h2>十四、为什么建议自己用 Excel 做一次？</h2>
+<p>实际工作当然没必要每天手工拉公式。</p>
+<p>成熟的 SPC 软件点几下就能生成 EWMA 和 CUSUM，比如斌果SPC。</p>
+<p>但如果真的想理解这两张控制图，我还是很建议自己用 Excel 做一次。</p>
+<p>因为做完以后，很多以前背下来的东西会突然变得很清楚：</p>
+<p>为什么 EWMA 要有 λ？</p>
+<p>为什么 λ 越小曲线越平滑？</p>
+<p>为什么 EWMA 前几个点的控制限不是平行的？</p>
+<p>CUSUM 为什么要分 C+ 和 C-？</p>
+<p>k 到底在公式里干了什么？</p>
+<p>为什么子组数据算出来的 Sigma 明明没错，控制限却还是和 Minitab 对不上？</p>
+<p>尤其最后这个问题。</p>
+<p><strong>单个观测值的过程标准差，和子组均值的标准误，不是一回事。</strong></p>
+<p><code>σXbar = σ/√n</code></p>
+<p>一个很简单的公式。</p>
+<p>但如果没有真正自己算过一次，很容易在软件给出结果以后直接接受，而没有意识到软件背后到底做了什么。</p>
+<p>这也是我一直觉得学习 SPC 很重要的一点：</p>
+<p><strong>不要只会看控制图。</strong></p>
+<p>最好知道这张图是怎么算出来的。</p>
+<p>当你能用一个普通 Excel，把 EWMA 和 CUSUM 从原始数据一步一步算出来，而且结果能够和专业统计软件对应上时，这两种控制图基本上也就真正理解了。</p>
+<p>下一次再看到一串“看起来都没超限，但总感觉过程正在慢慢变化”的数据，你大概就知道该用什么工具了。</p>
+<p><strong>大异常，普通控制图往往看得很清楚。</strong></p>
+<p><strong>真正难发现的，反而是那些每次只偏一点点，却一直在偏的过程。</strong></p>
+<p>而这，恰恰是 EWMA 和 CUSUM 存在的意义。</p>
+<p>本文基于我们用excel实现的这两个控制图（和minitab一模一样）通过AI编写。</p> </div>
+  </div>
+  <div class="foot">文章归档 · 第 157 / 200 篇</div>
+</div>
+<button id="toTop" title="回到顶部">↑</button>
+<script>
+const btn=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{btn.classList.toggle('show',window.scrollY>400)});
+btn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+function toggleTheme(){
+  const b=document.body, cur=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  const dark=cur==='#0d1117'||b.dataset.theme==='dark';
+  b.dataset.theme=dark?'light':'dark';
+}
+</script>
+</body>
+</html>

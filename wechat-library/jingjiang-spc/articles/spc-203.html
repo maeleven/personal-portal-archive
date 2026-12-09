@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>用excel手搓cusum控制图（提供excel文件）</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+body[data-theme="dark"]{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}
+body[data-theme="light"]{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow)}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.topbar .actions{display:flex;gap:8px}
+button{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 11px;font-size:13px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.wrap{max-width:860px;margin:24px auto;padding:0 16px}
+h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+.article{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:24px 28px;box-shadow:var(--shadow)}
+.article p,.article section,.article li,.article blockquote{margin:0 0 16px}
+.article h2{font-size:21px;margin:28px 0 14px;padding-left:10px;border-left:4px solid var(--accent)}
+.article h3,.article h4{font-size:18px;margin:24px 0 12px}
+.article ul,.article ol{padding-left:24px}
+.article li{margin-bottom:8px}
+.article blockquote{border-left:4px solid var(--accent);background:var(--code-bg);padding:12px 16px;border-radius:0 6px 6px 0;color:var(--muted)}
+.article img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.article pre{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+.article code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+.article :not(pre)>code{background:var(--code-bg);padding:2px 5px;border-radius:4px;font-size:13.5px}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.article th,.article td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+.article th{background:var(--code-bg)}
+#toTop{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:18px;background:var(--accent);color:#fff;border:none;box-shadow:var(--shadow)}
+#toTop.show{display:flex}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin:28px 0}
+@media(max-width:600px){.article{padding:16px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="../index.html">← 返回目录</a>
+  <div class="actions">
+    <button onclick="toggleTheme()" id="themeBtn">切换主题</button>
+  </div>
+</div>
+<div class="wrap">
+  <h1>用excel手搓cusum控制图（提供excel文件）</h1>
+  <div class="article">
+<div class="timeline-body">
+<p>很多人做 SPC，默认就是 Xbar-R、I-MR。</p>
+<p>图画得很漂亮，八大判异规则背得很熟——可现场偶尔会遇到这种尴尬：</p>
+<p>过程其实已经慢慢偏了（比如 0.5σ 到 1.5σ 的慢性漂移），但图上点位依然安安静静地落在上下控制限内。等它真正爆点（突破 3σ）的时候，坏件可能已经生产了一大批，损失不小。</p>
+<p>这时候，你可以想想 <strong>CUSUM（累积和）控制图</strong>。</p>
+<p>它不盯单点跳不跳 3σ，而是把“相对目标的偏离”一点一点累积起来。小漂移、慢性偏移，往往比常规控制图更早露头。</p>
+<p>网上公式一大堆，看着头晕。我干脆用 Excel 把<strong>单值</strong>、<strong>子组</strong>两套都手搓了一遍，做成可改数据、公式全透明的模板。文末有完整文件，直接下就能复算。</p>
+<p><em>（也顺便说一声：我们做的 <strong>斌果 SPC</strong>，现在也已经支持 CUSUM 控制图了。Excel 适合把算法吃透；产线实时看图、自动判异、多项目看板，还是软件省事。）</em></p>
+<h2>先讲清楚：CUSUM 在算什么？</h2>
+<p>常规的休哈特控制图只看<strong>当前点</strong>；而 CUSUM控制图带有“记忆”。</p>
+<p>它的核心思想只有三步：</p>
+<p><strong>1.算偏差：</strong> 每个点先算相对目标（规格中心/目标均值<img alt="24cee2772043cee2775754efb4ff333e.png" loading="lazy" src="../assets/203_img01.png"/>）的偏差：</p>
+<p><img alt="image.png" loading="lazy" src="../assets/203_img02.png"/></p>
+<p><strong>2.双向累加：</strong> 分别累积“偏高”和“偏低”两条路径：</p>
+<p><img alt="image.png" loading="lazy" src="../assets/203_img03.png"/> </p>
+<p><strong>3.设限判异：</strong></p>
+<p><img alt="image.png" loading="lazy" src="../assets/203_img04.png"/></p>
+<ul>
+<li><strong>参量解释：</strong></li>
+</ul>
+<p>（1）<strong>k为</strong>松弛系数**，一般取 k = 0.5（代表能最敏感地捕捉 1σ 的偏移）。</p>
+<p>（2）h 为<strong>控制限系数</strong>，一般取 h = 4 或 h = 5（模板里按常见默认：k = 0.5, h = 4）。</p>
+<p>（3）<strong>敲重点：目标值（均值）必须填规格中心或工程目标值</strong>。没有目标值，CUSUM 就失去了“累积偏离”的锚点，是没法正经做的。</p>
+<h2>文件结构说明</h2>
+<p>模板文件内分为两个 Sheet：</p>
+<ol>
+<li><strong>单值</strong>：一次只测一个观测值（如液位、温度、单件尺寸）。</li>
+<li><strong>子组</strong>：每组 5 个值（可自由扩展为你的子组容量 n）。</li>
+</ol>
+<p>下面的excel实现的cusum算法，和minitab结果是一模一样的。</p>
+<h3>单值</h3>
+<p><img alt="image.png" loading="lazy" src="../assets/203_img05.png"/></p>
+<h4>1. 表头结构</h4>
+<p>主要包含：<code>序号</code>、<code>Xj</code>（测量值）、<code>ci</code>（偏差）、<code>C+i</code>（上累积）、<code>C-i</code>（下累积）、<code>极差</code>（移动极差 MR），以及 <code>UCL</code> / <code>LCL</code> / <code>CL</code>。</p>
+<h4>2. 右侧参数区（以 K 列和 L 列为例）</h4>
+<table>
+<thead>
+<tr>
+<th><strong>参数名称</strong></th>
+<th><strong>单元格位置</strong></th>
+<th><strong>Excel 公式 / 填入值</strong></th>
+<th><strong>逻辑说明</strong></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>均值（目标）</strong></td>
+<td><code>L1</code></td>
+<td><code>0</code>（按实际规格中心填）</td>
+<td>累积偏差的基准锚点</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>h</strong></td>
+<td><code>L2</code></td>
+<td><code>4</code></td>
+<td>控制限倍数</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>k</strong></td>
+<td><code>L3</code></td>
+<td><code>0.5</code></td>
+<td>松弛系数</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>k*sigma</strong></td>
+<td><code>L4</code></td>
+<td><code>=L3*L5</code></td>
+<td>k*σ</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>标准差 σ</strong></td>
+<td><code>L5</code></td>
+<td><code>=AVERAGE(F3:F26) / 1.128</code></td>
+<td>平均移动极差<img alt="image.png" loading="lazy" src="../assets/203_img06.png"/></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>UCL</strong></td>
+<td><code>L7</code></td>
+<td><code>=L2*L5</code></td>
+<td>h*σ</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>LCL</strong></td>
+<td><code>L8</code></td>
+<td><code>=-L7</code></td>
+<td>\$-h \times \sigma\$</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4>3. 数据行公式（以第 3 行为例，即 i=2）：</h4>
+<p><img alt="image.png" loading="lazy" src="../assets/203_img07.png"/></p>
+<h3>子组</h3>
+<p>如果每次抽样是一个子组（比如一组 5 个样品），不能直接把所有单值混在一起算。子组 CUSUM 的核心在于“以组均值<img alt="image.png" loading="lazy" src="../assets/203_img08.png"/>为主线，且标准差要进行子组调整”。</p>
+<p><img alt="image.png" loading="lazy" src="../assets/203_img09.png"/></p>
+<h4>1. 核心差异点</h4>
+<ol>
+<li><strong>点位值：</strong> 用子组均值减去目标值，即 <img alt="image.png" loading="lazy" src="../assets/203_img10.png"/>。</li>
+<li><strong>波动衡量：</strong> 估计总体标准差时，推荐采用合并标准差并经 C4 偏置修正，这样能有效消除组间漂移对标准差估算的干扰。</li>
+<li><strong>标准差调整：</strong> 控制限和累积扣除项里的标准差，使用的是<strong>均值的标准差</strong><img alt="image.png" loading="lazy" src="../assets/203_img11.png"/></li>
+</ol>
+<h4>2. 右侧参数区（以 O 列和 P 列为例）</h4>
+<table>
+<thead>
+<tr>
+<th><strong>参数名称</strong></th>
+<th><strong>单元格位置</strong></th>
+<th><strong>Excel 公式 / 填入值</strong></th>
+<th><strong>逻辑说明</strong></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>均值（目标）</strong></td>
+<td><code>P1</code></td>
+<td><code>0</code>（规格中心）</td>
+<td>目标基准</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>h / k</strong></td>
+<td><code>P2 / P3</code></td>
+<td><code>4</code>/<code>0.5</code></td>
+<td>默认参数</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>自由度 df</strong></td>
+<td><code>P10</code></td>
+<td><code>=25*(5-1)</code></td>
+<td>组数* (n-1) = 100</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>合并标准差 σ</strong></td>
+<td><code>P11</code></td>
+<td><code>=SQRT(SUM(J2:J26)/P10)/(EXP(GAMMALN((P10+1)/2)-GAMMALN(P10/2))*SQRT(2/P10))</code></td>
+<td>基于组内离差平方和（<code>DEVSQ</code>）汇总，并除以C4修正系数</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>调整标准差</strong><img alt="image.png" loading="lazy" src="../assets/203_img12.png"/> </td>
+<td><code>P5</code></td>
+<td><code>=P11/SQRT(5)</code></td>
+<td><strong>关键点：</strong><img alt="image.png" loading="lazy" src="../assets/203_img13.png"/></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>k*sigma</strong></td>
+<td><code>P4</code></td>
+<td><code>=P3*P5</code></td>
+<td><img alt="image.png" loading="lazy" src="../assets/203_img14.png"/></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>UCL / LCL</strong></td>
+<td><code>P7 / P8</code></td>
+<td><code>=P2*P5</code>/<code>=-P7</code></td>
+<td><img alt="image.png" loading="lazy" src="../assets/203_img15.png"/></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4>3. 数据行公式（以第 3 行为例）：</h4>
+<p><img alt="image.png" loading="lazy" src="../assets/203_img16.png"/></p>
+<p>Excel实现合并标准差的算法是非常复杂的。如果想进一步了解合并标准差，请看《全网第一个讲清楚CPK如何计算的，Step by step，Excel和Python同时实现》，这里面的CPK分母的sigma就是用合并标准差，有很详细的公式说明和过程。</p>
+<h2>总结：什么时候用 Shewhart，什么时候用 CUSUM？</h2>
+<ul>
+<li><strong>Shewhart 控制图（Xbar-R / I-MR）：</strong><br/>
+适合看<strong>大跳变（&gt; 2σ ~ 3σ）</strong>、突发性异常、孤立的爆点。直观、好解释，产线接受度高。</li>
+<li><strong>CUSUM 控制图：</strong><br/>
+适合看<strong>微小偏离（0.5σ ~ 1.5σ）</strong>、刀具缓慢磨损、原料批次间微小漂移、化工连续反应微调。</li>
+</ul>
+<p><strong>建议组合拳：</strong> 常规巡检用常规控制图监控大突变，对质量要求极高的关键特性/易漂移工序，并行叠加 CUSUM 进行早期预警。</p>
+<h3>如果需要模板</h3>
+
+ </div>
+  </div>
+  <div class="foot">文章归档 · 第 154 / 200 篇</div>
+</div>
+<button id="toTop" title="回到顶部">↑</button>
+<script>
+const btn=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{btn.classList.toggle('show',window.scrollY>400)});
+btn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+function toggleTheme(){
+  const b=document.body, cur=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  const dark=cur==='#0d1117'||b.dataset.theme==='dark';
+  b.dataset.theme=dark?'light':'dark';
+}
+</script>
+</body>
+</html>

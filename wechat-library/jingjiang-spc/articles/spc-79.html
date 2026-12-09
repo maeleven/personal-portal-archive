@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>单边 or 双边：深入探讨SPC分析中的规格限和控制限、及其对指标的影响</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+body[data-theme="dark"]{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}
+body[data-theme="light"]{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow)}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.topbar .actions{display:flex;gap:8px}
+button{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 11px;font-size:13px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.wrap{max-width:860px;margin:24px auto;padding:0 16px}
+h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+.article{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:24px 28px;box-shadow:var(--shadow)}
+.article p,.article section,.article li,.article blockquote{margin:0 0 16px}
+.article h2{font-size:21px;margin:28px 0 14px;padding-left:10px;border-left:4px solid var(--accent)}
+.article h3,.article h4{font-size:18px;margin:24px 0 12px}
+.article ul,.article ol{padding-left:24px}
+.article li{margin-bottom:8px}
+.article blockquote{border-left:4px solid var(--accent);background:var(--code-bg);padding:12px 16px;border-radius:0 6px 6px 0;color:var(--muted)}
+.article img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.article pre{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+.article code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+.article :not(pre)>code{background:var(--code-bg);padding:2px 5px;border-radius:4px;font-size:13.5px}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.article th,.article td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+.article th{background:var(--code-bg)}
+#toTop{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:18px;background:var(--accent);color:#fff;border:none;box-shadow:var(--shadow)}
+#toTop.show{display:flex}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin:28px 0}
+@media(max-width:600px){.article{padding:16px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="../index.html">← 返回目录</a>
+  <div class="actions">
+    <button onclick="toggleTheme()" id="themeBtn">切换主题</button>
+  </div>
+</div>
+<div class="wrap">
+  <h1>单边 or 双边：深入探讨SPC分析中的规格限和控制限、及其对指标的影响</h1>
+  <div class="article">
+<div class="timeline-body">
+<p>在统计过程控制（SPC）中，规格限和控制限是两个核心概念。虽然它们都在质量管理和过程监控中发挥重要作用，但它们在定义、来源和用途上有所不同。本文将详细解释这两个概念，并主要讨论它们可能是单边或双边的情况，及其对SPC指标的影响。</p>
+<p><img loading="lazy" src="../assets/79_img01.png"/></p>
+
+<h2><strong>规格限（Specification Limits）</strong></h2>
+<p>规格限是由客户、设计规范或行业标准规定的产品或过程特性的可接受范围。它定义了产品或服务必须达到的质量要求。规格限通常包括上规格限（USL，Upper Specification Limit）和下规格限（LSL，Lower Specification Limit），用于评估产品是否符合预期质量标准。如果产品特性超出规格限，就被认为是不合格的。</p>
+<p><strong>规格限可以是单边或双边的：</strong></p>
+<ul class="list-paddingleft-1">
+<li>
+<p>只关心某个特性值是否不低于某个最小值，此时只设定下规格限（LSL）；</p>
+</li>
+<li>
+<p>或者只关心不超过某个最大值时，只设定上规格限（USL）。</p>
+</li>
+</ul>
+
+<h2><strong>控制限（Control Limits）</strong></h2>
+<p>控制限是基于过程数据的统计分析结果，用于监控过程的稳定性。控制限通常由上控制限（UCL，Upper Control Limit）和下控制限（LCL，Lower Control Limit）组成，它们反映过程在正常状态下（正态分布）的绝大部分数据的自然波动范围。</p>
+<p><strong>控制限通常是双边的</strong>，这是因为它们的主要作用是<strong>检测过程的稳定性和异常情况</strong>。控制限的计算通常基于正态分布下的6σ原则，即3σ范围内的数据点被视为正常的过程波动，超过此范围的数据点则被视为异常信号（正态分布下，超出上下控制限的概率不到1%）。</p>
+<p>无论规格限是单边还是双边，控制限都用于判断过程是否稳定，都应该有上下控制限来判定稳定性。</p>
+<p>例如，即使<strong>规格限</strong>只要求特性值大于某个最小值（如大于100），<strong>控制限</strong>仍然会根据数据计算上下控制限（如UCL=200，LCL=50）：</p>
+<ol class="list-paddingleft-1">
+<li>
+<p><strong>UCL和LCL的作用：</strong>上控制限（UCL）和下控制限（LCL）用于检测过程中的异常情况。如果过程数据点超出这些控制限，表明过程可能存在异常，需要进一步调查。即使某个数据点大于200，虽然根据规格限（只要大于100）<strong>是合格的</strong>，但根据控制限（UCL=200），它可能表示过程不稳定，用户<strong>可能需要</strong>研究这种异常情况的原因。</p>
+</li>
+<li>
+<p><strong>异常与稳定性：</strong>即使过程特性符合规格限，如果过程表现出过大的波动（如数据点超出UCL或LCL），也可能意味着过程不稳定。控制限帮助识别这种潜在的不稳定性。</p>
+</li>
+</ol>
+<p>如果我们规格限是单边的（假如只有LSL)，但控制限依然会有双边，超出上下控制限依然会判异（告警），但我们对于超出LCL的数据点应该重点、特别的关注，而对于超出UCL的数据点，可以根据需要进行分析或者忽略。</p>
+
+<h2><strong>规格限与控制限对SPC指标的影响</strong></h2>
+<p>当规格限是单边时，会对某些SPC指标产生影响，特别是能力指数相关的指标，如 Ca、 Ppk 和 Cpk。</p>
+<ul class="list-paddingleft-1">
+<li>
+<p>Ca（偏移指数）衡量过程均值与规格中心之间的偏移程度。对于单边规格限，无法计算 Ca ，因为缺乏中心值的参考。</p>
+</li>
+<li>
+<p>Ppk和 Cpk用于衡量过程性能和能力。对于单边规格限，Ppk 和 Cpk 的计算只考虑现有规格限的方向。例如：</p>
+</li>
+<ul class="list-paddingleft-1">
+<li>只有上规格限（USL）时：<img loading="lazy" src="../assets/79_img02.png"/></li>
+<li>只有下规格限（LSL）时：<img loading="lazy" src="../assets/79_img03.png"/></li>
+</ul>
+</ul>
+<p>在这些情况下，单边规格限仅评估一个方向的过程能力，这可能导致对过程的全面性评估有所欠缺。特别是在单边规格限的情况下，<strong>更应该用双边的控制限</strong>来监控过程的稳定性。</p> </div>
+  </div>
+  <div class="foot">文章归档 · 第 32 / 200 篇</div>
+</div>
+<button id="toTop" title="回到顶部">↑</button>
+<script>
+const btn=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{btn.classList.toggle('show',window.scrollY>400)});
+btn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+function toggleTheme(){
+  const b=document.body, cur=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  const dark=cur==='#0d1117'||b.dataset.theme==='dark';
+  b.dataset.theme=dark?'light':'dark';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPC八大判异规则 适用每一种控制图吗？</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+body[data-theme="dark"]{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}
+body[data-theme="light"]{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow)}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.topbar .actions{display:flex;gap:8px}
+button{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 11px;font-size:13px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.wrap{max-width:860px;margin:24px auto;padding:0 16px}
+h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+.article{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:24px 28px;box-shadow:var(--shadow)}
+.article p,.article section,.article li,.article blockquote{margin:0 0 16px}
+.article h2{font-size:21px;margin:28px 0 14px;padding-left:10px;border-left:4px solid var(--accent)}
+.article h3,.article h4{font-size:18px;margin:24px 0 12px}
+.article ul,.article ol{padding-left:24px}
+.article li{margin-bottom:8px}
+.article blockquote{border-left:4px solid var(--accent);background:var(--code-bg);padding:12px 16px;border-radius:0 6px 6px 0;color:var(--muted)}
+.article img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.article pre{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+.article code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+.article :not(pre)>code{background:var(--code-bg);padding:2px 5px;border-radius:4px;font-size:13.5px}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.article th,.article td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+.article th{background:var(--code-bg)}
+#toTop{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:18px;background:var(--accent);color:#fff;border:none;box-shadow:var(--shadow)}
+#toTop.show{display:flex}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin:28px 0}
+@media(max-width:600px){.article{padding:16px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="../index.html">← 返回目录</a>
+  <div class="actions">
+    <button onclick="toggleTheme()" id="themeBtn">切换主题</button>
+  </div>
+</div>
+<div class="wrap">
+  <h1>SPC八大判异规则 适用每一种控制图吗？</h1>
+  <div class="article">
+<div class="timeline-body">
+<section>统计过程控制（SPC）利用控制图等统计工具监控过程的稳定性，区分普通原因变异和特殊原因变异 。控制图判异规则，特别是基于尼尔森规则的“SPC八大判异规则”，对于识别特殊原因变异至关重要 。我按照不同的控制图类型，详细分析SPC八大判异规则的适用性，并尝试说明适用性的原因。</section>
+
+<h2><strong>SPC八大判异规则</strong></h2>
+
+<p><img loading="lazy" src="../assets/100_img01.png"/></p>
+<p>我们把八大判异规则分成两类</p>
+<h3>普遍适用的规则（核心规则）：</h3>
+<ul class="list-paddingleft-1">
+<li>
+<p>规则1：一个点超出控制限（<span data-pm-slice="0 0 []">±3σ）</span>。</p>
+</li>
+</ul>
+<ul class="list-paddingleft-1">
+<li>
+<p><span data-pm-slice='1 1 ["list",{"type":"ul","style":"list-style-type: square;","class":"list-paddingleft-1"},"listitem",{"style":""},"para",{"tagName":"p","attributes":{},"namespaceURI":"http://www.w3.org/1999/xhtml"}]'>规则4：连续7个点落在中心线同一侧。</span></p>
+</li>
+</ul>
+<ul class="list-paddingleft-1">
+<li>
+<p><span data-pm-slice='1 1 ["list",{"type":"ul","style":"list-style-type: square;","class":"list-paddingleft-1"},"listitem",{"style":""},"para",{"tagName":"p","attributes":{},"namespaceURI":"http://www.w3.org/1999/xhtml"}]'>规则5：连续6个点持续上升或下降。</span></p>
+</li>
+<li>
+<p>规则8：连续14个点交替上升和下降。</p>
+</li>
+</ul>
+
+<h3 data-pm-slice="0 0 []" data-sourcepos="17:5-17:23"><strong>依赖分布的规则（需谨慎适用）</strong>：</h3>
+<ul class="list-paddingleft-1">
+<li>
+<p>规则2：连续3个点中的2个落在A区或者A区之外（中心线±2σ之外）。</p>
+</li>
+<li>
+<p>规则3：连续5个点中的4个落在B区或B区之外（中心线±1σ之外）。</p>
+</li>
+<li>
+<p>规则6：连续8个点落在中心线两侧的C区以外（中心线±1σ以内）。</p>
+</li>
+<li>
+<p><span data-pm-slice='1 1 ["list",{"type":"ul","style":"list-style-type: square;","class":"list-paddingleft-1"},"listitem",{"style":""},"para",{"tagName":"p","attributes":{},"namespaceURI":"http://www.w3.org/1999/xhtml"}]'>规则7：连续15个点落在C区（中心线上下1σ以内）。</span></p>
+</li>
+</ul>
+
+
+<h2><strong>不同类型控制图与判异规则的适用性</strong></h2>
+
+<h3>1. 单值控制图（I图）</h3>
+<p>适用性：核心规则和依赖分布的规则通常都适用 。   </p>
+<p>原因：I图假设数据服从正态分布或近似正态分布 ，因此基于中心线和标准差区域的所有八大规则都能够有效捕捉过程的异常。   </p>
+<h3>2. 单值移动极差控制图（MR图）</h3>
+<p>适用性：通常只适用核心规则。   </p>
+<p>原因：MR图监控的是连续观测值之间的差值，其分布通常不是正态分布 。核心规则中的规则1检测变异性的异常跳跃，规则4、规则5和规则7可以识别短期变异中的持续偏差或趋势。   </p>
+<h3>3. 均值控制图（X-bar图）</h3>
+<p>适用性：核心规则和依赖分布的规则通常都适用 。   </p>
+<p>原因：根据中心极限定理 ，当子组样本量足够大时，子组均值的抽样分布趋近于正态分布 。因此，基于正态分布制定的所有八大判异规则都适用于监控子组均值的X-bar图。   </p>
+<h3>4. 极差控制图（R图）</h3>
+<p><span data-pm-slice='1 1 ["para",{"tagName":"p","attributes":{"style":"line-height: 1.6em;"},"namespaceURI":"http://www.w3.org/1999/xhtml"}]'>适用性：通常只适用核心规则。   </span></p>
+<p>原因：子组极差的分布不是正态分布 。<span data-pm-slice='1 1 ["para",{"tagName":"p","attributes":{"style":"line-height: 1.6em;"},"namespaceURI":"http://www.w3.org/1999/xhtml"}]'>核心规则中的规则1检测变异性的异常跳跃，规则4、规则5和规则7可以识别短期变异中的持续偏差或趋势。     </span></p>
+<h3>5. 标准差控制图（S图）</h3>
+<p><span data-pm-slice='1 1 ["para",{"tagName":"p","attributes":{"style":"line-height: 1.6em;"},"namespaceURI":"http://www.w3.org/1999/xhtml"}]'>适用性：通常只适用核心规则。   </span></p>
+<p>原因：子组标准差的分布也不是正态分布 。与极差类似，<span data-pm-slice='1 1 ["para",{"tagName":"p","attributes":{"style":"line-height: 1.6em;"},"namespaceURI":"http://www.w3.org/1999/xhtml"}]'>核心规则中的规则1检测变异性的异常跳跃，规则4、规则5和规则7可以识别短期变异中的持续偏差或趋势。    </span></p>
+<h3>6. 均值移动极差控制图（X-bar MR图）</h3>
+<p>适用性：类似于单值移动极差图，移动极差图部分通常只适用核心规则。</p>
+<p>原因：与极差类似，<span data-pm-slice='1 1 ["para",{"tagName":"p","attributes":{"style":"line-height: 1.6em;"},"namespaceURI":"http://www.w3.org/1999/xhtml"}]'>核心规则中的规则1检测变异性的异常跳跃，规则4、规则5和规则7可以识别短期变异中的持续偏差或趋势。  </span></p>
+<h3>7. 不合格品数控制图（np图）</h3>
+<p>适用性：<span data-pm-slice='1 1 ["para",{"tagName":"p","attributes":{"style":"line-height: 1.6em;"},"namespaceURI":"http://www.w3.org/1999/xhtml"}]'>通常只适用核心规则。   </span></p>
+<p>原因：np图监控的数据服从二项分布 。二项分布在极端比例下可能不对称。核心规则通常适用。其他规则不通用。   </p>
+<h3>8. 缺陷数控制图（c图）</h3>
+<p>适用性：通常适用核心规则。   </p>
+<p>原因：c图监控的数据服从泊松分布 。泊松分布通常不对称，尤其是在均值较小时。核心规则通常适用。   </p>
+<h3>9. 不合格品率控制图（p图）</h3>
+<p>适用性：通常适用核心规则中的规则。   </p>
+<p>原因：p图监控的数据服从二项分布 。与np图类似，由于二项分布的特性和样本大小变化可能影响控制限，规则2和规则3的应用需要谨慎。核心规则通常适用。   </p>
+<h3>10. 单位缺陷数控制图（u图）</h3>
+<p>适用性：通常适用核心规则中的规则。   </p>
+<p>原因：u图监控的数据服从泊松分布 ，且控制限随样本大小变化。这使得直接应用依赖分布的规则变得不切实际。核心规则通常适用。</p>
+
+<h2><strong>结论</strong></h2>
+
+<ul>
+<li>仅仅单值控制图、均值控制图适用全部规则，因为这两类数据符合正态分布，其他控制图仅仅适用<span data-pm-slice='1 1 ["para",{"tagName":"p","attributes":{"style":"line-height: 1.6em;"},"namespaceURI":"http://www.w3.org/1999/xhtml"}]'>核心规则。</span></li>
+<li><span data-pm-slice='1 1 ["para",{"tagName":"p","attributes":{"style":"line-height: 1.6em;"},"namespaceURI":"http://www.w3.org/1999/xhtml"}]'>反过来说， </span>需谨慎适用类的规则，是要求数据近似正态分布的假设，而核心规则主要关注点是否超出基本限值以及是否存在明显的非随机模式（游程、趋势、振荡），这些都是过程失控的常见信号，与数据是否完全符合正态分布关系不大。</li>
+</ul> </div>
+  </div>
+  <div class="foot">文章归档 · 第 52 / 200 篇</div>
+</div>
+<button id="toTop" title="回到顶部">↑</button>
+<script>
+const btn=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{btn.classList.toggle('show',window.scrollY>400)});
+btn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+function toggleTheme(){
+  const b=document.body, cur=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  const dark=cur==='#0d1117'||b.dataset.theme==='dark';
+  b.dataset.theme=dark?'light':'dark';
+}
+</script>
+</body>
+</html>

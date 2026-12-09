@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cpk、Sigma、PPM 到底是什么关系？很多质量人其实没真正搞懂</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+body[data-theme="dark"]{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}
+body[data-theme="light"]{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow)}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.topbar .actions{display:flex;gap:8px}
+button{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 11px;font-size:13px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.wrap{max-width:860px;margin:24px auto;padding:0 16px}
+h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+.article{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:24px 28px;box-shadow:var(--shadow)}
+.article p,.article section,.article li,.article blockquote{margin:0 0 16px}
+.article h2{font-size:21px;margin:28px 0 14px;padding-left:10px;border-left:4px solid var(--accent)}
+.article h3,.article h4{font-size:18px;margin:24px 0 12px}
+.article ul,.article ol{padding-left:24px}
+.article li{margin-bottom:8px}
+.article blockquote{border-left:4px solid var(--accent);background:var(--code-bg);padding:12px 16px;border-radius:0 6px 6px 0;color:var(--muted)}
+.article img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.article pre{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+.article code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+.article :not(pre)>code{background:var(--code-bg);padding:2px 5px;border-radius:4px;font-size:13.5px}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.article th,.article td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+.article th{background:var(--code-bg)}
+#toTop{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:18px;background:var(--accent);color:#fff;border:none;box-shadow:var(--shadow)}
+#toTop.show{display:flex}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin:28px 0}
+@media(max-width:600px){.article{padding:16px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="../index.html">← 返回目录</a>
+  <div class="actions">
+    <button onclick="toggleTheme()" id="themeBtn">切换主题</button>
+  </div>
+</div>
+<div class="wrap">
+  <h1>Cpk、Sigma、PPM 到底是什么关系？很多质量人其实没真正搞懂</h1>
+  <div class="article">
+<div class="timeline-body">
+<p>做SPC和过程质量管理时，很多客户都会提到几个经典指标：</p>
+<p><strong>Cpk<br/>
+Sigma（σ水平）<br/>
+PPM（缺陷率）</strong></p>
+<p><img alt="image.png" loading="lazy" src="../assets/168_img01.png"/></p>
+<p>但很多时候，大家只是“会看数字”，却没有真正理解它们之间的关系。</p>
+<p>实际上：</p>
+<blockquote>
+<p>Cpk 本质上衡量的是过程满足规格要求的能力，<br/>
+而 Sigma 与 PPM，则是在描述过程波动与缺陷风险。</p>
+</blockquote>
+<p>这三者，本质上是同一件事的不同表达方式。</p>
+<p><strong>而Cpk与Sigma、PPM的关系用图解演示如下：</strong></p>
+<p><img alt="image.png" loading="lazy" src="../assets/168_img02.png"/></p>
+<h2>一、为什么客户总要求 Cpk ≥ 1.33？</h2>
+<p>因为不同的 Cpk，对应的缺陷水平差异非常明显：</p>
+<p><img alt="image.png" loading="lazy" src="../assets/168_img03.png"/></p>
+<p>也就是说：</p>
+<p>当 Cpk 从 1.00 提升到 1.33 时，<br/>
+缺陷率会从 2700 ppm 大幅下降到约 63 ppm。</p>
+<p>这也是为什么，“1.33”逐渐成为制造行业默认的量产能力门槛。</p>
+<h2>二、Cpk 高，为什么不代表一定没问题？</h2>
+<p>很多现场会出现一种情况：</p>
+<p>首次打样 Cpk 很漂亮但量产后问题开始增多</p>
+<p>原因在于：真实生产过程并不会永远保持稳定。</p>
+<p>随着：</p>
+<ul>
+<li>人员变化</li>
+<li>设备磨损</li>
+<li>原材料波动</li>
+<li>环境变化</li>
+</ul>
+<p>过程均值可能发生偏移。</p>
+<p>行业里经典的“1.5σ漂移”理论，就是在描述这种长期波动风险。</p>
+<p><strong>所以：Cpk = 1.33，本质上是在给量产过程预留缓冲空间。</strong></p>
+<p><img alt="image.png" loading="lazy" src="../assets/168_img04.png"/></p>
+<h2>三、为什么 SPC 很重要？</h2>
+<p>因为：</p>
+<blockquote>
+<p>Cpk 只是结果，<br/>
+SPC 才是持续稳定过程的手段。</p>
+</blockquote>
+<p>如果没有持续监控：</p>
+<ul>
+<li>即使初始能力达标</li>
+<li>后续过程仍可能逐渐失控</li>
+</ul>
+<p>因此，真正成熟的质量管理，并不是： “只做一次能力分析”。</p>
+<p>而是：</p>
+<p>✅ 持续监控<br/>
+✅ 异常预警<br/>
+✅ 趋势分析<br/>
+✅ 过程改善</p>
+<h2>四、不同 Cpk 水平，意味着什么？</h2>
+<ul>
+<li>Cpk ≥ 1.67<br/>
+过程能力非常优秀，适用于高可靠行业</li>
+<li>1.33 ≤ Cpk &lt; 1.67<br/>
+多数制造企业量产标准区间</li>
+<li>1.00 ≤ Cpk &lt; 1.33<br/>
+存在一定风险，需要持续改善</li>
+<li>Cpk &lt; 1.00<br/>
+过程能力不足，需重点优化</li>
+</ul>
+<p><img alt="image.png" loading="lazy" src="../assets/168_img05.png"/></p>
+<h1>五、SPC 的核心价值</h1>
+<p>很多时候：客户关注的并不是“一个Cpk数字”，而是在关注：</p>
+<p>✅ 你的过程是否稳定<br/>
+✅ 缺陷风险是否可控<br/>
+✅ 是否具备持续量产能力</p>
+<p>而 SPC 的核心价值，也正在于此。</p> </div>
+  </div>
+  <div class="foot">文章归档 · 第 119 / 200 篇</div>
+</div>
+<button id="toTop" title="回到顶部">↑</button>
+<script>
+const btn=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{btn.classList.toggle('show',window.scrollY>400)});
+btn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+function toggleTheme(){
+  const b=document.body, cur=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  const dark=cur==='#0d1117'||b.dataset.theme==='dark';
+  b.dataset.theme=dark?'light':'dark';
+}
+</script>
+</body>
+</html>

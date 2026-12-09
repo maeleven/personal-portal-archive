@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新版SPC，PPK=CPK？</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+body[data-theme="dark"]{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}
+body[data-theme="light"]{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow)}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.topbar .actions{display:flex;gap:8px}
+button{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 11px;font-size:13px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.wrap{max-width:860px;margin:24px auto;padding:0 16px}
+h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+.article{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:24px 28px;box-shadow:var(--shadow)}
+.article p,.article section,.article li,.article blockquote{margin:0 0 16px}
+.article h2{font-size:21px;margin:28px 0 14px;padding-left:10px;border-left:4px solid var(--accent)}
+.article h3,.article h4{font-size:18px;margin:24px 0 12px}
+.article ul,.article ol{padding-left:24px}
+.article li{margin-bottom:8px}
+.article blockquote{border-left:4px solid var(--accent);background:var(--code-bg);padding:12px 16px;border-radius:0 6px 6px 0;color:var(--muted)}
+.article img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.article pre{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+.article code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+.article :not(pre)>code{background:var(--code-bg);padding:2px 5px;border-radius:4px;font-size:13.5px}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.article th,.article td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+.article th{background:var(--code-bg)}
+#toTop{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:18px;background:var(--accent);color:#fff;border:none;box-shadow:var(--shadow)}
+#toTop.show{display:flex}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin:28px 0}
+@media(max-width:600px){.article{padding:16px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="../index.html">← 返回目录</a>
+  <div class="actions">
+    <button onclick="toggleTheme()" id="themeBtn">切换主题</button>
+  </div>
+</div>
+<div class="wrap">
+  <h1>新版SPC，PPK=CPK？</h1>
+  <div class="article">
+<div class="timeline-body">
+<p><img alt="image.png" loading="lazy" src="../assets/217_img01.png"/></p>
+<p>AIAG VDA SPC 2026中，PPK和CPK计算的通用公式是：</p>
+<p><img alt="image.png" loading="lazy" src="../assets/217_img02.png"/></p>
+<p>如果数据是正态分布，上述公式其实等同下面的：</p>
+<p><img alt="image.png" loading="lazy" src="../assets/217_img03.png"/></p>
+<h2>第一：PPK=CPK</h2>
+<p>新版手册已经明确了CPK和PPK的计算公式是一样的，对于一样的数据得到的CPK和PPK是一样一样的。</p>
+<p>为什么一样的公式有CPK PPK两种称呼？</p>
+<p>Cpk表达的是过程能力指数。它以过程处于统计稳定状态为前提，用于评价稳定过程满足规格要求的能力。</p>
+<p>Ppk表达的是过程性能指数。它用于评价所选时间范围内过程实际表现出来的规格符合能力，本身不要求过程已经证明稳定。</p>
+<p>因此，在采用适当分布模型的情况下，任何过程数据都可以计算并称为Ppk；只有当过程已经证明处于统计稳定状态时，这个相同的计算结果才同时具备称为Cpk的资格。</p>
+<p>换句话说：</p>
+<blockquote>
+<p>公式决定计算结果，过程状态决定有没有资格称为Cpk。</p>
+</blockquote>
+<h2>第二： PPK不等同于CPK</h2>
+<p>这里说的“不等同于”，不是指数数值不相等，而是两者表达的统计意义不同。</p>
+<p>对于同一组数据：</p>
+<ul>
+<li>计算公式相同；</li>
+<li>计算结果相同；</li>
+<li>对过程状态的要求不同；</li>
+<li>指标所表达的意义不同。</li>
+</ul>
+<p>Ppk描述过程实际表现出来的性能；Cpk则进一步说明，这个性能来自一个已经证明稳定、具有可预测性的过程。</p>
+<p>因此，一个过程可以有Ppk，但不一定有资格报告Cpk。</p>
+<h2>第三：旧版的CPK取消了？</h2>
+<p>新版用Cwk来代替了旧版的Cpk，Cwk主要用于非量产阶段、短期研究或过程内部变差分析，不作为量产过程能力报告的主要结果。</p>
+<p><strong>新版PPK=新版CPK=旧版PPK</strong></p>
+<p><strong>新版Cwk=旧版CPK</strong></p>
+<p>你记住了吗？</p> </div>
+  </div>
+  <div class="foot">文章归档 · 第 168 / 200 篇</div>
+</div>
+<button id="toTop" title="回到顶部">↑</button>
+<script>
+const btn=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{btn.classList.toggle('show',window.scrollY>400)});
+btn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+function toggleTheme(){
+  const b=document.body, cur=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  const dark=cur==='#0d1117'||b.dataset.theme==='dark';
+  b.dataset.theme=dark?'light':'dark';
+}
+</script>
+</body>
+</html>

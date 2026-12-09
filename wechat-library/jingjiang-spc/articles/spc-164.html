@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPC的自相关检测，发现更深层次规律</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+body[data-theme="dark"]{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}
+body[data-theme="light"]{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow)}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.topbar .actions{display:flex;gap:8px}
+button{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 11px;font-size:13px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.wrap{max-width:860px;margin:24px auto;padding:0 16px}
+h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+.article{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:24px 28px;box-shadow:var(--shadow)}
+.article p,.article section,.article li,.article blockquote{margin:0 0 16px}
+.article h2{font-size:21px;margin:28px 0 14px;padding-left:10px;border-left:4px solid var(--accent)}
+.article h3,.article h4{font-size:18px;margin:24px 0 12px}
+.article ul,.article ol{padding-left:24px}
+.article li{margin-bottom:8px}
+.article blockquote{border-left:4px solid var(--accent);background:var(--code-bg);padding:12px 16px;border-radius:0 6px 6px 0;color:var(--muted)}
+.article img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.article pre{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+.article code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+.article :not(pre)>code{background:var(--code-bg);padding:2px 5px;border-radius:4px;font-size:13.5px}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.article th,.article td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+.article th{background:var(--code-bg)}
+#toTop{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:18px;background:var(--accent);color:#fff;border:none;box-shadow:var(--shadow)}
+#toTop.show{display:flex}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin:28px 0}
+@media(max-width:600px){.article{padding:16px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="../index.html">← 返回目录</a>
+  <div class="actions">
+    <button onclick="toggleTheme()" id="themeBtn">切换主题</button>
+  </div>
+</div>
+<div class="wrap">
+  <h1>SPC的自相关检测，发现更深层次规律</h1>
+  <div class="article">
+<div class="timeline-body">
+<p>日常看SPC系统，控制图上风平浪静，连一个超出控制限的红点都没有，但月底一算Cpk，却发现它不知不觉中掉下来了。又或者，产品尺寸总呈现出一种说不清的“波浪形”起伏，你拿着报表去产线找原因，往往也找不到源头。</p>
+<p>传统的控制图和“八大判异规则”非常擅长抓取“瞬间的异常点”，但面对隐藏在海量数据背后的“宏观趋势”<strong>和</strong>“微观节律”，往往是不够的。</p>
+<p>为了彻底挖出藏在数据里的“规律”，<strong>斌果SPC系统做了一次硬核升级——全新上线了“自相关诊断”功能！</strong> 把复杂的时间序列分析技术，变成了一键可读的“大白话”诊断报告。</p>
+<h3>一、 为什么传统的“八大判异规则”有时会不够用？</h3>
+<p>传统的SPC分析就像是“抓超速的摄像头”，重点看哪个数据点违规了。但全新的“自相关诊断”功能，更像是给产线配上了一台“心电图扫描仪”。不再看单一的测量值，而是去分析整个时间序列的“波形”：</p>
+<ul>
+<li><strong>自相关分析（ACF）：</strong> 看“昨天的事怎么影响今天”。比如上一个零件尺寸偏大，下一个是不是也跟着偏大？它能帮你理清数据前后的因果牵连。</li>
+<li><strong>频谱分析（FFT）：</strong> 就像给杂乱的数据“剥洋葱”，通过傅里叶变换把重叠在一起的波形拆解开，看看里面到底藏着多长周期的规律。</li>
+</ul>
+<p><img alt="CKP.png" loading="lazy" src="../assets/164_img01.png"/></p>
+<h3>二、 它能帮你揪出产线上的哪些“隐形杀手”？</h3>
+<p>通过这套全新的诊断引擎，系统会自动扫描数据，并直接告诉你产线正在经历哪种异常：</p>
+<h4>1. 缓慢漂移 —— 提前预警刀具磨损与环境变化</h4>
+<p>在CNC机床加工或注塑成型中，随着刀具一点点磨损，或者车间温度慢慢升高，产品尺寸会发生肉眼极难察觉的缓慢偏移。</p>
+<p><strong>诊断效果：</strong> 系统能敏锐捕捉到这种低频的“长程牵连”，直接提示你“存在缓慢漂移”。这时候你就可以从容地去安排刀具补偿，别等做出一堆废品了才去救火。</p>
+<p><img alt="image.png" loading="lazy" src="../assets/164_img02.png"/></p>
+<p>结论：【单值分析】发现缓慢漂移趋势</p>
+<p>现象：数据存在长于约 100 个采样单位的整体单向漂移迹象。</p>
+<p>建议措施：关注刀具/砂轮磨损、槽液浓度渐变、环境温度热变形；必要时考虑补偿。</p>
+<h4>2. 高频抖动与测量噪声 —— 排查设备共振与仪器故障</h4>
+<p>有时候数据上蹿下跳，相邻两个产品总是呈现“一高一低”的强负相关。这往往不是工艺的锅。</p>
+<p><strong>诊断效果：</strong>系统一旦发现极高频的杂乱波动，会智能建议：先别调机了，去检查一下设备是不是发生了机械共振，或者是量具受到了干扰，建议重做一次测量系统分析（MSA）。</p>
+<p><img alt="image.png" loading="lazy" src="../assets/164_img03.png"/></p>
+<p>**结论 ：【单值分析】发现规律性周期成分</p>
+<p>现象：数据约每 12.5 个索引单位出现一次明显的高低循环。</p>
+<p>建议措施：检查是否存在与该周期相关的工位、夹具、旋转件偏心等硬件因素。</p>
+<p>**</p>
+<h4>4. 近似零方差的“死水” —— 谨防假数据与传感器卡死</h4>
+<p>如果一段时间内，数据平稳得连正常的微小波动都没有了（极差接近于0）。</p>
+<p><strong>诊断效果：</strong>系统会毫不客气地识别为常数序列。这就提醒你，大概率是有人在敷衍填假数据，或者是量具的精度完全不够用了，甚至传感器已经卡死了。</p>
+<h3>三、 告别复杂参数，一看就懂</h3>
+<p>我们深知，好的质量工具必须是“零门槛”的。你不需要去学高深的数据科学算法，照样能把这个功能用得很好：</p>
+<ul>
+<li>
+<p><strong>一键智能解读：</strong>无需繁琐的参数设置，只需在检测项目页面勾选“自相关诊断”，系统会自动生成包含原始波形、自相关图和频谱图的专业面板。</p>
+</li>
+<li>
+<p><strong>“大白话”多语言报告：</strong>看不懂图表？完全没关系。系统会在图表旁直接输出三段式报告：<strong>分析结论、现象描述、改善建议</strong>。不管你是新手QE还是跨国工厂的主管（支持中、英、日、韩等11种语言），都能一眼看明白。</p>
+</li>
+<li>
+<p><strong>多维度立体扫描：</strong>针对带子组的数据（比如每小时抽5件的Xbar图），系统不仅分析宏观均值的波动，还会把数据展平，连子组内部的离散度（S）都不放过，真正做到无死角扫描。</p>
+</li>
+<li>
+<p><strong>报告拿来即用：</strong>诊断图表全部是高清晰度的PNG格式。无论是写8D改进报告，还是应付挑剔的客户验厂，直接截图贴上去，专业度瞬间拉满。</p>
+<p><img alt="image.png" loading="lazy" src="../assets/164_img04.png"/></p>
+<p><img alt="image.png" loading="lazy" src="../assets/164_img05.png"/></p>
+</li>
+</ul>
+<h3>四、 让质量管理更专业</h3>
+<p>在制造业越来越卷的今天，谁能从日常数据中榨取出更多价值，谁就能降低真正的制造成本。</p>
+<p>我们的SPC系统不仅支持MQTT、OPC等工业协议直连底层自动化设备，更致力于提供“超越控制图”的深度分析工具。“<strong>自相关诊断”</strong>的加入，就是QE工程师手中的新一代“放大镜”，帮你扫清视线盲区，真正迈向预测性质量防错。</p>
+<p><strong>如果你也想看看自己工厂的数据里藏着什么秘密，欢迎联系我们申请SPC系统的免费演示，给你的产线做一次深度的“心电图”体检吧！</strong></p> </div>
+  </div>
+  <div class="foot">文章归档 · 第 115 / 200 篇</div>
+</div>
+<button id="toTop" title="回到顶部">↑</button>
+<script>
+const btn=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{btn.classList.toggle('show',window.scrollY>400)});
+btn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+function toggleTheme(){
+  const b=document.body, cur=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  const dark=cur==='#0d1117'||b.dataset.theme==='dark';
+  b.dataset.theme=dark?'light':'dark';
+}
+</script>
+</body>
+</html>

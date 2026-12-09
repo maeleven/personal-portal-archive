@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CPK计算还在用Excel？Out了！3分钟出图+自动判异，斌果SPC火了</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+body[data-theme="dark"]{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}
+body[data-theme="light"]{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow)}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.topbar .actions{display:flex;gap:8px}
+button{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 11px;font-size:13px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.wrap{max-width:860px;margin:24px auto;padding:0 16px}
+h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+.article{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:24px 28px;box-shadow:var(--shadow)}
+.article p,.article section,.article li,.article blockquote{margin:0 0 16px}
+.article h2{font-size:21px;margin:28px 0 14px;padding-left:10px;border-left:4px solid var(--accent)}
+.article h3,.article h4{font-size:18px;margin:24px 0 12px}
+.article ul,.article ol{padding-left:24px}
+.article li{margin-bottom:8px}
+.article blockquote{border-left:4px solid var(--accent);background:var(--code-bg);padding:12px 16px;border-radius:0 6px 6px 0;color:var(--muted)}
+.article img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.article pre{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+.article code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+.article :not(pre)>code{background:var(--code-bg);padding:2px 5px;border-radius:4px;font-size:13.5px}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.article th,.article td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+.article th{background:var(--code-bg)}
+#toTop{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:18px;background:var(--accent);color:#fff;border:none;box-shadow:var(--shadow)}
+#toTop.show{display:flex}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin:28px 0}
+@media(max-width:600px){.article{padding:16px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="../index.html">← 返回目录</a>
+  <div class="actions">
+    <button onclick="toggleTheme()" id="themeBtn">切换主题</button>
+  </div>
+</div>
+<div class="wrap">
+  <h1>CPK计算还在用Excel？Out了！3分钟出图+自动判异，斌果SPC火了</h1>
+  <div class="article">
+<div class="timeline-body">
+<blockquote>
+<p>“客户明天要CPK报告，你今晚又要加班？”<br/>
+“不，我3分钟就搞定了。”</p>
+</blockquote>
+<p>在制造圈，CPK（过程能力指数）就是质量人的“KPI答卷”。<br/>
+但用Excel算CPK，永远是<strong>复制-粘贴-套公式-画图-改错-重画</strong>的死循环。</p>
+<p>直到用上<strong>斌果SPC分析工具</strong>——<br/>
+<strong>一键生成Xbar-R控制图、正态概率图、过程能力报告，还能自动判异、标出违规点！</strong></p>
+<p>今天这篇文章，带你彻底告别Excel式痛苦。</p>
+<h2>为什么你的CPK总是算不准？</h2>
+<p>先来灵魂三问：</p>
+<ol>
+<li>你每次都要区分<strong>组内标准差</strong>和<strong>整体标准差</strong>吗？</li>
+<li>你画的<strong>控制图</strong>UCL/LCL是靠公式算的还是靠感觉画的？</li>
+<li>你如何判断数据是否<strong>正态分布</strong>？——用Excel做AD检验，折腾半小时？</li>
+</ol>
+<p><strong>任何一个环节出错，CPK就是“自欺欺人”。</strong><br/>
+更可怕的是，客户或审核员一旦要求看<strong>Xbar控制图</strong>和<strong>R控制图</strong>，你只能甩出一张折线图，连控制限都没有。</p>
+<h2>斌果SPC：质量人梦寐以求的CPK计算神器</h2>
+<p>打开斌果SPC，界面简洁得像一张质量记录表，但内核强大到让人惊喜。<br/>
+我们直接看它怎么搞定CPK全流程：</p>
+<p><img alt="image.png" loading="lazy" src="../assets/160_img01.png"/></p>
+<p><img alt="image.png" loading="lazy" src="../assets/160_img02.png"/></p>
+<h3><strong>一键计算，自动输出</strong></h3>
+<p>点击“CPK计算”，系统瞬间返回：</p>
+<ul>
+<li><strong>过程能力报告</strong><ul>
+<li>Cp、Cpk、CPL、CPU</li>
+<li>样本均值、总体标准差、组内标准差</li>
+</ul>
+</li>
+<li><strong>控制图三件套</strong><ul>
+<li>Xbar控制图（看均值偏移）</li>
+<li>R控制图（看极差波动）</li>
+<li>移动极差控制图（针对单值情况）</li>
+</ul>
+</li>
+<li><strong>正态概率图</strong> + AD检验P值</li>
+<li><strong>判异规则自动报警</strong><ul>
+<li>例如：“1个点远离中心线超过3倍标准差: 3”</li>
+<li>系统直接告诉你违反了几条规则、哪几个点</li>
+</ul>
+</li>
+</ul>
+<h3><strong>可视化再升级</strong></h3>
+<ul>
+<li><strong>彩虹图</strong>：不同批次/时间用颜色区分，趋势一目了然</li>
+<li><strong>最后25个观测值</strong>：聚焦近期过程表现</li>
+<li><strong>规格限叠加</strong>：在控制图上直接画USL/LSL，直观对比</li>
+</ul>
+<p><img alt="image.png" loading="lazy" src="../assets/160_img03.png"/></p>
+<h3><strong>真实案例：汽车零部件尺寸CPK分析</strong></h3>
+<p>某供应商需要提交<strong>Length尺寸</strong>的CPK报告，数据125个，子组容量5。</p>
+<p><strong>用斌果SPC：</strong></p>
+<ol>
+<li>粘贴数据</li>
+<li>填入USL=102, SL=100, LSL=98</li>
+<li>点击“CPK计算”</li>
+</ol>
+<p><strong>3秒钟后得到：</strong></p>
+<ul>
+<li>Cp=1.32, Cpk=1.31 （过程能力充足）</li>
+<li>Xbar控制图：UCL=100.65, LCL=99.35</li>
+<li>R控制图：UCL=2.37, R̄=1.12</li>
+<li>正态概率图：AD=0.337, P=0.502（正态，OK）</li>
+<li>判异结果：无异常点，过程受控</li>
+</ul>
+<p><strong>全程不超过3分钟，一键导出报告。</strong></p>
+<h2><strong>不止CPK：一个工具搞定所有SPC分析</strong></h2>
+<p>斌果SPC的“分析工具”菜单下，还藏着这些硬核功能：</p>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>用途</th>
+<th>斌果SPC</th>
+<th>在线分析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>箱线图</td>
+<td>多组数据分布对比，一眼看出离群值</td>
+<td>✅️</td>
+<td>✅️</td>
+</tr>
+<tr>
+<td>相关分析</td>
+<td>判断两个变量有没有线性关系</td>
+<td>✅️</td>
+<td>✅️</td>
+</tr>
+<tr>
+<td>方差分析</td>
+<td>不同批次/设备/人员是否有显著差异</td>
+<td>✅️</td>
+<td>✅️</td>
+</tr>
+<tr>
+<td>回归分析</td>
+<td>建立工艺参数与质量特性的模型</td>
+<td>✅️</td>
+<td>✅️</td>
+</tr>
+<tr>
+<td>正态性检验</td>
+<td>验证SPC前提</td>
+<td>✅️</td>
+<td>✅️</td>
+</tr>
+<tr>
+<td>分布拟合</td>
+<td>自动匹配Weibull、对数正态等分布</td>
+<td>✅️</td>
+<td>✅️</td>
+</tr>
+<tr>
+<td>单样本T检验</td>
+<td>样本均值是否偏离目标</td>
+<td>✅️</td>
+<td>✅️</td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键是所有分析都基于当前数据，点一下就行，不用切换软件。</strong></p>
+<h2><strong>为什么斌果SPC突然火了？</strong></h2>
+<ul>
+<li><strong>1天即可上线</strong></li>
+<li><strong>几万的价格</strong></li>
+<li>不限用户数、不限在线用户数，<strong>不限点数</strong>，不限看板数量，人手一个账号</li>
+<li>所有的用户都通过<strong>浏览器</strong>使用</li>
+<li>服务器授权，一次性终身授权，<strong>没有每年授权费用</strong></li>
+<li><strong>支持SPC控制图</strong>：I-MR、Xbar-S、Xbar-R、MR-R/S、NP、C、P、U</li>
+<li>全面支持标准SPC的<strong>八大判异规则</strong>（以及自定义判异规则）</li>
+<li><strong>多种数据录入方式：</strong><u>在线手动录入、在线Excel导入、HTTP接口同步、TCP采集、MQTT采集、OPC数据采集、DB2DB采集、共享文件采集</u></li>
+<li>一键<strong>SPC分析报告</strong>：控制图、正态性检验、彩虹图、箱线图、分布拟合、过程能力分析直方图、机器学习判异图、能力对比图、数据摘要、大模型解读、<strong>自相关诊断、基线与震荡分离</strong></li>
+<li>创建<strong>任意数量</strong>的SPC监控看板：<strong>动态看板、综合看板、统计看板</strong>，可以包含任意检测项目的SPC控制图、彩虹图、直方图和箱线图，最适合车间大屏使用</li>
+<li>后台监控：SPC控制图判异，CPK和PPK异常监控</li>
+<li><strong>通知渠道：邮件、企业微信</strong>、钉钉、飞书、MQTT 、接口</li>
+<li>控制图<strong>实时</strong>自动更新</li>
+<li>11种语言版本，20种主题配色</li>
+<li>多种分析工具：**CPK工具、回归分析、相关分析、正态性检验、单样本T检验、双样本T检验、分布拟合等等</li>
+<li><strong>开放的</strong>SPC判异接口等接口</li>
+<li>集成<strong>MSA</strong>测量系统分析</li>
+<li>SPC协同：管理所有供应商的SPC</li>
+<li>企业内网<strong>私有化部署</strong>，数据安全可控，基于浏览器，无需安装客户端</li>
+</ul> </div>
+  </div>
+  <div class="foot">文章归档 · 第 111 / 200 篇</div>
+</div>
+<button id="toTop" title="回到顶部">↑</button>
+<script>
+const btn=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{btn.classList.toggle('show',window.scrollY>400)});
+btn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+function toggleTheme(){
+  const b=document.body, cur=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  const dark=cur==='#0d1117'||b.dataset.theme==='dark';
+  b.dataset.theme=dark?'light':'dark';
+}
+</script>
+</body>
+</html>

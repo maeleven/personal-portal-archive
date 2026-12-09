@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPC能力分析，只看最近25点的Cpk就够了吗</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+body[data-theme="dark"]{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}
+body[data-theme="light"]{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow)}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.topbar .actions{display:flex;gap:8px}
+button{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 11px;font-size:13px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.wrap{max-width:860px;margin:24px auto;padding:0 16px}
+h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+.article{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:24px 28px;box-shadow:var(--shadow)}
+.article p,.article section,.article li,.article blockquote{margin:0 0 16px}
+.article h2{font-size:21px;margin:28px 0 14px;padding-left:10px;border-left:4px solid var(--accent)}
+.article h3,.article h4{font-size:18px;margin:24px 0 12px}
+.article ul,.article ol{padding-left:24px}
+.article li{margin-bottom:8px}
+.article blockquote{border-left:4px solid var(--accent);background:var(--code-bg);padding:12px 16px;border-radius:0 6px 6px 0;color:var(--muted)}
+.article img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.article pre{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+.article code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+.article :not(pre)>code{background:var(--code-bg);padding:2px 5px;border-radius:4px;font-size:13.5px}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.article th,.article td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+.article th{background:var(--code-bg)}
+#toTop{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:18px;background:var(--accent);color:#fff;border:none;box-shadow:var(--shadow)}
+#toTop.show{display:flex}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin:28px 0}
+@media(max-width:600px){.article{padding:16px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="../index.html">← 返回目录</a>
+  <div class="actions">
+    <button onclick="toggleTheme()" id="themeBtn">切换主题</button>
+  </div>
+</div>
+<div class="wrap">
+  <h1>SPC能力分析，只看最近25点的Cpk就够了吗</h1>
+  <div class="article">
+<div class="timeline-body">
+<p>分析报告上的 Cpk，多半是最近 25 个点算出来的。按日、周、月再看一遍，用滚动窗口盯当前趋势，再按班组和设备拆开，过程能力才对得上现场。</p>
+<p>质量例会上，报告翻到能力这一页。Cpk 1.36，目标 1.33。这一项过了。</p>
+<p><img alt="image.png" loading="lazy" src="../assets/249_img01.png"/></p>
+<p>这个 1.36 算的是最近 25 个点。25 是很多检测项的默认点数。它描述的是眼下这一小段：中心在哪，波动有多大，离规格还剩多少余量。</p>
+<p>数据还在继续进来。上一周是不是已经在掉，夜班是不是被白班的好数据盖住了，这一页上看不见。同一批检测值，换一种切法，会算出另一组 Cpk。</p>
+<h2><strong>一、按天、按周、按月，各算一个 Cpk</strong></h2>
+<p>把检测时间按日历切开。每一天、每一周、每一个月，用这一段里的点单独算一个 Cpk。</p>
+<p><img alt="image.png" loading="lazy" src="../assets/249_img02.png"/></p>
+<p>看板上要盯一条曲线，用动态看板的<strong>折线图</strong>。分析维度选日、周或月，显示项里勾上 CPK。最新点个数填要看几个周期，最近 12 周就填 12。折线上每一个点，是那一天、那一周或那一个月的 Cpk。数据比较密的项目，分析维度还可以选小时。</p>
+<p>要一次对很多检测项、拉一张表，用分析工具里的<strong>历史分析</strong>。选好时间范围和检测项，分析维度同样选日、周或月，分析项目勾上 Cpk。出来的表，一行是一个检测项上的一项指标，一列是一个周期。季度回顾用这张表，比对着报告上最新 25 点的那一个数更合适。历史分析里还可以按季、按两月来切。</p>
+<p>一个周期里的点太少，这一格会空着。空着就说明这段没有足够数据，不要把它读成 Cpk 等于 0。</p>
+<h2><strong>二、窗口宽度不变，每次只往前挪一条</strong></h2>
+<p>周期 Cpk 按日历切，一天一个数，这一天里的点全部算进去。滚动 Cpk 不看日历。窗口宽度固定，每进来新的检测值，窗口就往前挪。</p>
+<p><img alt="image.png" loading="lazy" src="../assets/249_img03.png"/></p>
+<p>图上点数，是折线上画几个点。计算点数，是每个点用多少条检测值。每个点都用 25 条检测值算 Cpk。</p>
+<p>这条图每次只错开 1 条检测值。20 个点里，相邻两点有 24 条是同一批数据。新进来一个差点、丢掉窗口最旧的一条，线就会动。不用等这一天结束，也不用再攒够 25 个全新的点。</p>
+<p>这种滚动图是很缓慢的变化的，可以精密监控细微的波动。</p>
+<h2><strong>三、同一个检测项，班组和设备分开算</strong></h2>
+<p>报告上的 Cpk 把这一窗里的点放在一起算。白班、夜班、1 号机、3 号机，A班组、BCD班组，只要都记在这个检测项下，就进同一个数。</p>
+<p><img alt="image.png" loading="lazy" src="../assets/249_img04.png"/></p>
+<p>总的 Cpk 1.33，A班组可能是 0.92，B班组可能是 0.88。合在一起看，过程刚刚达标。拆开看，该查的是某一个班，或某一台设备。</p>
+<p>检测数据上如果带了班组、设备这类字段，有两个地方可以拆。</p>
+<p>要放在一张图上比，用动态看板的<strong>多折线对比图</strong>。属性维度选班组或设备，分析项目选 CPK。分析维度还可以再选周或月，每条线就是一个班组或一台设备在各周期上的 Cpk。哪一条在哪一周掉下去，图上直接分开。</p>
+<p>属性来自录入时带上的字段。检测记录里没有班组、没有设备，这两个入口都拆不开。</p>
+<h2><strong>四、四种角度放在一起看</strong></h2>
+<p>打开一个你已经在跟的检测项。报告上最近 25 点的 Cpk 留着。再看它最近 12 周各是多少，最近 20 个宽度为 25 的滚动窗口往哪边走，以及夜班、白班各自是多少。</p>
+<p>四种角度讲的是同一个故事，这个 1.36 就能代表当前过程。讲的不是同一个故事，你就知道先问哪一周、哪一个窗口、哪一班。</p>
+<p>最后我们可以把这些图形放在一个看板上看：</p>
+<p><img alt="image.png" loading="lazy" src="../assets/249_img05.png"/></p> </div>
+  </div>
+  <div class="foot">文章归档 · 第 200 / 200 篇</div>
+</div>
+<button id="toTop" title="回到顶部">↑</button>
+<script>
+const btn=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{btn.classList.toggle('show',window.scrollY>400)});
+btn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+function toggleTheme(){
+  const b=document.body, cur=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  const dark=cur==='#0d1117'||b.dataset.theme==='dark';
+  b.dataset.theme=dark?'light':'dark';
+}
+</script>
+</body>
+</html>

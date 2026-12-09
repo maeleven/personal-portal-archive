@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPC除了控制图、能力分析，还能怎么玩？ 02 用FFT寻找隐藏的周期性</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+body[data-theme="dark"]{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}
+body[data-theme="light"]{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow)}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.topbar .actions{display:flex;gap:8px}
+button{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 11px;font-size:13px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.wrap{max-width:860px;margin:24px auto;padding:0 16px}
+h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+.article{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:24px 28px;box-shadow:var(--shadow)}
+.article p,.article section,.article li,.article blockquote{margin:0 0 16px}
+.article h2{font-size:21px;margin:28px 0 14px;padding-left:10px;border-left:4px solid var(--accent)}
+.article h3,.article h4{font-size:18px;margin:24px 0 12px}
+.article ul,.article ol{padding-left:24px}
+.article li{margin-bottom:8px}
+.article blockquote{border-left:4px solid var(--accent);background:var(--code-bg);padding:12px 16px;border-radius:0 6px 6px 0;color:var(--muted)}
+.article img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.article pre{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+.article code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+.article :not(pre)>code{background:var(--code-bg);padding:2px 5px;border-radius:4px;font-size:13.5px}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.article th,.article td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+.article th{background:var(--code-bg)}
+#toTop{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:18px;background:var(--accent);color:#fff;border:none;box-shadow:var(--shadow)}
+#toTop.show{display:flex}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin:28px 0}
+@media(max-width:600px){.article{padding:16px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="../index.html">← 返回目录</a>
+  <div class="actions">
+    <button onclick="toggleTheme()" id="themeBtn">切换主题</button>
+  </div>
+</div>
+<div class="wrap">
+  <h1>SPC除了控制图、能力分析，还能怎么玩？ 02 用FFT寻找隐藏的周期性</h1>
+  <div class="article">
+<div class="timeline-body">
+<p>同样是围绕目标值上下波动的100个数据，有的只是随机起伏，有的却藏着重复的节奏。控制图和能力分析能帮助我们判断过程状态与满足规格的能力；如果想进一步看清波动由哪些节奏组成，可以试试快速傅里叶变换（FFT）。</p>
+<p><img alt="image.png" loading="lazy" src="../assets/224_img01.png"/></p>
+<p>这组长度数据的规格为98～102，中心为100。样本均值为100.020，整体标准差为0.865，Ppk约为0.76。单值控制图上，一个观测值超过了规格上限102，但仍位于控制上限之内。</p>
+<p>规格限与控制限回答的是不同问题：前者判断产品是否符合要求，后者帮助判断过程是否出现异常。</p>
+<p><img alt="image.png" loading="lazy" src="../assets/224_img02.png"/></p>
+<p>再看数据的先后顺序，会发现前段的“高、低、高、低”跳动特别明显，后段也有类似起伏。它究竟是随机波动，还是存在重复节奏？</p>
+<h2>FFT在做什么？</h2>
+<h3>可以把原始数据想成几种不同快慢的波叠加在一起。FFT把这些波动按频率拆开，帮助我们寻找：哪些重复节奏在数据中比较突出？</h3>
+<p><img alt="image.png" loading="lazy" src="../assets/224_img03.png"/></p>
+<p><strong>FFT图展示了一种直观的读法。</strong></p>
+<ul>
+<li>最上方是原始数据与线性趋势；</li>
+<li>中间三幅图，是从数据中提取的三个高频分量；</li>
+<li>最下方则把趋势和这些分量重新叠加，与原始数据比较。</li>
+</ul>
+<p><img alt="image.png" loading="lazy" src="../assets/224_img04.png"/></p>
+<p>图中的三个突出分量，周期分别约为2.22、2.13和2.27个观测点。这里的“周期”指按检测顺序每隔多少个点重复一次，并不代表设备每隔多少秒振动一次。三个周期都接近2个点，与原始曲线中频繁交替的高低变化吻合。</p>
+<p>更有意思的是：这些分量虽然周期接近，却并非完全相同。它们叠加后，有些位置会相互加强，形成前段较大的上下跳动；有些位置会部分抵消，曲线看起来就平缓一些。波动幅度时大时小，未必意味着过程先变差、又恢复正常，也可能与不同节奏的叠加有关。</p>
+<p><img alt="image.png" loading="lazy" src="../assets/224_img05.png"/></p>
+<p>最下方的合成曲线复现了原始数据的一部分高低变化，同时仍留有明显差异。这说明提取出的分量抓住了部分结构，但没有解释全部波动，更不能据此认定现场一定存在三个独立的周期性原因。</p>
+<h2>发现节奏后，去现场核对什么？</h2>
+<h3>FFT给出的首先是排查方向。</h3>
+<p>如果高低交替与数据写入顺序有关，可以检查是否有双工位、双模腔或双测头轮流产生数据；如果设备会根据上一件的结果立即调整，则要检查是否存在过度补偿。还应核实数据库排序、采样时间和数据来源，排除拼接方式制造的假周期。</p>
+<p>并且有三个约为2的周期，并且各个的影响并不是同频的，也就是出现抵消，努力找出影响这三个周期的因素变得十分重要。</p>
+<p>尤其要注意，本例只有观测顺序。要把“约2.2个观测点”换算成实际生产节拍，必须知道采样时间间隔，并确认采样是否足够均匀。仅凭这100个数据和几个FFT峰值，还不能锁定设备或工艺根因。</p>
+<p><strong>控制图告诉我们哪里值得警惕，能力分析告诉我们距离规格要求还有多远；FFT则多回答了一个问题：这些波动有没有重复的节奏？</strong>当节奏与工位、设备动作或调整记录对应起来，统计图上的信号才有机会变成现场可验证的原因。</p>
+<p><strong>这就是斌果SPC的强大的分析功能，不仅仅SPC。</strong></p>
+<p>更多的非SPC应用等着你，记得关注，系列文章不断更新。</p> </div>
+  </div>
+  <div class="foot">文章归档 · 第 175 / 200 篇</div>
+</div>
+<button id="toTop" title="回到顶部">↑</button>
+<script>
+const btn=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{btn.classList.toggle('show',window.scrollY>400)});
+btn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+function toggleTheme(){
+  const b=document.body, cur=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  const dark=cur==='#0d1117'||b.dataset.theme==='dark';
+  b.dataset.theme=dark?'light':'dark';
+}
+</script>
+</body>
+</html>

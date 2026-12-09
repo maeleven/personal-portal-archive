@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>电子企业如何快速实施SPC软件，详尽的SPC企业实施案例</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+body[data-theme="dark"]{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}
+body[data-theme="light"]{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow)}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.topbar .actions{display:flex;gap:8px}
+button{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 11px;font-size:13px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.wrap{max-width:860px;margin:24px auto;padding:0 16px}
+h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+.article{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:24px 28px;box-shadow:var(--shadow)}
+.article p,.article section,.article li,.article blockquote{margin:0 0 16px}
+.article h2{font-size:21px;margin:28px 0 14px;padding-left:10px;border-left:4px solid var(--accent)}
+.article h3,.article h4{font-size:18px;margin:24px 0 12px}
+.article ul,.article ol{padding-left:24px}
+.article li{margin-bottom:8px}
+.article blockquote{border-left:4px solid var(--accent);background:var(--code-bg);padding:12px 16px;border-radius:0 6px 6px 0;color:var(--muted)}
+.article img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.article pre{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+.article code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+.article :not(pre)>code{background:var(--code-bg);padding:2px 5px;border-radius:4px;font-size:13.5px}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.article th,.article td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+.article th{background:var(--code-bg)}
+#toTop{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:18px;background:var(--accent);color:#fff;border:none;box-shadow:var(--shadow)}
+#toTop.show{display:flex}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin:28px 0}
+@media(max-width:600px){.article{padding:16px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="../index.html">← 返回目录</a>
+  <div class="actions">
+    <button onclick="toggleTheme()" id="themeBtn">切换主题</button>
+  </div>
+</div>
+<div class="wrap">
+  <h1>电子企业如何快速实施SPC软件，详尽的SPC企业实施案例</h1>
+  <div class="article">
+<div class="timeline-body">
+<p>现代设备越来越智能化，相应的半导体封装企业业绩突飞猛进，同时也面临着竞争越来越激烈，原材料、人工成本的大幅上涨也让企业的利润在一定程度上受到压缩。高效的自动化生产线，日益微薄的利润产出，严格的客户要求，哪里才是新的利润增长点？如何不影响产品、不影响客户服务的情况下降本增效呢？</p>
+<p><strong>提升产品质量</strong>是其中一个关键。</p>
+<p>提升质量，我们需要做到：</p>
+<ul class="list-paddingleft-1">
+<li>
+<p><strong>提升产品的质量</strong>（提高合格率、提高客户服务水平）</p>
+</li>
+<li>
+<p><strong>保证质量成本</strong>没有大幅度增加（或者不变甚至下降）</p>
+
+</li>
+</ul>
+<p>在电子行业，SPC软件系统应用已成为标配。随着SPC在企业的作用越来越明显，越来越多的电子企业实施SPC应用。但在SPC领域，SPC软件良莠不齐，企业本身人员素质参差，导致很多企业SPC项目推进不断碰壁。</p>
+<p>那么一个企业，SPC应用如何在企业快速落地？<strong>一个全新的SPC给出了答案。我们分享我们的一个客户案例</strong></p>
+<p><strong>项目背景<br/></strong></p>
+<p>某家半导体封装工厂的质量管理与绝大多数封装测试工厂一样，有着行业同样的质量管理问题：</p>
+<ul class="list-paddingleft-1">
+<li>
+<p>产品多样化，产能不断扩大；</p>
+</li>
+<li>
+<p>客户标准、质量报告、工序管控严格且复杂。</p>
+</li>
+<li>
+<p>从来料到封装测试，环节多而复杂。</p>
+</li>
+<li>
+<p>监控点数量大，SPC分析控制图成千上万，质量部工作量大。</p>
+</li>
+<li>
+<p>用excel或者minitab一个一个监控点做SPC分析控制图。</p>
+</li>
+<li>
+<p>很多监控点每天每小时更新，手工做SPC控制图赶不上数据的产生。</p>
+</li>
+<li>
+<p>负责SPC控制图的质量员工都不想干了。</p>
+</li>
+<li>
+<p>问题发现不及时将造成不小的成本损失。</p>
+</li>
+</ul>
+
+<p><strong>一、识别关键特性</strong></p>
+<p>为了在SPC项目中取得成功，首先需要识别和定义关键的质量特性。这些特性是产品和生产过程中最重要的参数，直接影响产品的最终质量。识别关键特性有助于企业集中资源和努力进行监控和改进。</p>
+<p><img loading="lazy" src="../assets/74_img01.png"/></p>
+
+<p><strong>二、定义监控过程</strong></p>
+<p><strong>2.1 定义判异规则</strong></p>
+<p>设定明确的判异规则，以便在生产过程中及时识别异常情况。</p>
+<p><strong>2.2 配置检测项目</strong></p>
+<p>根据识别出的关键特性，配置相应的检测项目。</p>
+<p><strong>2.3 配置数据采集和进行数据采集</strong></p>
+<p>配置自动化的数据采集系统，确保数据的实时性和准确性。</p>
+<p><img loading="lazy" src="../assets/74_img02.png"/></p>
+
+<p><strong>三、实时监控和反馈</strong></p>
+<p>3.1 <strong>邮件监控</strong></p>
+<p>通过邮件系统实时监控生产数据，及时发现异常。</p>
+<p>3.2 <strong>监控接口</strong></p>
+<ul class="list-paddingleft-1">
+<li>
+<p>推送到企业微信等第三方平台，实现实时通知。</p>
+</li>
+<li>
+<p>推送到QMS（质量管理系统）创建质量改善流程。</p>
+</li>
+</ul>
+
+<p><img loading="lazy" src="../assets/74_img03.png"/></p>
+
+<p><strong>四、监控可视化</strong></p>
+<p>在车间合适的位置放置合适的SPC监控看板，每个看板都可以显示不同检测点的SPC实时监控数据。这种可视化方式有助于生产管理人员及时了解生产状态，并迅速采取相应措施。</p>
+<p><img loading="lazy" src="../assets/74_img04.png"/></p>
+
+<p><strong>五、分析和报告</strong></p>
+<ul class="list-paddingleft-1">
+<li>
+<p>对历史数据进行分析，找出长期趋势和潜在问题。</p>
+</li>
+<li>
+<p><strong>详细的SPC分析报告</strong></p>
+<p>包括控制图、正态性检验、彩虹图、子组分布图、分布拟合、能力分析直方图、机器学习判异图、能力对比图、数据摘要等多种分析工具，为质量改进提供全面支持。</p>
+
+</li>
+</ul>
+<p><img loading="lazy" src="../assets/74_img05.png"/></p>
+
+<p><strong>六、成果</strong></p>
+<p>在严格遵循上述步骤，将SPC项目落地后，公司在一年内实现了如下成果：</p>
+<ul class="list-paddingleft-1">
+<li>
+<p><strong>机器和生产流程稳定：</strong>实时判断制程偏移趋势；发现问题后，第一时间处理；从根本上解决问题，减少问题重复发生；</p>
+</li>
+<li>
+<p><strong>良品率提高：</strong>通过持续改进减少生产过程中的缺陷产品；</p>
+</li>
+<li>
+<p><strong>客户满意度提高：</strong>实时SPC系统保证了产品的高品质，公司会以季度为单位，定期对生产过程状态评估，制订相应改进计划，确保SPC实施的有效性。</p>
+</li>
+<li>
+<p><strong>效益明显：</strong>虽然实施SPC有适量的投入，但质量人员<strong>工作量下降</strong>了，设备<strong>稳定性提高</strong>了，直接间接提高了人员<strong>工作效率</strong>。<strong>合格率提高</strong>了，<strong>报废率下降</strong>了，<strong>成本降低</strong>了。</p>
+</li>
+</ul>
+
+<p>这就是我们其中一个客户的实施的SPC项目过程，不管你用什么SPC产品，对你们计划实施SPC相信都有一些帮助。</p>
+<p><strong>大家点赞、点点在看，我们整理更好的SPC知识</strong></p>
+
+<p>--END--</p>
+
+<section><strong>推荐我们的SPC产品给大家，下面是我们产品的特点。</strong></section>
+
+<ul class="list-paddingleft-2">
+<li>
+<p>服务器授权，一次性授权，没有每年授权费用</p>
+</li>
+<li>
+<p>不限用户数量，不限检测点数量，不限看板数量</p>
+</li>
+<li>
+<p>一键<strong><span class="character selected js_checktext" data-splitid="1720662362169_0.805712038008394" data-text="%E7%9B%B4">直</span>出</strong>全面SPC分析报告</p>
+<p>控制图、正态性检验、彩虹图、子组分布图、分布拟合、能力分析直方图、机器学习判异图、能力对比图、数据摘要</p>
+</li>
+<li>
+<p dir="ltr">控制图<strong>实时</strong>自动更新（异常点特殊标记、异常点排除）</p>
+</li>
+<li>
+<p dir="ltr">全面支持SPC<strong>各种控制图</strong></p>
+</li>
+<li>
+<p dir="ltr">全面支持标准SPC的异常判断规则（以及自定义判异规则）</p>
+</li>
+<li>
+<p dir="ltr">创建任意数量的SPC监控看板</p>
+<p dir="ltr">可以包含任意检测项目的SPC控制图、彩虹图和直方图，最适合<strong>车间大屏</strong>使用</p>
+</li>
+<li>
+<p dir="ltr">SPC后台监控、邮件预警</p>
+</li>
+<li>
+<p dir="ltr">SPC数据采集</p>
+</li>
+<li>
+<p dir="ltr"><strong>配色方案</strong></p>
+</li>
+<li>
+<p dir="ltr">各种小工具以及<strong>CPK小工具</strong></p>
+</li>
+<li>
+<p dir="ltr">企业<strong>内网</strong>服务器部署，数据安全可控，基于<strong>浏览器</strong>，无需安装客户端</p>
+</li>
+<li>
+<p dir="ltr"><strong>接口同步</strong>数据，解决做控制图手动整理数据的麻烦</p>
+</li>
+<li>
+<p dir="ltr">开放的API接口，<strong>直接用接口进行SPC判异</strong></p>
+</li>
+</ul>
+
+
+
+
+
+<section><img loading="lazy" src="../assets/74_img06.png"/></section>
+
+<p>如果你目前并不需要SPC产品，但到SPC理论感兴趣，记得关注我们，我们经常分享SPC理论知识和应用的。让我们共同进步，早日成为SPC专家。</p>
+<p><img loading="lazy" src="../assets/74_img07.png"/></p>
+ </div>
+  </div>
+  <div class="foot">文章归档 · 第 27 / 200 篇</div>
+</div>
+<button id="toTop" title="回到顶部">↑</button>
+<script>
+const btn=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{btn.classList.toggle('show',window.scrollY>400)});
+btn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+function toggleTheme(){
+  const b=document.body, cur=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  const dark=cur==='#0d1117'||b.dataset.theme==='dark';
+  b.dataset.theme=dark?'light':'dark';
+}
+</script>
+</body>
+</html>

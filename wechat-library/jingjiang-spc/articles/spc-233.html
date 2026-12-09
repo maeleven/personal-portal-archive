@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>海量数据下，SPC报警太多怎么办？</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+body[data-theme="dark"]{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}
+body[data-theme="light"]{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow)}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.topbar .actions{display:flex;gap:8px}
+button{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 11px;font-size:13px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.wrap{max-width:860px;margin:24px auto;padding:0 16px}
+h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+.article{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:24px 28px;box-shadow:var(--shadow)}
+.article p,.article section,.article li,.article blockquote{margin:0 0 16px}
+.article h2{font-size:21px;margin:28px 0 14px;padding-left:10px;border-left:4px solid var(--accent)}
+.article h3,.article h4{font-size:18px;margin:24px 0 12px}
+.article ul,.article ol{padding-left:24px}
+.article li{margin-bottom:8px}
+.article blockquote{border-left:4px solid var(--accent);background:var(--code-bg);padding:12px 16px;border-radius:0 6px 6px 0;color:var(--muted)}
+.article img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.article pre{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+.article code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+.article :not(pre)>code{background:var(--code-bg);padding:2px 5px;border-radius:4px;font-size:13.5px}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.article th,.article td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+.article th{background:var(--code-bg)}
+#toTop{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:18px;background:var(--accent);color:#fff;border:none;box-shadow:var(--shadow)}
+#toTop.show{display:flex}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin:28px 0}
+@media(max-width:600px){.article{padding:16px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="../index.html">← 返回目录</a>
+  <div class="actions">
+    <button onclick="toggleTheme()" id="themeBtn">切换主题</button>
+  </div>
+</div>
+<div class="wrap">
+  <h1>海量数据下，SPC报警太多怎么办？</h1>
+  <div class="article">
+<div class="timeline-body">
+<p>做SPC，特别是做实时SPC的，都大概率遇到过这个情况，SPC系统上线后，自动化采集非常多的数据到SPC系统，即使仅仅使用1个点超出控制限，也发现报警很多。</p>
+<p>如果多用几个判异规则，那告警更多了。</p>
+<p><img alt="image.png" loading="lazy" src="../assets/233_img01.png"/></p>
+<p>告警越多就等于没有告警，大家都迷失在告警海洋中。</p>
+<h2>一、控制限不是规格限，超控制限不等于必须整改</h2>
+<h3>首先，需要明确控制限和规格限是不同的东西。</h3>
+<p>规格限是定义出来的，用来判定产品是否合格的，用来计算CPK PPK的。</p>
+<p>控制限是实时算出来的，是用来判定过程是否稳定的，和是否合格无关，和是否单侧规格限无关的。</p>
+<p>检测值超出控制限，说明波动发生了需要关注的偏移，但不代表不合格，也不一定要停机。</p>
+<p>比如刀具磨损等的偏移，我们工程师是很清楚的，知道在刀具的正常使用周期内依然是没有问题的。</p>
+<p>但也有一些做法，就是人工定义控制限，比如加减3.5个sigma，这样报警确实减少了，但一些原本应该发现的问题就会被掩盖了。</p>
+<h2>二、不改变控制限，改变判异规则</h2>
+<p>一般控制图都会用到一个点超出3sigma这个判异规则，但海量数据，偶尔出现越界点也不罕见。</p>
+<p>我们可以尝试设计另一个判异规则</p>
+<p>比如同时使用：</p>
+<ul>
+<li>连续50个点，至少有2个点超出3sigma控制限</li>
+<li>单个点超出4sigma</li>
+</ul>
+<p>第一条规则不再看一个点的异常，而是关注一段时间内，越界点是否出现过于频繁。这样就避免偶发报警。</p>
+<p>但这个点偏移太过于严重（还合格的）呢？</p>
+<p>配合第二条规则就可以了，即使没有2个点超出3sigma，但只要单点超出4sigma就马上报警。</p>
+<p>这种思路，不是简单减低SPC的灵敏度，而是尝试不同的规则组合来识别不同的异常。</p>
+<p>现在斌果SPC已经支持这种配置了。</p>
+<p><img alt="image.png" loading="lazy" src="../assets/233_img02.png"/></p>
+<p>这样就可以根据不同的检测项目需要来灵活组合判异规则。</p>
+<p>斌果SPC最多支持下面14种规则：</p>
+<p><img alt="image.png" loading="lazy" src="../assets/233_img03.png"/></p>
+<h2>三、判异规则改了，还需要解决重复报警</h2>
+<p>“连续50个点，至少有2个点超出3sigma控制限”有一个容易被忽略的问题，就是有两个点已经超3sigma了，这50个点的窗口移动的过程中，这两个点还是在的，就会相邻多个窗口持续命中，如果每一次命中都报警，就会很多重复报警。</p>
+<p>所以除了判异规则，还有结合报警机制。</p>
+<p><img alt="image.png" loading="lazy" src="../assets/233_img04.png"/></p>
+<p>比如“最后一个数据点是异常点”才报警，这样“连续50个点，至少有2个点超出3sigma控制限”只会报警一次，在它第一次出现的时候。</p>
+<h2>四、10个异常点，并不需要创建10个OCAP流程</h2>
+<p>比如很常见的一个列子，设备发生故障，控制图连续10个或者更多的点都变成异常了，那么并不是每次异常都创建一个OCAP单，因为这些异常点来自同一故障。</p>
+<p><img alt="image.png" loading="lazy" src="../assets/233_img05.png"/></p>
+<p>我们是这样考虑的：只要这个检测项还有未关闭OCAP单据的时候，后续异常会自动关联到现有的OACA单，就不要重复处理单据，并且能保留异常记录。</p>
+<h2>最后</h2>
+<p><strong>所有必须要求SPC软件能到不同的检测项目配置不同的判异规则。</strong></p>
+<p>比如50个点有2个，4sigma，这些都需要根据各个检测特性单独评估参数。</p>
+<p>希望能尽量减少误报，但真正的异常又要能尽快发现。</p>
+<p>面对海量的数据，<strong>如果要求每一个异常点都做OCAP，很难做下去，并且浪费很多人力资源。</strong></p>
+<p>但也不能为了减少工作量而放宽控制限来隐藏真正需要关注的异常。</p>
+<p>这时候就需要我们从判异规则、报警去重、异常事件合并、OCAP处理机制等方面组合一个合理的方案。</p> </div>
+  </div>
+  <div class="foot">文章归档 · 第 184 / 200 篇</div>
+</div>
+<button id="toTop" title="回到顶部">↑</button>
+<script>
+const btn=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{btn.classList.toggle('show',window.scrollY>400)});
+btn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+function toggleTheme(){
+  const b=document.body, cur=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  const dark=cur==='#0d1117'||b.dataset.theme==='dark';
+  b.dataset.theme=dark?'light':'dark';
+}
+</script>
+</body>
+</html>

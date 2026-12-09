@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPC除了控制图、能力分析，还能怎么玩？ 04 快速寻找检测项之间的相关影响来调整参数优化检测结果</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+body[data-theme="dark"]{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}
+body[data-theme="light"]{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow)}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.topbar .actions{display:flex;gap:8px}
+button{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 11px;font-size:13px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.wrap{max-width:860px;margin:24px auto;padding:0 16px}
+h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+.article{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:24px 28px;box-shadow:var(--shadow)}
+.article p,.article section,.article li,.article blockquote{margin:0 0 16px}
+.article h2{font-size:21px;margin:28px 0 14px;padding-left:10px;border-left:4px solid var(--accent)}
+.article h3,.article h4{font-size:18px;margin:24px 0 12px}
+.article ul,.article ol{padding-left:24px}
+.article li{margin-bottom:8px}
+.article blockquote{border-left:4px solid var(--accent);background:var(--code-bg);padding:12px 16px;border-radius:0 6px 6px 0;color:var(--muted)}
+.article img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.article pre{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+.article code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+.article :not(pre)>code{background:var(--code-bg);padding:2px 5px;border-radius:4px;font-size:13.5px}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.article th,.article td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+.article th{background:var(--code-bg)}
+#toTop{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:18px;background:var(--accent);color:#fff;border:none;box-shadow:var(--shadow)}
+#toTop.show{display:flex}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin:28px 0}
+@media(max-width:600px){.article{padding:16px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="../index.html">← 返回目录</a>
+  <div class="actions">
+    <button onclick="toggleTheme()" id="themeBtn">切换主题</button>
+  </div>
+</div>
+<div class="wrap">
+  <h1>SPC除了控制图、能力分析，还能怎么玩？ 04 快速寻找检测项之间的相关影响来调整参数优化检测结果</h1>
+  <div class="article">
+<div class="timeline-body">
+<p>《SPC除了控制图、能力分析，还能怎么玩？》系列文章：</p>
+<p>03 快速原因分析和如何利用不同的CPK来提高客户服务水平</p>
+<p>02 用FFT寻找检测项目的隐藏的周期性</p>
+<p>01 检测项目的时间序列分析</p>
+<p>系列文章还有很多，记得关注，以获取系列文章推送</p>
+<p>--开始--</p>
+<p>从SPC数据中发现检测项目之间的关联，实现质量优化</p>
+<p>一个成熟的SPC软件，往往积累了大量的检测项目数据。这些检测项目之间是否存在相互影响？如果我们调整某些工艺参数，能否进一步优化产品的检测结果？</p>
+<p>这其实是SPC从<strong>过程监控、异常预警走向质量分析与优化</strong>的一个重要应用方向。</p>
+<p>我们来看一个具体的例子。</p>
+<h2>一、传统SPC的应用场景</h2>
+<p>假设我们有一个搅拌罐，安装了一个数据采集器，实时采集罐内的温度和压力，并将数据传输到SPC系统中，用于控制图、过程能力分析、看板展示和异常告警。</p>
+<p>搅拌罐后端还有一个数据采集器，实时采集产出品的透明度，同样传输到SPC系统进行分析和监控。</p>
+<p>这样，我们就有了三个检测项目：</p>
+<ul>
+<li>温度</li>
+<li>压力</li>
+<li>透明度</li>
+</ul>
+<p>三个检测项目均每分钟采集一次数据。</p>
+<p>假设透明度越大越好，我们希望通过调整工艺参数，提高最终产品的透明度。</p>
+<p>将三个检测项目的数据按照时间对齐后，就可以得到类似下图的数据表格。</p>
+<p><img alt="image.png" loading="lazy" src="../assets/228_img01.png"/></p>
+<h2>二、我们需要解决什么问题？</h2>
+<p>现在，我们希望了解温度和压力是否会影响透明度，以及这种影响是否存在时间上的滞后。</p>
+<p>例如：</p>
+<ul>
+<li>温度是否影响透明度？</li>
+<li>压力是否影响透明度？</li>
+<li>这种影响是即时发生的，还是存在滞后？</li>
+<li>如果存在滞后，究竟是前1分钟、前2分钟，还是更长时间的温度和压力影响了当前的透明度？</li>
+</ul>
+<p>如果使用Excel手工分析，工作量就会很大。</p>
+<p>我们需要分别分析：</p>
+<ul>
+<li>温度与透明度</li>
+<li>压力与透明度</li>
+<li>温度T-1与透明度</li>
+<li>温度T-2与透明度</li>
+<li>压力T-1与透明度</li>
+<li>压力T-2与透明度</li>
+<li>...</li>
+</ul>
+<p>如果滞后时间可能更长，还需要继续分析T-3、T-4……</p>
+<p>而且，Excel分析滞后关系时，通常还需要手工错行、调整数据，让不同时间点的数据一一对应，再进行相关分析。</p>
+<p>当检测项目越来越多、需要分析的滞后期越来越长时，工作量就会迅速增加。如果需要分析大量可能存在关联的检测项目，单纯依靠人工操作，很难高效完成。</p>
+<p><strong>斌果SPC的设计思路，就是将这些重复的数据处理和相关分析工作自动化。</strong></p>
+<h2>三、斌果SPC如何分析检测项目之间的关联？</h2>
+<h3>1. 自动获取数据，自动进行时间对齐</h3>
+<p>直接从SPC系统中获取检测项目的数据，系统自动进行时间对齐，不需要再手工从Excel导出数据、错行和整理。</p>
+<p><img alt="image.png" loading="lazy" src="../assets/228_img02.png"/></p>
+<p>用户只需要设置需要分析的滞后范围。</p>
+<p>例如，设置滞后范围为0～2，就会分析以下几种情况：</p>
+<ul>
+<li>无滞后：温度T与透明度T</li>
+<li>滞后1个时间单位：温度T-1与透明度T</li>
+<li>滞后2个时间单位：温度T-2与透明度T</li>
+</ul>
+<p>本例中，每个时间单位为1分钟。</p>
+<h3>2. 通过相关系数热力图，快速发现关联</h3>
+<p>完成计算后，系统生成相关系数热力图。</p>
+<p>热力图中的相关系数可以帮助我们快速识别不同检测项目之间的关联。由于相关系数矩阵具有对称性，因此通常只需要查看其中一半即可。</p>
+<p><img alt="image.png" loading="lazy" src="../assets/228_img03.png"/></p>
+<p>在本例中，我们发现了3组相关系数大于0.95的关系：</p>
+<p><img alt="image.png" loading="lazy" src="../assets/228_img04.png"/></p>
+<ul>
+<li>温度与压力：相关系数大于0.95</li>
+<li>温度T-1与压力T-1：相关系数大于0.95</li>
+<li>温度T-2与压力T-2：相关系数大于0.95</li>
+</ul>
+<p>这说明，在当前数据中，温度与压力之间存在很强的同步线性相关关系。</p>
+<p>与此同时，我们还发现了另外两组相关系数大于0.95的关系：</p>
+<p><img alt="image.png" loading="lazy" src="../assets/228_img05.png"/></p>
+<ul>
+<li>温度T-2与透明度T：相关系数大于0.95</li>
+<li>压力T-2与透明度T：相关系数大于0.95</li>
+</ul>
+<p>很明显：</p>
+<p>温度和压力与透明度之间可能存在很强的关联，而且这种关联可能存在约2分钟的时间滞后。</p>
+<p>也就是说，我们不仅能发现哪些检测项目之间存在关联，还能进一步识别这种关联可能出现在哪个时间位置。</p>
+<h3>3. 找到关键关系，建立回归模型</h3>
+<p>既然温度和压力之间也存在很强的相关关系，那么在分析它们与透明度的关系时，就需要进一步判断是否有必要分别研究。</p>
+<p>在本例中，我们的设备可以直接调节温度，因此选择重点分析：</p>
+<p><strong>温度T-2与透明度T。</strong></p>
+<p>系统已经计算了各组数据之间的相关系数，并将相关程度较高的关系优先展示。我们可以快速找到 <code>temperature_lag2 ~ transparency</code>这组关系。</p>
+<p><img alt="image.png" loading="lazy" src="../assets/228_img06.png"/></p>
+<p>进入对应的分析结果，可以看到散点图及线性回归方程：</p>
+<p><img alt="image.png" loading="lazy" src="../assets/228_img07.png"/></p>
+<p><strong>y=0.0250x+0.0482</strong></p>
+<p>其中：</p>
+<ul>
+<li>(x)：前2分钟的温度</li>
+<li>(y)：当前时刻的透明度</li>
+</ul>
+<p>从这个回归模型可以看出，在当前数据范围内，温度每升高1℃，模型预测的透明度平均增加约0.025。</p>
+<p>更重要的是，这种关联并不是简单的同期关系，而是表现为温度与约2分钟后的透明度之间存在较强的线性关联。</p>
+<p>这为我们进一步研究工艺参数与产品质量之间的关系，提供了一个明确的分析方向。</p>
+<p>如果希望提高透明度，就可以结合设备的工艺条件，进一步评估调整温度是否有助于改善产品质量，并通过后续生产数据验证调整效果。</p>
+<h2>四、总结：让SPC数据不仅用于监控，还能用于质量优化</h2>
+<p>通过这个例子，我们可以看到，斌果SPC对检测项目之间的关联分析，具有两个明显的应用价值。</p>
+<h3><strong>1. 适合大量检测项目的快速分析</strong></h3>
+<p>自动获取SPC数据、自动进行时间对齐、批量计算不同滞后期的相关系数，可以显著减少人工导出数据、错行和重复分析的工作量。</p>
+<p>当检测项目数量较多、需要探索的滞后期较长时，这种自动化分析的价值会更加明显。</p>
+<h3><strong>2. 为质量优化提供分析依据</strong></h3>
+<p>传统SPC主要用于过程监控、异常识别和过程能力分析。而通过检测项目之间的关联分析，我们还可以进一步探索工艺参数与产品质量之间的关系。</p>
+<p>例如，哪些工艺参数可能影响最终质量？这种影响是否存在滞后？哪些参数值得优先研究？</p>
+<p>这些问题都可以从已有的SPC数据中寻找线索。</p>
+<p><strong>当企业积累了大量连续的过程数据，SPC的价值就不应该仅仅停留在控制图和告警上。通过对数据进行更深入的分析，我们还可以从发现问题，进一步走向探索原因、验证改善和优化质量。</strong></p> </div>
+  </div>
+  <div class="foot">文章归档 · 第 179 / 200 篇</div>
+</div>
+<button id="toTop" title="回到顶部">↑</button>
+<script>
+const btn=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{btn.classList.toggle('show',window.scrollY>400)});
+btn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+function toggleTheme(){
+  const b=document.body, cur=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  const dark=cur==='#0d1117'||b.dataset.theme==='dark';
+  b.dataset.theme=dark?'light':'dark';
+}
+</script>
+</body>
+</html>

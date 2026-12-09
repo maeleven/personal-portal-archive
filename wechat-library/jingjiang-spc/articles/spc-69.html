@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPC统计过程控制 精选评论，启发SPC灵感</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+body[data-theme="dark"]{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}
+body[data-theme="light"]{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow)}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.topbar .actions{display:flex;gap:8px}
+button{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 11px;font-size:13px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.wrap{max-width:860px;margin:24px auto;padding:0 16px}
+h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+.article{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:24px 28px;box-shadow:var(--shadow)}
+.article p,.article section,.article li,.article blockquote{margin:0 0 16px}
+.article h2{font-size:21px;margin:28px 0 14px;padding-left:10px;border-left:4px solid var(--accent)}
+.article h3,.article h4{font-size:18px;margin:24px 0 12px}
+.article ul,.article ol{padding-left:24px}
+.article li{margin-bottom:8px}
+.article blockquote{border-left:4px solid var(--accent);background:var(--code-bg);padding:12px 16px;border-radius:0 6px 6px 0;color:var(--muted)}
+.article img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.article pre{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+.article code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+.article :not(pre)>code{background:var(--code-bg);padding:2px 5px;border-radius:4px;font-size:13.5px}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.article th,.article td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+.article th{background:var(--code-bg)}
+#toTop{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:18px;background:var(--accent);color:#fff;border:none;box-shadow:var(--shadow)}
+#toTop.show{display:flex}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin:28px 0}
+@media(max-width:600px){.article{padding:16px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="../index.html">← 返回目录</a>
+  <div class="actions">
+    <button onclick="toggleTheme()" id="themeBtn">切换主题</button>
+  </div>
+</div>
+<div class="wrap">
+  <h1>SPC统计过程控制 精选评论，启发SPC灵感</h1>
+  <div class="article">
+<div class="timeline-body">
+<p>我们是专业做SPC应用的，在做SPC应用过程中，接触到很多SPC的客户的各种各样非常有代表性的问题，我们整理了SPC部分问题，并给出一些我们自己的拙见回复，希望可以给各位一些SPC<strong>灵感</strong>。</p>
+<p><img loading="lazy" src="../assets/69_img01.png"/></p>
+<table data-sort="sortDisabled" width="578">
+<tbody>
+<tr>
+<td align="left" style="width: 577px; background-color: #afc7ff;" valign="top" width="577">
+<p>对于电子类产品，都是全检，不存在抽检，SPC类工具，就没有必要使用了吗?</p>
+</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1" style="background-color: #f7d9d5;" valign="top">SPC和全检的目的不一样，前者是看过程是否稳定，后者则是看产品是否合格。即使全检合格，不代表生产过程绝对稳定，不代表不存在后期的生产质量风险。</td>
+</tr>
+</tbody>
+</table>
+
+<table data-sort="sortDisabled" width="578">
+<tbody>
+<tr>
+<td align="left" style="width: 577px; background-color: #afc7ff;" valign="top" width="577">
+<p>之前学习的时候说美国工厂早就实现SPC管控，工厂有几百张SPC控制表就很疑惑，他们难道没有我们一样效率问题？他们怎么做到的？还是一样走形式?</p>
+</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1" style="background-color: #f7d9d5;" valign="top">第一是欧美对质量的要求严格，即使花很多时间在SPC上也是愿意的，第二他们有更好的软件去做SPC分析</td>
+</tr>
+</tbody>
+</table>
+
+<table data-sort="sortDisabled" width="578">
+<tbody>
+<tr>
+<td align="left" style="width: 577px; background-color: #afc7ff;" valign="top" width="577">
+<p>用SPC的方法，工位配备一台电脑，或者一个pad，内置自动判断软件或者表格，这样做也行，但成本高，现场管理麻烦</p>
+</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1" style="background-color: #f7d9d5;" valign="top">这也是一个方法，前期可以这样去做，但如果有合适的工具，工位不需要电脑或者平板，用一些技术手段去获取数据到在线的SPC系统即可，比如MQTT、Modbus数据采集等。</td>
+</tr>
+</tbody>
+</table>
+
+<table data-sort="sortDisabled" width="578">
+<tbody>
+<tr>
+<td align="left" style="width: 577px; background-color: #afc7ff;" valign="top" width="577">
+<p>SPC/MSA分析的人，很多都戏称为数据游戏工程师</p>
+</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1" style="background-color: #f7d9d5;" valign="top">如果你们一定要这样做，你们客户对你们的要求也只是一个SPC报告，确实可以这样做数据。但如果你们真正的想提高产品质量，降低质量风险，降低成本，还是建议认真去做几个真实的SPC，看看效果的。</td>
+</tr>
+</tbody>
+</table>
+
+<table data-sort="sortDisabled" width="578">
+<tbody>
+<tr>
+<td style="width: 577px; background-color: #afc7ff;" valign="top" width="577">
+<p>不是自动线，但可以人工上传数据，软件实时判异又有何用？人工测量到的数据质量不高，自动测量不易实现，而且过程也总有各种变差，导致大概率会报警，人机料法环测，在现实中哪些能很理想呢，实际和理论差距甚远。全靠人工干预，累死个人。。。</p>
+</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1" style="background-color: #f7d9d5;" valign="top">人工上传数据是SPC实施的一个中间过程，累是累了点，但只要看到效果了，等日后生产的系统完善了，就可以轻松了。比如上了MES/QMS来记录检测数据了，就可以同步做SPC了。通过MES/QMS打通，从业务流程和系统流程上要求进仓待检状态，QMS检测录入结果后判断是否合格，MES/ERP才能将库存转为可用库存，第一解决了业务流程，第二解决了质量风险，第三解决了数据问题。</td>
+</tr>
+</tbody>
+</table>
+
+
+<table data-sort="sortDisabled" width="578">
+<tbody>
+<tr>
+<td align="left" style="width: 577px; background-color: #afc7ff;" valign="top" width="577">
+<p>少部分企业会让在线员工手绘控制图上的测量数据，或者由在线员工记录测量数据，由办公室人员填入EXCEL格式的控制图表格内</p>
+</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1" style="background-color: #f7d9d5;" valign="top">SPC是一个过程，需要慢慢来，这样做确实很累，寻求一个好的SPC软件也是一个解决问题的方法。</td>
+</tr>
+</tbody>
+</table>
+
+<table data-sort="sortDisabled" width="578">
+<tbody>
+<tr>
+<td style="width: 577px; background-color: #afc7ff;" valign="top" width="577">
+<p>规格限和控制限哪一范围更大一些。我看到一些图中的控制限（CL）要比规格限（SL）范围要大。规格限一般不都根据客户需求来定的吗？实际产品的控制限不是应该比这个范围更小吗</p>
+</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1" style="background-color: #f7d9d5;" valign="top">
+<p>规格限生产的标准，是客户、研发等制定的，是决定是否合格的标准。控制限是根据现场数据得到的，是判定生产过程是否异常的，两者作用和来源都不一样。规格限和控制限没有说哪个大哪个小的，但如果：</p>
+<ul class="list-paddingleft-1">
+<li>
+<p><strong>规格限经常远远大于控制限：</strong></p>
+<p>1）表明生产过程非常好，可以不管</p>
+<p>2）考虑是否修改规格限，以便给客户更好的体验？</p>
+</li>
+<li>
+<p><strong>控制限经常大于规格限：</strong></p>
+<p>1）规格限是否过于严格？是否需要放宽？</p>
+<p>2）如果规格限不能放宽，那么一定要优化生产过程，让控制限降下来<strong><br/></strong></p>
+</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+
+<table data-sort="sortDisabled" width="578">
+<tbody>
+<tr>
+<td style="width: 577px; background-color: #afc7ff;" valign="top" width="577">
+<p>SPC的浪费人力，一般都是项目经理太懒，没有真正识别特殊特性造成的，之前做吉利的某款车门时，项目工程师直接把图纸尺寸全抄，从pv一直到量产，特殊特性测200多个点，从全尺寸报告到首检测量点，频次都没变过，就是说你得首检12小时才能注塑，甚至跟上cmm搞全尺寸一样，还长期有不合格尺寸，交货后客户装配居然正常，嘿，你猜，谁还做尺寸监控。spc？直接编就好了，用excel函数直接随机生成。。。</p>
+</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1" style="background-color: #f7d9d5;" valign="top">那还是供应商的能力不行。项目管理不专业，可能没有DQE，生产靠蒙。如果装配不合格，都不知道怎么死的。这有就是，未来风险很大，即使不用SPC，但也要有其他方法来评估质量稳定性，降低未来的质量风险。</td>
+</tr>
+</tbody>
+</table>
+
+<table data-sort="sortDisabled" width="578">
+<tbody>
+<tr>
+<td style="width: 577px; background-color: #afc7ff;" valign="top" width="577">
+<p>那蒙着生产20年不出大问题是不是说spc实际是质量过剩的要求呢？我个人觉得cpk&gt;1.33实际上的能力对非精密实际是过剩的，而且很多非主机厂的供应商实际上基层根本不懂五大工具，基本没有能落地的能力，都是靠编。</p>
+</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1" style="background-color: #f7d9d5;" valign="top">对于非精密要求的过程，CPK过高可以说是质量，但既然你说了CPK了，也就是说你用了SPC了，用了SPC评估过程了。过高的CPK，如果没有其他成本、效率方面的要求，可以维持。可以增加时间间隔去做SPC评估，保持稳定即可。<strong><br/></strong></td>
+</tr>
+</tbody>
+</table>
+ </div>
+  </div>
+  <div class="foot">文章归档 · 第 23 / 200 篇</div>
+</div>
+<button id="toTop" title="回到顶部">↑</button>
+<script>
+const btn=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{btn.classList.toggle('show',window.scrollY>400)});
+btn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+function toggleTheme(){
+  const b=document.body, cur=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  const dark=cur==='#0d1117'||b.dataset.theme==='dark';
+  b.dataset.theme=dark?'light':'dark';
+}
+</script>
+</body>
+</html>

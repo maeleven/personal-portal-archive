@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>做了那么多6Sigma，为什么质量能力还是没沉淀？</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+body[data-theme="dark"]{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}
+body[data-theme="light"]{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow)}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.topbar .actions{display:flex;gap:8px}
+button{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 11px;font-size:13px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.wrap{max-width:860px;margin:24px auto;padding:0 16px}
+h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+.article{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:24px 28px;box-shadow:var(--shadow)}
+.article p,.article section,.article li,.article blockquote{margin:0 0 16px}
+.article h2{font-size:21px;margin:28px 0 14px;padding-left:10px;border-left:4px solid var(--accent)}
+.article h3,.article h4{font-size:18px;margin:24px 0 12px}
+.article ul,.article ol{padding-left:24px}
+.article li{margin-bottom:8px}
+.article blockquote{border-left:4px solid var(--accent);background:var(--code-bg);padding:12px 16px;border-radius:0 6px 6px 0;color:var(--muted)}
+.article img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.article pre{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+.article code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+.article :not(pre)>code{background:var(--code-bg);padding:2px 5px;border-radius:4px;font-size:13.5px}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.article th,.article td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+.article th{background:var(--code-bg)}
+#toTop{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:18px;background:var(--accent);color:#fff;border:none;box-shadow:var(--shadow)}
+#toTop.show{display:flex}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin:28px 0}
+@media(max-width:600px){.article{padding:16px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="../index.html">← 返回目录</a>
+  <div class="actions">
+    <button onclick="toggleTheme()" id="themeBtn">切换主题</button>
+  </div>
+</div>
+<div class="wrap">
+  <h1>做了那么多6Sigma，为什么质量能力还是没沉淀？</h1>
+  <div class="article">
+<div class="timeline-body">
+<p>在制造业，现在很多企业都在大力推行6Sigma项目，黑带、绿带考了一批又一批。都能熟练地运用各种统计工具，用数据去寻找根本原因，去改善质量。</p>
+<p>表面上看，数据驱动管理的氛围很好。但深挖一下，就会发现一个极少有人认真思考过的致命问题：这些项目里的数据，到底是从哪里来的？</p>
+<p>真实的场景可能是这样的：为了做一个改善项目，项目组开始临时去车间“拉表”、人工补录数据、甚至花好几个星期去清洗和整理那些残缺不全的记录。最终，漂亮的控制图和回归分析做出来了，项目顺利结案，大家拿到了奖金。</p>
+<p>然后呢？项目一结束，这条临时搭建的数据流水线也就断了。</p>
+<p>所以你会发现一个非常普遍的现象：企业年复一年地做了无数个6Sigma项目，打赢了一场又一场的“战役”，但是企业整体的质量控制能力，并没有真正地沉淀下来。</p>
+<p>问题出在6Sigma上吗？并不是。</p>
+<p>问题在于，企业并没有建立起“持续产生高质量数据”的底层能力。</p>
+<p>真正有价值的数据，不可能是在6Sigma项目室里为了汇报而临时拼凑出来的，而是应该在每一天、每一条产线、每一次正常的生产过程中，源源不断地自然流淌出来的。</p>
+<p>现代SPC早就不再仅仅是一个画控制图的“工具”，而是一种“高质量、结构化、多维度数据的异常管理机制”。</p>
+<p>当你真正在车间把SPC推行落地的时候，你其实在悄悄完成三件改变企业基因的关键动作：</p>
+<h3>第一，让数据从“零散”走向“连续”</h3>
+<p>以往的数据是断点的，只有出问题了、做项目了才去收集。而SPC建立的是一个常态化的监控系统。连续的数据就像是工厂的“心电图”，它记录的不仅是结果，更是过程的波动趋势。只有连续，数据才具备了预测未来的价值。</p>
+<h3>第二，让数据具备真正的“结构”</h3>
+<p>一张布满脏数据和随意备注的Excel表是无法被系统有效利用的。SPC强制要求数据的标准化和结构化。比如，一个零件特性的测量值，它的公差带是多少？它的测量单位是什么？它是哪个工序产出的？这些结构化的标签，让冷冰冰的数字变成了可以被机器读取和分析的“信息”。</p>
+<p>参考：SPC成败关键之一：数据结构</p>
+<h3>第三，也是最重要的一点：让数据与“人机料法环”强绑定</h3>
+<p>脱离了生产环境的数据是没有灵魂的。一个超差的尺寸数据，如果不知道当时是哪位员工操作的、用的哪台机床、哪一批次的原材料、车间温湿度如何，这个数据就是死数据。SPC的推行，恰恰是将质量数据与（4M1E）的上下文进行了深度的关联和锚定。</p>
+<p>如果你看懂了这三件事，你就会明白为什么现在的制造业都在焦头烂额地搞数字化转型、搞AI，但成功的却寥寥无几。</p>
+<p>很多企业上马工业AI项目失败，天天在会议室里抱怨模型不准、算法不行。其实根本原因根本不在算法，而是你的数据基础太差了。</p>
+<p>你的数据不连续、不结构化、更无法真实反映生产过程的复杂状态。试想一下，用那些为了应付审核或做项目而人工“修饰”过的断点数据去喂养AI，能训练出什么聪明的大模型？</p>
+<p>说白了，6Sigma是在“消费数据”去解决特定的问题；而SPC，是在源源不断地“生产数据”，让数据持续产生价值。</p>
+<p>在全面拥抱人工智能的时代，一家制造企业真正的核心竞争力，已经不再是你墙上挂着多少个6Sigma的项目奖状，而是：你每天，有没有高质量、结构化、带标签的数据在车间里源源不断地产生？</p> </div>
+  </div>
+  <div class="foot">文章归档 · 第 87 / 200 篇</div>
+</div>
+<button id="toTop" title="回到顶部">↑</button>
+<script>
+const btn=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{btn.classList.toggle('show',window.scrollY>400)});
+btn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+function toggleTheme(){
+  const b=document.body, cur=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  const dark=cur==='#0d1117'||b.dataset.theme==='dark';
+  b.dataset.theme=dark?'light':'dark';
+}
+</script>
+</body>
+</html>

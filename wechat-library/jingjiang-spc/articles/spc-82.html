@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>简易SPC2.0发布，功能升级 性能优化</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+body[data-theme="dark"]{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}
+body[data-theme="light"]{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow)}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.topbar .actions{display:flex;gap:8px}
+button{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 11px;font-size:13px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.wrap{max-width:860px;margin:24px auto;padding:0 16px}
+h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+.article{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:24px 28px;box-shadow:var(--shadow)}
+.article p,.article section,.article li,.article blockquote{margin:0 0 16px}
+.article h2{font-size:21px;margin:28px 0 14px;padding-left:10px;border-left:4px solid var(--accent)}
+.article h3,.article h4{font-size:18px;margin:24px 0 12px}
+.article ul,.article ol{padding-left:24px}
+.article li{margin-bottom:8px}
+.article blockquote{border-left:4px solid var(--accent);background:var(--code-bg);padding:12px 16px;border-radius:0 6px 6px 0;color:var(--muted)}
+.article img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.article pre{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+.article code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+.article :not(pre)>code{background:var(--code-bg);padding:2px 5px;border-radius:4px;font-size:13.5px}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.article th,.article td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+.article th{background:var(--code-bg)}
+#toTop{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:18px;background:var(--accent);color:#fff;border:none;box-shadow:var(--shadow)}
+#toTop.show{display:flex}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin:28px 0}
+@media(max-width:600px){.article{padding:16px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="../index.html">← 返回目录</a>
+  <div class="actions">
+    <button onclick="toggleTheme()" id="themeBtn">切换主题</button>
+  </div>
+</div>
+<div class="wrap">
+  <h1>简易SPC2.0发布，功能升级 性能优化</h1>
+  <div class="article">
+<div class="timeline-body">
+<p>随着简易SPC快速更新迭代，今天我们发布了简易SPC2.0，马上看看我们2.0更新了什么功能！</p>
+
+<p><strong>1、SPC异常告警推送到企业微信、钉钉</strong></p>
+<p>在SPC系统即可以配置企业微信、钉钉的appKey和告警用户组，直接推送到企业微信、钉钉，下图是推送的实际效果。</p>
+<p><img loading="lazy" src="../assets/82_img01.png"/></p>
+<p><img loading="lazy" src="../assets/82_img02.png"/></p>
+
+<p><strong>2、整合方差分析工具到SPC分析报告</strong></p>
+<p>当自变项的因子中包含多个水平的情况下，检验其各水平间平均数是否相等的统计方法，我们把方差分析功能整合到了SPC分析报告中，让大家更容易做方差分析。</p>
+<p>如下图：</p>
+
+<p><img loading="lazy" src="../assets/82_img03.png"/></p>
+
+
+<p><strong>3、增加基于URL参数的token认证，方便web系统整合</strong></p>
+<p>通过类似 http://xxx.com/access_token=xxxxxxxxxxm，这样我们SPC的任何页面可以通过iframe直接嵌入。实际效果如下图：</p>
+<p><img loading="lazy" src="../assets/82_img04.png"/></p>
+
+<p><strong>4、新增西班牙语和印度语</strong></p>
+<p>西班牙语</p>
+<p><img loading="lazy" src="../assets/82_img05.png"/></p>
+<p>印度语</p>
+<p><img loading="lazy" src="../assets/82_img06.png"/></p>
+
+<p><strong>5、升级到Python3.12，代码优化和性能提升</strong></p>
+<p>运行环境升级到了目前Python的最新版本3.12，同时对一些主要的类库如sqlalchemy、pandas也升级到最新版本，升级的过程同时优化了一些代码，全面提升了产品的性能。</p>
+<p> <img loading="lazy" src="../assets/82_img07.png"/></p>
+
+<p><strong>6、产品文档同步适配到SPC2.0</strong></p>
+<p><img loading="lazy" src="../assets/82_img08.png"/></p>
+
+<p>做SPC我们是认真的，我们不断地在创新。</p>
+<p>我们的理念：<strong>极致创新</strong><strong>，致力做国内最好的SPC产品，助力国内制造业质量共同成长</strong></p>
+<p>如果你需要一个实时SPC产品，你需要一个不断更新迭代的SPC产品，扫码联系我们。</p>
+<p><img loading="lazy" src="../assets/82_img09.png"/></p>
+ </div>
+  </div>
+  <div class="foot">文章归档 · 第 35 / 200 篇</div>
+</div>
+<button id="toTop" title="回到顶部">↑</button>
+<script>
+const btn=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{btn.classList.toggle('show',window.scrollY>400)});
+btn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+function toggleTheme(){
+  const b=document.body, cur=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  const dark=cur==='#0d1117'||b.dataset.theme==='dark';
+  b.dataset.theme=dark?'light':'dark';
+}
+</script>
+</body>
+</html>

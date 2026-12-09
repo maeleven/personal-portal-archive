@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPC判异规则使用越多越好吗</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+body[data-theme="dark"]{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}
+body[data-theme="light"]{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow)}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.topbar .actions{display:flex;gap:8px}
+button{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 11px;font-size:13px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.wrap{max-width:860px;margin:24px auto;padding:0 16px}
+h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+.article{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:24px 28px;box-shadow:var(--shadow)}
+.article p,.article section,.article li,.article blockquote{margin:0 0 16px}
+.article h2{font-size:21px;margin:28px 0 14px;padding-left:10px;border-left:4px solid var(--accent)}
+.article h3,.article h4{font-size:18px;margin:24px 0 12px}
+.article ul,.article ol{padding-left:24px}
+.article li{margin-bottom:8px}
+.article blockquote{border-left:4px solid var(--accent);background:var(--code-bg);padding:12px 16px;border-radius:0 6px 6px 0;color:var(--muted)}
+.article img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.article pre{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+.article code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+.article :not(pre)>code{background:var(--code-bg);padding:2px 5px;border-radius:4px;font-size:13.5px}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.article th,.article td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+.article th{background:var(--code-bg)}
+#toTop{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:18px;background:var(--accent);color:#fff;border:none;box-shadow:var(--shadow)}
+#toTop.show{display:flex}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin:28px 0}
+@media(max-width:600px){.article{padding:16px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="../index.html">← 返回目录</a>
+  <div class="actions">
+    <button onclick="toggleTheme()" id="themeBtn">切换主题</button>
+  </div>
+</div>
+<div class="wrap">
+  <h1>SPC判异规则使用越多越好吗</h1>
+  <div class="article">
+<div class="timeline-body">
+<p>一、规则越多，反而可能造成问题</p>
+<p><img alt="image.png" loading="lazy" src="../assets/227_img01.png"/></p>
+<p>如果一个生产过程稳定，数据服从正态分布，采用传统的±3σ控制限，那么单点超出上下控制限的概率为：</p>
+<p><strong>P = 0.27%</strong></p>
+<p>意思是说，即使过程完全受控，依然存在约0.27%的概率出现超出控制限的数据点。</p>
+<p>这就是统计学中的<strong>第一类错误</strong>，也就是<strong>过程实际上没有发生异常，但控制图却发出了异常信号。</strong></p>
+<p>这是统计监控无法完全避免的。</p>
+<p>当增加连续同侧、持续上升、连续交替、N点中有m点超出某条σ线等判异规则时，每增加一条规则，都会增加触发报警的机会。</p>
+<p>真正的问题不是误报警率是否增加，而是增加的检出能力能否抵消额外的误报警成本。</p>
+<p>如果报警频繁，并且没有实际的指导作用和行动计划，就容易出现报警疲劳，甚至导致质量人员对SPC失去信任。</p>
+<p><strong>一般建议优先使用这三条规则：</strong></p>
+<p><img alt="image.png" loading="lazy" src="../assets/227_img02.png"/></p>
+<ul>
+<li>1点超出±3σ</li>
+<li>连续9点位于中心线同侧</li>
+<li>连续6点递增或递减</li>
+</ul>
+<p>这三条规则各自的误报警概率相加约为<strong>0.94%</strong>（并不是严格计算出来的联合误报警率，这里只是为了简单说明）。</p>
+<h2>二、这里要引入一个概念：ARL</h2>
+<p><strong>ARL（Average Run Length），平均运行长度。</strong></p>
+<p>它表示控制图从开始监控到首次发出报警，平均需要多少个数据点。</p>
+<p>ARL通常分为两种。</p>
+<p><strong>ARL₀：过程受控时的平均运行长度。</strong></p>
+<p>ARL₀ = 370：就是一个过程完全稳定，控制图平均每监控370个数据点发生一次误报警。</p>
+<p><strong>ARL₁：过程失控时的平均运行长度。</strong></p>
+<p>ARL₁ = 10：例如过程均值发生了1σ的偏移，控制图平均再经过10个数据点就发出报警。</p>
+<p>ARL₁越小，说明控制图发现真实异常的速度通常越快。</p>
+<p><img alt="image.png" loading="lazy" src="../assets/227_img03.png"/></p>
+<p>我们希望ARL₀尽可能大，又希望ARL₁尽可能小，但这两个目标通常存在冲突，很难同时达到最优。</p>
+<p><strong>增加判异规则一般会降低ARL₀，同时也可能降低ARL₁。</strong></p>
+<p><img alt="image.png" loading="lazy" src="../assets/227_img04.png"/></p>
+<p>也就是说，虽然更容易出现误报警，但也可能更快发现真实异常。</p>
+<p>对于质量要求较高的制造过程，每一次SPC报警都可能需要进行评价、调查、分析和改进。如果控制图频繁报警，就会消耗大量的人力资源。</p>
+<p>特别是规则5和规则6，更容易识别一些细微的过程偏移，但同时也增加了误报警的概率。</p>
+<ul>
+<li>连续3点中至少2点位于同侧2σ之外。</li>
+<li>连续5点中至少4点位于同侧1σ之外。</li>
+</ul>
+<p>规则4、7、8也存在类似的问题。</p>
+<p>所以，我认为<strong>不应该把全部八条规则作为默认配置，而应该根据实际过程特点选择。</strong></p>
+<p>不过，这不代表规则4—8没有价值。</p>
+<p>例如，两台设备交替生产，可能产生周期性变化；不同工艺状态混合，可能产生特殊的数据分布。</p>
+<p>在这些场景下，相应的判异规则仍然可能有用。</p>
+<h2>三、不同行业，应该使用匹配的判异规则</h2>
+<p><img alt="image.png" loading="lazy" src="../assets/227_img05.png"/></p>
+<p>普通尺寸加工：偶尔出现轻微均值偏移，并不会立即造成不合格品。</p>
+<p>高价值半导体制造：一个很小的工艺偏移，就可能造成大量产品报废。</p>
+<p>这两个过程，对误报警和漏报警的容忍程度显然不同。</p>
+<p>对于普通尺寸加工，可能更希望减少不必要的报警。</p>
+<p>对于高价值半导体制造，可能宁愿增加一些误报警，也要尽早发现真实异常。</p>
+<p>因此，<strong>判异规则的选择，应该考虑过程风险、异常类型、检测能力和报警处理成本，而不是简单地认为八条规则全部开启就是最好的。</strong></p>
+<h2>四、数据要求</h2>
+<p>前面讨论的0.27%、0.94%等概率，都建立在特定统计条件之上。</p>
+<p>但实际制造过程未必满足这些条件。</p>
+<p><img alt="image.png" loading="lazy" src="../assets/227_img06.png"/></p>
+<h3><strong>第一，数据存在自相关。</strong></h3>
+<p>如果相邻数据存在明显正自相关，连续多个点位于中心线同侧的概率可能显著增加。</p>
+<p>这时，即使过程没有发生特殊原因变化，也可能频繁触发连续同侧规则。</p>
+<h3><strong>第二，数据不服从正态分布。</strong></h3>
+<p>对于明显偏态或重尾的过程，传统3σ控制限之外的概率可能不再是0.27%。</p>
+<p>因此，即使只使用第一条规则，实际误报警率也可能与理论值明显不同。</p>
+<h3><strong>第三，控制限使用少量历史数据估计。</strong></h3>
+<p>实际SPC控制限通常不是根据已知的总体参数计算，而是通过历史数据估计。</p>
+<p>如果只有20个、25个数据，控制限估计就可能存在较大的不确定性。</p>
+<p>所以，不能认为只要使用3σ控制限，就一定能够保证ARL₀约为370。</p>
+<p>这些问题有时候比开启几条判异规则更加重要。</p>
+<h2>五、SPC八大判异规则到底应该开启几条？</h2>
+<p>我认为，不应该简单地认为全部开启就是最好，也不应该认为只开启三条就一定更合理。</p>
+<p>对于汽车、半导体、新能源等行业，过程风险、监控频率、异常模式和响应要求可能完全不同。</p>
+<p>从统计学角度看，真正值得关注的不是规则数量，而是：</p>
+<ul>
+<li><strong>ARL₀是否足够大，ARL₁是否足够小，以及检测出来的异常是否具有实际工程意义。</strong></li>
+<li>增加规则可以提高对某些异常的检出能力，但也会增加误报警负担。</li>
+<li>减少规则可以降低误报警负担，但也可能错过一些早期异常信号。</li>
+</ul>
+<p>SPC的目的不是让控制图尽可能多地报警，而是尽可能准确、及时地识别有实际意义的过程异常，并采取有效措施。</p>
+<p><strong>最后留一个问题：你所在的工厂，SPC控制图默认开启几条判异规则？有没有遇到过报警太频繁，最后没人认真处理的情况？</strong></p> </div>
+  </div>
+  <div class="foot">文章归档 · 第 178 / 200 篇</div>
+</div>
+<button id="toTop" title="回到顶部">↑</button>
+<script>
+const btn=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{btn.classList.toggle('show',window.scrollY>400)});
+btn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+function toggleTheme(){
+  const b=document.body, cur=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  const dark=cur==='#0d1117'||b.dataset.theme==='dark';
+  b.dataset.theme=dark?'light':'dark';
+}
+</script>
+</body>
+</html>

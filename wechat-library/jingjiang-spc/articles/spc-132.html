@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>审核时被质疑“没有使用所有的SPC判异规则”，怎么办？</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+body[data-theme="dark"]{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}
+body[data-theme="light"]{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow)}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.topbar .actions{display:flex;gap:8px}
+button{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 11px;font-size:13px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.wrap{max-width:860px;margin:24px auto;padding:0 16px}
+h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+.article{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:24px 28px;box-shadow:var(--shadow)}
+.article p,.article section,.article li,.article blockquote{margin:0 0 16px}
+.article h2{font-size:21px;margin:28px 0 14px;padding-left:10px;border-left:4px solid var(--accent)}
+.article h3,.article h4{font-size:18px;margin:24px 0 12px}
+.article ul,.article ol{padding-left:24px}
+.article li{margin-bottom:8px}
+.article blockquote{border-left:4px solid var(--accent);background:var(--code-bg);padding:12px 16px;border-radius:0 6px 6px 0;color:var(--muted)}
+.article img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.article pre{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+.article code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+.article :not(pre)>code{background:var(--code-bg);padding:2px 5px;border-radius:4px;font-size:13.5px}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.article th,.article td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+.article th{background:var(--code-bg)}
+#toTop{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:18px;background:var(--accent);color:#fff;border:none;box-shadow:var(--shadow)}
+#toTop.show{display:flex}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin:28px 0}
+@media(max-width:600px){.article{padding:16px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="../index.html">← 返回目录</a>
+  <div class="actions">
+    <button onclick="toggleTheme()" id="themeBtn">切换主题</button>
+  </div>
+</div>
+<div class="wrap">
+  <h1>审核时被质疑“没有使用所有的SPC判异规则”，怎么办？</h1>
+  <div class="article">
+<div class="timeline-body">
+<p>面对第三方审核，很多质量工程师都被问过的一个经典问题：“你们的控制图为什么没有把 8 条判异规则全部用上？”意思是好像是说规则开得越多，代表质量管理越厉害。</p>
+<p>新版手册的逻辑极其清晰：当你不管数据分布的把所有规则应用到控制图的时候，你不是在提升质量，而是在摧毁质量。</p>
+<p>在实施 <code>SPC</code> 时，不管数据分布同时开启所有 8 条判异规则是一个错误。新版 <code>AIAG-VDA</code> 手册明确指出，规则叠加会呈指数级放大“第一类错误”（即虚假警报）。</p>
+<p>判异规则必须基于过程的真实物理模型（如区分理想的正态 <code>A1</code> 模型与存在刀具磨损的趋势模型）进行精准匹配，且每条规则必须对应明确的 <code>OCAP</code>（失控反应计划）。</p>
+<p>可以套用一句话，Less is more，在SPC领域中，也是挺巧当的。</p>
+<p><img alt="image.png" loading="lazy" src="../assets/132_img01.png"/></p>
+<h3>虚假警报的灾难</h3>
+<p>统计学中的每一条判异规则，都带有固有的“第一类错误”（即过程本来没有异常，但系统发生了误报警，即虚假警报）。</p>
+<p>如果只开启“1个点超出 3sigma 控制限”这一条基本规则，假报警率大约是 0.27%。但如果你同时开启 8 条规则，假报警率会迅速飙升至 2% 甚至更高。</p>
+<p>在高速运转的生产线上的连续实时采集的数据中，意味着每天都会产生大量的无效报警。现场操作员对此只有两种反应：</p>
+<ul>
+<li>要么过度干预（频繁调机导致过程更加混乱）</li>
+<li>要么直接“狼来了”，对所有报警视而不见。</li>
+</ul>
+<p>这两种行为都在实质性地破坏制程的稳定性。</p>
+<h3>停止误判物理规律</h3>
+<p>更深层的原因在于底层统计模型。经典的 八大规则（如连续 9 点在中心线同侧、连续 6 点递增或递减），其本质是基于 <code>A1</code> 模型推导出来的——即假设这是一个<strong>理想的正态且均值绝对稳定的过程</strong>。</p>
+<p>但真实生产现场很很复杂的，并不都是完美的A1模型，甚至说大部分都不是A1模型。以数控（<code>CNC</code>）加工为例，刀具的自然磨损会导致加工尺寸缓慢的漂移。如果在这个过程中强行开启“连续 6 点递增/递减”的趋势规则，系统就会疯狂报警。请注意，这根本不是发现了异常，而是在<strong>误判正常的物理规律</strong>。</p>
+<p>新版标SPC强调：必须先识别时间相关的过程模型，再决定使用哪些规则，而不是默认全开。规则必须与真实的物理过程相匹配。</p>
+<h3>没有 OCAP 支撑的规则，都是形式主义</h3>
+<p>多不代表专业。现代质量体系要求，系统开启的每一条判异规则，都必须在 <code>OCAP</code>（Out-of-Control Action Plan，失控反应计划）中有明确对应的、可落地的纠正动作。</p>
+<p>如果触发了“连续 14 点相邻交替上下”的规则，但现场工程师和操作工完全不知道该去检查夹具松动、还是核对两台不同设备的参数差异，那么这条规则就是形式主义。未来审核真正该问的问题是：“你为什么选这些规则？它们对应的现场动作是什么？”</p>
+<h3>用结构化数据在OCAP的体现</h3>
+<p>如果仅仅是一串数字而没有每一个数字背后的意义，即使我们发现了异常，即使你有 <code>OCAP</code>，你也很难去找到里面的原因，因为你不知道异常的点是哪个机台、哪个班次、哪个班组、用的是什么原材料、加工机器用的是什么参数产生的。</p>
+<p>实施SPC失败的根源往往不是统计方法错误，很多是因为底层数据结构问题导致的。孤立的测量值毫无工业价值。合格的SPC是必须在检测发生时，将零件测量值、设计公差与制造追溯信息（如工单、设备、模具）进行都进行记录，SPC系统才能实现异常追溯、维度分析。否则SPC软件固然能画出精美的图表，但统计过程控制却始终游离于核心业务之外。</p>
+<p>现在你知道怎么回答审核时的质疑了吧？</p> </div>
+  </div>
+  <div class="foot">文章归档 · 第 83 / 200 篇</div>
+</div>
+<button id="toTop" title="回到顶部">↑</button>
+<script>
+const btn=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{btn.classList.toggle('show',window.scrollY>400)});
+btn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+function toggleTheme(){
+  const b=document.body, cur=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  const dark=cur==='#0d1117'||b.dataset.theme==='dark';
+  b.dataset.theme=dark?'light':'dark';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>精讲SPC 文章归档 · 目录</title>
+<style>
+:root{{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--shadow:0 1px 3px rgba(0,0,0,.08)}}
+@media (prefers-color-scheme:dark){{:root{{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--shadow:0 1px 3px rgba(0,0,0,.4)}}}}
+body[data-theme="dark"]{{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+body[data-theme="light"]{{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--shadow:0 1px 3px rgba(0,0,0,.08)}}
+*{{box-sizing:border-box}}
+body{{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}}
+.wrap{{max-width:900px;margin:0 auto;padding:28px 16px 60px}}
+h1{{font-size:26px;margin:0 0 6px}}
+.sub{{color:var(--muted);font-size:14px;margin-bottom:22px}}
+.toolbar{{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}}
+input{{flex:1;min-width:200px;padding:10px 14px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font-size:14px}}
+button{{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 14px;font-size:13px;cursor:pointer}}
+ul{{list-style:none;padding:0;margin:0}}
+li{{background:var(--card);border:1px solid var(--border);border-radius:8px;margin-bottom:8px;box-shadow:var(--shadow);transition:transform .15s}}
+li:hover{{transform:translateX(3px)}}
+a{{display:flex;align-items:center;gap:12px;padding:13px 16px;text-decoration:none;color:var(--text)}}
+a:hover{{color:var(--accent)}}
+.num{{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;min-width:40px;text-align:right;flex-shrink:0}}
+.title{{flex:1;font-size:15px}}
+.imgcnt{{color:var(--muted);font-size:12px;flex-shrink:0}}
+#toTop{{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:18px;background:var(--accent);color:#fff;border:none;box-shadow:var(--shadow)}}
+#toTop.show{{display:flex}}
+@media(max-width:600px){{.title{{font-size:14px}}.imgcnt{{display:none}}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>精讲SPC 文章归档</h1>
+  <div class="sub">共 200 篇文章 · 按编号排序 · 完整正文与图片</div>
+  <div class="toolbar">
+    <input id="q" type="text" placeholder="输入标题关键词筛选…" oninput="filter()">
+    <button onclick="toggleTheme()">切换主题</button>
+    <button onclick="toggleOrder()">切换排序</button>
+  </div>
+  <ul id="list">
+    <li><a href="articles/spc-1.html"><span class="num">001</span><span class="title">原来SPC应用如此简单，有了它工作不再困难</span><span class="imgcnt">0 图</span></a></li>
+    <li><a href="articles/spc-2.html"><span class="num">002</span><span class="title">这才是你理想中的SPC软件</span><span class="imgcnt">0 图</span></a></li>
+    <li><a href="articles/spc-6.html"><span class="num">006</span><span class="title">SPC控制图为什么是±3σ而不是±2σ或者±4σ</span><span class="imgcnt">0 图</span></a></li>
+    <li><a href="articles/spc-7.html"><span class="num">007</span><span class="title">SPC控制图的样品子组大小为什么建议4或者5</span><span class="imgcnt">0 图</span></a></li>
+    <li><a href="articles/spc-9.html"><span class="num">009</span><span class="title">中心极限定理的最最通俗解释</span><span class="imgcnt">0 图</span></a></li>
+    <li><a href="articles/spc-10.html"><span class="num">010</span><span class="title">强力推荐：实时动态多SPC大屏控制台实</span><span class="imgcnt">0 图</span></a></li>
+    <li><a href="articles/spc-11.html"><span class="num">011</span><span class="title">古老的SPC也可以用机器学习（一）-k均值算法</span><span class="imgcnt">0 图</span></a></li>
+    <li><a href="articles/spc-12.html"><span class="num">012</span><span class="title">原来古老的SPC控制图可以这样玩创新的</span><span class="imgcnt">0 图</span></a></li>
+    <li><a href="articles/spc-13.html"><span class="num">013</span><span class="title">古老的SPC也可以用机器学习（二）-孤立森林算法</span><span class="imgcnt">0 图</span></a></li>
+    <li><a href="articles/spc-14.html"><span class="num">014</span><span class="title">录入最新检测值，判断是否触发SPC判异规则</span><span class="imgcnt">0 图</span></a></li>
+    <li><a href="articles/spc-15.html"><span class="num">015</span><span class="title">制造业生产质量业务大数据设计方案分享</span><span class="imgcnt">0 图</span></a></li>
+    <li><a href="articles/spc-16.html"><span class="num">016</span><span class="title">古老的SPC也可以用机器学习（三）-支持向量机算法</span><span class="imgcnt">0 图</span></a></li>
+    <li><a href="articles/spc-17.html"><span class="num">017</span><span class="title">如何选择合适的SPC软件</span><span class="imgcnt">0 图</span></a></li>
+    <li><a href="articles/spc-18.html"><span class="num">018</span><span class="title">回归分析与业务系统整合设计、实现和DEMO</span><span class="imgcnt">0 图</span></a></li>
+    <li><a href="articles/spc-19.html"><span class="num">019</span><span class="title">在线一键分析报告</span><span class="imgcnt">0 图</span></a></li>
+    <li><a href="articles/spc-20.html"><span class="num">020</span><span class="title">如何正确选择合适的SPC控制图</span><span class="imgcnt">0 图</span></a></li>
+    <li><a href="articles/spc-21.html"><span class="num">021</span><span class="title">SPC控制图-缺陷数控制图（C控制图）</span><span class="imgcnt">0 图</span></a></li>
+    <li><a href="articles/spc-22.html"><span class="num">022</span><span class="title">SPC控制图-不合格品数控制图（np图）</span><span class="imgcnt">0 图</span></a></li>
+    <li><a href="articles/spc-23.html"><span class="num">023</span><span class="title">SPC8大判异规则的概率计算 和如何自定义SPC判异规则让SPC控制图更敏感</span><span class="imgcnt">0 图</span></a></li>
+    <li><a href="articles/spc-24.html"><span class="num">024</span><span class="title">全新的简易SPC软件产品即将发布</span><span class="imgcnt">0 图</span></a></li>
+    <li><a href="articles/spc-25.html"><span class="num">025</span><span class="title">全新的简易SPC系统发布</span><span class="imgcnt">0 图</span></a></li>
+    <li><a href="articles/spc-26.html"><span class="num">026</span><span class="title">SPC是什么意思？通俗一点告诉你</span><span class="imgcnt">0 图</span></a></li>
+    <li><a href="articles/spc-69.html"><span class="num">069</span><span class="title">SPC统计过程控制 精选评论，启发SPC灵感</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-71.html"><span class="num">071</span><span class="title">全网第一个讲清楚CPK如何计算的，Step by step，Excel和Python同时实现</span><span class="imgcnt">11 图</span></a></li>
+    <li><a href="articles/spc-72.html"><span class="num">072</span><span class="title">100%全检了，还需要SPC分析折折磨质量人吗？</span><span class="imgcnt">0 图</span></a></li>
+    <li><a href="articles/spc-73.html"><span class="num">073</span><span class="title">SPC是制造领域最容易实施、最有效果、最能体现工作业绩的一个分析工具</span><span class="imgcnt">2 图</span></a></li>
+    <li><a href="articles/spc-74.html"><span class="num">074</span><span class="title">电子企业如何快速实施SPC软件，详尽的SPC企业实施案例</span><span class="imgcnt">7 图</span></a></li>
+    <li><a href="articles/spc-75.html"><span class="num">075</span><span class="title">如何利用SPC系统快速找到检测项目之间隐藏的相关性？</span><span class="imgcnt">3 图</span></a></li>
+    <li><a href="articles/spc-76.html"><span class="num">076</span><span class="title">很多人都不知道！SPC控制图居然有两个阶段？</span><span class="imgcnt">11 图</span></a></li>
+    <li><a href="articles/spc-77.html"><span class="num">077</span><span class="title">判断批次是否和标准一致，用SPC还是用其他？推荐一个分析方法</span><span class="imgcnt">6 图</span></a></li>
+    <li><a href="articles/spc-78.html"><span class="num">078</span><span class="title">SPC分析中，有子组的Xbar-R、Xbar-S控制图的控制限怎么计算，两种图怎么用</span><span class="imgcnt">5 图</span></a></li>
+    <li><a href="articles/spc-79.html"><span class="num">079</span><span class="title">单边 or 双边：深入探讨SPC分析中的规格限和控制限、及其对指标的影响</span><span class="imgcnt">3 图</span></a></li>
+    <li><a href="articles/spc-80.html"><span class="num">080</span><span class="title">SPC质量分析中的特殊特性识别</span><span class="imgcnt">12 图</span></a></li>
+    <li><a href="articles/spc-81.html"><span class="num">081</span><span class="title">CPK与PPK：质量面试必考题，你真的理解了吗？</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-82.html"><span class="num">082</span><span class="title">简易SPC2.0发布，功能升级 性能优化</span><span class="imgcnt">9 图</span></a></li>
+    <li><a href="articles/spc-83.html"><span class="num">083</span><span class="title">关于SPC产品研发中的一些感悟</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-84.html"><span class="num">084</span><span class="title">灵活又强大的SPC判异规则配置方案</span><span class="imgcnt">9 图</span></a></li>
+    <li><a href="articles/spc-85.html"><span class="num">085</span><span class="title">关于SPC分析中的子组大小，看这一篇足够</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-86.html"><span class="num">086</span><span class="title">minitab如何编制“子组大小不固定”的SPC控制图？</span><span class="imgcnt">6 图</span></a></li>
+    <li><a href="articles/spc-87.html"><span class="num">087</span><span class="title">在研发SPC产品中的一些感悟</span><span class="imgcnt">0 图</span></a></li>
+    <li><a href="articles/spc-88.html"><span class="num">088</span><span class="title">同一产品同一检测项目不同来源的SPC历史分析</span><span class="imgcnt">5 图</span></a></li>
+    <li><a href="articles/spc-89.html"><span class="num">089</span><span class="title">SPC的八大判异规则到底怎么用？</span><span class="imgcnt">9 图</span></a></li>
+    <li><a href="articles/spc-90.html"><span class="num">090</span><span class="title">不一样的SPC监控看板</span><span class="imgcnt">4 图</span></a></li>
+    <li><a href="articles/spc-91.html"><span class="num">091</span><span class="title">SPC监控：我需要定期获取所有有异常的检测项目清单告警</span><span class="imgcnt">5 图</span></a></li>
+    <li><a href="articles/spc-92.html"><span class="num">092</span><span class="title">SPC中单值类型的数据如何做箱线图？</span><span class="imgcnt">6 图</span></a></li>
+    <li><a href="articles/spc-93.html"><span class="num">093</span><span class="title">在线SPC工具推荐，记得收藏哦</span><span class="imgcnt">9 图</span></a></li>
+    <li><a href="articles/spc-95.html"><span class="num">095</span><span class="title">如何整合大模型做SPC分析</span><span class="imgcnt">5 图</span></a></li>
+    <li><a href="articles/spc-96.html"><span class="num">096</span><span class="title">基于人工智能的 SPC 分析方法 (AI-SPC)</span><span class="imgcnt">2 图</span></a></li>
+    <li><a href="articles/spc-97.html"><span class="num">097</span><span class="title">SPC如何搭上deepseek这趟大模型快车？</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-98.html"><span class="num">098</span><span class="title">在SPC中做相关分析，很多人都想不到可以这样做的</span><span class="imgcnt">7 图</span></a></li>
+    <li><a href="articles/spc-99.html"><span class="num">099</span><span class="title">或许是最强大的相关和回归分析，在SPC软件中实现</span><span class="imgcnt">6 图</span></a></li>
+    <li><a href="articles/spc-100.html"><span class="num">100</span><span class="title">SPC八大判异规则 适用每一种控制图吗？</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-101.html"><span class="num">101</span><span class="title">对于有子组的检测数据可以做什么控制图？不同控制图的应用场景和差异是什么？</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-102.html"><span class="num">102</span><span class="title">支持邮件、企业微信、钉钉、飞书、MQTT、接口的SPC告警软件</span><span class="imgcnt">13 图</span></a></li>
+    <li><a href="articles/spc-103.html"><span class="num">103</span><span class="title">如何对任意多个检测项目进行SPC分析对比？</span><span class="imgcnt">4 图</span></a></li>
+    <li><a href="articles/spc-104.html"><span class="num">104</span><span class="title">SPC的数据采集方式和案例汇总</span><span class="imgcnt">11 图</span></a></li>
+    <li><a href="articles/spc-105.html"><span class="num">105</span><span class="title">SPC控制图上的红点到底怎么标红？</span><span class="imgcnt">3 图</span></a></li>
+    <li><a href="articles/spc-106.html"><span class="num">106</span><span class="title">SPC为何在企业中难“血肉丰满”？</span><span class="imgcnt">0 图</span></a></li>
+    <li><a href="articles/spc-107.html"><span class="num">107</span><span class="title">为什么有人用±2σ做SPC分析？怎么做？</span><span class="imgcnt">2 图</span></a></li>
+    <li><a href="articles/spc-108.html"><span class="num">108</span><span class="title">SPC控制图异常后，如何查找原因？</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-109.html"><span class="num">109</span><span class="title">汽车制造如何提前发现风险？——SPC应用实践分享</span><span class="imgcnt">3 图</span></a></li>
+    <li><a href="articles/spc-110.html"><span class="num">110</span><span class="title">Web SPC 系统的创新实践与应用</span><span class="imgcnt">7 图</span></a></li>
+    <li><a href="articles/spc-111.html"><span class="num">111</span><span class="title">客户审厂要求尽快实施SPC过程控制，怎么办</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-112.html"><span class="num">112</span><span class="title">斌果SPC 第三次被软服之家评为“2025年度SPC统计过程控制软件”</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-113.html"><span class="num">113</span><span class="title">用数据守住安全底线：SPC在医药行业的应用实践</span><span class="imgcnt">7 图</span></a></li>
+    <li><a href="articles/spc-114.html"><span class="num">114</span><span class="title">斌果SPC 4.0 正式发布：更完善，更高效</span><span class="imgcnt">5 图</span></a></li>
+    <li><a href="articles/spc-115.html"><span class="num">115</span><span class="title">新版本SPC 4.0 详细介绍</span><span class="imgcnt">51 图</span></a></li>
+    <li><a href="articles/spc-116.html"><span class="num">116</span><span class="title">看不见的波动，决定良率：SPC在半导体制造中的应用实践</span><span class="imgcnt">2 图</span></a></li>
+    <li><a href="articles/spc-117.html"><span class="num">117</span><span class="title">五年沉淀：近千页SPC技术干货PDF合集</span><span class="imgcnt">8 图</span></a></li>
+    <li><a href="articles/spc-118.html"><span class="num">118</span><span class="title">子组数量不固定怎么办？</span><span class="imgcnt">3 图</span></a></li>
+    <li><a href="articles/spc-119.html"><span class="num">119</span><span class="title">单值检测数据的看板可以玩出什么花样？</span><span class="imgcnt">7 图</span></a></li>
+    <li><a href="articles/spc-120.html"><span class="num">120</span><span class="title">子组类检测项目的看板可以做什么图形？</span><span class="imgcnt">9 图</span></a></li>
+    <li><a href="articles/spc-121.html"><span class="num">121</span><span class="title">深入解析 SPC 的异常判定逻辑</span><span class="imgcnt">3 图</span></a></li>
+    <li><a href="articles/spc-122.html"><span class="num">122</span><span class="title">深度解读：2026 AIAG-VDA SPC 最新准则｜从工具手册到全球统一实践标准</span><span class="imgcnt">2 图</span></a></li>
+    <li><a href="articles/spc-124.html"><span class="num">124</span><span class="title">SPC成败关键之一：数据结构</span><span class="imgcnt">3 图</span></a></li>
+    <li><a href="articles/spc-125.html"><span class="num">125</span><span class="title">新版AIAG SPC手册：8种过程模型解读</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-126.html"><span class="num">126</span><span class="title">没有过程控制的质量数字化，其实只是在加速确认损失</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-127.html"><span class="num">127</span><span class="title">统计学：质量管理的科学密码</span><span class="imgcnt">3 图</span></a></li>
+    <li><a href="articles/spc-128.html"><span class="num">128</span><span class="title">SPC抽样，为什么样本数偏偏“死磕”25？</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-129.html"><span class="num">129</span><span class="title">SPC：智能制造真正的“底层操作系统”</span><span class="imgcnt">0 图</span></a></li>
+    <li><a href="articles/spc-130.html"><span class="num">130</span><span class="title">新版AIAG-VDA SPC手册计算CPK的 5 大前提</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-131.html"><span class="num">131</span><span class="title">是时候放弃用minitab做SPC分析了</span><span class="imgcnt">0 图</span></a></li>
+    <li><a href="articles/spc-132.html"><span class="num">132</span><span class="title">审核时被质疑“没有使用所有的SPC判异规则”，怎么办？</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-133.html"><span class="num">133</span><span class="title">是时候淘汰嵌入式SPC工作站了 | 设备自带SPC vs 中心化Web SPC</span><span class="imgcnt">0 图</span></a></li>
+    <li><a href="articles/spc-134.html"><span class="num">134</span><span class="title">斌果SPC系统业务流程图</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-135.html"><span class="num">135</span><span class="title">【SPC案例】中国珠海市某注塑公司采用斌果SPC案例</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-136.html"><span class="num">136</span><span class="title">做了那么多6Sigma，为什么质量能力还是没沉淀？</span><span class="imgcnt">0 图</span></a></li>
+    <li><a href="articles/spc-137.html"><span class="num">137</span><span class="title">我劝你还是不要再搞SPC了</span><span class="imgcnt">4 图</span></a></li>
+    <li><a href="articles/spc-138.html"><span class="num">138</span><span class="title">CPK造假真的不能怪我</span><span class="imgcnt">2 图</span></a></li>
+    <li><a href="articles/spc-139.html"><span class="num">139</span><span class="title">浏览器就能搞定的全功能SPC看板</span><span class="imgcnt">8 图</span></a></li>
+    <li><a href="articles/spc-140.html"><span class="num">140</span><span class="title">AIAG-VDA-SPC-2026控制图选择流程图【中文版】</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-141.html"><span class="num">141</span><span class="title">斌果SPC从4.0到4.3的进化</span><span class="imgcnt">3 图</span></a></li>
+    <li><a href="articles/spc-142.html"><span class="num">142</span><span class="title">Pmk和Ppk是一样的吗？</span><span class="imgcnt">4 图</span></a></li>
+    <li><a href="articles/spc-143.html"><span class="num">143</span><span class="title">汽车/电子/芯片行业如何评上智能工厂卓越级（三级）？ AI-SPC 软件选型与落地方案</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-144.html"><span class="num">144</span><span class="title">冲击智能工厂卓越级？为什么 SPC 系统是绕不开的“硬指标”</span><span class="imgcnt">0 图</span></a></li>
+    <li><a href="articles/spc-145.html"><span class="num">145</span><span class="title">智能工厂梯度培育：SPC 可以获得多少 AI 应用场景比例？</span><span class="imgcnt">2 图</span></a></li>
+    <li><a href="articles/spc-146.html"><span class="num">146</span><span class="title">新版SPC的ABCD分布判断逻辑（导图和表格）</span><span class="imgcnt">2 图</span></a></li>
+    <li><a href="articles/spc-147.html"><span class="num">147</span><span class="title">新版SPC的ABCD分布判断逻辑（导图和表格）</span><span class="imgcnt">2 图</span></a></li>
+    <li><a href="articles/spc-148.html"><span class="num">148</span><span class="title">【一键直出】全面的SPC分析报告</span><span class="imgcnt">2 图</span></a></li>
+    <li><a href="articles/spc-149.html"><span class="num">149</span><span class="title">SPC八大判异规则还可以这样用？</span><span class="imgcnt">4 图</span></a></li>
+    <li><a href="articles/spc-150.html"><span class="num">150</span><span class="title">打破传统软件订阅陷阱：Minitab与InfinityQS等遗留系统的现代Web端替代方案</span><span class="imgcnt">0 图</span></a></li>
+    <li><a href="articles/spc-151.html"><span class="num">151</span><span class="title">消除手工录入的隐患：如何利用IoT与开放API实现SPC数据的全自动化采集</span><span class="imgcnt">0 图</span></a></li>
+    <li><a href="articles/spc-152.html"><span class="num">152</span><span class="title">应对复杂制程能力分析：半导体SPC中的非正态分布与LLM智能诊断</span><span class="imgcnt">0 图</span></a></li>
+    <li><a href="articles/spc-153.html"><span class="num">153</span><span class="title">应对IATF 16949审核：基于斌果SPC的PPAP报告自动化与MSA应用实践</span><span class="imgcnt">0 图</span></a></li>
+    <li><a href="articles/spc-154.html"><span class="num">154</span><span class="title">Pmk是什么？一文讲清设备性能指数的本质与应用</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-155.html"><span class="num">155</span><span class="title">斌果SPC/NEXSPC | 极速部署 + 终身授权 + AI 赋能 + 全球适配</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-156.html"><span class="num">156</span><span class="title">SPC看板：打造智能化工厂的实时监控中枢</span><span class="imgcnt">4 图</span></a></li>
+    <li><a href="articles/spc-157.html"><span class="num">157</span><span class="title">什么是SPC参观模式？让客户“看见价值”的智能展示工具</span><span class="imgcnt">7 图</span></a></li>
+    <li><a href="articles/spc-158.html"><span class="num">158</span><span class="title">SPC判异规则详解：如何实现更精准的过程预警？（斌果SPC实践指南）</span><span class="imgcnt">6 图</span></a></li>
+    <li><a href="articles/spc-159.html"><span class="num">159</span><span class="title">CPK很小怎么办？基于“人机料法环”的SPC分层分析与实战破局</span><span class="imgcnt">3 图</span></a></li>
+    <li><a href="articles/spc-160.html"><span class="num">160</span><span class="title">CPK计算还在用Excel？Out了！3分钟出图+自动判异，斌果SPC火了</span><span class="imgcnt">3 图</span></a></li>
+    <li><a href="articles/spc-161.html"><span class="num">161</span><span class="title">为什么你的SPC一直在报警，却没人处理？SPC的报警要怎么解决呢？</span><span class="imgcnt">8 图</span></a></li>
+    <li><a href="articles/spc-162.html"><span class="num">162</span><span class="title">斌果SPC4.4 发布</span><span class="imgcnt">56 图</span></a></li>
+    <li><a href="articles/spc-163.html"><span class="num">163</span><span class="title">SPC控制限如何设定？自动计算与自定义设置的最佳实践（斌果SPC实践指南）</span><span class="imgcnt">11 图</span></a></li>
+    <li><a href="articles/spc-164.html"><span class="num">164</span><span class="title">SPC的自相关检测，发现更深层次规律</span><span class="imgcnt">5 图</span></a></li>
+    <li><a href="articles/spc-165.html"><span class="num">165</span><span class="title">重塑SPC分析：基线与震荡分离诊断</span><span class="imgcnt">3 图</span></a></li>
+    <li><a href="articles/spc-166.html"><span class="num">166</span><span class="title">用“滑动窗口极值”判异规则，重塑 SPC 对高频数据的判异</span><span class="imgcnt">2 图</span></a></li>
+    <li><a href="articles/spc-167.html"><span class="num">167</span><span class="title">为什么行业默认要求 Cpk ≥ 1.33？</span><span class="imgcnt">4 图</span></a></li>
+    <li><a href="articles/spc-168.html"><span class="num">168</span><span class="title">Cpk、Sigma、PPM 到底是什么关系？很多质量人其实没真正搞懂</span><span class="imgcnt">5 图</span></a></li>
+    <li><a href="articles/spc-169.html"><span class="num">169</span><span class="title">谁动了我的SPC？为什么越来越多工厂开始重视日志追溯功能</span><span class="imgcnt">10 图</span></a></li>
+    <li><a href="articles/spc-170.html"><span class="num">170</span><span class="title">一次买断，终身受益？深度解析斌果SPC价格策略背后的制造业“降本密码”</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-171.html"><span class="num">171</span><span class="title">为什么有些SPC控制图只有UCL上控制限或者LCL下控制限？</span><span class="imgcnt">13 图</span></a></li>
+    <li><a href="articles/spc-172.html"><span class="num">172</span><span class="title">为什么带MSA功能的SPC，才是真正完整的SPC？</span><span class="imgcnt">7 图</span></a></li>
+    <li><a href="articles/spc-173.html"><span class="num">173</span><span class="title">想要这样的SPC看板吗？</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-174.html"><span class="num">174</span><span class="title">SPC到底是什么？</span><span class="imgcnt">17 图</span></a></li>
+    <li><a href="articles/spc-175.html"><span class="num">175</span><span class="title">SPC告警的6种通知渠道</span><span class="imgcnt">9 图</span></a></li>
+    <li><a href="articles/spc-176.html"><span class="num">176</span><span class="title">SPC落地90%的难题，都卡在数据采集！斌果SPC全场景采集方式切底破局</span><span class="imgcnt">8 图</span></a></li>
+    <li><a href="articles/spc-177.html"><span class="num">177</span><span class="title">【客户案例】某汽车零部件加工厂的 SPC 数字化升级实践</span><span class="imgcnt">7 图</span></a></li>
+    <li><a href="articles/spc-178.html"><span class="num">178</span><span class="title">不让SPC监控中断1分钟！斌果SPC旗舰版实现SPC 0 宕机</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-179.html"><span class="num">179</span><span class="title">4大电子行业真实案例！SPC如何帮工厂稳良率、省百万成本？</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-180.html"><span class="num">180</span><span class="title">从数据采集到异常预警：斌果SPC如何构建制造现场的全过程质量控制体系</span><span class="imgcnt">18 图</span></a></li>
+    <li><a href="articles/spc-181.html"><span class="num">181</span><span class="title">海外客户死盯Cpk，国内零部件厂该如何接招？</span><span class="imgcnt">2 图</span></a></li>
+    <li><a href="articles/spc-182.html"><span class="num">182</span><span class="title">三句话讲清楚什么是SPC控制图</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-183.html"><span class="num">183</span><span class="title">SPC软件有哪些分类？为何选择WEB SPC？</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-184.html"><span class="num">184</span><span class="title">为什么“正态分布”是SPC分析的重要基础？</span><span class="imgcnt">12 图</span></a></li>
+    <li><a href="articles/spc-185.html"><span class="num">185</span><span class="title">斌果SPC大屏看板功能案例——打造制造现场的质量“驾驶舱”</span><span class="imgcnt">5 图</span></a></li>
+    <li><a href="articles/spc-186.html"><span class="num">186</span><span class="title">更详尽的SPC分析报告拆解</span><span class="imgcnt">27 图</span></a></li>
+    <li><a href="articles/spc-187.html"><span class="num">187</span><span class="title">花了十几万买SPC系统，验厂时审计员只问了一个问题，全场质量人静默了</span><span class="imgcnt">3 图</span></a></li>
+    <li><a href="articles/spc-188.html"><span class="num">188</span><span class="title">设备修了 3 遍SPC控制图还在报警？真凶其实在第 4 个工位</span><span class="imgcnt">3 图</span></a></li>
+    <li><a href="articles/spc-189.html"><span class="num">189</span><span class="title">9 个分析视角的 SPC 看板让你一次看透</span><span class="imgcnt">3 图</span></a></li>
+    <li><a href="articles/spc-190.html"><span class="num">190</span><span class="title">实战中更灵活的SPC判异逻辑</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-191.html"><span class="num">191</span><span class="title">根因分析：一招挖出影响质量的隐形因果链</span><span class="imgcnt">10 图</span></a></li>
+    <li><a href="articles/spc-192.html"><span class="num">192</span><span class="title">斌果SPC正式支持CPK.G和时间依赖模型ABCD判定</span><span class="imgcnt">6 图</span></a></li>
+    <li><a href="articles/spc-193.html"><span class="num">193</span><span class="title">使用盗版SPC软件的五大风险：企业质量管理不可忽视的隐患</span><span class="imgcnt">11 图</span></a></li>
+    <li><a href="articles/spc-194.html"><span class="num">194</span><span class="title">一文讲透 2026半SPC中的Cpk.G到底是个啥？什么时候用CPK或者CPK.G??</span><span class="imgcnt">3 图</span></a></li>
+    <li><a href="articles/spc-195.html"><span class="num">195</span><span class="title">QMS是成本，SPC才是“印钞机”！你老板相信吗？</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-196.html"><span class="num">196</span><span class="title">想见效快投入低，还得是SPC！</span><span class="imgcnt">0 图</span></a></li>
+    <li><a href="articles/spc-197.html"><span class="num">197</span><span class="title">支持AI的SPC体验是如何的？</span><span class="imgcnt">9 图</span></a></li>
+    <li><a href="articles/spc-198.html"><span class="num">198</span><span class="title">AIAG-VDA新版SPC手册发布：你的SPC软件，还跟得上吗？</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-199.html"><span class="num">199</span><span class="title">生产制造企业如何把SPC真正用起来</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-200.html"><span class="num">200</span><span class="title">为什么 Cpk 明明有 1.67，客户还是投诉？</span><span class="imgcnt">4 图</span></a></li>
+    <li><a href="articles/spc-201.html"><span class="num">201</span><span class="title">SPC控制图到底怎么选？一张流程图讲明白所有控制图（建议收藏）</span><span class="imgcnt">4 图</span></a></li>
+    <li><a href="articles/spc-202.html"><span class="num">202</span><span class="title">2026新版SPC来了，分布模型怎么判定？用EXCEL？</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-203.html"><span class="num">203</span><span class="title">用excel手搓cusum控制图（提供excel文件）</span><span class="imgcnt">16 图</span></a></li>
+    <li><a href="articles/spc-204.html"><span class="num">204</span><span class="title">SPC控制图八大判异准则：口诀+原因分析＋措施，一次性讲透</span><span class="imgcnt">8 图</span></a></li>
+    <li><a href="articles/spc-205.html"><span class="num">205</span><span class="title">Ppk、Cpk都很好，为什么控制图还是有异常？</span><span class="imgcnt">2 图</span></a></li>
+    <li><a href="articles/spc-206.html"><span class="num">206</span><span class="title">控制图轻微漂移，EWMA和CUSUM是怎么发现的？用Excel一步一步算给你看</span><span class="imgcnt">4 图</span></a></li>
+    <li><a href="articles/spc-207.html"><span class="num">207</span><span class="title">“你们SPC支持PPAP吗？”别急着回答，先搞懂这两个东西</span><span class="imgcnt">3 图</span></a></li>
+    <li><a href="articles/spc-208.html"><span class="num">208</span><span class="title">比minitab六合图更全面的SPC，CPK工具</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-209.html"><span class="num">209</span><span class="title">一个比六合图强的SPC，CPK分析工具（子组）</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-210.html"><span class="num">210</span><span class="title">2026新版SPC变了什么？你可能算错什么、有什么后果、质量部要改哪些文件？01</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-211.html"><span class="num">211</span><span class="title">新版SPC一个容易被忽略的变化：SPC到底应该从哪里开始？02</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-212.html"><span class="num">212</span><span class="title">新版SPC：过程还没稳定，就别急着说“能力达标” 03</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-213.html"><span class="num">213</span><span class="title">当工厂有几千个检测项目，SPC还能靠人一个个看吗？</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-214.html"><span class="num">214</span><span class="title">SPC分析你就仅仅看控制图有没有异常，CPK有没有达标？</span><span class="imgcnt">4 图</span></a></li>
+    <li><a href="articles/spc-215.html"><span class="num">215</span><span class="title">新版SPC到底如何选择控制图？</span><span class="imgcnt">2 图</span></a></li>
+    <li><a href="articles/spc-216.html"><span class="num">216</span><span class="title">SPC看板，11种图表展示</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-217.html"><span class="num">217</span><span class="title">新版SPC，PPK=CPK？</span><span class="imgcnt">3 图</span></a></li>
+    <li><a href="articles/spc-218.html"><span class="num">218</span><span class="title">新版SPC的PPK.G CPK.G公式很简单吗？</span><span class="imgcnt">11 图</span></a></li>
+    <li><a href="articles/spc-219.html"><span class="num">219</span><span class="title">SPC看板详细拆解</span><span class="imgcnt">6 图</span></a></li>
+    <li><a href="articles/spc-220.html"><span class="num">220</span><span class="title">气泡图纸和SPC软件的结合</span><span class="imgcnt">4 图</span></a></li>
+    <li><a href="articles/spc-221.html"><span class="num">221</span><span class="title">检测项目一多就乱？看看这个</span><span class="imgcnt">15 图</span></a></li>
+    <li><a href="articles/spc-222.html"><span class="num">222</span><span class="title">SPC告警了，怎么把和OCAP串起来 ？</span><span class="imgcnt">6 图</span></a></li>
+    <li><a href="articles/spc-223.html"><span class="num">223</span><span class="title">SPC除了控制图、能力分析，还能怎么玩？ 01</span><span class="imgcnt">5 图</span></a></li>
+    <li><a href="articles/spc-224.html"><span class="num">224</span><span class="title">SPC除了控制图、能力分析，还能怎么玩？ 02 用FFT寻找隐藏的周期性</span><span class="imgcnt">5 图</span></a></li>
+    <li><a href="articles/spc-225.html"><span class="num">225</span><span class="title">SPC 除了控制图和 Cpk，还能做什么？斌果SPC 5.0 发布</span><span class="imgcnt">9 图</span></a></li>
+    <li><a href="articles/spc-226.html"><span class="num">226</span><span class="title">SPC除了控制图、能力分析，还能怎么玩？ 03 快速原因分析和如何利用不同的CPK来提高客户服务水平</span><span class="imgcnt">6 图</span></a></li>
+    <li><a href="articles/spc-227.html"><span class="num">227</span><span class="title">SPC判异规则使用越多越好吗</span><span class="imgcnt">6 图</span></a></li>
+    <li><a href="articles/spc-228.html"><span class="num">228</span><span class="title">SPC除了控制图、能力分析，还能怎么玩？ 04 快速寻找检测项之间的相关影响来调整参数优化检测结果</span><span class="imgcnt">7 图</span></a></li>
+    <li><a href="articles/spc-229.html"><span class="num">229</span><span class="title">玩转SPC系列05：SPC如何结合AI大模型</span><span class="imgcnt">6 图</span></a></li>
+    <li><a href="articles/spc-230.html"><span class="num">230</span><span class="title">Cpk算出来1.35，就能说过程能力达到1.33吗？</span><span class="imgcnt">5 图</span></a></li>
+    <li><a href="articles/spc-231.html"><span class="num">231</span><span class="title">半导体最新研究：能不能根据Cpk变化决定什么时候换刀？</span><span class="imgcnt">3 图</span></a></li>
+    <li><a href="articles/spc-232.html"><span class="num">232</span><span class="title">SPC判异准则与OCAP异常处理全解析</span><span class="imgcnt">6 图</span></a></li>
+    <li><a href="articles/spc-233.html"><span class="num">233</span><span class="title">海量数据下，SPC报警太多怎么办？</span><span class="imgcnt">5 图</span></a></li>
+    <li><a href="articles/spc-234.html"><span class="num">234</span><span class="title">一汽大众“供应商三化”检测数据同步开箱即用</span><span class="imgcnt">2 图</span></a></li>
+    <li><a href="articles/spc-235.html"><span class="num">235</span><span class="title">国内SPC玩法大全</span><span class="imgcnt">5 图</span></a></li>
+    <li><a href="articles/spc-236.html"><span class="num">236</span><span class="title">我见过的最牛的SPC体系</span><span class="imgcnt">16 图</span></a></li>
+    <li><a href="articles/spc-237.html"><span class="num">237</span><span class="title">最完美的SPC看板，图表逐个看</span><span class="imgcnt">7 图</span></a></li>
+    <li><a href="articles/spc-238.html"><span class="num">238</span><span class="title">某头部新能源汽车：100多台三坐标数据采集做SPC监控看板</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-239.html"><span class="num">239</span><span class="title">已实施了QMS，还有必要单独实施SPC吗？</span><span class="imgcnt">6 图</span></a></li>
+    <li><a href="articles/spc-240.html"><span class="num">240</span><span class="title">SPC数据采集最常用的方式：实时采集共享目录数据excel文件</span><span class="imgcnt">5 图</span></a></li>
+    <li><a href="articles/spc-241.html"><span class="num">241</span><span class="title">不做实验，也能做DOE？</span><span class="imgcnt">10 图</span></a></li>
+    <li><a href="articles/spc-242.html"><span class="num">242</span><span class="title">SPC软件可以免费试用？这几类企业，真的值得先体验一下！</span><span class="imgcnt">1 图</span></a></li>
+    <li><a href="articles/spc-243.html"><span class="num">243</span><span class="title">实时SPC数据采集，可能比你想象的简单</span><span class="imgcnt">2 图</span></a></li>
+    <li><a href="articles/spc-244.html"><span class="num">244</span><span class="title">注塑机温度 200 度和 300 度，如何采集如何分析【珠海精模真实案例】</span><span class="imgcnt">2 图</span></a></li>
+    <li><a href="articles/spc-245.html"><span class="num">245</span><span class="title">SPC智能体Agent</span><span class="imgcnt">6 图</span></a></li>
+    <li><a href="articles/spc-246.html"><span class="num">246</span><span class="title">为什么三种正态性检验，得出的结果可能不一样？看懂P值，不要再误判数据是否正态！</span><span class="imgcnt">4 图</span></a></li>
+    <li><a href="articles/spc-247.html"><span class="num">247</span><span class="title">最完美的SPC看板，图表逐个看(2)</span><span class="imgcnt">2 图</span></a></li>
+    <li><a href="articles/spc-248.html"><span class="num">248</span><span class="title">回归分析到底有什么用？从生产参数到产品质量，如何用数据找到影响因素？</span><span class="imgcnt">11 图</span></a></li>
+    <li><a href="articles/spc-249.html"><span class="num">249</span><span class="title">SPC能力分析，只看最近25点的Cpk就够了吗</span><span class="imgcnt">5 图</span></a></li>
+  </ul>
+</div>
+<button id="toTop" title="回到顶部">↑</button>
+<script>
+let asc=true;
+const items=[{"i": 1, "t": "原来SPC应用如此简单，有了它工作不再困难", "f": "spc-1.html", "c": 0}, {"i": 2, "t": "这才是你理想中的SPC软件", "f": "spc-2.html", "c": 0}, {"i": 6, "t": "SPC控制图为什么是±3σ而不是±2σ或者±4σ", "f": "spc-6.html", "c": 0}, {"i": 7, "t": "SPC控制图的样品子组大小为什么建议4或者5", "f": "spc-7.html", "c": 0}, {"i": 9, "t": "中心极限定理的最最通俗解释", "f": "spc-9.html", "c": 0}, {"i": 10, "t": "强力推荐：实时动态多SPC大屏控制台实", "f": "spc-10.html", "c": 0}, {"i": 11, "t": "古老的SPC也可以用机器学习（一）-k均值算法", "f": "spc-11.html", "c": 0}, {"i": 12, "t": "原来古老的SPC控制图可以这样玩创新的", "f": "spc-12.html", "c": 0}, {"i": 13, "t": "古老的SPC也可以用机器学习（二）-孤立森林算法", "f": "spc-13.html", "c": 0}, {"i": 14, "t": "录入最新检测值，判断是否触发SPC判异规则", "f": "spc-14.html", "c": 0}, {"i": 15, "t": "制造业生产质量业务大数据设计方案分享", "f": "spc-15.html", "c": 0}, {"i": 16, "t": "古老的SPC也可以用机器学习（三）-支持向量机算法", "f": "spc-16.html", "c": 0}, {"i": 17, "t": "如何选择合适的SPC软件", "f": "spc-17.html", "c": 0}, {"i": 18, "t": "回归分析与业务系统整合设计、实现和DEMO", "f": "spc-18.html", "c": 0}, {"i": 19, "t": "在线一键分析报告", "f": "spc-19.html", "c": 0}, {"i": 20, "t": "如何正确选择合适的SPC控制图", "f": "spc-20.html", "c": 0}, {"i": 21, "t": "SPC控制图-缺陷数控制图（C控制图）", "f": "spc-21.html", "c": 0}, {"i": 22, "t": "SPC控制图-不合格品数控制图（np图）", "f": "spc-22.html", "c": 0}, {"i": 23, "t": "SPC8大判异规则的概率计算 和如何自定义SPC判异规则让SPC控制图更敏感", "f": "spc-23.html", "c": 0}, {"i": 24, "t": "全新的简易SPC软件产品即将发布", "f": "spc-24.html", "c": 0}, {"i": 25, "t": "全新的简易SPC系统发布", "f": "spc-25.html", "c": 0}, {"i": 26, "t": "SPC是什么意思？通俗一点告诉你", "f": "spc-26.html", "c": 0}, {"i": 69, "t": "SPC统计过程控制 精选评论，启发SPC灵感", "f": "spc-69.html", "c": 1}, {"i": 71, "t": "全网第一个讲清楚CPK如何计算的，Step by step，Excel和Python同时实现", "f": "spc-71.html", "c": 11}, {"i": 72, "t": "100%全检了，还需要SPC分析折折磨质量人吗？", "f": "spc-72.html", "c": 0}, {"i": 73, "t": "SPC是制造领域最容易实施、最有效果、最能体现工作业绩的一个分析工具", "f": "spc-73.html", "c": 2}, {"i": 74, "t": "电子企业如何快速实施SPC软件，详尽的SPC企业实施案例", "f": "spc-74.html", "c": 7}, {"i": 75, "t": "如何利用SPC系统快速找到检测项目之间隐藏的相关性？", "f": "spc-75.html", "c": 3}, {"i": 76, "t": "很多人都不知道！SPC控制图居然有两个阶段？", "f": "spc-76.html", "c": 11}, {"i": 77, "t": "判断批次是否和标准一致，用SPC还是用其他？推荐一个分析方法", "f": "spc-77.html", "c": 6}, {"i": 78, "t": "SPC分析中，有子组的Xbar-R、Xbar-S控制图的控制限怎么计算，两种图怎么用", "f": "spc-78.html", "c": 5}, {"i": 79, "t": "单边 or 双边：深入探讨SPC分析中的规格限和控制限、及其对指标的影响", "f": "spc-79.html", "c": 3}, {"i": 80, "t": "SPC质量分析中的特殊特性识别", "f": "spc-80.html", "c": 12}, {"i": 81, "t": "CPK与PPK：质量面试必考题，你真的理解了吗？", "f": "spc-81.html", "c": 1}, {"i": 82, "t": "简易SPC2.0发布，功能升级 性能优化", "f": "spc-82.html", "c": 9}, {"i": 83, "t": "关于SPC产品研发中的一些感悟", "f": "spc-83.html", "c": 1}, {"i": 84, "t": "灵活又强大的SPC判异规则配置方案", "f": "spc-84.html", "c": 9}, {"i": 85, "t": "关于SPC分析中的子组大小，看这一篇足够", "f": "spc-85.html", "c": 1}, {"i": 86, "t": "minitab如何编制“子组大小不固定”的SPC控制图？", "f": "spc-86.html", "c": 6}, {"i": 87, "t": "在研发SPC产品中的一些感悟", "f": "spc-87.html", "c": 0}, {"i": 88, "t": "同一产品同一检测项目不同来源的SPC历史分析", "f": "spc-88.html", "c": 5}, {"i": 89, "t": "SPC的八大判异规则到底怎么用？", "f": "spc-89.html", "c": 9}, {"i": 90, "t": "不一样的SPC监控看板", "f": "spc-90.html", "c": 4}, {"i": 91, "t": "SPC监控：我需要定期获取所有有异常的检测项目清单告警", "f": "spc-91.html", "c": 5}, {"i": 92, "t": "SPC中单值类型的数据如何做箱线图？", "f": "spc-92.html", "c": 6}, {"i": 93, "t": "在线SPC工具推荐，记得收藏哦", "f": "spc-93.html", "c": 9}, {"i": 95, "t": "如何整合大模型做SPC分析", "f": "spc-95.html", "c": 5}, {"i": 96, "t": "基于人工智能的 SPC 分析方法 (AI-SPC)", "f": "spc-96.html", "c": 2}, {"i": 97, "t": "SPC如何搭上deepseek这趟大模型快车？", "f": "spc-97.html", "c": 1}, {"i": 98, "t": "在SPC中做相关分析，很多人都想不到可以这样做的", "f": "spc-98.html", "c": 7}, {"i": 99, "t": "或许是最强大的相关和回归分析，在SPC软件中实现", "f": "spc-99.html", "c": 6}, {"i": 100, "t": "SPC八大判异规则 适用每一种控制图吗？", "f": "spc-100.html", "c": 1}, {"i": 101, "t": "对于有子组的检测数据可以做什么控制图？不同控制图的应用场景和差异是什么？", "f": "spc-101.html", "c": 1}, {"i": 102, "t": "支持邮件、企业微信、钉钉、飞书、MQTT、接口的SPC告警软件", "f": "spc-102.html", "c": 13}, {"i": 103, "t": "如何对任意多个检测项目进行SPC分析对比？", "f": "spc-103.html", "c": 4}, {"i": 104, "t": "SPC的数据采集方式和案例汇总", "f": "spc-104.html", "c": 11}, {"i": 105, "t": "SPC控制图上的红点到底怎么标红？", "f": "spc-105.html", "c": 3}, {"i": 106, "t": "SPC为何在企业中难“血肉丰满”？", "f": "spc-106.html", "c": 0}, {"i": 107, "t": "为什么有人用±2σ做SPC分析？怎么做？", "f": "spc-107.html", "c": 2}, {"i": 108, "t": "SPC控制图异常后，如何查找原因？", "f": "spc-108.html", "c": 1}, {"i": 109, "t": "汽车制造如何提前发现风险？——SPC应用实践分享", "f": "spc-109.html", "c": 3}, {"i": 110, "t": "Web SPC 系统的创新实践与应用", "f": "spc-110.html", "c": 7}, {"i": 111, "t": "客户审厂要求尽快实施SPC过程控制，怎么办", "f": "spc-111.html", "c": 1}, {"i": 112, "t": "斌果SPC 第三次被软服之家评为“2025年度SPC统计过程控制软件”", "f": "spc-112.html", "c": 1}, {"i": 113, "t": "用数据守住安全底线：SPC在医药行业的应用实践", "f": "spc-113.html", "c": 7}, {"i": 114, "t": "斌果SPC 4.0 正式发布：更完善，更高效", "f": "spc-114.html", "c": 5}, {"i": 115, "t": "新版本SPC 4.0 详细介绍", "f": "spc-115.html", "c": 51}, {"i": 116, "t": "看不见的波动，决定良率：SPC在半导体制造中的应用实践", "f": "spc-116.html", "c": 2}, {"i": 117, "t": "五年沉淀：近千页SPC技术干货PDF合集", "f": "spc-117.html", "c": 8}, {"i": 118, "t": "子组数量不固定怎么办？", "f": "spc-118.html", "c": 3}, {"i": 119, "t": "单值检测数据的看板可以玩出什么花样？", "f": "spc-119.html", "c": 7}, {"i": 120, "t": "子组类检测项目的看板可以做什么图形？", "f": "spc-120.html", "c": 9}, {"i": 121, "t": "深入解析 SPC 的异常判定逻辑", "f": "spc-121.html", "c": 3}, {"i": 122, "t": "深度解读：2026 AIAG-VDA SPC 最新准则｜从工具手册到全球统一实践标准", "f": "spc-122.html", "c": 2}, {"i": 124, "t": "SPC成败关键之一：数据结构", "f": "spc-124.html", "c": 3}, {"i": 125, "t": "新版AIAG SPC手册：8种过程模型解读", "f": "spc-125.html", "c": 1}, {"i": 126, "t": "没有过程控制的质量数字化，其实只是在加速确认损失", "f": "spc-126.html", "c": 1}, {"i": 127, "t": "统计学：质量管理的科学密码", "f": "spc-127.html", "c": 3}, {"i": 128, "t": "SPC抽样，为什么样本数偏偏“死磕”25？", "f": "spc-128.html", "c": 1}, {"i": 129, "t": "SPC：智能制造真正的“底层操作系统”", "f": "spc-129.html", "c": 0}, {"i": 130, "t": "新版AIAG-VDA SPC手册计算CPK的 5 大前提", "f": "spc-130.html", "c": 1}, {"i": 131, "t": "是时候放弃用minitab做SPC分析了", "f": "spc-131.html", "c": 0}, {"i": 132, "t": "审核时被质疑“没有使用所有的SPC判异规则”，怎么办？", "f": "spc-132.html", "c": 1}, {"i": 133, "t": "是时候淘汰嵌入式SPC工作站了 | 设备自带SPC vs 中心化Web SPC", "f": "spc-133.html", "c": 0}, {"i": 134, "t": "斌果SPC系统业务流程图", "f": "spc-134.html", "c": 1}, {"i": 135, "t": "【SPC案例】中国珠海市某注塑公司采用斌果SPC案例", "f": "spc-135.html", "c": 1}, {"i": 136, "t": "做了那么多6Sigma，为什么质量能力还是没沉淀？", "f": "spc-136.html", "c": 0}, {"i": 137, "t": "我劝你还是不要再搞SPC了", "f": "spc-137.html", "c": 4}, {"i": 138, "t": "CPK造假真的不能怪我", "f": "spc-138.html", "c": 2}, {"i": 139, "t": "浏览器就能搞定的全功能SPC看板", "f": "spc-139.html", "c": 8}, {"i": 140, "t": "AIAG-VDA-SPC-2026控制图选择流程图【中文版】", "f": "spc-140.html", "c": 1}, {"i": 141, "t": "斌果SPC从4.0到4.3的进化", "f": "spc-141.html", "c": 3}, {"i": 142, "t": "Pmk和Ppk是一样的吗？", "f": "spc-142.html", "c": 4}, {"i": 143, "t": "汽车/电子/芯片行业如何评上智能工厂卓越级（三级）？ AI-SPC 软件选型与落地方案", "f": "spc-143.html", "c": 1}, {"i": 144, "t": "冲击智能工厂卓越级？为什么 SPC 系统是绕不开的“硬指标”", "f": "spc-144.html", "c": 0}, {"i": 145, "t": "智能工厂梯度培育：SPC 可以获得多少 AI 应用场景比例？", "f": "spc-145.html", "c": 2}, {"i": 146, "t": "新版SPC的ABCD分布判断逻辑（导图和表格）", "f": "spc-146.html", "c": 2}, {"i": 147, "t": "新版SPC的ABCD分布判断逻辑（导图和表格）", "f": "spc-147.html", "c": 2}, {"i": 148, "t": "【一键直出】全面的SPC分析报告", "f": "spc-148.html", "c": 2}, {"i": 149, "t": "SPC八大判异规则还可以这样用？", "f": "spc-149.html", "c": 4}, {"i": 150, "t": "打破传统软件订阅陷阱：Minitab与InfinityQS等遗留系统的现代Web端替代方案", "f": "spc-150.html", "c": 0}, {"i": 151, "t": "消除手工录入的隐患：如何利用IoT与开放API实现SPC数据的全自动化采集", "f": "spc-151.html", "c": 0}, {"i": 152, "t": "应对复杂制程能力分析：半导体SPC中的非正态分布与LLM智能诊断", "f": "spc-152.html", "c": 0}, {"i": 153, "t": "应对IATF 16949审核：基于斌果SPC的PPAP报告自动化与MSA应用实践", "f": "spc-153.html", "c": 0}, {"i": 154, "t": "Pmk是什么？一文讲清设备性能指数的本质与应用", "f": "spc-154.html", "c": 1}, {"i": 155, "t": "斌果SPC/NEXSPC | 极速部署 + 终身授权 + AI 赋能 + 全球适配", "f": "spc-155.html", "c": 1}, {"i": 156, "t": "SPC看板：打造智能化工厂的实时监控中枢", "f": "spc-156.html", "c": 4}, {"i": 157, "t": "什么是SPC参观模式？让客户“看见价值”的智能展示工具", "f": "spc-157.html", "c": 7}, {"i": 158, "t": "SPC判异规则详解：如何实现更精准的过程预警？（斌果SPC实践指南）", "f": "spc-158.html", "c": 6}, {"i": 159, "t": "CPK很小怎么办？基于“人机料法环”的SPC分层分析与实战破局", "f": "spc-159.html", "c": 3}, {"i": 160, "t": "CPK计算还在用Excel？Out了！3分钟出图+自动判异，斌果SPC火了", "f": "spc-160.html", "c": 3}, {"i": 161, "t": "为什么你的SPC一直在报警，却没人处理？SPC的报警要怎么解决呢？", "f": "spc-161.html", "c": 8}, {"i": 162, "t": "斌果SPC4.4 发布", "f": "spc-162.html", "c": 56}, {"i": 163, "t": "SPC控制限如何设定？自动计算与自定义设置的最佳实践（斌果SPC实践指南）", "f": "spc-163.html", "c": 11}, {"i": 164, "t": "SPC的自相关检测，发现更深层次规律", "f": "spc-164.html", "c": 5}, {"i": 165, "t": "重塑SPC分析：基线与震荡分离诊断", "f": "spc-165.html", "c": 3}, {"i": 166, "t": "用“滑动窗口极值”判异规则，重塑 SPC 对高频数据的判异", "f": "spc-166.html", "c": 2}, {"i": 167, "t": "为什么行业默认要求 Cpk ≥ 1.33？", "f": "spc-167.html", "c": 4}, {"i": 168, "t": "Cpk、Sigma、PPM 到底是什么关系？很多质量人其实没真正搞懂", "f": "spc-168.html", "c": 5}, {"i": 169, "t": "谁动了我的SPC？为什么越来越多工厂开始重视日志追溯功能", "f": "spc-169.html", "c": 10}, {"i": 170, "t": "一次买断，终身受益？深度解析斌果SPC价格策略背后的制造业“降本密码”", "f": "spc-170.html", "c": 1}, {"i": 171, "t": "为什么有些SPC控制图只有UCL上控制限或者LCL下控制限？", "f": "spc-171.html", "c": 13}, {"i": 172, "t": "为什么带MSA功能的SPC，才是真正完整的SPC？", "f": "spc-172.html", "c": 7}, {"i": 173, "t": "想要这样的SPC看板吗？", "f": "spc-173.html", "c": 1}, {"i": 174, "t": "SPC到底是什么？", "f": "spc-174.html", "c": 17}, {"i": 175, "t": "SPC告警的6种通知渠道", "f": "spc-175.html", "c": 9}, {"i": 176, "t": "SPC落地90%的难题，都卡在数据采集！斌果SPC全场景采集方式切底破局", "f": "spc-176.html", "c": 8}, {"i": 177, "t": "【客户案例】某汽车零部件加工厂的 SPC 数字化升级实践", "f": "spc-177.html", "c": 7}, {"i": 178, "t": "不让SPC监控中断1分钟！斌果SPC旗舰版实现SPC 0 宕机", "f": "spc-178.html", "c": 1}, {"i": 179, "t": "4大电子行业真实案例！SPC如何帮工厂稳良率、省百万成本？", "f": "spc-179.html", "c": 1}, {"i": 180, "t": "从数据采集到异常预警：斌果SPC如何构建制造现场的全过程质量控制体系", "f": "spc-180.html", "c": 18}, {"i": 181, "t": "海外客户死盯Cpk，国内零部件厂该如何接招？", "f": "spc-181.html", "c": 2}, {"i": 182, "t": "三句话讲清楚什么是SPC控制图", "f": "spc-182.html", "c": 1}, {"i": 183, "t": "SPC软件有哪些分类？为何选择WEB SPC？", "f": "spc-183.html", "c": 1}, {"i": 184, "t": "为什么“正态分布”是SPC分析的重要基础？", "f": "spc-184.html", "c": 12}, {"i": 185, "t": "斌果SPC大屏看板功能案例——打造制造现场的质量“驾驶舱”", "f": "spc-185.html", "c": 5}, {"i": 186, "t": "更详尽的SPC分析报告拆解", "f": "spc-186.html", "c": 27}, {"i": 187, "t": "花了十几万买SPC系统，验厂时审计员只问了一个问题，全场质量人静默了", "f": "spc-187.html", "c": 3}, {"i": 188, "t": "设备修了 3 遍SPC控制图还在报警？真凶其实在第 4 个工位", "f": "spc-188.html", "c": 3}, {"i": 189, "t": "9 个分析视角的 SPC 看板让你一次看透", "f": "spc-189.html", "c": 3}, {"i": 190, "t": "实战中更灵活的SPC判异逻辑", "f": "spc-190.html", "c": 1}, {"i": 191, "t": "根因分析：一招挖出影响质量的隐形因果链", "f": "spc-191.html", "c": 10}, {"i": 192, "t": "斌果SPC正式支持CPK.G和时间依赖模型ABCD判定", "f": "spc-192.html", "c": 6}, {"i": 193, "t": "使用盗版SPC软件的五大风险：企业质量管理不可忽视的隐患", "f": "spc-193.html", "c": 11}, {"i": 194, "t": "一文讲透 2026半SPC中的Cpk.G到底是个啥？什么时候用CPK或者CPK.G??", "f": "spc-194.html", "c": 3}, {"i": 195, "t": "QMS是成本，SPC才是“印钞机”！你老板相信吗？", "f": "spc-195.html", "c": 1}, {"i": 196, "t": "想见效快投入低，还得是SPC！", "f": "spc-196.html", "c": 0}, {"i": 197, "t": "支持AI的SPC体验是如何的？", "f": "spc-197.html", "c": 9}, {"i": 198, "t": "AIAG-VDA新版SPC手册发布：你的SPC软件，还跟得上吗？", "f": "spc-198.html", "c": 1}, {"i": 199, "t": "生产制造企业如何把SPC真正用起来", "f": "spc-199.html", "c": 1}, {"i": 200, "t": "为什么 Cpk 明明有 1.67，客户还是投诉？", "f": "spc-200.html", "c": 4}, {"i": 201, "t": "SPC控制图到底怎么选？一张流程图讲明白所有控制图（建议收藏）", "f": "spc-201.html", "c": 4}, {"i": 202, "t": "2026新版SPC来了，分布模型怎么判定？用EXCEL？", "f": "spc-202.html", "c": 1}, {"i": 203, "t": "用excel手搓cusum控制图（提供excel文件）", "f": "spc-203.html", "c": 16}, {"i": 204, "t": "SPC控制图八大判异准则：口诀+原因分析＋措施，一次性讲透", "f": "spc-204.html", "c": 8}, {"i": 205, "t": "Ppk、Cpk都很好，为什么控制图还是有异常？", "f": "spc-205.html", "c": 2}, {"i": 206, "t": "控制图轻微漂移，EWMA和CUSUM是怎么发现的？用Excel一步一步算给你看", "f": "spc-206.html", "c": 4}, {"i": 207, "t": "“你们SPC支持PPAP吗？”别急着回答，先搞懂这两个东西", "f": "spc-207.html", "c": 3}, {"i": 208, "t": "比minitab六合图更全面的SPC，CPK工具", "f": "spc-208.html", "c": 1}, {"i": 209, "t": "一个比六合图强的SPC，CPK分析工具（子组）", "f": "spc-209.html", "c": 1}, {"i": 210, "t": "2026新版SPC变了什么？你可能算错什么、有什么后果、质量部要改哪些文件？01", "f": "spc-210.html", "c": 1}, {"i": 211, "t": "新版SPC一个容易被忽略的变化：SPC到底应该从哪里开始？02", "f": "spc-211.html", "c": 1}, {"i": 212, "t": "新版SPC：过程还没稳定，就别急着说“能力达标” 03", "f": "spc-212.html", "c": 1}, {"i": 213, "t": "当工厂有几千个检测项目，SPC还能靠人一个个看吗？", "f": "spc-213.html", "c": 1}, {"i": 214, "t": "SPC分析你就仅仅看控制图有没有异常，CPK有没有达标？", "f": "spc-214.html", "c": 4}, {"i": 215, "t": "新版SPC到底如何选择控制图？", "f": "spc-215.html", "c": 2}, {"i": 216, "t": "SPC看板，11种图表展示", "f": "spc-216.html", "c": 1}, {"i": 217, "t": "新版SPC，PPK=CPK？", "f": "spc-217.html", "c": 3}, {"i": 218, "t": "新版SPC的PPK.G CPK.G公式很简单吗？", "f": "spc-218.html", "c": 11}, {"i": 219, "t": "SPC看板详细拆解", "f": "spc-219.html", "c": 6}, {"i": 220, "t": "气泡图纸和SPC软件的结合", "f": "spc-220.html", "c": 4}, {"i": 221, "t": "检测项目一多就乱？看看这个", "f": "spc-221.html", "c": 15}, {"i": 222, "t": "SPC告警了，怎么把和OCAP串起来 ？", "f": "spc-222.html", "c": 6}, {"i": 223, "t": "SPC除了控制图、能力分析，还能怎么玩？ 01", "f": "spc-223.html", "c": 5}, {"i": 224, "t": "SPC除了控制图、能力分析，还能怎么玩？ 02 用FFT寻找隐藏的周期性", "f": "spc-224.html", "c": 5}, {"i": 225, "t": "SPC 除了控制图和 Cpk，还能做什么？斌果SPC 5.0 发布", "f": "spc-225.html", "c": 9}, {"i": 226, "t": "SPC除了控制图、能力分析，还能怎么玩？ 03 快速原因分析和如何利用不同的CPK来提高客户服务水平", "f": "spc-226.html", "c": 6}, {"i": 227, "t": "SPC判异规则使用越多越好吗", "f": "spc-227.html", "c": 6}, {"i": 228, "t": "SPC除了控制图、能力分析，还能怎么玩？ 04 快速寻找检测项之间的相关影响来调整参数优化检测结果", "f": "spc-228.html", "c": 7}, {"i": 229, "t": "玩转SPC系列05：SPC如何结合AI大模型", "f": "spc-229.html", "c": 6}, {"i": 230, "t": "Cpk算出来1.35，就能说过程能力达到1.33吗？", "f": "spc-230.html", "c": 5}, {"i": 231, "t": "半导体最新研究：能不能根据Cpk变化决定什么时候换刀？", "f": "spc-231.html", "c": 3}, {"i": 232, "t": "SPC判异准则与OCAP异常处理全解析", "f": "spc-232.html", "c": 6}, {"i": 233, "t": "海量数据下，SPC报警太多怎么办？", "f": "spc-233.html", "c": 5}, {"i": 234, "t": "一汽大众“供应商三化”检测数据同步开箱即用", "f": "spc-234.html", "c": 2}, {"i": 235, "t": "国内SPC玩法大全", "f": "spc-235.html", "c": 5}, {"i": 236, "t": "我见过的最牛的SPC体系", "f": "spc-236.html", "c": 16}, {"i": 237, "t": "最完美的SPC看板，图表逐个看", "f": "spc-237.html", "c": 7}, {"i": 238, "t": "某头部新能源汽车：100多台三坐标数据采集做SPC监控看板", "f": "spc-238.html", "c": 1}, {"i": 239, "t": "已实施了QMS，还有必要单独实施SPC吗？", "f": "spc-239.html", "c": 6}, {"i": 240, "t": "SPC数据采集最常用的方式：实时采集共享目录数据excel文件", "f": "spc-240.html", "c": 5}, {"i": 241, "t": "不做实验，也能做DOE？", "f": "spc-241.html", "c": 10}, {"i": 242, "t": "SPC软件可以免费试用？这几类企业，真的值得先体验一下！", "f": "spc-242.html", "c": 1}, {"i": 243, "t": "实时SPC数据采集，可能比你想象的简单", "f": "spc-243.html", "c": 2}, {"i": 244, "t": "注塑机温度 200 度和 300 度，如何采集如何分析【珠海精模真实案例】", "f": "spc-244.html", "c": 2}, {"i": 245, "t": "SPC智能体Agent", "f": "spc-245.html", "c": 6}, {"i": 246, "t": "为什么三种正态性检验，得出的结果可能不一样？看懂P值，不要再误判数据是否正态！", "f": "spc-246.html", "c": 4}, {"i": 247, "t": "最完美的SPC看板，图表逐个看(2)", "f": "spc-247.html", "c": 2}, {"i": 248, "t": "回归分析到底有什么用？从生产参数到产品质量，如何用数据找到影响因素？", "f": "spc-248.html", "c": 11}, {"i": 249, "t": "SPC能力分析，只看最近25点的Cpk就够了吗", "f": "spc-249.html", "c": 5}];
+function render(){{
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  const arr=asc?items:[...items].reverse();
+  document.getElementById('list').innerHTML=arr.filter(x=>x.t.toLowerCase().includes(q))
+    .map(x=>`<li><a href="${{x.f}}"><span class="num">${{x.i}}</span><span class="title">${{x.t}}</span><span class="imgcnt">${{x.c}} 图</span></a></li>`).join('');
+}}
+function filter(){{render()}}
+function toggleOrder(){{asc=!asc;render()}}
+function toggleTheme(){{const b=document.body;b.dataset.theme=b.dataset.theme==='dark'?'light':'dark'}}
+const btn=document.getElementById('toTop');
+window.addEventListener('scroll',()=>btn.classList.toggle('show',window.scrollY>400));
+btn.onclick=()=>window.scrollTo({{top:0,behavior:'smooth'}});
+render();
+</script>
+</body>
+</html>

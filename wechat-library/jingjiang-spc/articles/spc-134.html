@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>斌果SPC系统业务流程图</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+body[data-theme="dark"]{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}
+body[data-theme="light"]{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow)}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.topbar .actions{display:flex;gap:8px}
+button{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 11px;font-size:13px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.wrap{max-width:860px;margin:24px auto;padding:0 16px}
+h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+.article{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:24px 28px;box-shadow:var(--shadow)}
+.article p,.article section,.article li,.article blockquote{margin:0 0 16px}
+.article h2{font-size:21px;margin:28px 0 14px;padding-left:10px;border-left:4px solid var(--accent)}
+.article h3,.article h4{font-size:18px;margin:24px 0 12px}
+.article ul,.article ol{padding-left:24px}
+.article li{margin-bottom:8px}
+.article blockquote{border-left:4px solid var(--accent);background:var(--code-bg);padding:12px 16px;border-radius:0 6px 6px 0;color:var(--muted)}
+.article img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.article pre{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+.article code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+.article :not(pre)>code{background:var(--code-bg);padding:2px 5px;border-radius:4px;font-size:13.5px}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.article th,.article td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+.article th{background:var(--code-bg)}
+#toTop{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:18px;background:var(--accent);color:#fff;border:none;box-shadow:var(--shadow)}
+#toTop.show{display:flex}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin:28px 0}
+@media(max-width:600px){.article{padding:16px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="../index.html">← 返回目录</a>
+  <div class="actions">
+    <button onclick="toggleTheme()" id="themeBtn">切换主题</button>
+  </div>
+</div>
+<div class="wrap">
+  <h1>斌果SPC系统业务流程图</h1>
+  <div class="article">
+<div class="timeline-body">
+<p>斌果SPC是一款极具性价比、基于纯B/S架构的企业级SPC系统。支持内网私有化部署，确保数据绝对安全可控，且最快<strong>1天即可上线</strong>。系统采用服务器一次性终身授权模式（<strong>买断</strong>）。并且打破了传统软件的授权壁垒：</p>
+<p><strong>一次性买断不限用户数、不限点数、不限看板数量</strong></p>
+<p>全员通过浏览器即可访问，真正做到“人手一个minitab”。</p>
+<h2>SPC业务流程图</h2>
+<p><img alt="733ffb9e9b66ca342b9390c984810a59.png" loading="lazy" src="../assets/134_img01.png"/></p>
+<h2><strong>多元数据接入</strong>与<strong>MSA基座</strong></h2>
+<p>系统有很灵活的开放性，除了手工和Excel导入，还支持HTTP、TCP、MQTT、OPC等多种协议接口自动采集数据。结合内置的MSA（测量系统分析）模块和11种语言版本，为跨国工厂及自动化车间奠定可靠的数据基石。</p>
+<h2><strong>深度分析与无限可视化</strong></h2>
+<p>系统支持I-MR、Xbar-R等全套经典控制图，全面兼容标准8大及自定义判异规则。其亮点在于<strong>一键直出全面SPC分析报告</strong>，不仅包含彩虹图、箱线图、正态性检验等，更创新融入了<strong>大模型解读</strong>。同时，用户可创建无限数量的<strong>动态/综合/统计大屏看板</strong>，控制图实时自动更新，完美适配车间大屏看板展示。</p>
+<h2><strong>实时监控与全渠道告警</strong></h2>
+<p>后台全天候监控SPC判异及CPK/PPK异常。一旦触发规则，系统会立即通过邮件、企业微信、钉钉、飞书、MQTT及接口进行全渠道精准推送，实现质量问题的秒级响应。</p>
+<p>同时配合丰富的统计工具（T检验、回归分析等）及开放的API接口，斌果SPC以极低的门槛帮助企业快速构建自动化质量管理闭环。</p>
+<p>如需获取完整产品资料或申请专属系统演示，下面v我。</p>
+ </div>
+  </div>
+  <div class="foot">文章归档 · 第 85 / 200 篇</div>
+</div>
+<button id="toTop" title="回到顶部">↑</button>
+<script>
+const btn=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{btn.classList.toggle('show',window.scrollY>400)});
+btn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+function toggleTheme(){
+  const b=document.body, cur=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  const dark=cur==='#0d1117'||b.dataset.theme==='dark';
+  b.dataset.theme=dark?'light':'dark';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>在SPC中做相关分析，很多人都想不到可以这样做的</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+body[data-theme="dark"]{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}
+body[data-theme="light"]{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow)}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.topbar .actions{display:flex;gap:8px}
+button{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 11px;font-size:13px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.wrap{max-width:860px;margin:24px auto;padding:0 16px}
+h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+.article{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:24px 28px;box-shadow:var(--shadow)}
+.article p,.article section,.article li,.article blockquote{margin:0 0 16px}
+.article h2{font-size:21px;margin:28px 0 14px;padding-left:10px;border-left:4px solid var(--accent)}
+.article h3,.article h4{font-size:18px;margin:24px 0 12px}
+.article ul,.article ol{padding-left:24px}
+.article li{margin-bottom:8px}
+.article blockquote{border-left:4px solid var(--accent);background:var(--code-bg);padding:12px 16px;border-radius:0 6px 6px 0;color:var(--muted)}
+.article img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.article pre{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+.article code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+.article :not(pre)>code{background:var(--code-bg);padding:2px 5px;border-radius:4px;font-size:13.5px}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.article th,.article td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+.article th{background:var(--code-bg)}
+#toTop{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:18px;background:var(--accent);color:#fff;border:none;box-shadow:var(--shadow)}
+#toTop.show{display:flex}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin:28px 0}
+@media(max-width:600px){.article{padding:16px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="../index.html">← 返回目录</a>
+  <div class="actions">
+    <button onclick="toggleTheme()" id="themeBtn">切换主题</button>
+  </div>
+</div>
+<div class="wrap">
+  <h1>在SPC中做相关分析，很多人都想不到可以这样做的</h1>
+  <div class="article">
+<div class="timeline-body">
+<p>在现代生产过程中，检测数据的积累为产品质量优化提供了强大的数据支撑。当这些检测数据能够一一对应时，我们可以利用相关性分析，找出关键影响因素，从而优化生产工艺、提高产品质量。</p>
+
+
+<h2><strong>数据准备</strong></h2>
+
+<p>比如一条生产线上有一个罐子，每5分钟测量罐子的温度、转速、压强，在生产线末端也是每5分钟测量产出品的透明度和浓度。时间上这些检测项目是可以对齐的。</p>
+<p><img loading="lazy" src="../assets/98_img01.png"/></p>
+<p>这些数据我们都同步到了SPC的检测项目中了。</p>
+<p><img loading="lazy" src="../assets/98_img02.png"/></p>
+
+
+<h2><strong>开始分析</strong></h2>
+
+<p>看看我们的SPC软件是怎么样，选择需要相关分析的检测项目，这些检测数据都已经永久保存在SPC系统中了。</p>
+<p>相关分析需要检测项目的数据能一一对应</p>
+<p><img loading="lazy" src="../assets/98_img03.png"/></p>
+<p>确定分析参数，填写滞后0~2，如果这些检测项目的数据时间上无法一一对应，可以在时间对齐中选择分钟对齐、小时对齐、天对齐等，对齐后可能存在一对多，也需要选择一对多的处理，如平均值、最早的值、最近的值。</p>
+<p><img loading="lazy" src="../assets/98_img04.png"/></p>
+
+
+<h2><strong>分析结果</strong></h2>
+
+<section>
+<section>
+<section>
+<p><strong>整体分析</strong></p>
+</section>
+</section>
+</section>
+<p>首先整体无滞后的相关分析，对选中的5个检测项目两两之间的相关系数作热力图和散点图，非常直观的看到他们之间是否存在相关性（这个热力图无法做滞后，或者说做滞后会导致图片很大，或者我们以后研究一下如何做两两滞后相关系数热力图）</p>
+<p><img loading="lazy" src="../assets/98_img05.png"/></p>
+
+<section>
+<section>
+<section>
+<p><strong>两两相关分析和回归</strong></p>
+</section>
+</section>
+</section>
+<p>两两相关分析（含滞后0~2期），5个抽取2个两两相关分析就有10个组合，另外滞后0~2期就有3个，共10*3=30个相关分析，我们值截取部分，如下：</p>
+<p><img loading="lazy" src="../assets/98_img06.png"/></p>
+<p><img loading="lazy" src="../assets/98_img07.png"/></p>
+<p>通过这5个检测项目（模拟的数据）的两两相关分析，假如浓度（越高越好）、透明度（越高越好）我们可以得到这个结果：</p>
+<p>转速（滞后2期，即N-2期）和透明度（N期）存在明显的正相关，相关系数0.8，线性回归系数0.95，也就是说转速增加1，透明度会增加0.95左右。</p>
+<p>我们也看到转速对浓度的滞后0~2期无影响，假如我们就只有浓度和透明度，那么我们就可以在设备、工艺允许的范围内增加转速。</p>
+<p>如果还有其他检测项目，如果是转速对其他检测项目（越大越好）是负相关的影响的，那么就不能随意调整转速，需要更进一步研究，比如调高转速到其他检测项目的影响有多大。</p>
+
+
+<h2><strong>无与伦比的方便</strong></h2>
+
+<p data-end="42" data-start="0">我们提供了这样一款工具，帮助您快速发现数据之间的关系，从而更精准地控制产品质量：</p>
+<ol class="list-paddingleft-1" data-end="198" data-start="44">
+<li>
+<p><strong data-end="57" data-start="47">数据自动整理</strong>：所有检测数据已存入系统，无需额外处理，随时可用于分析。</p>
+</li>
+<li>
+<p><strong data-end="101" data-start="91">智能相关分析</strong>：支持所有选定数据的两两相关性分析，并可进行滞后处理（Excel 通过错位实现滞后）。</p>
+</li>
+<li>
+<p><strong data-end="162" data-start="151">清晰直观的结果</strong>：以热力图、散点图和回归分析呈现分析结果，让数据之间的关系一目了然。</p>
+</li>
+</ol> </div>
+  </div>
+  <div class="foot">文章归档 · 第 50 / 200 篇</div>
+</div>
+<button id="toTop" title="回到顶部">↑</button>
+<script>
+const btn=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{btn.classList.toggle('show',window.scrollY>400)});
+btn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+function toggleTheme(){
+  const b=document.body, cur=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  const dark=cur==='#0d1117'||b.dataset.theme==='dark';
+  b.dataset.theme=dark?'light':'dark';
+}
+</script>
+</body>
+</html>

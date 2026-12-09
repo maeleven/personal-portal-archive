@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPC控制图到底怎么选？一张流程图讲明白所有控制图（建议收藏）</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+body[data-theme="dark"]{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}
+body[data-theme="light"]{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow)}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.topbar .actions{display:flex;gap:8px}
+button{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 11px;font-size:13px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.wrap{max-width:860px;margin:24px auto;padding:0 16px}
+h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+.article{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:24px 28px;box-shadow:var(--shadow)}
+.article p,.article section,.article li,.article blockquote{margin:0 0 16px}
+.article h2{font-size:21px;margin:28px 0 14px;padding-left:10px;border-left:4px solid var(--accent)}
+.article h3,.article h4{font-size:18px;margin:24px 0 12px}
+.article ul,.article ol{padding-left:24px}
+.article li{margin-bottom:8px}
+.article blockquote{border-left:4px solid var(--accent);background:var(--code-bg);padding:12px 16px;border-radius:0 6px 6px 0;color:var(--muted)}
+.article img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.article pre{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+.article code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+.article :not(pre)>code{background:var(--code-bg);padding:2px 5px;border-radius:4px;font-size:13.5px}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.article th,.article td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+.article th{background:var(--code-bg)}
+#toTop{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:18px;background:var(--accent);color:#fff;border:none;box-shadow:var(--shadow)}
+#toTop.show{display:flex}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin:28px 0}
+@media(max-width:600px){.article{padding:16px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="../index.html">← 返回目录</a>
+  <div class="actions">
+    <button onclick="toggleTheme()" id="themeBtn">切换主题</button>
+  </div>
+</div>
+<div class="wrap">
+  <h1>SPC控制图到底怎么选？一张流程图讲明白所有控制图（建议收藏）</h1>
+  <div class="article">
+<div class="timeline-body">
+<p>很多企业开始导入SPC后，第一个遇到的问题不是软件怎么操作，而是：</p>
+<blockquote>
+<p><strong>到底该选哪一种控制图？</strong></p>
+</blockquote>
+<p>有人测的是尺寸，用P图；</p>
+<p>有人统计不良率，却选择了Xbar-R图；</p>
+<p>还有企业几十个检测项目，全都统一使用I-MR控制图。</p>
+<p>控制图选错了，后面的分析、报警甚至过程能力评价都可能失去意义。</p>
+<p>今天这篇文章，我们不讲复杂公式，而是用一张流程图，帮助你快速判断不同场景应该选择哪种SPC控制图。</p>
+<p><img alt="SPCSPC.jpg" loading="lazy" src="../assets/201_img01.jpg"/></p>
+<h2>一、为什么控制图不能随便选？</h2>
+<p>很多人认为：</p>
+<h3><strong>控制图不就是画一条趋势线吗？</strong></h3>
+<p>其实并不是。</p>
+<p>不同控制图建立的统计模型不同，适用于不同的数据类型、抽样方式和生产场景。</p>
+<p>如果控制图选择错误，可能出现以下问题：</p>
+<ul>
+<li>控制限计算不合理，频繁误报警；</li>
+<li>明明过程异常，却无法及时发现；</li>
+<li>CPK分析结果失真；</li>
+<li>SPC失去过程监控价值。</li>
+</ul>
+<p>因此，在建立SPC之前，第一步不是录入数据，而是<strong>先确定应该使用哪一种控制图。</strong></p>
+<h2>二、一张流程图，快速选对控制图</h2>
+<p><img alt="image.png" loading="lazy" src="../assets/201_img02.png"/></p>
+<pre><code>（若子组容量不固定，可选择支持变子组分析的控制图。）</code></pre>
+<p>只要按照这张流程图，大多数控制图都能快速选择正确。</p>
+<p>下面，我们分别看看每一种控制图适合什么场景。</p>
+<h3>第一类：计量型控制图</h3>
+<p>计量型数据，是指可以连续测量的数据，例如：</p>
+<ul>
+<li>长度、直径、厚度、重量、温度、扭矩、压力</li>
+</ul>
+<p>这是制造企业最常见的数据类型。</p>
+<h4>① I-MR控制图</h4>
+<p><strong>适用场景：每次只采集一个数据，没有固定子组。</strong></p>
+<p>例如：</p>
+<ul>
+<li>CNC加工尺寸</li>
+<li>自动检测设备连续采样</li>
+<li>单件检测</li>
+</ul>
+<p>I 图用于监控单值变化，MR图用于监控相邻样本之间的波动，是目前应用最广泛的控制图之一。</p>
+<h4>② Xbar-R控制图</h4>
+<p>如果每次抽样都会采集多个样本，并组成固定子组（通常2～10件），建议使用Xbar-R 控制图。</p>
+<p>例如：每小时抽检5件产品。</p>
+<p>其中：</p>
+<ul>
+<li>Xbar图用于监控子组平均值变化；</li>
+<li>R图用于监控子组内部波动。</li>
+</ul>
+<p>它特别适合批量生产过程监控，也是AIAG推荐的经典控制图之一。</p>
+<h4>③ Xbar-S控制图</h4>
+<p>当子组容量较大（一般大于10）时，极差R已不能准确反映组内波动。</p>
+<p>这时建议采用标准差S替代极差，因此选择Xbar-S控制图。</p>
+<p>例如：</p>
+<p>每批检测20件产品；</p>
+<p>实验室批量检测；</p>
+<p>连续采样数据分析。</p>
+<h4>④ 子组容量不固定怎么办？</h4>
+<p>实际生产中，并不是每次都能采集相同数量的数据。</p>
+<p>例如：</p>
+<p>上午采集5件；</p>
+<p>下午采集3件；</p>
+<p>晚上采集8件。</p>
+<p>传统控制图往往无法直接处理这种情况。</p>
+<p>支持<strong>变子组容量控制图</strong>的SPC软件，可以根据每次实际抽样数量自动计算控制限，更适合真实生产现场。</p>
+<h3>第二类：计数型控制图</h3>
+<p>如果统计对象不是尺寸，而是数量，就属于计数型数据。</p>
+<p>例如：</p>
+<ul>
+<li>不良率</li>
+<li>不良品数量</li>
+<li>缺陷数量</li>
+<li>单位缺陷数</li>
+</ul>
+<p>不同统计对象，应选择不同控制图。</p>
+<h4>① P控制图</h4>
+<p>用于统计：不良率。</p>
+<p>例如：今天生产1000件，其中20件不良。</p>
+<p>关注的是：20÷1000=2%</p>
+<p>适用于每次抽样数量不固定的场景。</p>
+<h4>② NP控制图</h4>
+<p>用于统计：不良品数量。</p>
+<p>例如：每天固定抽检200件，今天发现8件不良。</p>
+<p>由于每次抽样数量相同，因此适合NP控制图。</p>
+<h4>③ C控制图</h4>
+<p>如果统计的是：缺陷数。</p>
+<p>例如：一块PCB有5个焊点缺陷；一个产品有3处划伤。</p>
+<p>注意：</p>
+<p>一个产品可以有多个缺陷。</p>
+<p>因此统计的是缺陷数量，而不是不良数量。</p>
+<p>适用于检验单位固定的场景。</p>
+<h4>④ U控制图</h4>
+<p>如果每次检验数量不同，就不能继续使用C控制图。</p>
+<p>例如：</p>
+<p>今天检查100平方米；</p>
+<p>明天检查180平方米；</p>
+<p>后天检查250平方米。</p>
+<p>这时更适合采用U控制图，统计单位缺陷数。</p>
+<h2>三、控制图选错，会有哪些影响？</h2>
+<p>控制图选择错误，并不会导致系统报错。</p>
+<p>但可能带来很多隐患：</p>
+<ul>
+<li>控制限计算偏差；</li>
+<li>判异规则误报警；</li>
+<li>无法真实反映过程变化；</li>
+<li>影响过程能力分析结果；</li>
+<li>导致质量改善方向错误。</li>
+</ul>
+<p>因此，控制图的第一步，就是根据数据类型和抽样方式，选择正确的统计模型。</p>
+<h2>四、一张表，看懂所有控制图</h2>
+<p><img alt="image.png" loading="lazy" src="../assets/201_img03.png"/></p>
+<p><strong>建议将这张表收藏，在选择控制图时随时查阅。</strong></p>
+<p><img alt="image.png" loading="lazy" src="../assets/201_img04.png"/></p>
+<h2>五、控制图选对了，SPC才能真正发挥价值</h2>
+<p>很多企业认为，SPC软件最重要的是能画控制图。</p>
+<p>实际上，真正重要的是<strong>根据不同的数据特点，自动推荐并建立正确的控制图</strong>。</p>
+<p>斌果SPC（Simple SPC）支持I-MR、Xbar-R、Xbar-S、P、NP、C、U等多种控制图，并支持固定子组、变子组容量、自动计算控制限、实时判异、异常报警、过程能力分析等功能，帮助企业从数据采集到过程监控，实现完整的SPC质量管理闭环。</p>
+<p><strong>选对控制图，是做好SPC的第一步；用好控制图，才能真正让数据成为质量改善的依据。</strong></p> </div>
+  </div>
+  <div class="foot">文章归档 · 第 152 / 200 篇</div>
+</div>
+<button id="toTop" title="回到顶部">↑</button>
+<script>
+const btn=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{btn.classList.toggle('show',window.scrollY>400)});
+btn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+function toggleTheme(){
+  const b=document.body, cur=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  const dark=cur==='#0d1117'||b.dataset.theme==='dark';
+  b.dataset.theme=dark?'light':'dark';
+}
+</script>
+</body>
+</html>

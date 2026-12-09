@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPC判异规则详解：如何实现更精准的过程预警？（斌果SPC实践指南）</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+body[data-theme="dark"]{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}
+body[data-theme="light"]{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow)}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.topbar .actions{display:flex;gap:8px}
+button{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 11px;font-size:13px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.wrap{max-width:860px;margin:24px auto;padding:0 16px}
+h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+.article{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:24px 28px;box-shadow:var(--shadow)}
+.article p,.article section,.article li,.article blockquote{margin:0 0 16px}
+.article h2{font-size:21px;margin:28px 0 14px;padding-left:10px;border-left:4px solid var(--accent)}
+.article h3,.article h4{font-size:18px;margin:24px 0 12px}
+.article ul,.article ol{padding-left:24px}
+.article li{margin-bottom:8px}
+.article blockquote{border-left:4px solid var(--accent);background:var(--code-bg);padding:12px 16px;border-radius:0 6px 6px 0;color:var(--muted)}
+.article img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.article pre{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+.article code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+.article :not(pre)>code{background:var(--code-bg);padding:2px 5px;border-radius:4px;font-size:13.5px}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.article th,.article td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+.article th{background:var(--code-bg)}
+#toTop{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:18px;background:var(--accent);color:#fff;border:none;box-shadow:var(--shadow)}
+#toTop.show{display:flex}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin:28px 0}
+@media(max-width:600px){.article{padding:16px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="../index.html">← 返回目录</a>
+  <div class="actions">
+    <button onclick="toggleTheme()" id="themeBtn">切换主题</button>
+  </div>
+</div>
+<div class="wrap">
+  <h1>SPC判异规则详解：如何实现更精准的过程预警？（斌果SPC实践指南）</h1>
+  <div class="article">
+<div class="timeline-body">
+<p>在很多企业中，SPC系统已经上线，但仍然存在一个普遍问题：控制图在“记录数据”，却没有真正“发现问题”。</p>
+<p>问题的根源往往在于：<strong>判异规则没有正确使用，或者能力不够。</strong></p>
+<h2><strong>一、判异规则的本质：发现“趋势异常”，而不仅是“超限”</strong></h2>
+<p>传统SPC中，很多企业只关注：</p>
+<ul>
+<li>是否超出控制限（UCL / LCL）</li>
+</ul>
+<p>但实际生产中：更多问题，在超限之前就已经发生。例如：</p>
+<ul>
+<li>均值缓慢漂移</li>
+<li>持续趋势变化</li>
+<li>波动结构改变</li>
+</ul>
+<p>这些都属于：统计失控信号。因此：</p>
+<ul>
+<li>控制图负责“展示</li>
+<li>”判异规则负责“判断”</li>
+</ul>
+<p><img alt="image.png" loading="lazy" src="../assets/158_img01.png"/></p>
+<h2><strong>二、从8大判异规则，到11条规则：为什么需要扩展？</strong></h2>
+<h3><strong>1、传统SPC通常采用：</strong></h3>
+<p>Western Electric / Nelson 的8大判异规则，但在实际工业场景中，这8条规则存在一定局限：</p>
+<ul>
+<li>对复杂过程识别能力不足</li>
+<li>难以识别多来源数据混合问题</li>
+<li>对周期性或结构性异常识别不充分</li>
+</ul>
+<h3><strong>2、斌果SPC：扩展至11条判异规则</strong></h3>
+<h4><strong>（1）在标准规则基础上，斌果SPC新增了：</strong></h4>
+<ul>
+<li>第9条：周期性模式识别</li>
+</ul>
+<p>用于：识别班次、设备节拍等周期性波动</p>
+<ul>
+<li>
+<p>第10条：分层 / 多来源模式识别</p>
+<p>用于：识别多机台、多批次数据混合问题</p>
+</li>
+<li>
+<p>第11条：不合格判定</p>
+</li>
+</ul>
+<h4><strong>（2）新增规则的核心价值</strong></h4>
+<ol>
+<li><strong>更强的异常识别能力：</strong>不仅识别单点异常，还能识别结构性问题。</li>
+<li><strong>更贴近真实生产场景：</strong>适用于多机、多班、多批次复杂环境.</li>
+<li><strong>更早发现系统性风险：</strong>避免问题在后期才暴露。</li>
+</ol>
+<p><strong>从本质上：从“标准SPC”，升级为“更贴近工业现场的SPC”</strong></p>
+<h2><strong>三、斌果SPC 11条判异规则（完整体系）</strong></h2>
+<p>下划线标记部分都可以自定义设定，1-8条是Nelson尼森八大规则。</p>
+<ol>
+<li>超出控制限：  <strong><u>  1</u></strong> 个点远离中心线 <strong><u>  3</u></strong> 倍标准差</li>
+<li>连续同侧：连续  <strong><u>  9</u></strong> 个点位于同一侧</li>
+<li>趋势变化：连续  <strong><u>  6</u></strong> 个点持续上升或下降</li>
+<li>交替波动：  <strong><u>  14</u></strong> 个点交替升降</li>
+<li>接近控制限：连续  <strong><u>  3</u></strong> 个点，有 <strong><u>  2</u></strong> 个点远离中心线2倍标准差</li>
+<li>偏移增强：连续  <strong><u>  5</u></strong> 个点，有 <strong><u>  4</u></strong> 个点远离中心线1倍标准差</li>
+<li>波动过小：连续  <strong><u>  15</u></strong> 个点在中心线1倍标准差之内</li>
+<li>波动过大：连续  <strong><u>  8</u></strong> 个点在中心线1倍标准差之外</li>
+<li>周期性模式（新增）：连续  <strong><u>  10</u></strong> 个点的均值远离中心线  <strong><u>  1.5</u></strong> 倍标准差</li>
+<li>分层模式（新增）：连续  <strong><u>  20</u></strong> 个点至少有 <strong><u>  2</u></strong> 个点远离中心线3倍标准差</li>
+<li>不合格判定：1个点超出规格限</li>
+</ol>
+<h2><strong>四、判异规则不仅要有，还要“可调”</strong></h2>
+<p>很多SPC系统的一个问题是：规则是固定的，无法适配不同工艺</p>
+<p>斌果SPC的关键能力：规则参数可自定义</p>
+<p><strong>每一条判异规则都支持：</strong></p>
+<ul>
+<li>连续点数调整（如9点 → 可调整）</li>
+<li>σ区间范围调整</li>
+<li>判定阈值调整</li>
+</ul>
+<p><img alt="11ALL.png" loading="lazy" src="../assets/158_img02.png"/></p>
+<p>这意味着：同一套规则，可以适配不同工艺特性。</p>
+<p><strong>优点是避免了：</strong></p>
+<ul>
+<li>过度报警（太敏感）</li>
+<li>漏报异常（不敏感）</li>
+</ul>
+<p>实现了： “刚刚好的预警灵敏度”。</p>
+<h2><strong>五、判异规则组：支持全局与局部配置</strong></h2>
+<p>在实际生产中，不同检测项目具有不同特点：</p>
+<ul>
+<li>有的过程稳定</li>
+<li>有的过程波动较大</li>
+<li>有的对质量要求极高</li>
+</ul>
+<p>如果所有项目使用同一套规则：往往不合理</p>
+<p><strong>斌果SPC支持两种判异规则组模式</strong></p>
+<h3><strong>1. 全局规则组（标准化管理）：所有检测项目统一使用</strong></h3>
+<p>适用于：</p>
+<ul>
+<li>标准化产线</li>
+<li>质量体系统一管理</li>
+</ul>
+<p>优点：</p>
+<ul>
+<li>配置简单</li>
+<li>管理一致</li>
+</ul>
+<h3><strong>2. 专属规则组（按检测项目定制）：每个检测项目可独立配置规则</strong></h3>
+<p>添加检测项目的界面即可快速添加“专属的判异规则组”，下拉选择即可生效，也可以后续修改或使用全局判异规则。</p>
+<p><img alt="_.png" loading="lazy" src="../assets/158_img03.png"/></p>
+<p><strong>适用于：</strong></p>
+<ul>
+<li>多品种生产</li>
+<li>不同工艺差异大</li>
+<li>关键特性重点控制</li>
+</ul>
+<p><strong>优点：</strong></p>
+<ul>
+<li>更精准</li>
+<li>更符合实际生产</li>
+</ul>
+<p><strong>实现了 “一个系统，多种策略”</strong></p>
+<h2><strong>六、如何正确使用判异规则？（实战建议）</strong></h2>
+<h3><strong>1. 分阶段启用</strong></h3>
+<ul>
+<li>初期：使用Base（1~2）</li>
+</ul>
+<p><img alt="BASE.png" loading="lazy" src="../assets/158_img04.png"/></p>
+<p>或者Weco（1~6）</p>
+<p><img alt="WECO.png" loading="lazy" src="../assets/158_img05.png"/></p>
+<p>或Nelson尼森八大规则（1~8）</p>
+<p><img alt="NELSON.png" loading="lazy" src="../assets/158_img06.png"/></p>
+<ul>
+<li>稳定后：增加高级规则</li>
+</ul>
+<h3>2. 结合工艺调整参数：不同过程，不同灵敏度</h3>
+<h3>3. 关注有效报警：不是报警越多越好，而是“报警必须有价值”。</h3>
+<p>在SPC体系中：控制图是基础，判异规则是核心。</p>
+<p>SPC的实际应用中，斌果SPC通过：</p>
+<ul>
+<li>11条完整判异规则体系</li>
+<li>新增复杂场景识别能力</li>
+<li>规则参数可自定义</li>
+<li>支持全局与项目级配置</li>
+</ul>
+<p><strong>实现：从“看图”到“自动预警”。</strong></p>
+<p><strong>帮助企业真正做到：提前发现问题，而不是事后分析问题。</strong></p> </div>
+  </div>
+  <div class="foot">文章归档 · 第 109 / 200 篇</div>
+</div>
+<button id="toTop" title="回到顶部">↑</button>
+<script>
+const btn=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{btn.classList.toggle('show',window.scrollY>400)});
+btn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+function toggleTheme(){
+  const b=document.body, cur=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  const dark=cur==='#0d1117'||b.dataset.theme==='dark';
+  b.dataset.theme=dark?'light':'dark';
+}
+</script>
+</body>
+</html>

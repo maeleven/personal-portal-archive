@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPC控制限如何设定？自动计算与自定义设置的最佳实践（斌果SPC实践指南）</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+body[data-theme="dark"]{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}
+body[data-theme="light"]{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow)}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.topbar .actions{display:flex;gap:8px}
+button{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 11px;font-size:13px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.wrap{max-width:860px;margin:24px auto;padding:0 16px}
+h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+.article{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:24px 28px;box-shadow:var(--shadow)}
+.article p,.article section,.article li,.article blockquote{margin:0 0 16px}
+.article h2{font-size:21px;margin:28px 0 14px;padding-left:10px;border-left:4px solid var(--accent)}
+.article h3,.article h4{font-size:18px;margin:24px 0 12px}
+.article ul,.article ol{padding-left:24px}
+.article li{margin-bottom:8px}
+.article blockquote{border-left:4px solid var(--accent);background:var(--code-bg);padding:12px 16px;border-radius:0 6px 6px 0;color:var(--muted)}
+.article img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.article pre{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+.article code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+.article :not(pre)>code{background:var(--code-bg);padding:2px 5px;border-radius:4px;font-size:13.5px}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.article th,.article td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+.article th{background:var(--code-bg)}
+#toTop{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:18px;background:var(--accent);color:#fff;border:none;box-shadow:var(--shadow)}
+#toTop.show{display:flex}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin:28px 0}
+@media(max-width:600px){.article{padding:16px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="../index.html">← 返回目录</a>
+  <div class="actions">
+    <button onclick="toggleTheme()" id="themeBtn">切换主题</button>
+  </div>
+</div>
+<div class="wrap">
+  <h1>SPC控制限如何设定？自动计算与自定义设置的最佳实践（斌果SPC实践指南）</h1>
+  <div class="article">
+<div class="timeline-body">
+<p>在SPC（统计过程控制）应用中，控制图的核心不只是“画出来”，</p>
+<p>而是：控制限是否设定正确？</p>
+<p>很多企业在使用SPC时，都会遇到一个关键问题：</p>
+<p>控制限到底应该“系统自动计算”，还是“人工自定义设置”？</p>
+<p>答案是：<strong>两者都需要，最好结合一起使用。</strong></p>
+<p><img alt="image.png" loading="lazy" src="../assets/163_img01.png"/></p>
+<h2>一、什么是控制限？（SPC基础）</h2>
+<p>在控制图中，通常包含三条核心线：</p>
+<ul>
+<li>中心线（CL）：过程平均值</li>
+<li>上控制限（UCL）：过程允许的上限波动</li>
+<li>下控制限（LCL）：过程允许的下限波动</li>
+</ul>
+<p>控制限的本质是：<strong>基于过程数据统计计算出来的“自然波动范围”</strong></p>
+<p>需要特别注意：控制限 ≠ 规格限（USL / LSL）</p>
+<p><img alt="image.png" loading="lazy" src="../assets/163_img02.png"/></p>
+<p>一句话总结：<strong>控制限用于判断过程，规格限用于判断产品。</strong></p>
+<p>推荐阅读：一文说清楚SPC控制限和规格限</p>
+<h2>二、控制限如何计算？（自动计算的意义）</h2>
+<p>在标准SPC方法中，控制限通常基于历史数据计算，例如：</p>
+<ul>
+<li>均值（X̄）</li>
+<li>标准差（σ）</li>
+</ul>
+<p>典型逻辑：控制限 ≈ 均值 ± 3σ</p>
+<h3>自动计算的优势：</h3>
+<p><strong>✔</strong> <strong>1.</strong> <strong>符合统计原理：基于真实数据。</strong></p>
+<p><strong>✔</strong> <strong>2.</strong> <strong>反映过程现状：随着数据更新自动调整。</strong></p>
+<p><strong>✔</strong> <strong>3.</strong> <strong>避免人为误差</strong></p>
+<p>✔ <strong>4.</strong> <strong>减少主观干预</strong></p>
+<p>但在实际应用中，仅靠自动计算还不够。</p>
+<h2>三、为什么还需要“自定义控制限”？</h2>
+<p>在真实生产环境中，企业常常遇到以下情况：</p>
+<h3><strong>1.</strong> <strong>初期没有稳定数据</strong></h3>
+<ul>
+<li>新产品 / 新工艺</li>
+<li>无法计算可靠控制限</li>
+</ul>
+<h3><strong>2.</strong> <strong>行业标准或客户要求</strong></h3>
+<p>控制限需参考：</p>
+<ul>
+<li>客户标准</li>
+<li>行业规范</li>
+</ul>
+<h3><strong>3.</strong> <strong>关键质量特性（CTQ）</strong></h3>
+<ul>
+<li>对波动要求更严格</li>
+<li>需要人为收紧控制范围</li>
+</ul>
+<h3><strong>4.多设备/多工艺差异</strong></h3>
+<ul>
+<li>不同设备能力不同</li>
+<li>统一自动计算可能不合理</li>
+</ul>
+<p>因此：<strong>自定义控制限是工业场景中的刚需。</strong></p>
+<h2>四、斌果SPC：自动计算 + 自定义设置双模式支持</h2>
+<p>针对以上问题，斌果SPC提供：</p>
+<h3><strong>1.</strong> <strong>自动计算控制限</strong></h3>
+<p>系统可基于采集数据：</p>
+<ul>
+<li>自动计算UCL / CL / LCL</li>
+<li>实时更新控制图</li>
+</ul>
+<p>实现：<strong>让控制限“跟随过程变化”。</strong></p>
+<h3><strong>2.</strong> <strong>自定义控制限设置</strong></h3>
+<p>系统支持用户：</p>
+<ul>
+<li>手动输入UCL / CL / LCL</li>
+<li>固定控制限</li>
+<li>按项目独立设置</li>
+</ul>
+<p><img alt="image.png" loading="lazy" src="../assets/163_img03.png"/></p>
+<p>适用于：</p>
+<ul>
+<li>标准化管控</li>
+<li>客户要求场景</li>
+<li>关键指标控制</li>
+</ul>
+<h3><strong>3.</strong> <strong>灵活切换机制（核心优势）</strong></h3>
+<p>支持：</p>
+<ul>
+<li>自动计算 ↔自定义设置</li>
+<li>可随时切换</li>
+</ul>
+<p>实现：<strong>既符合统计原则，又满足实际生产需求。</strong></p>
+<p>自动计算控制限如图：（默认取最新数据的25个子组计算）</p>
+<p><img alt="image.png" loading="lazy" src="../assets/163_img04.png"/></p>
+<p><img alt="image.png" loading="lazy" src="../assets/163_img05.png"/></p>
+<p>还支持自定义条件筛选：（设置了选取最新数据的50个子组计算）系统自动计算出来的控制限就不一样了。</p>
+<p><img alt="image.png" loading="lazy" src="../assets/163_img06.png"/></p>
+<p><img alt="image.png" loading="lazy" src="../assets/163_img07.png"/></p>
+<h3><strong>4.</strong> <strong>单侧控制限（新增功能）</strong></h3>
+<p><strong>只有一个方向会带来质量/安全/功能风险，另一个方向不影响使用/风险极低/或物理上不存在问题，就需要实行单侧控制限。</strong></p>
+<p>全面支持：</p>
+<ul>
+<li>监控模块、控制图，还是后台的判异规则等。</li>
+<li>满足特定场景下‌（如计数型数据、非负特性、过程均值接近边界），‌可仅设置单边控制限（通常是UCL）‌。</li>
+</ul>
+<p><img alt="image.png" loading="lazy" src="../assets/163_img08.png"/></p>
+<p>适用于：</p>
+<ul>
+<li>
+<p>只关心上限（只有UCL）：“超标”会有危险，“偏低”通常没风险。如，毒性 / 化学浓度（最典型） ：重金属含量、农药残留、药物剂量、化学添加剂、VOC挥发物、食品添加剂。</p>
+<p><img alt="image.png" loading="lazy" src="../assets/163_img09.png"/></p>
+</li>
+</ul>
+<p>如，颗粒物 / 污染物监控：洁净室颗粒数、粉尘浓度、排放污染。</p>
+<p>如，磨损 / 损耗类指标：刀具磨损、电池内阻、设备振动。</p>
+<ul>
+<li>强度/压力下限场景（只有LCL）：当太低才危险。如，材料强度、焊接拉力、气压、电压。</li>
+</ul>
+<h2>五、最佳实践：如何选择？</h2>
+<p>场景1：过程稳定阶段</p>
+<p>推荐：<strong>使用自动计算控制限</strong></p>
+<p>场景2：过程初期 / 数据不足</p>
+<p>推荐：<strong>先使用自定义控制限</strong></p>
+<p>场景3：关键质量控制（CTQ）</p>
+<p>推荐：<strong>自定义 + 严格控制</strong></p>
+<p>场景4：成熟过程优化阶段</p>
+<p>推荐：<strong>自动计算 + 判异规则结合使用</strong></p>
+<h2>六、常见误区（企业必须避免）</h2>
+<p>误区1：控制限等于规格限：这是最常见错误</p>
+<p>误区2：控制限一成不变：实际应动态调整</p>
+<p>误区3：完全依赖人工设置：缺乏统计依据</p>
+<p>误区4：只关注控制限，不看趋势：忽略判异规则</p>
+<p>正确做法：<strong>控制限 + 判异规则 = 完整SPC体系</strong></p>
+<h2>七、从“画图工具”到“质量系统”</h2>
+<p>很多企业的SPC停留在：画图。</p>
+<p>而真正成熟的SPC应该实现：</p>
+<ul>
+<li>控制限自动计算</li>
+<li>异常自动识别</li>
+<li>实时预警</li>
+</ul>
+<p><img alt="image.png" loading="lazy" src="../assets/163_img10.png"/></p>
+<h2>斌果SPC通过：</h2>
+<ul>
+<li>自动控制限计算</li>
+<li>自定义灵活配置</li>
+<li>判异规则系统</li>
+</ul>
+<p>实现：<strong>从“记录数据”到“驱动质量决策”。</strong></p>
+<p><img alt="image.png" loading="lazy" src="../assets/163_img11.png"/></p>
+<p>控制限不是简单的数值设定，而是：<strong>过程理解与质量控制的核心。</strong></p>
+<p>通过斌果SPC的双模式能力：</p>
+<ul>
+<li>企业可以在不同阶段、不同场景下</li>
+<li>灵活选择最合适的控制策略</li>
+</ul>
+<p>最终实现：<strong>更稳定的过程、更可靠的质量、更高效的管理。</strong></p> </div>
+  </div>
+  <div class="foot">文章归档 · 第 114 / 200 篇</div>
+</div>
+<button id="toTop" title="回到顶部">↑</button>
+<script>
+const btn=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{btn.classList.toggle('show',window.scrollY>400)});
+btn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+function toggleTheme(){
+  const b=document.body, cur=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  const dark=cur==='#0d1117'||b.dataset.theme==='dark';
+  b.dataset.theme=dark?'light':'dark';
+}
+</script>
+</body>
+</html>

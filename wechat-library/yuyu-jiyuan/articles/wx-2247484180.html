@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>一文看懂Hard Mask的Hard是什么</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.9;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.wrap{max-width:920px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:26px;line-height:1.4;margin:0 0 10px}
+.meta{color:var(--muted);font-size:14px;margin-bottom:26px;border-bottom:1px solid var(--border);padding-bottom:14px;display:flex;gap:16px;flex-wrap:wrap}
+.body img{max-width:100%;height:auto;display:block;margin:22px auto;border-radius:4px}
+.body p{margin:14px 0}
+.body a{color:var(--accent)}
+.foot{margin-top:48px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="../index.html">← 返回目录</a></div>
+<div class="wrap">
+  <h1>一文看懂Hard Mask的Hard是什么</h1>
+  <div class="meta"><span>2026-09-20</span><span>氧域纪元</span></div>
+  <div class="body"><p>很多人看到Hard Mask，第一反应会以为“Hard”代表很硬的固体。其实并不是。</p><p>这里的Hard，指耐刻蚀：在刻蚀反应环境里，它比光刻胶更扛消耗。</p><p>芯片工艺不断往更小尺寸、高深宽比发展，光刻胶越做越薄，待刻的目标层却很厚。单靠光刻胶撑不住，还没刻完图形就被腐蚀、变形。</p><p>于是就有了硬掩膜（Hard Mask）：先把光刻胶上的图案转移到Hard Mask层，再依靠这层硬掩膜，保护下层材料，完成最终的刻蚀。</p><p>常见硬掩膜材料有SiO₂、SiN、SiON、非晶碳、旋涂碳、含硅旋涂材料，还有TiN这类金属/金属氮化物。</p><p>选材不只是看耐不耐刻，还要综合评估：和光刻胶、目标层、停止层之间的刻蚀选择比，薄膜应力、附着力、光学特性，以及颗粒缺陷、残留、后续去除工艺等一系列因素。</p><p>整套标准工艺流程：</p><p>Hard Mask成膜 → 光刻成图 → HM Open刻蚀 → 按需去除光刻胶 → 用Hard Mask刻蚀目标层 → 去除/保留Hard Mask → 量测反馈。</p><p>生产中高频遇到的难题：膜厚不均、颗粒针孔、开口不干净、CD偏移、掩膜损耗、提前击穿、侧壁残留、剥除工艺带来的损伤。</p><p>一句话总结：Hard Mask不是简单多加一层保护膜，它是串联薄膜沉积、光刻、刻蚀、清洗的完整图形转移系统。</p><p>你在工艺里遇到过Hard Mask相关的缺陷吗？欢迎留言交流。</p><p><img src="../assets/wx-2247484180-img01.jpg" loading="lazy" alt="图1"></p><p><img src="../assets/wx-2247484180-img02.jpg" loading="lazy" alt="图2"></p><p><img src="../assets/wx-2247484180-img03.jpg" loading="lazy" alt="图3"></p><p><img src="../assets/wx-2247484180-img04.jpg" loading="lazy" alt="图4"></p><p><img src="../assets/wx-2247484180-img05.jpg" loading="lazy" alt="图5"></p><p><img src="../assets/wx-2247484180-img06.jpg" loading="lazy" alt="图6"></p><p><img src="../assets/wx-2247484180-img07.jpg" loading="lazy" alt="图7"></p><p><img src="../assets/wx-2247484180-img08.jpg" loading="lazy" alt="图8"></p><p><img src="../assets/wx-2247484180-img09.jpg" loading="lazy" alt="图9"></p></div>
+  <div class="foot">氧域纪元文章归档 · 完整正文与图片</div>
+</div>
+</body>
+</html>

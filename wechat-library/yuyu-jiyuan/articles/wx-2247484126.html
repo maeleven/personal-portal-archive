@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>一文看懂：干法刻蚀与湿法刻蚀</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.9;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.wrap{max-width:920px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:26px;line-height:1.4;margin:0 0 10px}
+.meta{color:var(--muted);font-size:14px;margin-bottom:26px;border-bottom:1px solid var(--border);padding-bottom:14px;display:flex;gap:16px;flex-wrap:wrap}
+.body img{max-width:100%;height:auto;display:block;margin:22px auto;border-radius:4px}
+.body p{margin:14px 0}
+.body a{color:var(--accent)}
+.foot{margin-top:48px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="../index.html">← 返回目录</a></div>
+<div class="wrap">
+  <h1>一文看懂：干法刻蚀与湿法刻蚀</h1>
+  <div class="meta"><span>2026-09-11</span><span>氧域纪元</span></div>
+  <div class="body"><p>同样是把晶圆表面多余材料去掉，芯片制造却有两条截然不同的路径：一条靠等离子“轰击”，一条靠化学药液“溶解”。</p><p>怎么快速分清二者？记住四个核心问题：去掉谁？保住谁？要什么形状？如何确认刻蚀达标？</p><p>👉 1、反应机制不一样</p><p>湿法刻蚀依靠液态药液，通过纯化学反应溶解材料。</p><p>干法刻蚀以等离子体工艺RIE（反应离子刻蚀）为代表，把离子物理轰击+化学反应结合在一起；除此之外，也包含无等离子体的气相刻蚀。</p><p>👉 2、刻出来的形貌大有区别</p><p>想要细线、深孔、垂直陡峭的侧壁结构，大多依靠方向性更强的干法刻蚀。</p><p>但不要陷入刻板印象：不等于干法一定垂直，湿法一定横向侧蚀。</p><p>例如XeF₂气相刻硅属于干法，却是各向同性；KOH湿法刻单晶硅，依托晶体晶面差异，反而可以做出各向异性的特殊形貌。</p><p>👉 3、关键指标：选择比</p><p>选择比 = 目标材料刻蚀速率 ÷ 需要保护材料的刻蚀速率。</p><p>需要同时考量掩膜层、停止层，还有晶圆上其他暴露在外的薄膜。</p><p>刻得再快、侧壁再直，如果选择比不达标，工艺照样失败。</p><p>👉 4、工艺代价与最终验收</p><p>干法刻蚀要重点留意离子轰击损伤、电荷积累损伤，还有工艺残留物。</p><p>湿法刻蚀风险来自药液对非目标薄膜的腐蚀、药液本身状态，微小精细结构还会出现干燥粘连报废。</p><p>不管干法、湿法，最终都要核验尺寸、刻蚀深度、片内均匀性、表面缺陷，还要后续电性测试来验证工艺结果。</p><p>实际芯片产线里，二者经常搭配使用。先用干法刻蚀定好精细结构轮廓，再用湿法做去膜、清洗工序。就算是清洗步骤，同样要管控材料损耗，稍有疏忽就会影响良率。</p><p>你在学习半导体工艺时，是否也曾混淆干法与湿法刻蚀？</p><p><img src="../assets/wx-2247484126-img01.jpg" loading="lazy" alt="图1"></p><p><img src="../assets/wx-2247484126-img02.jpg" loading="lazy" alt="图2"></p><p><img src="../assets/wx-2247484126-img03.jpg" loading="lazy" alt="图3"></p><p><img src="../assets/wx-2247484126-img04.jpg" loading="lazy" alt="图4"></p><p><img src="../assets/wx-2247484126-img05.jpg" loading="lazy" alt="图5"></p><p><img src="../assets/wx-2247484126-img06.jpg" loading="lazy" alt="图6"></p><p><img src="../assets/wx-2247484126-img07.jpg" loading="lazy" alt="图7"></p><p><img src="../assets/wx-2247484126-img08.jpg" loading="lazy" alt="图8"></p><p><img src="../assets/wx-2247484126-img09.jpg" loading="lazy" alt="图9"></p><p><img src="../assets/wx-2247484126-img10.jpg" loading="lazy" alt="图10"></p><p><img src="../assets/wx-2247484126-img11.jpg" loading="lazy" alt="图11"></p></div>
+  <div class="foot">氧域纪元文章归档 · 完整正文与图片</div>
+</div>
+</body>
+</html>

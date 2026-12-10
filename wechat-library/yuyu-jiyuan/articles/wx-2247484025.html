@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>一文看懂HKMG工艺：拯救摩尔定律的栅极革命</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.9;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.wrap{max-width:920px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:26px;line-height:1.4;margin:0 0 10px}
+.meta{color:var(--muted);font-size:14px;margin-bottom:26px;border-bottom:1px solid var(--border);padding-bottom:14px;display:flex;gap:16px;flex-wrap:wrap}
+.body img{max-width:100%;height:auto;display:block;margin:22px auto;border-radius:4px}
+.body p{margin:14px 0}
+.body a{color:var(--accent)}
+.foot{margin-top:48px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="../index.html">← 返回目录</a></div>
+<div class="wrap">
+  <h1>一文看懂HKMG工艺：拯救摩尔定律的栅极革命</h1>
+  <div class="meta"><span>2026-09-02</span><span>氧域纪元</span></div>
+  <div class="body"><p>不少半导体入门爱好者会简单理解：HKMG，是把晶体管的多晶硅栅换成金属栅。</p><p>图二但这只是看到表象。HKMG（High‑k Metal Gate，高k介质+金属栅极）是一套互相绑定、缺一不可的解决方案。如果没有这项技术，28nm之后的先进制程将寸步难行，7nm、5nm芯片更是无从谈起。</p><p>图三在HKMG问世之前，传统CMOS晶体管的栅介质用二氧化硅SiO₂，栅极是多晶硅。随着摩尔定律推动芯片尺寸不断缩小，为维持栅极对沟道的控制能力，二氧化硅介质层只能被迫越做越薄。</p><p>当氧化层缩减到仅几个原子的厚度，量子隧穿效应无法忽略：电子无视绝缘壁垒，直接穿透薄薄的氧化介质层，形成巨大的栅极漏电流。漏电流飙升直接带来静态功耗暴涨，芯片发热失控，器件可靠性大幅下降。</p><p>图四High‑k高介电常数材料，巧妙绕开了这个死局。</p><p>这里有一个关键概念：等效氧化层厚度EOT。我们需要很小的EOT实现强栅控，但又不能让薄膜物理厚度太薄。以二氧化铪HfO₂为代表的铪基高k材料，介电常数远高于二氧化硅。它可以做到等效氧化层很薄，同时实际物理膜厚更厚，从根源抑制电子隧穿，大幅压低栅漏电。</p><p>图五但只换掉栅介质，问题依旧没有完全解决。</p><p>旧有的多晶硅栅极会产生多晶硅耗尽效应，削弱栅控；更关键的是，多晶硅搭配高k介质，很难稳定控制NMOS、PMOS晶体管的阈值电压，器件特性会跑偏。这就是为什么必须引入金属栅极。</p><p>图六借助不同功函数的金属材料，我们可以分别调校N管与P管的阈值电压，消除多晶硅耗尽带来的性能损耗，让晶体管开关特性达到设计预期。高‑k介质和金属栅二者相辅相成，单独拿出来都无法实现理想器件性能。</p><p>图七图八图九产业界主流采用Gate‑Last后栅（替换栅）工艺实现HKMG。</p><p>工艺逻辑很巧妙：先做一层“Dummy Gate假栅”，用假栅完成源漏注入、侧墙制备、高温退火等整套高温制造流程；再通过CMP化学机械抛光把晶圆磨平，暴露假栅，将假栅刻蚀清除；再依次沉积界面层、高‑k介质、功函数金属、填充金属，完成栅极构建。把对材料敏感的HKMG放在高温工序之后，规避高温对高k、金属材料的破坏。</p><p>简单概括分工：高‑k介质解决漏电难题，金属栅极负责栅控与阈值电压调节。</p><p>当下，即便工艺演进到GAA环绕栅时代，晶体管架构发生巨大变化，但底层依旧延续HKMG这套材料体系。HKMG不是过渡技术，它是先进芯片制造绕不开的核心底座。</p><p>💬：GAA架构是晶体管结构的革新，HKMG属于材料层面的突破，你认为未来还会出现哪些材料层面的关键革新？</p><p><img src="../assets/wx-2247484025-img01.jpg" loading="lazy" alt="图1"></p><p><img src="../assets/wx-2247484025-img02.jpg" loading="lazy" alt="图2"></p><p><img src="../assets/wx-2247484025-img03.jpg" loading="lazy" alt="图3"></p><p><img src="../assets/wx-2247484025-img04.jpg" loading="lazy" alt="图4"></p><p><img src="../assets/wx-2247484025-img05.jpg" loading="lazy" alt="图5"></p><p><img src="../assets/wx-2247484025-img06.jpg" loading="lazy" alt="图6"></p><p><img src="../assets/wx-2247484025-img07.jpg" loading="lazy" alt="图7"></p><p><img src="../assets/wx-2247484025-img08.jpg" loading="lazy" alt="图8"></p><p><img src="../assets/wx-2247484025-img09.jpg" loading="lazy" alt="图9"></p><p><img src="../assets/wx-2247484025-img10.jpg" loading="lazy" alt="图10"></p><p><img src="../assets/wx-2247484025-img11.jpg" loading="lazy" alt="图11"></p><p><img src="../assets/wx-2247484025-img12.jpg" loading="lazy" alt="图12"></p><p><img src="../assets/wx-2247484025-img13.jpg" loading="lazy" alt="图13"></p><p><img src="../assets/wx-2247484025-img14.jpg" loading="lazy" alt="图14"></p><p><img src="../assets/wx-2247484025-img15.jpg" loading="lazy" alt="图15"></p><p><img src="../assets/wx-2247484025-img16.jpg" loading="lazy" alt="图16"></p><p><img src="../assets/wx-2247484025-img17.jpg" loading="lazy" alt="图17"></p></div>
+  <div class="foot">氧域纪元文章归档 · 完整正文与图片</div>
+</div>
+</body>
+</html>

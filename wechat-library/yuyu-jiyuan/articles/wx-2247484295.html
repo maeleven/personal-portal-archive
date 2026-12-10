@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>芯片隔离工艺：器件之间的绝缘防火墙</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.9;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.wrap{max-width:920px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:26px;line-height:1.4;margin:0 0 10px}
+.meta{color:var(--muted);font-size:14px;margin-bottom:26px;border-bottom:1px solid var(--border);padding-bottom:14px;display:flex;gap:16px;flex-wrap:wrap}
+.body img{max-width:100%;height:auto;display:block;margin:22px auto;border-radius:4px}
+.body p{margin:14px 0}
+.body a{color:var(--accent)}
+.foot{margin-top:48px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="../index.html">← 返回目录</a></div>
+<div class="wrap">
+  <h1>芯片隔离工艺：器件之间的绝缘防火墙</h1>
+  <div class="meta"><span>2026-10-08</span><span>氧域纪元</span></div>
+  <div class="body"><p>芯片上的晶体管越做越多，器件间距不断缩小。如果没有可靠隔离，相邻器件就会发生漏电、信号串扰，甚至产生寄生导通，直接造成芯片功能失效。隔离工艺，就是半导体制造里保障器件互不干扰的关键基础模块。</p><p>隔离的核心目标，是把相邻器件的导电通道相互分隔，降低衬底漏电与寄生电容，抑制闩锁效应和噪声耦合，最终提升芯片性能、良率与可靠性。</p><p>下面梳理行业常见9类隔离技术：</p><p>① PN结隔离</p><p>依靠反向偏置PN结阻断电流通路，工艺成熟成本低，广泛应用于双极型、BCD、高压器件。缺点是隔离占用面积大，存在PN结漏电，寄生电容偏大。</p><p>② LOCOS隔离（局部氧化）</p><p>通过局部热氧化生长厚场氧实现隔离，是早期CMOS主流方案。痛点是存在鸟嘴效应，会侵占有源区，已经逐步被先进工艺淘汰。</p><p>③ STI浅沟槽隔离</p><p>刻蚀浅沟槽后填充二氧化硅。表面平整、隔离尺寸小，是现代CMOS、FinFET、GAA逻辑芯片的主力隔离手段；沟槽拐角会带来应力与电场集中问题。</p><p>④ DTI深沟槽隔离</p><p>相比STI沟槽深度更大，可以切断深层衬底横向电流。多用于CIS图像传感器、高压、射频、功率器件，隔离能力更强，但刻蚀与填充工艺难度高。</p><p>⑤ 介质隔离</p><p>使用SiO₂、Si₃N₄、Al₂O₃绝缘介质完整包裹器件硅岛。漏电极低、抗辐照性能优异；缺点工艺流程复杂，制造成本很高。</p><p>⑥ SOI埋氧层隔离</p><p>依靠埋氧BOX层完成纵向隔离，横向再搭配STI。器件和硅衬底物理隔开，寄生电容小，速度快，适配低功耗、射频、抗辐照芯片；受限于SOI晶圆成本，同时存在浮体、自热效应。</p><p>⑦ 台面隔离（Mesa）</p><p>刻蚀去除器件之间多余半导体，形成相互独立台面。是GaN、GaAs、SiC化合物半导体、LED、光电器件常用方案；成败核心在于侧壁钝化，处理不好会带来侧壁漏电。</p><p>⑧ 离子注入隔离</p><p>向隔离区注入O、N、H、He等离子，将区域转化为高阻区，实现器件隔离。晶圆表面保持平坦，不需要刻蚀沟槽；隔离深度有限，隔离效果受退火工艺影响。</p><p>⑨ 场氧/场板辅助隔离</p><p>⚠️属于辅助电场优化技术，不能单独实现器件隔离。依靠厚场氧、场板、保护环调制边缘电场，提升击穿耐压，一般和其他隔离工艺搭配，大量用于高压IC与功率器件。</p><p>💡快速选型小结</p><p>现代逻辑芯片优先STI；图像传感器、高压选DTI；射频低功耗、抗辐照看SOI；GaN/SiC化合物半导体多用台面隔离、离子注入隔离；功率高压器件，常搭配场板做边缘电场优化。</p><p><img src="../assets/wx-2247484295-img01.jpg" loading="lazy" alt="图1"></p><p><img src="../assets/wx-2247484295-img02.jpg" loading="lazy" alt="图2"></p><p><img src="../assets/wx-2247484295-img03.jpg" loading="lazy" alt="图3"></p><p><img src="../assets/wx-2247484295-img04.jpg" loading="lazy" alt="图4"></p><p><img src="../assets/wx-2247484295-img05.jpg" loading="lazy" alt="图5"></p><p><img src="../assets/wx-2247484295-img06.jpg" loading="lazy" alt="图6"></p></div>
+  <div class="foot">氧域纪元文章归档 · 完整正文与图片</div>
+</div>
+</body>
+</html>

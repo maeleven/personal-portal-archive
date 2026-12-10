@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>一文看懂MOS管不同工艺节点的结构演进</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.9;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.wrap{max-width:920px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:26px;line-height:1.4;margin:0 0 10px}
+.meta{color:var(--muted);font-size:14px;margin-bottom:26px;border-bottom:1px solid var(--border);padding-bottom:14px;display:flex;gap:16px;flex-wrap:wrap}
+.body img{max-width:100%;height:auto;display:block;margin:22px auto;border-radius:4px}
+.body p{margin:14px 0}
+.body a{color:var(--accent)}
+.foot{margin-top:48px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="../index.html">← 返回目录</a></div>
+<div class="wrap">
+  <h1>一文看懂MOS管不同工艺节点的结构演进</h1>
+  <div class="meta"><span>2026-09-22</span><span>氧域纪元</span></div>
+  <div class="body"><p>图一芯片最底层的核心器件，就是MOS管。</p><p>摩尔定律不断向前，本质就是MOS管结构与材料的持续迭代。很多人只看到工艺节点数字不断缩小，却不清楚晶体管内部发生了哪些关键变革。</p><p>图二180–130nm｜平面Bulk CMOS · 经典起点</p><p>标准平面MOSFET，采用多晶硅栅+SiO₂栅氧，沟道在硅表面，结构简单成熟，是器件微缩的基础。</p><p>局限：尺寸缩小后短沟道效应变强，栅氧变薄漏电问题逐步显现。</p><p>💡一句话理解：平面MOS的起源，奠定后续器件缩放基础。</p><p>图三90–65nm｜平面MOSFET持续缩放</p><p>依旧是平面架构，栅极、沟道进一步缩短，引入应变工程提升性能，集成度提高。</p><p>局限：短沟效应加剧，阈值控制变难，漏电与器件差异性上升，平面结构逼近物理极限。</p><p>💡一句话理解：把平面MOS做更小，但缩放带来的副作用越来越明显。</p><p>图四45–28nm｜HKMG高k金属栅 · 材料革命</p><p>器件外形不变，核心材料升级：用高k栅介质+金属栅替代传统SiO₂与多晶硅栅。</p><p>大幅降低栅漏电，在更厚的物理膜层实现更小等效氧化层厚度，延续平面器件寿命。</p><p>局限：材料与界面工艺控制难度大幅增加。</p><p>💡一句话理解：不改结构，靠材料升级，给平面MOS“续命”。</p><p>图五22–16/14nm｜FinFET 三维鳍式晶体管登场</p><p>平面静电控制走到瓶颈，晶体管从二维转为三维立体结构。</p><p>栅极三面包裹硅鳍，栅控能力显著增强，抑制短沟效应、降低漏电，支撑工艺继续微缩。</p><p>局限：鳍尺寸控制、多重图形化让制造复杂度飙升。</p><p>💡一句话理解：把沟道“立起来”，让栅极更好管住沟道。</p><p>图六7–5nm｜先进FinFET · 压榨架构极限</p><p>不更换新架构，在FinFET体系持续优化：多鳍并行、鳍更窄更高，不断压缩节距，提升性能、功耗与密度。</p><p>是高性能CPU、AI芯片的主力方案。但工艺窗口收窄，互连寄生效应突出，同时为GAAFET做技术铺垫。</p><p>💡一句话理解：在FinFET架构内，把器件性能和密度推到极限。</p><p>演进小结</p><p>MOS管迭代分为两大阶段：</p><p>✅ 平面时代：180nm→90nm→45nm，从单纯缩小尺寸，到HKMG材料革新。</p><p>✅ 三维时代：22nm开启FinFET，到7nm持续优化，依靠立体结构突破平面器件的静电控制天花板。</p><p>节点数字只是表象，每一次工艺升级，都是解决上一代器件的物理短板。从平面到FinFET，下一代将迈向GAAFET、CFET等全新架构。</p><p><img src="../assets/wx-2247484194-img01.jpg" loading="lazy" alt="图1"></p><p><img src="../assets/wx-2247484194-img02.jpg" loading="lazy" alt="图2"></p><p><img src="../assets/wx-2247484194-img03.jpg" loading="lazy" alt="图3"></p><p><img src="../assets/wx-2247484194-img04.jpg" loading="lazy" alt="图4"></p><p><img src="../assets/wx-2247484194-img05.jpg" loading="lazy" alt="图5"></p><p><img src="../assets/wx-2247484194-img06.jpg" loading="lazy" alt="图6"></p><p><img src="../assets/wx-2247484194-img07.jpg" loading="lazy" alt="图7"></p></div>
+  <div class="foot">氧域纪元文章归档 · 完整正文与图片</div>
+</div>
+</body>
+</html>

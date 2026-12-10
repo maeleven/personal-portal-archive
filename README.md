@@ -56,3 +56,11 @@
 - 文章：《李宏毅老师深度解剖小龙虾：以 OpenClaw 为例介绍 AI Agent 的运作原理》（2026）
 - 原文：https://mp.weixin.qq.com/s/cfXgUt3MG9RzladiIWnDsw
 - 目录：`wechat-article/openclaw-agent/`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## 微信公众号文章归档（氧域纪元 / AI论文补给站）
+
+- **氧域纪元**：19 篇文章，半导体工艺专题，含完整正文文字与图片
+- **AI论文补给站**：1 篇文章（样文），AI 论文解读，含完整正文文字与图片
+- **归档路径**：`wechat-library/yuyu-jiyuan/`、`wechat-library/ai-paper-supply/`
+- **总索引**：`wechat-library/index.html`，去重清单 `wechat-library/wechat-archive-index.json`

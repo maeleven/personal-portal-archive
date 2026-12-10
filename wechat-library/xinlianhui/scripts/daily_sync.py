@@ -16,7 +16,7 @@
   GITHUB_TOKEN  必需。GitHub Personal Access Token（仅内存使用，绝不写入任何文件）。
 
 可选参数：
-  --limit N   本次最多归档多少篇新文章（默认不限制）。用于分批冷启动。
+  --limit N   本次最多归档多少篇新文章（默认 25，避免单次 tree 过大触发 422）。
 
 输出约定（供定时任务解析）：
   FOUND <n>          发现的新文章数
@@ -335,7 +335,7 @@ def git_commit(sess, files, manifest_text, index_text, commit_msg):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--limit', type=int, default=0, help='本次最多归档篇数（0=不限）')
+    ap.add_argument('--limit', type=int, default=25, help='本次最多归档篇数（默认25，0=不限）')
     args = ap.parse_args()
 
     token = os.environ.get('GITHUB_TOKEN') or os.environ.get('GH_TOKEN')

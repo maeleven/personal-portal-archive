@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>一文看懂N-well 和 Deep N-well 差在哪？</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.9;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.wrap{max-width:920px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:26px;line-height:1.4;margin:0 0 10px}
+.meta{color:var(--muted);font-size:14px;margin-bottom:26px;border-bottom:1px solid var(--border);padding-bottom:14px;display:flex;gap:16px;flex-wrap:wrap}
+.body img{max-width:100%;height:auto;display:block;margin:22px auto;border-radius:4px}
+.body p{margin:14px 0}
+.body a{color:var(--accent)}
+.foot{margin-top:48px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="../index.html">← 返回目录</a></div>
+<div class="wrap">
+  <h1>一文看懂N-well 和 Deep N-well 差在哪？</h1>
+  <div class="meta"><span>2026-11-19</span><span>氧域纪元</span></div>
+  <div class="body"><p>经常有人问：DNW 和普通 N-well 到底差在哪？是不是就是把 N 阱往下打深一点？先把场景说清楚：下面聊的是常见 P 型衬底的体硅 CMOS，不直接套用到 SOI、高压或传感器结构。</p><p>先说 N-well。它就是硅里的一块 N 型掺杂区，主要给 PMOS 当体区，PMOS 的 P+ 源漏做在里面，再用 N+ 接触把 N 阱接到高电位。到这一步，还谈不上&quot;隔离&quot;。</p><p>Deep N-well 多出来的是一套隔离结构：它在局部 P 阱底下封底、侧边围合，把住在这个 P 阱里的 NMOS 和外面的 P 衬底隔开，DNW 自己也要用 N+ 接触引出接电位。这样局部 P 阱的体端才有机会单独偏置，但能偏到什么范围，还是要看 PDK 和器件模型，不能凭版图开个口就认为独立了。</p><p>这里容易误会的是，DNW 围出来的不是一个绝缘盒子。隔离靠的是反偏的 PN 结，结电容、阱电阻和供电路径都还在，所以 DNW 不等于零噪声，也不能说闩锁风险就没了。</p><p>至于&quot;深&quot;，它是掺杂剖面跑出来的结果，不是刻出来的坑。阱的深度和浓度由注入能量、剂量、角度、掩膜阻挡和后续热处理一起决定；掩膜画得大，阱不一定就深。SIMS 看到的是总掺杂元素，和真正起作用的电学有效浓度也不是一回事。</p><p>接阱的时候电位要对：N 阱和 DNW 一般接最高电位，P 阱和衬底接最低电位，保证隔离结反偏。阱悬空、接错电源，或者瞬态把结正偏，都可能漏电甚至误导通。</p><p>噪声方面，数字开关的干扰有两条路传到模拟或射频电路：一条走衬底电阻，一条走结电容耦合。DNW 会改变这些路径，但隔离效果跟频段、结寄生、偏置网络和布局都有关系，给不出固定的 dB 收益。</p><p>可靠性上：结构里本来就有寄生 PNP 和 NPN，正反馈起来就是闩锁。DNW 只能改变路径，不能包办防护，tap 间距、接触、护环该做还得做；闩锁、ESD、结击穿是三种不同机理，要分开验证。</p><p>选型上，常规 PMOS 体区用标准 N 阱就够；需要隔离或单独调体偏置的 NMOS 再评估三阱；噪声敏感的混合信号模块，把隔离、接触、供电和布线一起评估。先确认 PDK 支持什么、允许什么偏置，再权衡寄生、面积和成本，最后用测试结构在硅后收口。</p><p>一句话简记，N 阱管 PMOS 体区，DNW 管局部隔离；围得牢不牢，要看闭合、偏置、寄生和可靠性，不是名字里带个 Deep 就行。</p><p><img src="../assets/wx-2247484587-img01.jpg" loading="lazy" alt="图1"></p><p><img src="../assets/wx-2247484587-img02.jpg" loading="lazy" alt="图2"></p><p><img src="../assets/wx-2247484587-img03.jpg" loading="lazy" alt="图3"></p><p><img src="../assets/wx-2247484587-img04.jpg" loading="lazy" alt="图4"></p><p><img src="../assets/wx-2247484587-img05.jpg" loading="lazy" alt="图5"></p><p><img src="../assets/wx-2247484587-img06.jpg" loading="lazy" alt="图6"></p><p><img src="../assets/wx-2247484587-img07.jpg" loading="lazy" alt="图7"></p><p><img src="../assets/wx-2247484587-img08.jpg" loading="lazy" alt="图8"></p><p><img src="../assets/wx-2247484587-img09.jpg" loading="lazy" alt="图9"></p><p><img src="../assets/wx-2247484587-img10.jpg" loading="lazy" alt="图10"></p><p><img src="../assets/wx-2247484587-img11.jpg" loading="lazy" alt="图11"></p><p><img src="../assets/wx-2247484587-img12.jpg" loading="lazy" alt="图12"></p><p><img src="../assets/wx-2247484587-img13.jpg" loading="lazy" alt="图13"></p><p><img src="../assets/wx-2247484587-img14.jpg" loading="lazy" alt="图14"></p></div>
+  <div class="foot">氧域纪元文章归档 · 完整正文与图片</div>
+</div>
+</body>
+</html>

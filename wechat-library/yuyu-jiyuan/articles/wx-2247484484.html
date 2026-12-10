@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>一文看懂离子注入：从离子束结深到退火激活</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.9;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.wrap{max-width:920px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:26px;line-height:1.4;margin:0 0 10px}
+.meta{color:var(--muted);font-size:14px;margin-bottom:26px;border-bottom:1px solid var(--border);padding-bottom:14px;display:flex;gap:16px;flex-wrap:wrap}
+.body img{max-width:100%;height:auto;display:block;margin:22px auto;border-radius:4px}
+.body p{margin:14px 0}
+.body a{color:var(--accent)}
+.foot{margin-top:48px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="../index.html">← 返回目录</a></div>
+<div class="wrap">
+  <h1>一文看懂离子注入：从离子束结深到退火激活</h1>
+  <div class="meta"><span>2026-11-05</span><span>氧域纪元</span></div>
+  <div class="body"><p>把硼、磷或砷离子打进硅里，就完成掺杂了吗？很多人以为到此结束，其实还差得很远。</p><p>从离子束出发，到器件稳定工作，是一条完整的工艺闭环：注入剂量、杂质分布、载流子激活、器件性能、良率优化，环环相扣，这也是离子注入工艺的核心逻辑。</p><p>作为芯片掺杂的核心工序，离子注入有着标准且精密的流程。首先通过离子源生成带电杂质粒子，经质量分析器精准筛选目标离子，再完成加速、聚焦与晶圆扫描，按照预设参数将定量杂质离子注入晶圆指定区域。机台记录的注入剂量，仅代表成功进入硅基体的杂质原子总量，不代表可以导电的有效掺杂。</p><p>高速离子轰击单晶硅片时，会严重破坏规整晶格结构。刚注入完成的杂质原子，大多滞留于晶格间隙，并未进入可提供载流子的替位位置。此时的杂质只有物理堆积，无电学活性，因此退火是掺杂成型的关键一步：修复晶格损伤、驱动杂质原子归位，最终实现掺杂激活。</p><p>但退火是典型的工艺双刃剑。热预算提升，可修复缺陷、提高杂质激活率、降低片阻；同时会引发杂质扩散、结深偏移，诱发瞬态增强扩散（TED），破坏预设掺杂剖面，直接影响器件电性。</p><p>量产工艺中，两大制衡难点最容易引发异常。单晶晶格存在通道效应，离子沿晶向入射会过度深钻，产生掺杂深尾；行业通过倾角+扭转角抑制该问题，但角度过大将产生掩膜阴影，造成局部欠注入。此外，高束流可提升产能，却极易引发晶圆充电、扫描条纹、光刻胶灼伤、薄介质击穿等良率问题。</p><p>这也是行业必须双维度量测判定的原因。</p><p>SIMS检测杂质总浓度与深度分布，确认杂质注入总量与位置；</p><p>片阻&amp;amp;Hall测试检测载流子浓度与迁移率，判定真实有效导电掺杂。</p><p>真正的工艺优化与失效分析，需要结合剂量参数、剖面数据、激活水平、晶格缺陷、器件电性综合研判。</p><p>离子注入从不是简单的“打杂质”，而是参数互相制约的精密系统工艺。吃透离子束调控、结深控制、角度制衡与退火逻辑，才能精准把控掺杂品质，稳定芯片性能、提升量产良率。</p><p><img src="../assets/wx-2247484484-img01.jpg" loading="lazy" alt="图1"></p><p><img src="../assets/wx-2247484484-img02.jpg" loading="lazy" alt="图2"></p><p><img src="../assets/wx-2247484484-img03.jpg" loading="lazy" alt="图3"></p><p><img src="../assets/wx-2247484484-img04.jpg" loading="lazy" alt="图4"></p><p><img src="../assets/wx-2247484484-img05.jpg" loading="lazy" alt="图5"></p><p><img src="../assets/wx-2247484484-img06.jpg" loading="lazy" alt="图6"></p><p><img src="../assets/wx-2247484484-img07.jpg" loading="lazy" alt="图7"></p><p><img src="../assets/wx-2247484484-img08.jpg" loading="lazy" alt="图8"></p><p><img src="../assets/wx-2247484484-img09.jpg" loading="lazy" alt="图9"></p><p><img src="../assets/wx-2247484484-img10.jpg" loading="lazy" alt="图10"></p></div>
+  <div class="foot">氧域纪元文章归档 · 完整正文与图片</div>
+</div>
+</body>
+</html>

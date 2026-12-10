@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>一文看懂半导体扩散工艺：原子迁移到结深</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.9;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.wrap{max-width:920px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:26px;line-height:1.4;margin:0 0 10px}
+.meta{color:var(--muted);font-size:14px;margin-bottom:26px;border-bottom:1px solid var(--border);padding-bottom:14px;display:flex;gap:16px;flex-wrap:wrap}
+.body img{max-width:100%;height:auto;display:block;margin:22px auto;border-radius:4px}
+.body p{margin:14px 0}
+.body a{color:var(--accent)}
+.foot{margin-top:48px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="../index.html">← 返回目录</a></div>
+<div class="wrap">
+  <h1>一文看懂半导体扩散工艺：原子迁移到结深</h1>
+  <div class="meta"><span>2026-11-09</span><span>氧域纪元</span></div>
+  <div class="body"><p>在芯片制造里，离子注入名声响亮，但真正决定结深、片阻和电性一致性的，往往是另一个低调环节——高温扩散（Diffusion）。它不靠外力轰击，而是让杂质原子在 900~1200 ℃ 炉管里，沿浓度梯度自己&quot;走&quot;进硅晶格。</p><p>它在干什么？</p><p>扩散既承担&quot;初次掺杂&quot;，也把已经注入的杂质重新分布、推深、展宽。最终输出三件事：掺杂剂量、浓度剖面、以及由此决定的阈值电压、串联电阻和击穿电压。</p><p>原子怎么&quot;走&quot;？</p><p>硼、磷、砷是替位式杂质，主要通过空位机制在晶格中跃迁——与邻近空位交换位置，从高浓度表面向低浓度体内扩散。温度越高，扩散系数越大，结越深、剖面越宽；但代价是横向扩散同步增强，掩膜下的图形尺寸被悄悄&quot;吃掉&quot;。</p><p>标准两步走</p><p>💡工业上是两段式：</p><p>①预沉积（Pre-deposition）：较低温度下，通过气相、液态鼓泡或固体源把掺杂&quot;铺&quot;在表面，建立剂量；</p><p>②再分布（Drive-in）：停源后升温，让已有掺杂向体内推进，表面峰值下降、剖面更宽更深。</p><p>中间必须先去除表面残留的掺杂玻璃层，否则它会持续放料，污染后续剖面。</p><p>💡四个隐性变量</p><p>⓵掺杂源：B₂H₆、PH₃、POCl₃、BBr₃、BN 碟——源强和表面状态决定掺杂上限；</p><p>⓶热预算：不只是峰值温度，升降温速率、保温时间、前后工序叠加，共同&quot;记账&quot;；</p><p>⓷界面耦合：SiO₂ 不只是掩膜。硼倾向分凝进氧化层（硅表面的硼被&quot;抽走&quot;），磷砷则留在硅中；氧化过程注入的间隙硅，还会引发氧化增强扩散（OED）；</p><p>⓸均匀性：平均片阻合格，不代表中心、边缘、炉舟入口到出口都合格。批式炉存在系统性位置差，掩膜下图形会被横向扩散悄悄变形。</p><p>💡Diff、Implant、Anneal 怎么分工</p><p>Ⓐ热扩散：连续剖面、适合深结和阱区，但热预算高、横向扩散大；</p><p>Ⓑ离子注入：剂量能量精确可控、浅结首选，但会造成晶格损伤；</p><p>Ⓒ退火激活：修复损伤、激活电活性，同时伴随再分布。</p><p>三者不是替代关系，而是按器件剖面目标组合使用。</p><p><img src="../assets/wx-2247484518-img01.jpg" loading="lazy" alt="图1"></p><p><img src="../assets/wx-2247484518-img02.jpg" loading="lazy" alt="图2"></p><p><img src="../assets/wx-2247484518-img03.jpg" loading="lazy" alt="图3"></p><p><img src="../assets/wx-2247484518-img04.jpg" loading="lazy" alt="图4"></p><p><img src="../assets/wx-2247484518-img05.jpg" loading="lazy" alt="图5"></p><p><img src="../assets/wx-2247484518-img06.jpg" loading="lazy" alt="图6"></p><p><img src="../assets/wx-2247484518-img07.jpg" loading="lazy" alt="图7"></p><p><img src="../assets/wx-2247484518-img08.jpg" loading="lazy" alt="图8"></p><p><img src="../assets/wx-2247484518-img09.jpg" loading="lazy" alt="图9"></p><p><img src="../assets/wx-2247484518-img10.jpg" loading="lazy" alt="图10"></p><p><img src="../assets/wx-2247484518-img11.jpg" loading="lazy" alt="图11"></p><p><img src="../assets/wx-2247484518-img12.jpg" loading="lazy" alt="图12"></p></div>
+  <div class="foot">氧域纪元文章归档 · 完整正文与图片</div>
+</div>
+</body>
+</html>

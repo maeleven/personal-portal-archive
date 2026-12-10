@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>一文看懂 SADP：一条芯模如何&quot;变&quot;出两条线</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.9;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.wrap{max-width:920px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:26px;line-height:1.4;margin:0 0 10px}
+.meta{color:var(--muted);font-size:14px;margin-bottom:26px;border-bottom:1px solid var(--border);padding-bottom:14px;display:flex;gap:16px;flex-wrap:wrap}
+.body img{max-width:100%;height:auto;display:block;margin:22px auto;border-radius:4px}
+.body p{margin:14px 0}
+.body a{color:var(--accent)}
+.foot{margin-top:48px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="../index.html">← 返回目录</a></div>
+<div class="wrap">
+  <h1>一文看懂 SADP：一条芯模如何&quot;变&quot;出两条线</h1>
+  <div class="meta"><span>2026-12-08</span><span>氧域纪元</span></div>
+  <div class="body"><p>SADP 名字里有 Double Patterning，却不是简单地把同一图形曝光两次。</p><p>它先靠光刻和刻蚀做出一组较稀疏的牺牲核心，也就是 Mandrel；再共形沉积一层 Spacer 材料，通过各向异性刻蚀只保留 Mandrel 两侧的侧墙；移除 Mandrel 后，一条核心两边各留下一条 Spacer，在规则线网中实现约 2 倍线密度。可以把 Mandrel 理解成模具，Spacer 是沿模具边缘长出的墙，模具拆掉，墙留下。</p><p>所谓&quot;自对准&quot;，是指两条 Spacer 都由同一个 Mandrel 的侧壁定义，关键边缘之间的位置不依赖第二次线图形曝光的套刻精度。但自对准并没有让 Overlay 消失：Mandrel 对前层的对准、Cut/Block 掩膜对 Spacer 网格的对准，以及后续图形转移，仍会共同贡献 EPE。</p><p>一条 Mandrel 左右各留一条 Spacer，倍频后相邻线的两类间距 P1、P2 若失衡，就会表现为 Pitch Walk。</p><p>真正难控的也不是单一 CD。Mandrel 的 CD 与侧壁形貌、Spacer 厚度与共形性、Spacer 刻蚀偏差、材料选择比，会一起决定最终 CD 和 Pitch Walk；Mandrel 移除残留、Spacer 断线或桥连、Even-Odd 间距偏差，还可能一路传到硬掩膜和目标层。量测上用 CD-SEM 看顶视、截面看轮廓、OCD 和晶圆 CD 分布看均匀性，异常先复测、Hold，再沿流程定位首次出现的节点，而不是直接回调终点配方。</p><p>规则线网还不是最终图形。SADP 先得到连续等距的线，再用 Cut/Block 删去多余线段、定义线端；Cut/Block 不产生倍频，却要控制自身 CD、Overlay、Line-End Bias 和 EPE。</p><p>Fin、存储结构与 BEOL 金属层的材料堆栈不同，Spacer-is-mask 与 Spacer-is-dielectric 的职责也不同，不能套用同一配方；EUV 可用于形成 Mandrel 或 Block，但具体路线仍要按 Pitch、图形复杂度、EPE 预算、材料窗口和成本综合决定。</p><p>选型上，LELE 靠两次独立光刻刻蚀，二维图形更灵活但套刻更敏感；SADP 适合规则密集线网，关键边自对准，但要多做沉积、刻蚀与 Cut/Block 整合；SAQP 再叠加一次侧墙循环，密度更高，流程更长、误差传播也更复杂。</p><p>一句话：SADP 把部分分辨率压力从光刻转移到薄膜沉积与刻蚀控制，却没有消除套刻和图形转移的误差。</p><p><img src="../assets/wx-2247484662-img01.jpg" loading="lazy" alt="图1"></p><p><img src="../assets/wx-2247484662-img02.jpg" loading="lazy" alt="图2"></p><p><img src="../assets/wx-2247484662-img03.jpg" loading="lazy" alt="图3"></p><p><img src="../assets/wx-2247484662-img04.jpg" loading="lazy" alt="图4"></p><p><img src="../assets/wx-2247484662-img05.jpg" loading="lazy" alt="图5"></p><p><img src="../assets/wx-2247484662-img06.jpg" loading="lazy" alt="图6"></p><p><img src="../assets/wx-2247484662-img07.jpg" loading="lazy" alt="图7"></p><p><img src="../assets/wx-2247484662-img08.jpg" loading="lazy" alt="图8"></p><p><img src="../assets/wx-2247484662-img09.jpg" loading="lazy" alt="图9"></p></div>
+  <div class="foot">氧域纪元文章归档 · 完整正文与图片</div>
+</div>
+</body>
+</html>

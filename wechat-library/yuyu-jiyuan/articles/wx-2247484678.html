@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>一文看懂功函数：电子&quot;出门&quot;要多大的力气</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.9;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.wrap{max-width:920px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:26px;line-height:1.4;margin:0 0 10px}
+.meta{color:var(--muted);font-size:14px;margin-bottom:26px;border-bottom:1px solid var(--border);padding-bottom:14px;display:flex;gap:16px;flex-wrap:wrap}
+.body img{max-width:100%;height:auto;display:block;margin:22px auto;border-radius:4px}
+.body p{margin:14px 0}
+.body a{color:var(--accent)}
+.foot{margin-top:48px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="../index.html">← 返回目录</a></div>
+<div class="wrap">
+  <h1>一文看懂功函数：电子&quot;出门&quot;要多大的力气</h1>
+  <div class="meta"><span>2026-12-09</span><span>氧域纪元</span></div>
+  <div class="body"><p>很多人把功函数理解成&quot;电子跑出材料有多难&quot;，但一进入 MOS 栅极和金属接触，这句话就不够用了。可以把电子想成住在楼里的人，功函数就是请它出门的最小力气：费米能级是楼层，真空能级是门外平地，两者高度差 Φ=Evac−EF。它不等于电子亲和势 χ，也不等于带隙 Eg。</p><p>掺杂相当于调整电子住的楼层：n 型把 EF 上抬、Φ 趋小，p 型下压、Φ 趋大。但材料表面还像穿了不同的&quot;外衣&quot;，晶面、吸附物、氧化层和污染都会改变表面电荷，所以同一种硅在不同状态下，测得的功函数可能不同；脱离测试环境和表面状态单独比较，意义有限。</p><p>两种材料接触像握手，电子从门槛低的一侧流向高的一侧，直到费米能级对齐，形成界面偶极、能带弯曲或势垒。理想 n 型肖特基势垒可近似为 ΦBn≈ΦM−χ；真实界面还有界面态、化学反应和费米能级钉扎，不能只查材料表就预测接触电阻。</p><p>在 MOS 中，金属栅就像控制电流的开关，功函数差决定平带电压：VFB≈(ΦM,eff−ΦS)/q−Qeff/Cox，再与沟道、Cox、界面和固定电荷共同决定 Vth。nFET 通常用较低 EWF 降低 Vth，pFET 则用较高 EWF 降低 |Vth|，不能用&quot;功函数越高、Vth 越高&quot;概括全部情况；Vth 还受沟道掺杂、Cox、界面与固定电荷、器件结构影响。</p><p>而 EWF 不是裸金属常数。WFM 材料与厚度、晶粒、High-k 界面、氧空位、偶极层和退火历史共同塑造它，像整套房子的装修，而不是只看一块砖。</p><p>所以 Vth 漂移时不能只换一种金属。要结合 MOSCAP C-V、器件 I-V、膜厚成分、界面结构、晶圆分布和可靠性结果，区分 WFM、介质电荷、界面偶极与沟道的贡献：全片同向偏移查 WFM、退火和偶极；片内离散查连续性与图形尺寸；C-V 迟滞查固定电荷、氧空位和界面态；伴随 SS 或迁移率变差，更可能是沟道与界面损伤。定位时先复测、Hold，再用 C-V 与 I-V 对照、XPS 或截面 TEM-EDS、晶圆分片验证，找到异常首次出现的工艺节点。</p><p>选型上，表面问题用 UPS、KPFM，接触问题走金属选择与界面工程，栅堆栈问题靠 WFM、偶极层和双 WFM 整合。先定工程目标，再选调控手段并以实验分片和可靠性验证；先分清是表面、接触还是栅堆栈，再选工具。不同层级也可走不同路线，不用单一材料功函数概括整套器件。</p><p>说到底，EWF 是材料、界面与热历史共同形成的堆栈结果，而不是某个金属的固定参数。</p><p><img src="../assets/wx-2247484678-img01.jpg" loading="lazy" alt="图1"></p><p><img src="../assets/wx-2247484678-img02.jpg" loading="lazy" alt="图2"></p><p><img src="../assets/wx-2247484678-img03.jpg" loading="lazy" alt="图3"></p><p><img src="../assets/wx-2247484678-img04.jpg" loading="lazy" alt="图4"></p><p><img src="../assets/wx-2247484678-img05.jpg" loading="lazy" alt="图5"></p><p><img src="../assets/wx-2247484678-img06.jpg" loading="lazy" alt="图6"></p><p><img src="../assets/wx-2247484678-img07.jpg" loading="lazy" alt="图7"></p><p><img src="../assets/wx-2247484678-img08.jpg" loading="lazy" alt="图8"></p><p><img src="../assets/wx-2247484678-img09.jpg" loading="lazy" alt="图9"></p><p><img src="../assets/wx-2247484678-img10.jpg" loading="lazy" alt="图10"></p></div>
+  <div class="foot">氧域纪元文章归档 · 完整正文与图片</div>
+</div>
+</body>
+</html>

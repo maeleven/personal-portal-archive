@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>一文看懂离子注入｜CMOS芯片核心掺杂工艺</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.9;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.wrap{max-width:920px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:26px;line-height:1.4;margin:0 0 10px}
+.meta{color:var(--muted);font-size:14px;margin-bottom:26px;border-bottom:1px solid var(--border);padding-bottom:14px;display:flex;gap:16px;flex-wrap:wrap}
+.body img{max-width:100%;height:auto;display:block;margin:22px auto;border-radius:4px}
+.body p{margin:14px 0}
+.body a{color:var(--accent)}
+.foot{margin-top:48px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="../index.html">← 返回目录</a></div>
+<div class="wrap">
+  <h1>一文看懂离子注入｜CMOS芯片核心掺杂工艺</h1>
+  <div class="meta"><span>2026-10-12</span><span>氧域纪元</span></div>
+  <div class="body"><p>离子注入为什么几乎所有先进CMOS工艺都离不开它？</p><p>离子注入就是把硼、磷、砷等掺杂离子，通过电场加速后打入硅片表面，从而精确改变局部区域的电学特性。</p><p>一文带你看懂离子注入的8个关键知识点:</p><p>图二什么是离子注入？</p><p>掺杂离子经电场加速后打入硅片，精准改变半导体局部电学特性，是现代CMOS最核心的掺杂工艺之一。</p><p>依靠离子束轰击硅片，将杂质送入硅基底，实现高精度可控掺杂。</p><p>图三主要作用</p><p>在MOS管器件中，离子注入承担多项关键任务：</p><p>✅ 形成N+/P+源漏区</p><p>✅ 调节阈值电压Vt</p><p>✅ 完成井区/沟道掺杂</p><p>✅ 改善器件导电特性</p><p>图四工艺基本流程【重点，歧义说明】</p><p>图示6步顺序：</p><p>1. 光刻开窗口 →2.离子源产生离子 →3.质量分析选离子 →4.加速注入晶圆 →5.去胶/清洗 →6.快速退火激活</p><p>⚠️重要备注：</p><p>把「晶圆准备+机台内部动作+后处理」串联成6步，便于入门理解。</p><p>工程严谨区分：</p><p>光刻开窗属于注入前的晶圆准备工序，在光刻区完成，晶圆送入离子注入机前就已完工。</p><p>✅ 正式SOP编写，不可将光刻开窗归为注入机内部工序。</p><p>👉 完整光刻开窗工序：晶圆预清洗→HMDS增粘→旋涂光刻胶→软烘→曝光→PEB→显影→硬烘坚膜→CD/套刻检验，合格晶圆才流转至离子注入。</p><p>图五关键工艺参数</p><p>离子注入四大核心参数，直接决定掺杂效果与良率：</p><p>▪剂量Dose：决定注入离子总量</p><p>▪能量Energy：决定离子注入深度</p><p>▪倾角Tilt /旋转Twist：控制均匀性，抑制沟道效应</p><p>▪束流Beam current：影响机台产能与工艺稳定性</p><p>图六常见注入离子</p><p>B / BF₂：P型掺杂首选</p><p>P：N型掺杂常用</p><p>As：适合浅结、高浓度注入场景</p><p>Ge / Si：用于预非晶化等特殊工艺</p><p>图七为什么要做退火？</p><p>离子轰击会损伤硅晶格，退火是注入后必不可少的工序：</p><p>▪修复离子注入带来的晶格损伤</p><p>▪激活掺杂原子，使杂质占据晶格位置</p><p>▪恢复器件电学性能</p><p>常用工艺：RTA快速退火 / Spike Anneal尖峰退火</p><p>图八常见问题与风险</p><p>离子注入典型失效风险，为产线重点管控项：</p><p>▪晶格损伤</p><p>▪沟道效应 Channeling</p><p>▪注入深度偏差</p><p>▪剂量不准</p><p>▪颗粒/金属污染</p><p>▪片内均匀性异常</p><p>风险管控重点：工艺参数、洁净度、均匀性、设备状态</p><p>图九离子注入在器件里的典型位置</p><p>一枚MOS管内，多处需要差异化注入：</p><p>▪Well注入：井区掺杂</p><p>▪Halo/Pocket注入：口袋注入</p><p>▪LDD注入：轻掺杂漏</p><p>▪Source/Drain源漏：高剂量注入</p><p>▪阈值调节注入：调整Vt</p><p>一文看懂：半导体制造｜光刻完整工艺流程</p><p><img src="../assets/wx-2247484342-img01.jpg" loading="lazy" alt="图1"></p><p><img src="../assets/wx-2247484342-img02.jpg" loading="lazy" alt="图2"></p><p><img src="../assets/wx-2247484342-img03.jpg" loading="lazy" alt="图3"></p><p><img src="../assets/wx-2247484342-img04.jpg" loading="lazy" alt="图4"></p><p><img src="../assets/wx-2247484342-img05.jpg" loading="lazy" alt="图5"></p><p><img src="../assets/wx-2247484342-img06.jpg" loading="lazy" alt="图6"></p><p><img src="../assets/wx-2247484342-img07.jpg" loading="lazy" alt="图7"></p><p><img src="../assets/wx-2247484342-img08.jpg" loading="lazy" alt="图8"></p><p><img src="../assets/wx-2247484342-img09.jpg" loading="lazy" alt="图9"></p><p><img src="../assets/wx-2247484342-img10.jpg" loading="lazy" alt="图10"></p><p><img src="../assets/wx-2247484342-img11.jpg" loading="lazy" alt="图11"></p><p><img src="../assets/wx-2247484342-img12.jpg" loading="lazy" alt="图12"></p></div>
+  <div class="foot">氧域纪元文章归档 · 完整正文与图片</div>
+</div>
+</body>
+</html>

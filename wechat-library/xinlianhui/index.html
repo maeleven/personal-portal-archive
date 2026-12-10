@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>芯联汇 文章归档 · 目录</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:26px;margin:0 0 6px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:22px}
+.toolbar{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+input{flex:1;min-width:200px;padding:10px 14px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font-size:14px}
+button{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 14px;cursor:pointer;font-size:14px}
+ul#list{list-style:none;padding:0;margin:0}
+ul#list li{background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:10px;box-shadow:var(--shadow);transition:transform .1s}
+ul#list li:hover{transform:translateY(-1px)}
+ul#list a{display:flex;gap:14px;align-items:baseline;padding:14px 18px;text-decoration:none;color:var(--text)}
+ul#list .date{color:var(--muted);font-size:13px;white-space:nowrap;min-width:88px}
+ul#list .title{flex:1;font-size:15px}
+ul#list .imgcnt{color:var(--muted);font-size:12px;white-space:nowrap}
+.foot{margin-top:40px;text-align:center;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>芯联汇 文章归档</h1>
+  <div class="sub">共 0 篇文章 · 按日期排序 · 完整正文与图片</div>
+  <div class="toolbar"><input id="q" placeholder="搜索标题…" oninput="f()"><button onclick="toggleTheme()">切换主题</button></div>
+  <ul id="list">
+
+  </ul>
+  <div class="foot">数据来源：芯联汇（原创半导体行业报告）· 东方财富财富号镜像</div>
+</div>
+<script>function f(){var q=document.getElementById("q").value.toLowerCase();document.querySelectorAll("ul#list li").forEach(function(li){li.style.display=li.textContent.toLowerCase().indexOf(q)>-1?"":"none"})}function toggleTheme(){var b=document.body;var c=b.dataset.theme==="dark"?"light":"dark";b.dataset.theme=c;localStorage.setItem("xlh-theme",c)}(function(){var t=localStorage.getItem("xlh-theme");if(t)document.body.dataset.theme=t})()</script>
+</body>
+</html>

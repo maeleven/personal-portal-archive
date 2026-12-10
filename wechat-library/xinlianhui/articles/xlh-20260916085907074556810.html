@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>欣兴电子深度解析Cu-Cu混合键合：从HBM、Chiplet到CPO的最新进展与趋势！(2)</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.85;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.topbar button{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:14px}
+.wrap{max-width:920px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:26px;line-height:1.4;margin:0 0 10px}
+.date{color:var(--muted);font-size:14px;margin-bottom:26px;border-bottom:1px solid var(--border);padding-bottom:14px}
+.article img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:4px}
+.article p{margin:14px 0}
+.article section,.article div{max-width:100%}
+.foot{margin-top:48px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="../index.html">← 返回目录</a><button onclick="toggleTheme()">切换主题</button></div>
+<div class="wrap">
+  <h1>欣兴电子深度解析Cu-Cu混合键合：从HBM、Chiplet到CPO的最新进展与趋势！(2)</h1>
+  <div class="date">2026-09-16</div>
+  <div class="article">
+<div class="xeditor_content cfh_web"><p style="text-align: center;"><strong>欣兴电子深度解析Cu-Cu混合键合：从HBM、Chiplet到CPO的最新进展与趋势！(2)</strong></p><p><br/></p><p class="emh3">六、第二条主线：AI数据中心正在从Pluggable走向OBO/NPO/CPO</p><p class="emh3"> </p><p style="text-align: left;">报告后半部分把重点转向 <strong>CPO with Silicon Photonics</strong>。</p><p style="text-align: left;">作者把CPO定义为将PIC（Photonic IC） + EIC（Electronic IC） + ASIC Switch</p><p style="text-align: left;">通过异构集成封装组合在一起的技术。其核心目的就是缩短 Switch、EIC和PIC之间的高速电连接距离，从而降低驱动信号所需能耗，并降低Latency、改善整体电性能。</p><p style="text-align: left;">也就是说，传统路线大致是Switch ASIC → PCB长距离高速电互连 → Pluggable Optical Transceiver，而CPO希望变成Switch ASIC → 极短距离电互连 → EIC/PIC → Optical Fiber</p><p style="text-align: left;">因此真正需要解决的问题不再只是“光模块速率提高”，而是如何把光直接搬到交换芯片旁边。</p><div class="wrap-img image ext_img"><img alt="" loading="lazy" src="../assets/xlh-20260916085907074556810-img01.png"/></div><div class="wrap-img image ext_img"><img alt="" loading="lazy" src="../assets/xlh-20260916085907074556810-img02.png"/></div><div class="wrap-img image ext_img"><img alt="" loading="lazy" src="../assets/xlh-20260916085907074556810-img03.png"/></div><div class="wrap-img image ext_img"><img alt="" loading="lazy" src="../assets/xlh-20260916085907074556810-img04.png"/></div><p class="emh3">七、CPO真正的技术核心是PIC与EIC的3D异构集成</p><p class="emh3"> </p><p style="text-align: left;">这也是报告把 Hybrid Bonding 和 CPO 放在同一份报告里的真正原因。</p><p style="text-align: left;">PIC负责激光、调制器、光波导、Photodiode等光学功能，而EIC承担TIA、Laser Driver等电子功能。</p><p style="text-align: left;">当数据速率不断提高时，两者之间必须拥有 更短互连距离 + 更高I/O密度 + 更低寄生参数 + 更低功耗。</p><p style="text-align: left;">因此作者提出大量结构，包括Fan-out RDL、Organic Interposer、TSV Interposer、TGV/Glass、Silicon Bridge以及Cu-Cu Hybrid Bonding。</p><p style="text-align: left;">例如报告中的结构直接采用：</p><p style="text-align: left;"><strong>EIC<br/>↓ Cu-Cu Hybrid Bonding<br/>PIC<br/>↓<br/>Interposer / Package<br/>↓<br/>ASIC Switch</strong></p><p style="text-align: left;">甚至进一步通过 Silicon Bridge 把 Switch、EIC、PIC连接起来，形成 <strong>3.5D CPO异构集成架构</strong>。</p><div class="wrap-img image ext_img"><img alt="" loading="lazy" src="../assets/xlh-20260916085907074556810-img05.png"/></div><div class="wrap-img image ext_img"><img alt="" loading="lazy" src="../assets/xlh-20260916085907074556810-img06.png"/></div><div class="wrap-img image ext_img"><img alt="" loading="lazy" src="../assets/xlh-20260916085907074556810-img07.png"/></div><p class="emh3">八、最终目标甚至不是单纯的“CPO交换机”</p><p class="emh3"> </p><p style="text-align: left;">报告进一步给出一个更激进的系统级架构：GPU + HBM + ASIC Switch + EIC + PIC + Fiber，全部进入同一个3.5D异构集成系统。</p><p style="text-align: left;">这意味着作者实际上把CPO看成AI先进封装架构的一部分，而不只是传统光模块技术的升级。</p><p style="text-align: left;">未来AI计算系统可能逐渐形成：</p><p style="text-align: left;"><strong>GPU/Accelerator负责计算<br/>↓<br/>HBM负责高带宽存储<br/>↓<br/>Switch负责Scale-up/Scale-out互连<br/>↓<br/>EIC负责高速电接口<br/>↓<br/>PIC负责E/O、O/E转换<br/>↓<br/>Fiber负责系统间光互连</strong></p><p style="text-align: left;">而 Hybrid Bonding 则成为其中连接部分Chiplet/PIC/EIC的高密度互连基础。</p><div class="wrap-img image ext_img"><img alt="" loading="lazy" src="../assets/xlh-20260916085907074556810-img08.png"/></div><div class="wrap-img image ext_img"><img alt="" loading="lazy" src="../assets/xlh-20260916085907074556810-img09.png"/></div><div class="wrap-img image ext_img"><img alt="" loading="lazy" src="../assets/xlh-20260916085907074556810-img10.png"/></div><p class="emh3">九、散热会成为Hybrid Bonding + CPO下一阶段的重要瓶颈</p><p class="emh3"> </p><p style="text-align: left;">这份报告还有一个容易被忽略但很重要的观点：<strong>先进封装密度提高以后，互连问题解决了，热问题反而会更加突出。</strong></p><p style="text-align: left;">因此作者讨论了 <strong>TSV Interposer + Microchannels + Cu-Cu Hybrid Bonding</strong> 的组合，通过微流道把冷却能力直接带到高热流密度芯片附近。</p><p style="text-align: left;">对于CPO同样如此，因为PIC/EIC非常靠近高功耗Switch ASIC，温度又会影响光学和电学性能，因此报告直接提出一个关键问题：如何在热量影响电性能和光性能之前把热量带走？</p><p style="text-align: left;">所以未来CPO的竞争很可能不仅是Silicon Photonics + Advanced Packaging还要再加一个：Thermal Management。</p><div class="wrap-img image ext_img"><img alt="" loading="lazy" src="../assets/xlh-20260916085907074556810-img11.png"/></div><div class="wrap-img image ext_img"><img alt="" loading="lazy" src="../assets/xlh-20260916085907074556810-img12.png"/></div><p class="emh3"> 小编总结</p><p class="emh3"> </p><p style="text-align: left;">由于CPO需要<strong>更高互连密度、更细Pitch、更紧凑3D集成、更低功耗、更低延迟、更高带宽和更好的Signal Integrity</strong>，作者明确推荐在部分 <strong>PIC与EIC之间采用Cu-Cu Hybrid Bonding</strong>；同时，为减小封装尺寸并提升电学和热学性能，可以先对部分Chiplet进行Hybrid Bonding，再完成后续3.5D异构集成。</p><p style="text-align: left;">不过作者也提醒，Hybrid Bonding继续大规模进入AI/HPC和CPO之前，还需要更多 <strong>Thermal Cycling、Thermal Shock、Mechanical Vibration/Shock、High-Temperature Storage、Moisture Resistance</strong> 等可靠性数据，同时<strong>热管理将成为非常重要的研究方向</strong>。</p><p style="text-align: center;"><strong>【风险提示及免责声明】本资料所含信息均来源于公开资料，涉及个股仅作为展示列举，不构成投资建议，不作为投资决策的依据。投资者应审慎判断，选择与自身风险承受能力及投资目标相匹配的产品和服务。</strong></p><p style="text-align: center;"><strong>投资者据此操作，风险自负。</strong></p></div>
+  </div>
+  <div class="foot">芯联汇文章归档 · 第 192 / 192 篇</div>
+</div>
+<script>function toggleTheme(){var b=document.body;var c=b.dataset.theme==="dark"?"light":"dark";b.dataset.theme=c;localStorage.setItem("xlh-theme",c)}(function(){var t=localStorage.getItem("xlh-theme");if(t)document.body.dataset.theme=t})()</script>
+</body>
+</html>

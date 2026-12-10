@@ -64,3 +64,11 @@
 - **AI论文补给站**：1 篇文章（样文），AI 论文解读，含完整正文文字与图片
 - **归档路径**：`wechat-library/yuyu-jiyuan/`、`wechat-library/ai-paper-supply/`
 - **总索引**：`wechat-library/index.html`，去重清单 `wechat-library/wechat-archive-index.json`
+
+## 芯海拾遗文章归档
+
+已归档微信公众号「芯海拾遗」（biz=MzY5NTM3MjM5Mg==）的历史文章、正文图片与总目录，位于 `wechat-library/xinhai-shiyi/`。
+
+- 总目录：[index.html](wechat-library/xinhai-shiyi/index.html)
+- 文章清单：[manifest.json](wechat-library/xinhai-shiyi/manifest.json)
+

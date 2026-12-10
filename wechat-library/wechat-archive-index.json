@@ -1,0 +1,181 @@
+{
+  "source": "微信公众号归档",
+  "accounts": [
+    {
+      "name": "氧域纪元",
+      "short": "yuyu-jiyuan",
+      "biz": "MzYzODk5NjQyNg==",
+      "gh_id": "gh_19a9887c67db",
+      "count": 19
+    },
+    {
+      "name": "AI论文补给站",
+      "short": "ai-paper-supply",
+      "biz": "MzY4NTQzNTE3Nw==",
+      "gh_id": "gh_8e884fb46f6f",
+      "count": 1
+    }
+  ],
+  "articles": [
+    {
+      "title": "一文看懂离子注入｜CMOS芯片核心掺杂工艺",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzYzODk5NjQyNg==&mid=2247484342&idx=1&sn=f5da817e91ab95e20f9f483fbeecd5ae&chksm=f0d81913c7af900501a7e9a647b122930a90de43a5e39ef669f4d4ba20aaaaa076722b19adc2#rd",
+      "date": "2026-10-12",
+      "account": "氧域纪元",
+      "dir": "wechat-library/yuyu-jiyuan/yuyu-20261012-6690ba",
+      "images": 19
+    },
+    {
+      "title": "芯片隔离工艺：器件之间的绝缘防火墙",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzYzODk5NjQyNg==&mid=2247484295&idx=1&sn=b738d9c34136a61275fa7e28a5b50466&chksm=f0d81922c7af9034a42fbea46066fbce4d38cc14beb9a6f744f4beecd55cae1a6d072d273dc3#rd",
+      "date": "2026-10-08",
+      "account": "氧域纪元",
+      "dir": "wechat-library/yuyu-jiyuan/yuyu-20261008-7b9596",
+      "images": 13
+    },
+    {
+      "title": "一文看懂Hard Mask的Hard是什么",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzYzODk5NjQyNg==&mid=2247484180&idx=1&sn=30fbd718ea7fd071cb01571e7939be57&chksm=f0d819b1c7af90a77c5a75af983888091ba5f5006bf9acc2fa185c7ccd1f6aa9ddf6a268271a#rd",
+      "date": "2026-09-20",
+      "account": "氧域纪元",
+      "dir": "wechat-library/yuyu-jiyuan/yuyu-20260920-59e651",
+      "images": 21
+    },
+    {
+      "title": "一文看懂HKMG工艺：拯救摩尔定律的栅极革命",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzYzODk5NjQyNg==&mid=2247484025&idx=1&sn=e99de8586ae10209243ed57c4d48167a&chksm=f0d818dcc7af91cab77c91d333c8f4aa57a15d638711a186f6b163e22d5e4b2bef664f9f5bd2#rd",
+      "date": "2026-09-02",
+      "account": "氧域纪元",
+      "dir": "wechat-library/yuyu-jiyuan/yuyu-20260902-a1e8c9",
+      "images": 21
+    },
+    {
+      "title": "半导体工艺②｜芯片制造7道硬核关卡",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzYzODk5NjQyNg==&mid=2247483957&idx=1&sn=0b784a0fdead3bfe9aefacb71b3a7461&chksm=f0d81890c7af9186fa231de50d5f25a37cda8a6154026f03c99ef30c20606e2dd11e41be27c1#rd",
+      "date": "2026-08-28",
+      "account": "氧域纪元",
+      "dir": "wechat-library/yuyu-jiyuan/yuyu-20260828-28caef",
+      "images": 17
+    },
+    {
+      "title": "一文看懂光刻全流程！揭秘芯片制造完整工艺",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzYzODk5NjQyNg==&mid=2247483870&idx=1&sn=3955dabde1fa4f84532914f8bb5ddd09&chksm=f0d81b7bc7af926df6612f8a0179280aa51f4c82bda44687d51623edf1362961faf2a9cf0acc#rd",
+      "date": "2026-08-18",
+      "account": "氧域纪元",
+      "dir": "wechat-library/yuyu-jiyuan/yuyu-20260818-8bf526",
+      "images": 11
+    },
+    {
+      "title": "一文看懂离子注入：从离子束结深到退火激活",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzYzODk5NjQyNg==&mid=2247484484&idx=1&sn=657922c58ac358eb27eeb8d5ced21b76&chksm=f0d81ee1c7af97f79725c2c1deb9d4e284aebd338f9380268b6dcb00f57fdbba966473d4a520#rd",
+      "date": "2026-11-05",
+      "account": "氧域纪元",
+      "dir": "wechat-library/yuyu-jiyuan/yuyu-20261105-5b0c78",
+      "images": 19
+    },
+    {
+      "title": "一文看懂半导体扩散工艺：原子迁移到结深",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzYzODk5NjQyNg==&mid=2247484518&idx=1&sn=8372f7ad7e3daa688d8931270776d91c&chksm=f0d81ec3c7af97d5e0e34fc34d82da024ff81e5b9fbe136b05112e99154e7cd13ca5a3a632af#rd",
+      "date": "2026-11-09",
+      "account": "氧域纪元",
+      "dir": "wechat-library/yuyu-jiyuan/yuyu-20261109-0348f7",
+      "images": 19
+    },
+    {
+      "title": "一文看懂N-well 和 Deep N-well 差在哪？",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzYzODk5NjQyNg==&mid=2247484587&idx=1&sn=974a8f469d9da8e04becff3d4c55ed9e&chksm=f0d81e0ec7af97188ad8b6165a016454d7157bcaeefab592db3ec80bdc2349a9342c7fbfc3f2#rd",
+      "date": "2026-11-19",
+      "account": "氧域纪元",
+      "dir": "wechat-library/yuyu-jiyuan/yuyu-20261119-e2e80b",
+      "images": 19
+    },
+    {
+      "title": "一文看懂功函数：电子\"出门\"要多大的力气",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzYzODk5NjQyNg==&mid=2247484678&idx=1&sn=d8f150a03a7cd3bc7c5b8a3b5da2c5a0&chksm=f0d81fa3c7af96b5b056170b4180e13e2db0d11e4718944fd70bba9dd9944313a67af483f14d#rd",
+      "date": "2026-12-09",
+      "account": "氧域纪元",
+      "dir": "wechat-library/yuyu-jiyuan/yuyu-20261209-7c0cb8",
+      "images": 17
+    },
+    {
+      "title": "一文看懂半导体侧墙Spacer工艺为什么重要",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzYzODk5NjQyNg==&mid=2247484312&idx=1&sn=0fd179482e201ad39436c05db4497ca9&chksm=f0d8193dc7af902bc8437336dbf1187fd86dcd3bdf1d566fcb367c2ba10b674c403814d2d070#rd",
+      "date": "2026-10-10",
+      "account": "氧域纪元",
+      "dir": "wechat-library/yuyu-jiyuan/yuyu-20261010-95462d",
+      "images": 19
+    },
+    {
+      "title": "一文看懂MOS管不同工艺节点的结构演进",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzYzODk5NjQyNg==&mid=2247484194&idx=1&sn=123e950bc3656fe94112245638ca1b9a&chksm=f0d81987c7af9091e0ae94fe746e9af8d9a642b55749c3f0786db9b18d7595cf862104d1c71d#rd",
+      "date": "2026-09-22",
+      "account": "氧域纪元",
+      "dir": "wechat-library/yuyu-jiyuan/yuyu-20260922-66b102",
+      "images": 11
+    },
+    {
+      "title": "一文看懂：干法刻蚀与湿法刻蚀",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzYzODk5NjQyNg==&mid=2247484126&idx=1&sn=a9c0172c2f034fa08ceb742acf45c6a9&chksm=f0d8187bc7af916d0e2e19330dc1cd8d0f4caea6598c3c0d65700217c1af08158f2c1a765e40#rd",
+      "date": "2026-09-11",
+      "account": "氧域纪元",
+      "dir": "wechat-library/yuyu-jiyuan/yuyu-20260911-fc3eea",
+      "images": 19
+    },
+    {
+      "title": "一文读懂光刻关键参数，芯片量产的真正密码",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzYzODk5NjQyNg==&mid=2247483971&idx=1&sn=6516d70a2ce3d44c4fccfb31927122ac&chksm=f0d818e6c7af91f00e404c2786728d7681e6ef09919ca9eef27a440152dc870fd25cefef54eb#rd",
+      "date": "2026-08-31",
+      "account": "氧域纪元",
+      "dir": "wechat-library/yuyu-jiyuan/yuyu-20260831-d7eac6",
+      "images": 11
+    },
+    {
+      "title": "一文看懂光掩膜版：芯片光刻的精密底片",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzYzODk5NjQyNg==&mid=2247483917&idx=1&sn=ac2248eb71ea7876fa01a106cf98ca52&chksm=f0d818a8c7af91be3946de3f1750be59097f9382efd23d85ed451292156042a0daa3a9d76c91#rd",
+      "date": "2026-08-26",
+      "account": "氧域纪元",
+      "dir": "wechat-library/yuyu-jiyuan/yuyu-20260826-a27160",
+      "images": 8
+    },
+    {
+      "title": "一文看懂：半导体制造｜光刻完整工艺流程",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzYzODk5NjQyNg==&mid=2247483839&idx=1&sn=3d733f416a8c9bbc9ab5fa1be2ea1603&chksm=f0d81b1ac7af920cc320044b6e6968f5e2f366db171cbc85bf7be5eb6b88b634040c4fcdd6c3#rd",
+      "date": "2026-08-14",
+      "account": "氧域纪元",
+      "dir": "wechat-library/yuyu-jiyuan/yuyu-20260814-724481",
+      "images": 9
+    },
+    {
+      "title": "不进超净间的Device凭什卡住先进制程的命脉",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzYzODk5NjQyNg==&mid=2247484467&idx=1&sn=0f14a51b1e15e10d3d74e102e303f7df&chksm=f0d81e96c7af9780c6e1d527cf5f078c80128cc17b54e288fa6baca7e1388ce7dd575e9cae62#rd",
+      "date": "2026-10-30",
+      "account": "氧域纪元",
+      "dir": "wechat-library/yuyu-jiyuan/yuyu-20261030-d1769b",
+      "images": 21
+    },
+    {
+      "title": "一文看懂轻掺杂与重掺杂，到底差在哪",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzYzODk5NjQyNg==&mid=2247484607&idx=1&sn=dd17fd9b02a67fc9224579231b55562c&chksm=f0d81e1ac7af970cc161b42c6e59dd34710b5f7baec46f775fcf385c28293c119c7134cce59a#rd",
+      "date": "2026-11-26",
+      "account": "氧域纪元",
+      "dir": "wechat-library/yuyu-jiyuan/yuyu-20261126-a1da6e",
+      "images": 19
+    },
+    {
+      "title": "一文看懂 SADP：一条芯模如何\"变\"出两条线",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzYzODk5NjQyNg==&mid=2247484662&idx=1&sn=1d53b1c4813eee731f56411a5131503e&chksm=f0d81e53c7af9745a27fb285ce1dc6407342f3e193aa7b894eeb71d3ec228273ad04ca2a25fa#rd",
+      "date": "2026-12-08",
+      "account": "氧域纪元",
+      "dir": "wechat-library/yuyu-jiyuan/yuyu-20261208-c2a0e1",
+      "images": 19
+    },
+    {
+      "title": "RSI新进展！谷歌发布《自我增强记忆》",
+      "url": "https://mp.weixin.qq.com/s/NkqHgTrg5YFNlvVQiskyyA",
+      "date": "2026-12-09",
+      "account": "AI论文补给站",
+      "dir": "wechat-library/ai-paper-supply/ai-paper-20261209-9445b1",
+      "images": 6
+    }
+  ]
+}

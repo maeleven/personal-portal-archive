@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一文看懂 SADP：一条芯模如何&quot;变&quot;出两条线</title><meta name="description" content="氧域纪元 公众号文章归档：一文看懂 SADP：一条芯模如何&quot;变&quot;出两条线">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb;--code:#f2f4f7;--kw:#0550ae;--str:#0a3069}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff;--code:#262a32;--kw:#79c0ff;--str:#a5d6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+.post-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.post-meta{font-size:13px;color:var(--sub);margin-bottom:8px}
+.post h1{font-size:25px;margin:0 0 10px;line-height:1.45}
+.post-body{font-size:15px;overflow-wrap:anywhere}
+.post-body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.post-body p{margin:12px 0}.post-body strong{color:var(--accent)}
+.post-body a{color:var(--accent)}
+.post-body pre{background:var(--code);border-radius:8px;padding:14px;font-size:13px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;line-height:1.6;border:1px solid var(--line)}
+.post-body code{background:var(--code);border-radius:4px;padding:2px 5px;font-size:13px;color:var(--fg)}
+.post-body pre code{background:transparent;padding:0;color:var(--fg)}
+.post-body h2,.post-body h3{color:var(--accent);margin-top:26px}
+.post-body .kwd{color:var(--kw)}.post-body .str{color:var(--str)}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:14px}
+.crumb a{color:var(--accent);text-decoration:none}
+@media(max-width:640px){.post{padding:20px}.post h1{font-size:20px}}
+
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:24px}
+.gallery figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.gallery img{width:100%;height:auto;display:block;cursor:zoom-in}
+.gallery figcaption{padding:8px 12px;font-size:12px;color:var(--sub);text-align:center}
+</style></head><body><div class="wrap"><article class="post">
+<div class="post-head"><div class="post-meta"><span class="date">2026-12-08 10:06</span> · 氧域纪元 · 全文归档</div>
+<h1>一文看懂 SADP：一条芯模如何&quot;变&quot;出两条线</h1></div>
+<div class="post-body"><p>SADP 名字里有 Double Patterning，却不是简单地把同一图形曝光两次。</p><p>它先靠光刻和刻蚀做出一组较稀疏的牺牲核心，也就是 Mandrel；再共形沉积一层 Spacer 材料，通过各向异性刻蚀只保留 Mandrel 两侧的侧墙；移除 Mandrel 后，一条核心两边各留下一条 Spacer，在规则线网中实现约 2 倍线密度。可以把 Mandrel 理解成模具，Spacer 是沿模具边缘长出的墙，模具拆掉，墙留下。</p><p>所谓&quot;自对准&quot;，是指两条 Spacer 都由同一个 Mandrel 的侧壁定义，关键边缘之间的位置不依赖第二次线图形曝光的套刻精度。但自对准并没有让 Overlay 消失：Mandrel 对前层的对准、Cut/Block 掩膜对 Spacer 网格的对准，以及后续图形转移，仍会共同贡献 EPE。</p><p>一条 Mandrel 左右各留一条 Spacer，倍频后相邻线的两类间距 P1、P2 若失衡，就会表现为 Pitch Walk。</p><p>真正难控的也不是单一 CD。Mandrel 的 CD 与侧壁形貌、Spacer 厚度与共形性、Spacer 刻蚀偏差、材料选择比，会一起决定最终 CD 和 Pitch Walk；Mandrel 移除残留、Spacer 断线或桥连、Even-Odd 间距偏差，还可能一路传到硬掩膜和目标层。量测上用 CD-SEM 看顶视、截面看轮廓、OCD 和晶圆 CD 分布看均匀性，异常先复测、Hold，再沿流程定位首次出现的节点，而不是直接回调终点配方。</p><p>规则线网还不是最终图形。SADP 先得到连续等距的线，再用 Cut/Block 删去多余线段、定义线端；Cut/Block 不产生倍频，却要控制自身 CD、Overlay、Line-End Bias 和 EPE。</p><p>Fin、存储结构与 BEOL 金属层的材料堆栈不同，Spacer-is-mask 与 Spacer-is-dielectric 的职责也不同，不能套用同一配方；EUV 可用于形成 Mandrel 或 Block，但具体路线仍要按 Pitch、图形复杂度、EPE 预算、材料窗口和成本综合决定。</p><p>选型上，LELE 靠两次独立光刻刻蚀，二维图形更灵活但套刻更敏感；SADP 适合规则密集线网，关键边自对准，但要多做沉积、刻蚀与 Cut/Block 整合；SAQP 再叠加一次侧墙循环，密度更高，流程更长、误差传播也更复杂。</p><p>一句话：SADP 把部分分辨率压力从光刻转移到薄膜沉积与刻蚀控制，却没有消除套刻和图形转移的误差。</p><div class="gallery"><figure><img src="assets/img_01.jpg" alt="一文看懂 SADP：一条芯模如何&quot;变&quot;出两条线 图 1" loading="lazy"><figcaption>图 1</figcaption></figure><figure><img src="assets/img_02.jpg" alt="一文看懂 SADP：一条芯模如何&quot;变&quot;出两条线 图 2" loading="lazy"><figcaption>图 2</figcaption></figure><figure><img src="assets/img_03.jpg" alt="一文看懂 SADP：一条芯模如何&quot;变&quot;出两条线 图 3" loading="lazy"><figcaption>图 3</figcaption></figure><figure><img src="assets/img_04.jpg" alt="一文看懂 SADP：一条芯模如何&quot;变&quot;出两条线 图 4" loading="lazy"><figcaption>图 4</figcaption></figure><figure><img src="assets/img_05.jpg" alt="一文看懂 SADP：一条芯模如何&quot;变&quot;出两条线 图 5" loading="lazy"><figcaption>图 5</figcaption></figure><figure><img src="assets/img_06.jpg" alt="一文看懂 SADP：一条芯模如何&quot;变&quot;出两条线 图 6" loading="lazy"><figcaption>图 6</figcaption></figure><figure><img src="assets/img_07.jpg" alt="一文看懂 SADP：一条芯模如何&quot;变&quot;出两条线 图 7" loading="lazy"><figcaption>图 7</figcaption></figure><figure><img src="assets/img_08.jpg" alt="一文看懂 SADP：一条芯模如何&quot;变&quot;出两条线 图 8" loading="lazy"><figcaption>图 8</figcaption></figure><figure><img src="assets/img_09.jpg" alt="一文看懂 SADP：一条芯模如何&quot;变&quot;出两条线 图 9" loading="lazy"><figcaption>图 9</figcaption></figure><figure><img src="assets/img_10.jpg" alt="一文看懂 SADP：一条芯模如何&quot;变&quot;出两条线 图 10" loading="lazy"><figcaption>图 10</figcaption></figure><figure><img src="assets/img_11.jpg" alt="一文看懂 SADP：一条芯模如何&quot;变&quot;出两条线 图 11" loading="lazy"><figcaption>图 11</figcaption></figure><figure><img src="assets/img_12.jpg" alt="一文看懂 SADP：一条芯模如何&quot;变&quot;出两条线 图 12" loading="lazy"><figcaption>图 12</figcaption></figure><figure><img src="assets/img_13.jpg" alt="一文看懂 SADP：一条芯模如何&quot;变&quot;出两条线 图 13" loading="lazy"><figcaption>图 13</figcaption></figure><figure><img src="assets/img_14.jpg" alt="一文看懂 SADP：一条芯模如何&quot;变&quot;出两条线 图 14" loading="lazy"><figcaption>图 14</figcaption></figure><figure><img src="assets/img_15.jpg" alt="一文看懂 SADP：一条芯模如何&quot;变&quot;出两条线 图 15" loading="lazy"><figcaption>图 15</figcaption></figure><figure><img src="assets/img_16.jpg" alt="一文看懂 SADP：一条芯模如何&quot;变&quot;出两条线 图 16" loading="lazy"><figcaption>图 16</figcaption></figure><figure><img src="assets/img_17.jpg" alt="一文看懂 SADP：一条芯模如何&quot;变&quot;出两条线 图 17" loading="lazy"><figcaption>图 17</figcaption></figure><figure><img src="assets/img_18.jpg" alt="一文看懂 SADP：一条芯模如何&quot;变&quot;出两条线 图 18" loading="lazy"><figcaption>图 18</figcaption></figure><figure><img src="assets/img_19.jpg" alt="一文看懂 SADP：一条芯模如何&quot;变&quot;出两条线 图 19" loading="lazy"><figcaption>图 19</figcaption></figure></div></div>
+<div class="post-foot" style="margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)">原文：<a href="https://mp.weixin.qq.com/s?__biz=MzYzODk5NjQyNg==&amp;mid=2247484662&amp;idx=1&amp;sn=1d53b1c4813eee731f56411a5131503e&amp;chksm=f0d81e53c7af9745a27fb285ce1dc6407342f3e193aa7b894eeb71d3ec228273ad04ca2a25fa#rd" target="_blank" rel="noopener">微信公众平台 · 氧域纪元</a> · 归档时间 2026-12-10</div>
+</article></div><button class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到顶部">↑</button>
+</body></html>

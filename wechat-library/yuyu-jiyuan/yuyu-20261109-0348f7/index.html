@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一文看懂半导体扩散工艺：原子迁移到结深</title><meta name="description" content="氧域纪元 公众号文章归档：一文看懂半导体扩散工艺：原子迁移到结深">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb;--code:#f2f4f7;--kw:#0550ae;--str:#0a3069}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff;--code:#262a32;--kw:#79c0ff;--str:#a5d6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+.post-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.post-meta{font-size:13px;color:var(--sub);margin-bottom:8px}
+.post h1{font-size:25px;margin:0 0 10px;line-height:1.45}
+.post-body{font-size:15px;overflow-wrap:anywhere}
+.post-body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.post-body p{margin:12px 0}.post-body strong{color:var(--accent)}
+.post-body a{color:var(--accent)}
+.post-body pre{background:var(--code);border-radius:8px;padding:14px;font-size:13px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;line-height:1.6;border:1px solid var(--line)}
+.post-body code{background:var(--code);border-radius:4px;padding:2px 5px;font-size:13px;color:var(--fg)}
+.post-body pre code{background:transparent;padding:0;color:var(--fg)}
+.post-body h2,.post-body h3{color:var(--accent);margin-top:26px}
+.post-body .kwd{color:var(--kw)}.post-body .str{color:var(--str)}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:14px}
+.crumb a{color:var(--accent);text-decoration:none}
+@media(max-width:640px){.post{padding:20px}.post h1{font-size:20px}}
+
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:24px}
+.gallery figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.gallery img{width:100%;height:auto;display:block;cursor:zoom-in}
+.gallery figcaption{padding:8px 12px;font-size:12px;color:var(--sub);text-align:center}
+</style></head><body><div class="wrap"><article class="post">
+<div class="post-head"><div class="post-meta"><span class="date">2026-11-09 14:27</span> · 氧域纪元 · 全文归档</div>
+<h1>一文看懂半导体扩散工艺：原子迁移到结深</h1></div>
+<div class="post-body"><p>在芯片制造里，离子注入名声响亮，但真正决定结深、片阻和电性一致性的，往往是另一个低调环节——高温扩散（Diffusion）。它不靠外力轰击，而是让杂质原子在 900~1200 ℃ 炉管里，沿浓度梯度自己&quot;走&quot;进硅晶格。</p><p>它在干什么？</p><p>扩散既承担&quot;初次掺杂&quot;，也把已经注入的杂质重新分布、推深、展宽。最终输出三件事：掺杂剂量、浓度剖面、以及由此决定的阈值电压、串联电阻和击穿电压。</p><p>原子怎么&quot;走&quot;？</p><p>硼、磷、砷是替位式杂质，主要通过空位机制在晶格中跃迁——与邻近空位交换位置，从高浓度表面向低浓度体内扩散。温度越高，扩散系数越大，结越深、剖面越宽；但代价是横向扩散同步增强，掩膜下的图形尺寸被悄悄&quot;吃掉&quot;。</p><p>标准两步走</p><p>💡工业上是两段式：</p><p>①预沉积（Pre-deposition）：较低温度下，通过气相、液态鼓泡或固体源把掺杂&quot;铺&quot;在表面，建立剂量；</p><p>②再分布（Drive-in）：停源后升温，让已有掺杂向体内推进，表面峰值下降、剖面更宽更深。</p><p>中间必须先去除表面残留的掺杂玻璃层，否则它会持续放料，污染后续剖面。</p><p>💡四个隐性变量</p><p>⓵掺杂源：B₂H₆、PH₃、POCl₃、BBr₃、BN 碟——源强和表面状态决定掺杂上限；</p><p>⓶热预算：不只是峰值温度，升降温速率、保温时间、前后工序叠加，共同&quot;记账&quot;；</p><p>⓷界面耦合：SiO₂ 不只是掩膜。硼倾向分凝进氧化层（硅表面的硼被&quot;抽走&quot;），磷砷则留在硅中；氧化过程注入的间隙硅，还会引发氧化增强扩散（OED）；</p><p>⓸均匀性：平均片阻合格，不代表中心、边缘、炉舟入口到出口都合格。批式炉存在系统性位置差，掩膜下图形会被横向扩散悄悄变形。</p><p>💡Diff、Implant、Anneal 怎么分工</p><p>Ⓐ热扩散：连续剖面、适合深结和阱区，但热预算高、横向扩散大；</p><p>Ⓑ离子注入：剂量能量精确可控、浅结首选，但会造成晶格损伤；</p><p>Ⓒ退火激活：修复损伤、激活电活性，同时伴随再分布。</p><p>三者不是替代关系，而是按器件剖面目标组合使用。</p><div class="gallery"><figure><img src="assets/img_01.jpg" alt="一文看懂半导体扩散工艺：原子迁移到结深 图 1" loading="lazy"><figcaption>图 1</figcaption></figure><figure><img src="assets/img_02.jpg" alt="一文看懂半导体扩散工艺：原子迁移到结深 图 2" loading="lazy"><figcaption>图 2</figcaption></figure><figure><img src="assets/img_03.jpg" alt="一文看懂半导体扩散工艺：原子迁移到结深 图 3" loading="lazy"><figcaption>图 3</figcaption></figure><figure><img src="assets/img_04.jpg" alt="一文看懂半导体扩散工艺：原子迁移到结深 图 4" loading="lazy"><figcaption>图 4</figcaption></figure><figure><img src="assets/img_05.jpg" alt="一文看懂半导体扩散工艺：原子迁移到结深 图 5" loading="lazy"><figcaption>图 5</figcaption></figure><figure><img src="assets/img_06.jpg" alt="一文看懂半导体扩散工艺：原子迁移到结深 图 6" loading="lazy"><figcaption>图 6</figcaption></figure><figure><img src="assets/img_07.jpg" alt="一文看懂半导体扩散工艺：原子迁移到结深 图 7" loading="lazy"><figcaption>图 7</figcaption></figure><figure><img src="assets/img_08.jpg" alt="一文看懂半导体扩散工艺：原子迁移到结深 图 8" loading="lazy"><figcaption>图 8</figcaption></figure><figure><img src="assets/img_09.jpg" alt="一文看懂半导体扩散工艺：原子迁移到结深 图 9" loading="lazy"><figcaption>图 9</figcaption></figure><figure><img src="assets/img_10.jpg" alt="一文看懂半导体扩散工艺：原子迁移到结深 图 10" loading="lazy"><figcaption>图 10</figcaption></figure><figure><img src="assets/img_11.jpg" alt="一文看懂半导体扩散工艺：原子迁移到结深 图 11" loading="lazy"><figcaption>图 11</figcaption></figure><figure><img src="assets/img_12.jpg" alt="一文看懂半导体扩散工艺：原子迁移到结深 图 12" loading="lazy"><figcaption>图 12</figcaption></figure><figure><img src="assets/img_13.jpg" alt="一文看懂半导体扩散工艺：原子迁移到结深 图 13" loading="lazy"><figcaption>图 13</figcaption></figure><figure><img src="assets/img_14.jpg" alt="一文看懂半导体扩散工艺：原子迁移到结深 图 14" loading="lazy"><figcaption>图 14</figcaption></figure><figure><img src="assets/img_15.jpg" alt="一文看懂半导体扩散工艺：原子迁移到结深 图 15" loading="lazy"><figcaption>图 15</figcaption></figure><figure><img src="assets/img_16.jpg" alt="一文看懂半导体扩散工艺：原子迁移到结深 图 16" loading="lazy"><figcaption>图 16</figcaption></figure><figure><img src="assets/img_17.jpg" alt="一文看懂半导体扩散工艺：原子迁移到结深 图 17" loading="lazy"><figcaption>图 17</figcaption></figure><figure><img src="assets/img_18.jpg" alt="一文看懂半导体扩散工艺：原子迁移到结深 图 18" loading="lazy"><figcaption>图 18</figcaption></figure><figure><img src="assets/img_19.jpg" alt="一文看懂半导体扩散工艺：原子迁移到结深 图 19" loading="lazy"><figcaption>图 19</figcaption></figure></div></div>
+<div class="post-foot" style="margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)">原文：<a href="https://mp.weixin.qq.com/s?__biz=MzYzODk5NjQyNg==&amp;mid=2247484518&amp;idx=1&amp;sn=8372f7ad7e3daa688d8931270776d91c&amp;chksm=f0d81ec3c7af97d5e0e34fc34d82da024ff81e5b9fbe136b05112e99154e7cd13ca5a3a632af#rd" target="_blank" rel="noopener">微信公众平台 · 氧域纪元</a> · 归档时间 2026-12-10</div>
+</article></div><button class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到顶部">↑</button>
+</body></html>

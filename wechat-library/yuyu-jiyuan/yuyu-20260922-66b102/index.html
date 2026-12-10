@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一文看懂MOS管不同工艺节点的结构演进</title><meta name="description" content="氧域纪元 公众号文章归档：一文看懂MOS管不同工艺节点的结构演进">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb;--code:#f2f4f7;--kw:#0550ae;--str:#0a3069}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff;--code:#262a32;--kw:#79c0ff;--str:#a5d6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+.post-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.post-meta{font-size:13px;color:var(--sub);margin-bottom:8px}
+.post h1{font-size:25px;margin:0 0 10px;line-height:1.45}
+.post-body{font-size:15px;overflow-wrap:anywhere}
+.post-body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.post-body p{margin:12px 0}.post-body strong{color:var(--accent)}
+.post-body a{color:var(--accent)}
+.post-body pre{background:var(--code);border-radius:8px;padding:14px;font-size:13px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;line-height:1.6;border:1px solid var(--line)}
+.post-body code{background:var(--code);border-radius:4px;padding:2px 5px;font-size:13px;color:var(--fg)}
+.post-body pre code{background:transparent;padding:0;color:var(--fg)}
+.post-body h2,.post-body h3{color:var(--accent);margin-top:26px}
+.post-body .kwd{color:var(--kw)}.post-body .str{color:var(--str)}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:14px}
+.crumb a{color:var(--accent);text-decoration:none}
+@media(max-width:640px){.post{padding:20px}.post h1{font-size:20px}}
+
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:24px}
+.gallery figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.gallery img{width:100%;height:auto;display:block;cursor:zoom-in}
+.gallery figcaption{padding:8px 12px;font-size:12px;color:var(--sub);text-align:center}
+</style></head><body><div class="wrap"><article class="post">
+<div class="post-head"><div class="post-meta"><span class="date">2026-09-22 11:43</span> · 氧域纪元 · 全文归档</div>
+<h1>一文看懂MOS管不同工艺节点的结构演进</h1></div>
+<div class="post-body"><p>&lt;a class=&quot;wx_img_refer_link&quot; data-seq=&quot;1&quot; data-refer=&quot;图一&quot; style=&quot;&quot;&gt;图一&lt;/a&gt;芯片最底层的核心器件，就是MOS管。
+摩尔定律不断向前，本质就是MOS管结构与材料的持续迭代。很多人只看到工艺节点数字不断缩小，却不清楚晶体管内部发生了哪些关键变革。</p><p>&lt;a class=&quot;wx_img_refer_link&quot; data-seq=&quot;2&quot; data-refer=&quot;图二&quot; style=&quot;&quot;&gt;图二&lt;/a&gt;180–130nm｜平面Bulk CMOS · 经典起点</p><p>标准平面MOSFET，采用多晶硅栅+SiO₂栅氧，沟道在硅表面，结构简单成熟，是器件微缩的基础。
+局限：尺寸缩小后短沟道效应变强，栅氧变薄漏电问题逐步显现。</p><p>💡一句话理解：平面MOS的起源，奠定后续器件缩放基础。</p><p>&lt;a class=&quot;wx_img_refer_link&quot; data-seq=&quot;3&quot; data-refer=&quot;图三&quot; style=&quot;&quot;&gt;图三&lt;/a&gt;90–65nm｜平面MOSFET持续缩放</p><p>依旧是平面架构，栅极、沟道进一步缩短，引入应变工程提升性能，集成度提高。
+局限：短沟效应加剧，阈值控制变难，漏电与器件差异性上升，平面结构逼近物理极限。</p><p>💡一句话理解：把平面MOS做更小，但缩放带来的副作用越来越明显。</p><p>&lt;a class=&quot;wx_img_refer_link&quot; data-seq=&quot;4&quot; data-refer=&quot;图四&quot; style=&quot;&quot;&gt;图四&lt;/a&gt;45–28nm｜HKMG高k金属栅 · 材料革命</p><p>器件外形不变，核心材料升级：用高k栅介质+金属栅替代传统SiO₂与多晶硅栅。
+大幅降低栅漏电，在更厚的物理膜层实现更小等效氧化层厚度，延续平面器件寿命。
+局限：材料与界面工艺控制难度大幅增加。</p><p>💡一句话理解：不改结构，靠材料升级，给平面MOS“续命”。</p><p>&lt;a class=&quot;wx_img_refer_link&quot; data-seq=&quot;5&quot; data-refer=&quot;图五&quot; style=&quot;&quot;&gt;图五&lt;/a&gt;22–16/14nm｜FinFET 三维鳍式晶体管登场</p><p>平面静电控制走到瓶颈，晶体管从二维转为三维立体结构。
+栅极三面包裹硅鳍，栅控能力显著增强，抑制短沟效应、降低漏电，支撑工艺继续微缩。
+局限：鳍尺寸控制、多重图形化让制造复杂度飙升。</p><p>💡一句话理解：把沟道“立起来”，让栅极更好管住沟道。</p><p>&lt;a class=&quot;wx_img_refer_link&quot; data-seq=&quot;6&quot; data-refer=&quot;图六&quot; style=&quot;&quot;&gt;图六&lt;/a&gt;7–5nm｜先进FinFET · 压榨架构极限</p><p>不更换新架构，在FinFET体系持续优化：多鳍并行、鳍更窄更高，不断压缩节距，提升性能、功耗与密度。
+是高性能CPU、AI芯片的主力方案。但工艺窗口收窄，互连寄生效应突出，同时为GAAFET做技术铺垫。</p><p>💡一句话理解：在FinFET架构内，把器件性能和密度推到极限。</p><p>演进小结</p><p>MOS管迭代分为两大阶段：
+✅ 平面时代：180nm→90nm→45nm，从单纯缩小尺寸，到HKMG材料革新。
+✅ 三维时代：22nm开启FinFET，到7nm持续优化，依靠立体结构突破平面器件的静电控制天花板。</p><p>节点数字只是表象，每一次工艺升级，都是解决上一代器件的物理短板。从平面到FinFET，下一代将迈向GAAFET、CFET等全新架构。</p><div class="gallery"><figure><img src="assets/img_01.jpg" alt="一文看懂MOS管不同工艺节点的结构演进 图 1" loading="lazy"><figcaption>图 1</figcaption></figure><figure><img src="assets/img_02.jpg" alt="一文看懂MOS管不同工艺节点的结构演进 图 2" loading="lazy"><figcaption>图 2</figcaption></figure><figure><img src="assets/img_03.jpg" alt="一文看懂MOS管不同工艺节点的结构演进 图 3" loading="lazy"><figcaption>图 3</figcaption></figure><figure><img src="assets/img_04.jpg" alt="一文看懂MOS管不同工艺节点的结构演进 图 4" loading="lazy"><figcaption>图 4</figcaption></figure><figure><img src="assets/img_05.jpg" alt="一文看懂MOS管不同工艺节点的结构演进 图 5" loading="lazy"><figcaption>图 5</figcaption></figure><figure><img src="assets/img_06.jpg" alt="一文看懂MOS管不同工艺节点的结构演进 图 6" loading="lazy"><figcaption>图 6</figcaption></figure><figure><img src="assets/img_07.jpg" alt="一文看懂MOS管不同工艺节点的结构演进 图 7" loading="lazy"><figcaption>图 7</figcaption></figure><figure><img src="assets/img_08.jpg" alt="一文看懂MOS管不同工艺节点的结构演进 图 8" loading="lazy"><figcaption>图 8</figcaption></figure><figure><img src="assets/img_09.jpg" alt="一文看懂MOS管不同工艺节点的结构演进 图 9" loading="lazy"><figcaption>图 9</figcaption></figure><figure><img src="assets/img_10.jpg" alt="一文看懂MOS管不同工艺节点的结构演进 图 10" loading="lazy"><figcaption>图 10</figcaption></figure><figure><img src="assets/img_11.jpg" alt="一文看懂MOS管不同工艺节点的结构演进 图 11" loading="lazy"><figcaption>图 11</figcaption></figure></div></div>
+<div class="post-foot" style="margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)">原文：<a href="https://mp.weixin.qq.com/s?__biz=MzYzODk5NjQyNg==&amp;mid=2247484194&amp;idx=1&amp;sn=123e950bc3656fe94112245638ca1b9a&amp;chksm=f0d81987c7af9091e0ae94fe746e9af8d9a642b55749c3f0786db9b18d7595cf862104d1c71d#rd" target="_blank" rel="noopener">微信公众平台 · 氧域纪元</a> · 归档时间 2026-12-10</div>
+</article></div><button class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到顶部">↑</button>
+</body></html>

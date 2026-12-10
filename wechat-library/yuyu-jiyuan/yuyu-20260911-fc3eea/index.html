@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一文看懂：干法刻蚀与湿法刻蚀</title><meta name="description" content="氧域纪元 公众号文章归档：一文看懂：干法刻蚀与湿法刻蚀">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb;--code:#f2f4f7;--kw:#0550ae;--str:#0a3069}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff;--code:#262a32;--kw:#79c0ff;--str:#a5d6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+.post-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.post-meta{font-size:13px;color:var(--sub);margin-bottom:8px}
+.post h1{font-size:25px;margin:0 0 10px;line-height:1.45}
+.post-body{font-size:15px;overflow-wrap:anywhere}
+.post-body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.post-body p{margin:12px 0}.post-body strong{color:var(--accent)}
+.post-body a{color:var(--accent)}
+.post-body pre{background:var(--code);border-radius:8px;padding:14px;font-size:13px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;line-height:1.6;border:1px solid var(--line)}
+.post-body code{background:var(--code);border-radius:4px;padding:2px 5px;font-size:13px;color:var(--fg)}
+.post-body pre code{background:transparent;padding:0;color:var(--fg)}
+.post-body h2,.post-body h3{color:var(--accent);margin-top:26px}
+.post-body .kwd{color:var(--kw)}.post-body .str{color:var(--str)}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:14px}
+.crumb a{color:var(--accent);text-decoration:none}
+@media(max-width:640px){.post{padding:20px}.post h1{font-size:20px}}
+
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:24px}
+.gallery figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.gallery img{width:100%;height:auto;display:block;cursor:zoom-in}
+.gallery figcaption{padding:8px 12px;font-size:12px;color:var(--sub);text-align:center}
+</style></head><body><div class="wrap"><article class="post">
+<div class="post-head"><div class="post-meta"><span class="date">2026-09-11 10:50</span> · 氧域纪元 · 全文归档</div>
+<h1>一文看懂：干法刻蚀与湿法刻蚀</h1></div>
+<div class="post-body"><p>同样是把晶圆表面多余材料去掉，芯片制造却有两条截然不同的路径：一条靠等离子“轰击”，一条靠化学药液“溶解”。</p><p>怎么快速分清二者？记住四个核心问题：去掉谁？保住谁？要什么形状？如何确认刻蚀达标？</p><p>👉 1、反应机制不一样
+湿法刻蚀依靠液态药液，通过纯化学反应溶解材料。
+干法刻蚀以等离子体工艺RIE（反应离子刻蚀）为代表，把离子物理轰击+化学反应结合在一起；除此之外，也包含无等离子体的气相刻蚀。</p><p>👉 2、刻出来的形貌大有区别
+想要细线、深孔、垂直陡峭的侧壁结构，大多依靠方向性更强的干法刻蚀。</p><p>但不要陷入刻板印象：不等于干法一定垂直，湿法一定横向侧蚀。
+例如XeF₂气相刻硅属于干法，却是各向同性；KOH湿法刻单晶硅，依托晶体晶面差异，反而可以做出各向异性的特殊形貌。</p><p>👉 3、关键指标：选择比
+选择比 = 目标材料刻蚀速率 ÷ 需要保护材料的刻蚀速率。
+需要同时考量掩膜层、停止层，还有晶圆上其他暴露在外的薄膜。
+刻得再快、侧壁再直，如果选择比不达标，工艺照样失败。</p><p>👉 4、工艺代价与最终验收
+干法刻蚀要重点留意离子轰击损伤、电荷积累损伤，还有工艺残留物。
+湿法刻蚀风险来自药液对非目标薄膜的腐蚀、药液本身状态，微小精细结构还会出现干燥粘连报废。</p><p>不管干法、湿法，最终都要核验尺寸、刻蚀深度、片内均匀性、表面缺陷，还要后续电性测试来验证工艺结果。</p><p>实际芯片产线里，二者经常搭配使用。先用干法刻蚀定好精细结构轮廓，再用湿法做去膜、清洗工序。就算是清洗步骤，同样要管控材料损耗，稍有疏忽就会影响良率。</p><p>你在学习半导体工艺时，是否也曾混淆干法与湿法刻蚀？</p><div class="gallery"><figure><img src="assets/img_01.jpg" alt="一文看懂：干法刻蚀与湿法刻蚀 图 1" loading="lazy"><figcaption>图 1</figcaption></figure><figure><img src="assets/img_02.jpg" alt="一文看懂：干法刻蚀与湿法刻蚀 图 2" loading="lazy"><figcaption>图 2</figcaption></figure><figure><img src="assets/img_03.jpg" alt="一文看懂：干法刻蚀与湿法刻蚀 图 3" loading="lazy"><figcaption>图 3</figcaption></figure><figure><img src="assets/img_04.jpg" alt="一文看懂：干法刻蚀与湿法刻蚀 图 4" loading="lazy"><figcaption>图 4</figcaption></figure><figure><img src="assets/img_05.jpg" alt="一文看懂：干法刻蚀与湿法刻蚀 图 5" loading="lazy"><figcaption>图 5</figcaption></figure><figure><img src="assets/img_06.jpg" alt="一文看懂：干法刻蚀与湿法刻蚀 图 6" loading="lazy"><figcaption>图 6</figcaption></figure><figure><img src="assets/img_07.jpg" alt="一文看懂：干法刻蚀与湿法刻蚀 图 7" loading="lazy"><figcaption>图 7</figcaption></figure><figure><img src="assets/img_08.jpg" alt="一文看懂：干法刻蚀与湿法刻蚀 图 8" loading="lazy"><figcaption>图 8</figcaption></figure><figure><img src="assets/img_09.jpg" alt="一文看懂：干法刻蚀与湿法刻蚀 图 9" loading="lazy"><figcaption>图 9</figcaption></figure><figure><img src="assets/img_10.jpg" alt="一文看懂：干法刻蚀与湿法刻蚀 图 10" loading="lazy"><figcaption>图 10</figcaption></figure><figure><img src="assets/img_11.jpg" alt="一文看懂：干法刻蚀与湿法刻蚀 图 11" loading="lazy"><figcaption>图 11</figcaption></figure><figure><img src="assets/img_12.jpg" alt="一文看懂：干法刻蚀与湿法刻蚀 图 12" loading="lazy"><figcaption>图 12</figcaption></figure><figure><img src="assets/img_13.jpg" alt="一文看懂：干法刻蚀与湿法刻蚀 图 13" loading="lazy"><figcaption>图 13</figcaption></figure><figure><img src="assets/img_14.jpg" alt="一文看懂：干法刻蚀与湿法刻蚀 图 14" loading="lazy"><figcaption>图 14</figcaption></figure><figure><img src="assets/img_15.jpg" alt="一文看懂：干法刻蚀与湿法刻蚀 图 15" loading="lazy"><figcaption>图 15</figcaption></figure><figure><img src="assets/img_16.jpg" alt="一文看懂：干法刻蚀与湿法刻蚀 图 16" loading="lazy"><figcaption>图 16</figcaption></figure><figure><img src="assets/img_17.jpg" alt="一文看懂：干法刻蚀与湿法刻蚀 图 17" loading="lazy"><figcaption>图 17</figcaption></figure><figure><img src="assets/img_18.jpg" alt="一文看懂：干法刻蚀与湿法刻蚀 图 18" loading="lazy"><figcaption>图 18</figcaption></figure><figure><img src="assets/img_19.jpg" alt="一文看懂：干法刻蚀与湿法刻蚀 图 19" loading="lazy"><figcaption>图 19</figcaption></figure></div></div>
+<div class="post-foot" style="margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)">原文：<a href="https://mp.weixin.qq.com/s?__biz=MzYzODk5NjQyNg==&amp;mid=2247484126&amp;idx=1&amp;sn=a9c0172c2f034fa08ceb742acf45c6a9&amp;chksm=f0d8187bc7af916d0e2e19330dc1cd8d0f4caea6598c3c0d65700217c1af08158f2c1a765e40#rd" target="_blank" rel="noopener">微信公众平台 · 氧域纪元</a> · 归档时间 2026-12-10</div>
+</article></div><button class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到顶部">↑</button>
+</body></html>

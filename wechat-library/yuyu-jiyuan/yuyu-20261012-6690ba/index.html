@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一文看懂离子注入｜CMOS芯片核心掺杂工艺</title><meta name="description" content="氧域纪元 公众号文章归档：一文看懂离子注入｜CMOS芯片核心掺杂工艺">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb;--code:#f2f4f7;--kw:#0550ae;--str:#0a3069}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff;--code:#262a32;--kw:#79c0ff;--str:#a5d6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+.post-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.post-meta{font-size:13px;color:var(--sub);margin-bottom:8px}
+.post h1{font-size:25px;margin:0 0 10px;line-height:1.45}
+.post-body{font-size:15px;overflow-wrap:anywhere}
+.post-body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.post-body p{margin:12px 0}.post-body strong{color:var(--accent)}
+.post-body a{color:var(--accent)}
+.post-body pre{background:var(--code);border-radius:8px;padding:14px;font-size:13px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;line-height:1.6;border:1px solid var(--line)}
+.post-body code{background:var(--code);border-radius:4px;padding:2px 5px;font-size:13px;color:var(--fg)}
+.post-body pre code{background:transparent;padding:0;color:var(--fg)}
+.post-body h2,.post-body h3{color:var(--accent);margin-top:26px}
+.post-body .kwd{color:var(--kw)}.post-body .str{color:var(--str)}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:14px}
+.crumb a{color:var(--accent);text-decoration:none}
+@media(max-width:640px){.post{padding:20px}.post h1{font-size:20px}}
+
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:24px}
+.gallery figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.gallery img{width:100%;height:auto;display:block;cursor:zoom-in}
+.gallery figcaption{padding:8px 12px;font-size:12px;color:var(--sub);text-align:center}
+</style></head><body><div class="wrap"><article class="post">
+<div class="post-head"><div class="post-meta"><span class="date">2026-10-12 12:20</span> · 氧域纪元 · 全文归档</div>
+<h1>一文看懂离子注入｜CMOS芯片核心掺杂工艺</h1></div>
+<div class="post-body"><p>离子注入为什么几乎所有先进CMOS工艺都离不开它？
+离子注入就是把硼、磷、砷等掺杂离子，通过电场加速后打入硅片表面，从而精确改变局部区域的电学特性。</p><p>一文带你看懂离子注入的8个关键知识点:</p><p>&lt;a class=&quot;wx_img_refer_link&quot; data-seq=&quot;2&quot; data-refer=&quot;图二&quot; style=&quot;&quot;&gt;图二&lt;/a&gt;什么是离子注入？
+掺杂离子经电场加速后打入硅片，精准改变半导体局部电学特性，是现代CMOS最核心的掺杂工艺之一。
+依靠离子束轰击硅片，将杂质送入硅基底，实现高精度可控掺杂。</p><p>&lt;a class=&quot;wx_img_refer_link&quot; data-seq=&quot;3&quot; data-refer=&quot;图三&quot; style=&quot;&quot;&gt;图三&lt;/a&gt;主要作用
+在MOS管器件中，离子注入承担多项关键任务：
+✅ 形成N+/P+源漏区
+✅ 调节阈值电压Vt
+✅ 完成井区/沟道掺杂
+✅ 改善器件导电特性</p><p>&lt;a class=&quot;wx_img_refer_link&quot; data-seq=&quot;4&quot; data-refer=&quot;图四&quot; style=&quot;&quot;&gt;图四&lt;/a&gt;工艺基本流程【重点，歧义说明】
+图示6步顺序：</p><p>1. 光刻开窗口 →2.离子源产生离子 →3.质量分析选离子 →4.加速注入晶圆 →5.去胶/清洗 →6.快速退火激活</p><p>⚠️重要备注：
+把「晶圆准备+机台内部动作+后处理」串联成6步，便于入门理解。
+工程严谨区分：
+光刻开窗属于注入前的晶圆准备工序，在光刻区完成，晶圆送入离子注入机前就已完工。
+✅ 正式SOP编写，不可将光刻开窗归为注入机内部工序。</p><p>👉 完整光刻开窗工序：晶圆预清洗→HMDS增粘→旋涂光刻胶→软烘→曝光→PEB→显影→硬烘坚膜→CD/套刻检验，合格晶圆才流转至离子注入。</p><p>&lt;a class=&quot;wx_img_refer_link&quot; data-seq=&quot;5&quot; data-refer=&quot;图五&quot; style=&quot;&quot;&gt;图五&lt;/a&gt;关键工艺参数
+离子注入四大核心参数，直接决定掺杂效果与良率：
+▪剂量Dose：决定注入离子总量
+▪能量Energy：决定离子注入深度
+▪倾角Tilt /旋转Twist：控制均匀性，抑制沟道效应
+▪束流Beam current：影响机台产能与工艺稳定性</p><p>&lt;a class=&quot;wx_img_refer_link&quot; data-seq=&quot;6&quot; data-refer=&quot;图六&quot; style=&quot;&quot;&gt;图六&lt;/a&gt;常见注入离子</p><p>B / BF₂：P型掺杂首选</p><p>P：N型掺杂常用</p><p>As：适合浅结、高浓度注入场景</p><p>Ge / Si：用于预非晶化等特殊工艺</p><p>&lt;a class=&quot;wx_img_refer_link&quot; data-seq=&quot;7&quot; data-refer=&quot;图七&quot; style=&quot;&quot;&gt;图七&lt;/a&gt;为什么要做退火？
+离子轰击会损伤硅晶格，退火是注入后必不可少的工序：
+▪修复离子注入带来的晶格损伤
+▪激活掺杂原子，使杂质占据晶格位置
+▪恢复器件电学性能
+常用工艺：RTA快速退火 / Spike Anneal尖峰退火</p><p>&lt;a class=&quot;wx_img_refer_link&quot; data-seq=&quot;8&quot; data-refer=&quot;图八&quot; style=&quot;&quot;&gt;图八&lt;/a&gt;常见问题与风险
+离子注入典型失效风险，为产线重点管控项：
+▪晶格损伤
+▪沟道效应 Channeling
+▪注入深度偏差
+▪剂量不准
+▪颗粒/金属污染
+▪片内均匀性异常</p><p>风险管控重点：工艺参数、洁净度、均匀性、设备状态</p><p>&lt;a class=&quot;wx_img_refer_link&quot; data-seq=&quot;9&quot; data-refer=&quot;图九&quot; style=&quot;&quot;&gt;图九&lt;/a&gt;离子注入在器件里的典型位置
+一枚MOS管内，多处需要差异化注入：
+▪Well注入：井区掺杂
+▪Halo/Pocket注入：口袋注入
+▪LDD注入：轻掺杂漏
+▪Source/Drain源漏：高剂量注入
+▪阈值调节注入：调整Vt
+&lt;a href=&quot;https://mp.weixin.qq.com/s?__biz=MzYzODk5NjQyNg==&amp;mid=2247483839&amp;idx=1&amp;sn=3d733f416a8c9bbc9ab5fa1be2ea1603&amp;scene=142#wechat_redirect&quot; class=&quot;normal_text_link mp_article_text_link&quot; target=&quot;_blank&quot; data-itemshowtype=&quot;&quot;&gt;一文看懂：半导体制造｜光刻完整工艺流程&lt;/a&gt;</p><div class="gallery"><figure><img src="assets/img_01.jpg" alt="一文看懂离子注入｜CMOS芯片核心掺杂工艺 图 1" loading="lazy"><figcaption>图 1</figcaption></figure><figure><img src="assets/img_02.jpg" alt="一文看懂离子注入｜CMOS芯片核心掺杂工艺 图 2" loading="lazy"><figcaption>图 2</figcaption></figure><figure><img src="assets/img_03.jpg" alt="一文看懂离子注入｜CMOS芯片核心掺杂工艺 图 3" loading="lazy"><figcaption>图 3</figcaption></figure><figure><img src="assets/img_04.jpg" alt="一文看懂离子注入｜CMOS芯片核心掺杂工艺 图 4" loading="lazy"><figcaption>图 4</figcaption></figure><figure><img src="assets/img_05.jpg" alt="一文看懂离子注入｜CMOS芯片核心掺杂工艺 图 5" loading="lazy"><figcaption>图 5</figcaption></figure><figure><img src="assets/img_06.jpg" alt="一文看懂离子注入｜CMOS芯片核心掺杂工艺 图 6" loading="lazy"><figcaption>图 6</figcaption></figure><figure><img src="assets/img_07.jpg" alt="一文看懂离子注入｜CMOS芯片核心掺杂工艺 图 7" loading="lazy"><figcaption>图 7</figcaption></figure><figure><img src="assets/img_08.jpg" alt="一文看懂离子注入｜CMOS芯片核心掺杂工艺 图 8" loading="lazy"><figcaption>图 8</figcaption></figure><figure><img src="assets/img_09.jpg" alt="一文看懂离子注入｜CMOS芯片核心掺杂工艺 图 9" loading="lazy"><figcaption>图 9</figcaption></figure><figure><img src="assets/img_10.jpg" alt="一文看懂离子注入｜CMOS芯片核心掺杂工艺 图 10" loading="lazy"><figcaption>图 10</figcaption></figure><figure><img src="assets/img_11.jpg" alt="一文看懂离子注入｜CMOS芯片核心掺杂工艺 图 11" loading="lazy"><figcaption>图 11</figcaption></figure><figure><img src="assets/img_12.jpg" alt="一文看懂离子注入｜CMOS芯片核心掺杂工艺 图 12" loading="lazy"><figcaption>图 12</figcaption></figure><figure><img src="assets/img_13.jpg" alt="一文看懂离子注入｜CMOS芯片核心掺杂工艺 图 13" loading="lazy"><figcaption>图 13</figcaption></figure><figure><img src="assets/img_14.jpg" alt="一文看懂离子注入｜CMOS芯片核心掺杂工艺 图 14" loading="lazy"><figcaption>图 14</figcaption></figure><figure><img src="assets/img_15.jpg" alt="一文看懂离子注入｜CMOS芯片核心掺杂工艺 图 15" loading="lazy"><figcaption>图 15</figcaption></figure><figure><img src="assets/img_16.jpg" alt="一文看懂离子注入｜CMOS芯片核心掺杂工艺 图 16" loading="lazy"><figcaption>图 16</figcaption></figure><figure><img src="assets/img_17.jpg" alt="一文看懂离子注入｜CMOS芯片核心掺杂工艺 图 17" loading="lazy"><figcaption>图 17</figcaption></figure><figure><img src="assets/img_18.jpg" alt="一文看懂离子注入｜CMOS芯片核心掺杂工艺 图 18" loading="lazy"><figcaption>图 18</figcaption></figure><figure><img src="assets/img_19.jpg" alt="一文看懂离子注入｜CMOS芯片核心掺杂工艺 图 19" loading="lazy"><figcaption>图 19</figcaption></figure></div></div>
+<div class="post-foot" style="margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)">原文：<a href="https://mp.weixin.qq.com/s?__biz=MzYzODk5NjQyNg==&amp;mid=2247484342&amp;idx=1&amp;sn=f5da817e91ab95e20f9f483fbeecd5ae&amp;chksm=f0d81913c7af900501a7e9a647b122930a90de43a5e39ef669f4d4ba20aaaaa076722b19adc2#rd" target="_blank" rel="noopener">微信公众平台 · 氧域纪元</a> · 归档时间 2026-12-10</div>
+</article></div><button class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到顶部">↑</button>
+</body></html>

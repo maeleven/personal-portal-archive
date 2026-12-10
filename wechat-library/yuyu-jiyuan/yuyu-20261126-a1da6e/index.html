@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一文看懂轻掺杂与重掺杂，到底差在哪</title><meta name="description" content="氧域纪元 公众号文章归档：一文看懂轻掺杂与重掺杂，到底差在哪">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb;--code:#f2f4f7;--kw:#0550ae;--str:#0a3069}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff;--code:#262a32;--kw:#79c0ff;--str:#a5d6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+.post-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.post-meta{font-size:13px;color:var(--sub);margin-bottom:8px}
+.post h1{font-size:25px;margin:0 0 10px;line-height:1.45}
+.post-body{font-size:15px;overflow-wrap:anywhere}
+.post-body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.post-body p{margin:12px 0}.post-body strong{color:var(--accent)}
+.post-body a{color:var(--accent)}
+.post-body pre{background:var(--code);border-radius:8px;padding:14px;font-size:13px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;line-height:1.6;border:1px solid var(--line)}
+.post-body code{background:var(--code);border-radius:4px;padding:2px 5px;font-size:13px;color:var(--fg)}
+.post-body pre code{background:transparent;padding:0;color:var(--fg)}
+.post-body h2,.post-body h3{color:var(--accent);margin-top:26px}
+.post-body .kwd{color:var(--kw)}.post-body .str{color:var(--str)}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:14px}
+.crumb a{color:var(--accent);text-decoration:none}
+@media(max-width:640px){.post{padding:20px}.post h1{font-size:20px}}
+
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:24px}
+.gallery figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.gallery img{width:100%;height:auto;display:block;cursor:zoom-in}
+.gallery figcaption{padding:8px 12px;font-size:12px;color:var(--sub);text-align:center}
+</style></head><body><div class="wrap"><article class="post">
+<div class="post-head"><div class="post-meta"><span class="date">2026-11-26 11:54</span> · 氧域纪元 · 全文归档</div>
+<h1>一文看懂轻掺杂与重掺杂，到底差在哪</h1></div>
+<div class="post-body"><p>轻掺杂、重掺杂和 N 型、P 型是两个独立维度：N/P 由施主还是受主决定，轻重只看浓度相对高低。磷、砷、锑是施主，形成 N 型；硼、铟是受主，形成 P 型；n⁺、p⁺ 通常就是重掺杂区。</p><p>先说导电。电导率 σ = q(nμₙ + pμₚ)，由载流子数量和迁移率共同决定。浓度升高、载流子增多，电阻通常下降；但杂质散射同时增强，迁移率走低，降电阻不是简单线性关系。另外片电阻不等于电阻率，非均匀层不能直接套均匀层换算。</p><p>再看耐压。简单突变 PN 结近似下，耗尽区更多伸入轻掺杂一侧：高掺侧耗尽窄，低掺侧耗尽宽，电场在结处达到峰值。降低浓度有利于承压，代价是电阻升高；区域厚度不足、结边缘电场集中，可能引发穿通或提前击穿。</p><p>落到器件上，同一颗芯片不同位置职责不同，不能整颗统一重掺。源、漏区重掺杂做低阻通道；较轻的扩展区（LDD）缓和局部电场；功率器件的漂移区靠轻掺杂承受高压。</p><p>工艺上还要分清剂量和浓度：剂量单位 cm⁻²，是注入总量；浓度单位 cm⁻³，是单位体积里的杂质。能量决定深度，剂量决定总量，相同剂量也可以有不同的深度分布。掺进去也不等于激活：只有替位到晶格位置的杂质才贡献载流子，间隙原子、团簇和残余缺陷都不算；施主和受主同时引入还会互相补偿，净有效掺杂要把两侧贡献相减。退火修复损伤、完成激活，但会带来再分布，温度、时间、气氛和累计热预算都要权衡。实际剖面靠 SIMS 化学剖面、Hall 载流子表征和 C-V 电学剖面核对。</p><p>选型时先明确区域是导电、控场还是承压，再决定轻重和形成路线：离子注入剂量和区域可控，但要处理损伤与沟道效应；热扩散依赖杂质源和热历程，要关注横向扩散；原位掺杂外延在生长中形成掺杂层，界面与生长需单独控制。</p><p>最后提醒一句：低电阻只是目标之一，电阻、耐压、漏电要放在同一个可接受窗口里一起验收；损伤和缺陷同样会增加漏电，不能全部归因于浓度。具体阈值和剖面，以 PDK、器件模型和实测为准。</p><div class="gallery"><figure><img src="assets/img_01.jpg" alt="一文看懂轻掺杂与重掺杂，到底差在哪 图 1" loading="lazy"><figcaption>图 1</figcaption></figure><figure><img src="assets/img_02.jpg" alt="一文看懂轻掺杂与重掺杂，到底差在哪 图 2" loading="lazy"><figcaption>图 2</figcaption></figure><figure><img src="assets/img_03.jpg" alt="一文看懂轻掺杂与重掺杂，到底差在哪 图 3" loading="lazy"><figcaption>图 3</figcaption></figure><figure><img src="assets/img_04.jpg" alt="一文看懂轻掺杂与重掺杂，到底差在哪 图 4" loading="lazy"><figcaption>图 4</figcaption></figure><figure><img src="assets/img_05.jpg" alt="一文看懂轻掺杂与重掺杂，到底差在哪 图 5" loading="lazy"><figcaption>图 5</figcaption></figure><figure><img src="assets/img_06.jpg" alt="一文看懂轻掺杂与重掺杂，到底差在哪 图 6" loading="lazy"><figcaption>图 6</figcaption></figure><figure><img src="assets/img_07.jpg" alt="一文看懂轻掺杂与重掺杂，到底差在哪 图 7" loading="lazy"><figcaption>图 7</figcaption></figure><figure><img src="assets/img_08.jpg" alt="一文看懂轻掺杂与重掺杂，到底差在哪 图 8" loading="lazy"><figcaption>图 8</figcaption></figure><figure><img src="assets/img_09.jpg" alt="一文看懂轻掺杂与重掺杂，到底差在哪 图 9" loading="lazy"><figcaption>图 9</figcaption></figure><figure><img src="assets/img_10.jpg" alt="一文看懂轻掺杂与重掺杂，到底差在哪 图 10" loading="lazy"><figcaption>图 10</figcaption></figure><figure><img src="assets/img_11.jpg" alt="一文看懂轻掺杂与重掺杂，到底差在哪 图 11" loading="lazy"><figcaption>图 11</figcaption></figure><figure><img src="assets/img_12.jpg" alt="一文看懂轻掺杂与重掺杂，到底差在哪 图 12" loading="lazy"><figcaption>图 12</figcaption></figure><figure><img src="assets/img_13.jpg" alt="一文看懂轻掺杂与重掺杂，到底差在哪 图 13" loading="lazy"><figcaption>图 13</figcaption></figure><figure><img src="assets/img_14.jpg" alt="一文看懂轻掺杂与重掺杂，到底差在哪 图 14" loading="lazy"><figcaption>图 14</figcaption></figure><figure><img src="assets/img_15.jpg" alt="一文看懂轻掺杂与重掺杂，到底差在哪 图 15" loading="lazy"><figcaption>图 15</figcaption></figure><figure><img src="assets/img_16.jpg" alt="一文看懂轻掺杂与重掺杂，到底差在哪 图 16" loading="lazy"><figcaption>图 16</figcaption></figure><figure><img src="assets/img_17.jpg" alt="一文看懂轻掺杂与重掺杂，到底差在哪 图 17" loading="lazy"><figcaption>图 17</figcaption></figure><figure><img src="assets/img_18.jpg" alt="一文看懂轻掺杂与重掺杂，到底差在哪 图 18" loading="lazy"><figcaption>图 18</figcaption></figure><figure><img src="assets/img_19.jpg" alt="一文看懂轻掺杂与重掺杂，到底差在哪 图 19" loading="lazy"><figcaption>图 19</figcaption></figure></div></div>
+<div class="post-foot" style="margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)">原文：<a href="https://mp.weixin.qq.com/s?__biz=MzYzODk5NjQyNg==&amp;mid=2247484607&amp;idx=1&amp;sn=dd17fd9b02a67fc9224579231b55562c&amp;chksm=f0d81e1ac7af970cc161b42c6e59dd34710b5f7baec46f775fcf385c28293c119c7134cce59a#rd" target="_blank" rel="noopener">微信公众平台 · 氧域纪元</a> · 归档时间 2026-12-10</div>
+</article></div><button class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到顶部">↑</button>
+</body></html>

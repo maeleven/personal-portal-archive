@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一文看懂N-well 和 Deep N-well 差在哪？</title><meta name="description" content="氧域纪元 公众号文章归档：一文看懂N-well 和 Deep N-well 差在哪？">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb;--code:#f2f4f7;--kw:#0550ae;--str:#0a3069}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff;--code:#262a32;--kw:#79c0ff;--str:#a5d6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+.post-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.post-meta{font-size:13px;color:var(--sub);margin-bottom:8px}
+.post h1{font-size:25px;margin:0 0 10px;line-height:1.45}
+.post-body{font-size:15px;overflow-wrap:anywhere}
+.post-body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.post-body p{margin:12px 0}.post-body strong{color:var(--accent)}
+.post-body a{color:var(--accent)}
+.post-body pre{background:var(--code);border-radius:8px;padding:14px;font-size:13px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;line-height:1.6;border:1px solid var(--line)}
+.post-body code{background:var(--code);border-radius:4px;padding:2px 5px;font-size:13px;color:var(--fg)}
+.post-body pre code{background:transparent;padding:0;color:var(--fg)}
+.post-body h2,.post-body h3{color:var(--accent);margin-top:26px}
+.post-body .kwd{color:var(--kw)}.post-body .str{color:var(--str)}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:14px}
+.crumb a{color:var(--accent);text-decoration:none}
+@media(max-width:640px){.post{padding:20px}.post h1{font-size:20px}}
+
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:24px}
+.gallery figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.gallery img{width:100%;height:auto;display:block;cursor:zoom-in}
+.gallery figcaption{padding:8px 12px;font-size:12px;color:var(--sub);text-align:center}
+</style></head><body><div class="wrap"><article class="post">
+<div class="post-head"><div class="post-meta"><span class="date">2026-11-19 14:18</span> · 氧域纪元 · 全文归档</div>
+<h1>一文看懂N-well 和 Deep N-well 差在哪？</h1></div>
+<div class="post-body"><p>经常有人问：DNW 和普通 N-well 到底差在哪？是不是就是把 N 阱往下打深一点？先把场景说清楚：下面聊的是常见 P 型衬底的体硅 CMOS，不直接套用到 SOI、高压或传感器结构。</p><p>先说 N-well。它就是硅里的一块 N 型掺杂区，主要给 PMOS 当体区，PMOS 的 P+ 源漏做在里面，再用 N+ 接触把 N 阱接到高电位。到这一步，还谈不上&quot;隔离&quot;。</p><p>Deep N-well 多出来的是一套隔离结构：它在局部 P 阱底下封底、侧边围合，把住在这个 P 阱里的 NMOS 和外面的 P 衬底隔开，DNW 自己也要用 N+ 接触引出接电位。这样局部 P 阱的体端才有机会单独偏置，但能偏到什么范围，还是要看 PDK 和器件模型，不能凭版图开个口就认为独立了。</p><p>这里容易误会的是，DNW 围出来的不是一个绝缘盒子。隔离靠的是反偏的 PN 结，结电容、阱电阻和供电路径都还在，所以 DNW 不等于零噪声，也不能说闩锁风险就没了。</p><p>至于&quot;深&quot;，它是掺杂剖面跑出来的结果，不是刻出来的坑。阱的深度和浓度由注入能量、剂量、角度、掩膜阻挡和后续热处理一起决定；掩膜画得大，阱不一定就深。SIMS 看到的是总掺杂元素，和真正起作用的电学有效浓度也不是一回事。</p><p>接阱的时候电位要对：N 阱和 DNW 一般接最高电位，P 阱和衬底接最低电位，保证隔离结反偏。阱悬空、接错电源，或者瞬态把结正偏，都可能漏电甚至误导通。</p><p>噪声方面，数字开关的干扰有两条路传到模拟或射频电路：一条走衬底电阻，一条走结电容耦合。DNW 会改变这些路径，但隔离效果跟频段、结寄生、偏置网络和布局都有关系，给不出固定的 dB 收益。</p><p>可靠性上：结构里本来就有寄生 PNP 和 NPN，正反馈起来就是闩锁。DNW 只能改变路径，不能包办防护，tap 间距、接触、护环该做还得做；闩锁、ESD、结击穿是三种不同机理，要分开验证。</p><p>选型上，常规 PMOS 体区用标准 N 阱就够；需要隔离或单独调体偏置的 NMOS 再评估三阱；噪声敏感的混合信号模块，把隔离、接触、供电和布线一起评估。先确认 PDK 支持什么、允许什么偏置，再权衡寄生、面积和成本，最后用测试结构在硅后收口。</p><p>一句话简记，N 阱管 PMOS 体区，DNW 管局部隔离；围得牢不牢，要看闭合、偏置、寄生和可靠性，不是名字里带个 Deep 就行。</p><div class="gallery"><figure><img src="assets/img_01.jpg" alt="一文看懂N-well 和 Deep N-well 差在哪？ 图 1" loading="lazy"><figcaption>图 1</figcaption></figure><figure><img src="assets/img_02.jpg" alt="一文看懂N-well 和 Deep N-well 差在哪？ 图 2" loading="lazy"><figcaption>图 2</figcaption></figure><figure><img src="assets/img_03.jpg" alt="一文看懂N-well 和 Deep N-well 差在哪？ 图 3" loading="lazy"><figcaption>图 3</figcaption></figure><figure><img src="assets/img_04.jpg" alt="一文看懂N-well 和 Deep N-well 差在哪？ 图 4" loading="lazy"><figcaption>图 4</figcaption></figure><figure><img src="assets/img_05.jpg" alt="一文看懂N-well 和 Deep N-well 差在哪？ 图 5" loading="lazy"><figcaption>图 5</figcaption></figure><figure><img src="assets/img_06.jpg" alt="一文看懂N-well 和 Deep N-well 差在哪？ 图 6" loading="lazy"><figcaption>图 6</figcaption></figure><figure><img src="assets/img_07.jpg" alt="一文看懂N-well 和 Deep N-well 差在哪？ 图 7" loading="lazy"><figcaption>图 7</figcaption></figure><figure><img src="assets/img_08.jpg" alt="一文看懂N-well 和 Deep N-well 差在哪？ 图 8" loading="lazy"><figcaption>图 8</figcaption></figure><figure><img src="assets/img_09.jpg" alt="一文看懂N-well 和 Deep N-well 差在哪？ 图 9" loading="lazy"><figcaption>图 9</figcaption></figure><figure><img src="assets/img_10.jpg" alt="一文看懂N-well 和 Deep N-well 差在哪？ 图 10" loading="lazy"><figcaption>图 10</figcaption></figure><figure><img src="assets/img_11.jpg" alt="一文看懂N-well 和 Deep N-well 差在哪？ 图 11" loading="lazy"><figcaption>图 11</figcaption></figure><figure><img src="assets/img_12.jpg" alt="一文看懂N-well 和 Deep N-well 差在哪？ 图 12" loading="lazy"><figcaption>图 12</figcaption></figure><figure><img src="assets/img_13.jpg" alt="一文看懂N-well 和 Deep N-well 差在哪？ 图 13" loading="lazy"><figcaption>图 13</figcaption></figure><figure><img src="assets/img_14.jpg" alt="一文看懂N-well 和 Deep N-well 差在哪？ 图 14" loading="lazy"><figcaption>图 14</figcaption></figure><figure><img src="assets/img_15.jpg" alt="一文看懂N-well 和 Deep N-well 差在哪？ 图 15" loading="lazy"><figcaption>图 15</figcaption></figure><figure><img src="assets/img_16.jpg" alt="一文看懂N-well 和 Deep N-well 差在哪？ 图 16" loading="lazy"><figcaption>图 16</figcaption></figure><figure><img src="assets/img_17.jpg" alt="一文看懂N-well 和 Deep N-well 差在哪？ 图 17" loading="lazy"><figcaption>图 17</figcaption></figure><figure><img src="assets/img_18.jpg" alt="一文看懂N-well 和 Deep N-well 差在哪？ 图 18" loading="lazy"><figcaption>图 18</figcaption></figure><figure><img src="assets/img_19.jpg" alt="一文看懂N-well 和 Deep N-well 差在哪？ 图 19" loading="lazy"><figcaption>图 19</figcaption></figure></div></div>
+<div class="post-foot" style="margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)">原文：<a href="https://mp.weixin.qq.com/s?__biz=MzYzODk5NjQyNg==&amp;mid=2247484587&amp;idx=1&amp;sn=974a8f469d9da8e04becff3d4c55ed9e&amp;chksm=f0d81e0ec7af97188ad8b6165a016454d7157bcaeefab592db3ec80bdc2349a9342c7fbfc3f2#rd" target="_blank" rel="noopener">微信公众平台 · 氧域纪元</a> · 归档时间 2026-12-10</div>
+</article></div><button class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到顶部">↑</button>
+</body></html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一文看懂HKMG工艺：拯救摩尔定律的栅极革命</title><meta name="description" content="氧域纪元 公众号文章归档：一文看懂HKMG工艺：拯救摩尔定律的栅极革命">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb;--code:#f2f4f7;--kw:#0550ae;--str:#0a3069}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff;--code:#262a32;--kw:#79c0ff;--str:#a5d6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+.post-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.post-meta{font-size:13px;color:var(--sub);margin-bottom:8px}
+.post h1{font-size:25px;margin:0 0 10px;line-height:1.45}
+.post-body{font-size:15px;overflow-wrap:anywhere}
+.post-body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.post-body p{margin:12px 0}.post-body strong{color:var(--accent)}
+.post-body a{color:var(--accent)}
+.post-body pre{background:var(--code);border-radius:8px;padding:14px;font-size:13px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;line-height:1.6;border:1px solid var(--line)}
+.post-body code{background:var(--code);border-radius:4px;padding:2px 5px;font-size:13px;color:var(--fg)}
+.post-body pre code{background:transparent;padding:0;color:var(--fg)}
+.post-body h2,.post-body h3{color:var(--accent);margin-top:26px}
+.post-body .kwd{color:var(--kw)}.post-body .str{color:var(--str)}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:14px}
+.crumb a{color:var(--accent);text-decoration:none}
+@media(max-width:640px){.post{padding:20px}.post h1{font-size:20px}}
+
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:24px}
+.gallery figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.gallery img{width:100%;height:auto;display:block;cursor:zoom-in}
+.gallery figcaption{padding:8px 12px;font-size:12px;color:var(--sub);text-align:center}
+</style></head><body><div class="wrap"><article class="post">
+<div class="post-head"><div class="post-meta"><span class="date">2026-09-02 13:01</span> · 氧域纪元 · 全文归档</div>
+<h1>一文看懂HKMG工艺：拯救摩尔定律的栅极革命</h1></div>
+<div class="post-body"><p>不少半导体入门爱好者会简单理解：HKMG，是把晶体管的多晶硅栅换成金属栅。</p><p>&lt;a class=&quot;wx_img_refer_link&quot; data-seq=&quot;2&quot; data-refer=&quot;图二&quot; style=&quot;&quot;&gt;图二&lt;/a&gt;但这只是看到表象。HKMG（High‑k Metal Gate，高k介质+金属栅极）是一套互相绑定、缺一不可的解决方案。如果没有这项技术，28nm之后的先进制程将寸步难行，7nm、5nm芯片更是无从谈起。</p><p>&lt;a class=&quot;wx_img_refer_link&quot; data-seq=&quot;3&quot; data-refer=&quot;图三&quot; style=&quot;&quot;&gt;图三&lt;/a&gt;在HKMG问世之前，传统CMOS晶体管的栅介质用二氧化硅SiO₂，栅极是多晶硅。随着摩尔定律推动芯片尺寸不断缩小，为维持栅极对沟道的控制能力，二氧化硅介质层只能被迫越做越薄。</p><p>当氧化层缩减到仅几个原子的厚度，量子隧穿效应无法忽略：电子无视绝缘壁垒，直接穿透薄薄的氧化介质层，形成巨大的栅极漏电流。漏电流飙升直接带来静态功耗暴涨，芯片发热失控，器件可靠性大幅下降。</p><p>&lt;a class=&quot;wx_img_refer_link&quot; data-seq=&quot;4&quot; data-refer=&quot;图四&quot; style=&quot;&quot;&gt;图四&lt;/a&gt;High‑k高介电常数材料，巧妙绕开了这个死局。
+这里有一个关键概念：等效氧化层厚度EOT。我们需要很小的EOT实现强栅控，但又不能让薄膜物理厚度太薄。以二氧化铪HfO₂为代表的铪基高k材料，介电常数远高于二氧化硅。它可以做到等效氧化层很薄，同时实际物理膜厚更厚，从根源抑制电子隧穿，大幅压低栅漏电。</p><p>&lt;a class=&quot;wx_img_refer_link&quot; data-seq=&quot;5&quot; data-refer=&quot;图五&quot; style=&quot;&quot;&gt;图五&lt;/a&gt;但只换掉栅介质，问题依旧没有完全解决。
+旧有的多晶硅栅极会产生多晶硅耗尽效应，削弱栅控；更关键的是，多晶硅搭配高k介质，很难稳定控制NMOS、PMOS晶体管的阈值电压，器件特性会跑偏。这就是为什么必须引入金属栅极。</p><p>&lt;a class=&quot;wx_img_refer_link&quot; data-seq=&quot;6&quot; data-refer=&quot;图六&quot; style=&quot;&quot;&gt;图六&lt;/a&gt;借助不同功函数的金属材料，我们可以分别调校N管与P管的阈值电压，消除多晶硅耗尽带来的性能损耗，让晶体管开关特性达到设计预期。高‑k介质和金属栅二者相辅相成，单独拿出来都无法实现理想器件性能。</p><p>&lt;a class=&quot;wx_img_refer_link&quot; data-seq=&quot;7&quot; data-refer=&quot;图七&quot; style=&quot;&quot;&gt;图七&lt;/a&gt;&lt;a class=&quot;wx_img_refer_link&quot; data-seq=&quot;8&quot; data-refer=&quot;图八&quot; style=&quot;&quot;&gt;图八&lt;/a&gt;&lt;a class=&quot;wx_img_refer_link&quot; data-seq=&quot;9&quot; data-refer=&quot;图九&quot; style=&quot;&quot;&gt;图九&lt;/a&gt;产业界主流采用Gate‑Last后栅（替换栅）工艺实现HKMG。
+工艺逻辑很巧妙：先做一层“Dummy Gate假栅”，用假栅完成源漏注入、侧墙制备、高温退火等整套高温制造流程；再通过CMP化学机械抛光把晶圆磨平，暴露假栅，将假栅刻蚀清除；再依次沉积界面层、高‑k介质、功函数金属、填充金属，完成栅极构建。把对材料敏感的HKMG放在高温工序之后，规避高温对高k、金属材料的破坏。</p><p>简单概括分工：高‑k介质解决漏电难题，金属栅极负责栅控与阈值电压调节。</p><p>当下，即便工艺演进到GAA环绕栅时代，晶体管架构发生巨大变化，但底层依旧延续HKMG这套材料体系。HKMG不是过渡技术，它是先进芯片制造绕不开的核心底座。</p><p>💬：GAA架构是晶体管结构的革新，HKMG属于材料层面的突破，你认为未来还会出现哪些材料层面的关键革新？</p><div class="gallery"><figure><img src="assets/img_01.jpg" alt="一文看懂HKMG工艺：拯救摩尔定律的栅极革命 图 1" loading="lazy"><figcaption>图 1</figcaption></figure><figure><img src="assets/img_02.jpg" alt="一文看懂HKMG工艺：拯救摩尔定律的栅极革命 图 2" loading="lazy"><figcaption>图 2</figcaption></figure><figure><img src="assets/img_03.jpg" alt="一文看懂HKMG工艺：拯救摩尔定律的栅极革命 图 3" loading="lazy"><figcaption>图 3</figcaption></figure><figure><img src="assets/img_04.jpg" alt="一文看懂HKMG工艺：拯救摩尔定律的栅极革命 图 4" loading="lazy"><figcaption>图 4</figcaption></figure><figure><img src="assets/img_05.jpg" alt="一文看懂HKMG工艺：拯救摩尔定律的栅极革命 图 5" loading="lazy"><figcaption>图 5</figcaption></figure><figure><img src="assets/img_06.jpg" alt="一文看懂HKMG工艺：拯救摩尔定律的栅极革命 图 6" loading="lazy"><figcaption>图 6</figcaption></figure><figure><img src="assets/img_07.jpg" alt="一文看懂HKMG工艺：拯救摩尔定律的栅极革命 图 7" loading="lazy"><figcaption>图 7</figcaption></figure><figure><img src="assets/img_08.jpg" alt="一文看懂HKMG工艺：拯救摩尔定律的栅极革命 图 8" loading="lazy"><figcaption>图 8</figcaption></figure><figure><img src="assets/img_09.jpg" alt="一文看懂HKMG工艺：拯救摩尔定律的栅极革命 图 9" loading="lazy"><figcaption>图 9</figcaption></figure><figure><img src="assets/img_10.jpg" alt="一文看懂HKMG工艺：拯救摩尔定律的栅极革命 图 10" loading="lazy"><figcaption>图 10</figcaption></figure><figure><img src="assets/img_11.jpg" alt="一文看懂HKMG工艺：拯救摩尔定律的栅极革命 图 11" loading="lazy"><figcaption>图 11</figcaption></figure><figure><img src="assets/img_12.jpg" alt="一文看懂HKMG工艺：拯救摩尔定律的栅极革命 图 12" loading="lazy"><figcaption>图 12</figcaption></figure><figure><img src="assets/img_13.jpg" alt="一文看懂HKMG工艺：拯救摩尔定律的栅极革命 图 13" loading="lazy"><figcaption>图 13</figcaption></figure><figure><img src="assets/img_14.jpg" alt="一文看懂HKMG工艺：拯救摩尔定律的栅极革命 图 14" loading="lazy"><figcaption>图 14</figcaption></figure><figure><img src="assets/img_15.jpg" alt="一文看懂HKMG工艺：拯救摩尔定律的栅极革命 图 15" loading="lazy"><figcaption>图 15</figcaption></figure><figure><img src="assets/img_16.jpg" alt="一文看懂HKMG工艺：拯救摩尔定律的栅极革命 图 16" loading="lazy"><figcaption>图 16</figcaption></figure><figure><img src="assets/img_17.jpg" alt="一文看懂HKMG工艺：拯救摩尔定律的栅极革命 图 17" loading="lazy"><figcaption>图 17</figcaption></figure><figure><img src="assets/img_18.jpg" alt="一文看懂HKMG工艺：拯救摩尔定律的栅极革命 图 18" loading="lazy"><figcaption>图 18</figcaption></figure><figure><img src="assets/img_19.jpg" alt="一文看懂HKMG工艺：拯救摩尔定律的栅极革命 图 19" loading="lazy"><figcaption>图 19</figcaption></figure><figure><img src="assets/img_20.jpg" alt="一文看懂HKMG工艺：拯救摩尔定律的栅极革命 图 20" loading="lazy"><figcaption>图 20</figcaption></figure><figure><img src="assets/img_21.jpg" alt="一文看懂HKMG工艺：拯救摩尔定律的栅极革命 图 21" loading="lazy"><figcaption>图 21</figcaption></figure></div></div>
+<div class="post-foot" style="margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)">原文：<a href="https://mp.weixin.qq.com/s?__biz=MzYzODk5NjQyNg==&amp;mid=2247484025&amp;idx=1&amp;sn=e99de8586ae10209243ed57c4d48167a&amp;chksm=f0d818dcc7af91cab77c91d333c8f4aa57a15d638711a186f6b163e22d5e4b2bef664f9f5bd2#rd" target="_blank" rel="noopener">微信公众平台 · 氧域纪元</a> · 归档时间 2026-12-10</div>
+</article></div><button class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到顶部">↑</button>
+</body></html>

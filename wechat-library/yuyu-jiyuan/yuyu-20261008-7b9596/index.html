@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>芯片隔离工艺：器件之间的绝缘防火墙</title><meta name="description" content="氧域纪元 公众号文章归档：芯片隔离工艺：器件之间的绝缘防火墙">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb;--code:#f2f4f7;--kw:#0550ae;--str:#0a3069}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff;--code:#262a32;--kw:#79c0ff;--str:#a5d6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+.post-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.post-meta{font-size:13px;color:var(--sub);margin-bottom:8px}
+.post h1{font-size:25px;margin:0 0 10px;line-height:1.45}
+.post-body{font-size:15px;overflow-wrap:anywhere}
+.post-body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.post-body p{margin:12px 0}.post-body strong{color:var(--accent)}
+.post-body a{color:var(--accent)}
+.post-body pre{background:var(--code);border-radius:8px;padding:14px;font-size:13px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;line-height:1.6;border:1px solid var(--line)}
+.post-body code{background:var(--code);border-radius:4px;padding:2px 5px;font-size:13px;color:var(--fg)}
+.post-body pre code{background:transparent;padding:0;color:var(--fg)}
+.post-body h2,.post-body h3{color:var(--accent);margin-top:26px}
+.post-body .kwd{color:var(--kw)}.post-body .str{color:var(--str)}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:14px}
+.crumb a{color:var(--accent);text-decoration:none}
+@media(max-width:640px){.post{padding:20px}.post h1{font-size:20px}}
+
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:24px}
+.gallery figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.gallery img{width:100%;height:auto;display:block;cursor:zoom-in}
+.gallery figcaption{padding:8px 12px;font-size:12px;color:var(--sub);text-align:center}
+</style></head><body><div class="wrap"><article class="post">
+<div class="post-head"><div class="post-meta"><span class="date">2026-10-08 11:06</span> · 氧域纪元 · 全文归档</div>
+<h1>芯片隔离工艺：器件之间的绝缘防火墙</h1></div>
+<div class="post-body"><p>芯片上的晶体管越做越多，器件间距不断缩小。如果没有可靠隔离，相邻器件就会发生漏电、信号串扰，甚至产生寄生导通，直接造成芯片功能失效。隔离工艺，就是半导体制造里保障器件互不干扰的关键基础模块。</p><p>隔离的核心目标，是把相邻器件的导电通道相互分隔，降低衬底漏电与寄生电容，抑制闩锁效应和噪声耦合，最终提升芯片性能、良率与可靠性。</p><p>下面梳理行业常见9类隔离技术：
+① PN结隔离
+依靠反向偏置PN结阻断电流通路，工艺成熟成本低，广泛应用于双极型、BCD、高压器件。缺点是隔离占用面积大，存在PN结漏电，寄生电容偏大。</p><p>② LOCOS隔离（局部氧化）
+通过局部热氧化生长厚场氧实现隔离，是早期CMOS主流方案。痛点是存在鸟嘴效应，会侵占有源区，已经逐步被先进工艺淘汰。</p><p>③ STI浅沟槽隔离
+刻蚀浅沟槽后填充二氧化硅。表面平整、隔离尺寸小，是现代CMOS、FinFET、GAA逻辑芯片的主力隔离手段；沟槽拐角会带来应力与电场集中问题。</p><p>④ DTI深沟槽隔离
+相比STI沟槽深度更大，可以切断深层衬底横向电流。多用于CIS图像传感器、高压、射频、功率器件，隔离能力更强，但刻蚀与填充工艺难度高。</p><p>⑤ 介质隔离
+使用SiO₂、Si₃N₄、Al₂O₃绝缘介质完整包裹器件硅岛。漏电极低、抗辐照性能优异；缺点工艺流程复杂，制造成本很高。</p><p>⑥ SOI埋氧层隔离
+依靠埋氧BOX层完成纵向隔离，横向再搭配STI。器件和硅衬底物理隔开，寄生电容小，速度快，适配低功耗、射频、抗辐照芯片；受限于SOI晶圆成本，同时存在浮体、自热效应。</p><p>⑦ 台面隔离（Mesa）
+刻蚀去除器件之间多余半导体，形成相互独立台面。是GaN、GaAs、SiC化合物半导体、LED、光电器件常用方案；成败核心在于侧壁钝化，处理不好会带来侧壁漏电。</p><p>⑧ 离子注入隔离
+向隔离区注入O、N、H、He等离子，将区域转化为高阻区，实现器件隔离。晶圆表面保持平坦，不需要刻蚀沟槽；隔离深度有限，隔离效果受退火工艺影响。</p><p>⑨ 场氧/场板辅助隔离
+⚠️属于辅助电场优化技术，不能单独实现器件隔离。依靠厚场氧、场板、保护环调制边缘电场，提升击穿耐压，一般和其他隔离工艺搭配，大量用于高压IC与功率器件。</p><p>💡快速选型小结
+现代逻辑芯片优先STI；图像传感器、高压选DTI；射频低功耗、抗辐照看SOI；GaN/SiC化合物半导体多用台面隔离、离子注入隔离；功率高压器件，常搭配场板做边缘电场优化。</p><div class="gallery"><figure><img src="assets/img_01.jpg" alt="芯片隔离工艺：器件之间的绝缘防火墙 图 1" loading="lazy"><figcaption>图 1</figcaption></figure><figure><img src="assets/img_02.jpg" alt="芯片隔离工艺：器件之间的绝缘防火墙 图 2" loading="lazy"><figcaption>图 2</figcaption></figure><figure><img src="assets/img_03.jpg" alt="芯片隔离工艺：器件之间的绝缘防火墙 图 3" loading="lazy"><figcaption>图 3</figcaption></figure><figure><img src="assets/img_04.jpg" alt="芯片隔离工艺：器件之间的绝缘防火墙 图 4" loading="lazy"><figcaption>图 4</figcaption></figure><figure><img src="assets/img_05.jpg" alt="芯片隔离工艺：器件之间的绝缘防火墙 图 5" loading="lazy"><figcaption>图 5</figcaption></figure><figure><img src="assets/img_06.jpg" alt="芯片隔离工艺：器件之间的绝缘防火墙 图 6" loading="lazy"><figcaption>图 6</figcaption></figure><figure><img src="assets/img_07.jpg" alt="芯片隔离工艺：器件之间的绝缘防火墙 图 7" loading="lazy"><figcaption>图 7</figcaption></figure><figure><img src="assets/img_08.jpg" alt="芯片隔离工艺：器件之间的绝缘防火墙 图 8" loading="lazy"><figcaption>图 8</figcaption></figure><figure><img src="assets/img_09.jpg" alt="芯片隔离工艺：器件之间的绝缘防火墙 图 9" loading="lazy"><figcaption>图 9</figcaption></figure><figure><img src="assets/img_10.jpg" alt="芯片隔离工艺：器件之间的绝缘防火墙 图 10" loading="lazy"><figcaption>图 10</figcaption></figure><figure><img src="assets/img_11.jpg" alt="芯片隔离工艺：器件之间的绝缘防火墙 图 11" loading="lazy"><figcaption>图 11</figcaption></figure><figure><img src="assets/img_12.jpg" alt="芯片隔离工艺：器件之间的绝缘防火墙 图 12" loading="lazy"><figcaption>图 12</figcaption></figure><figure><img src="assets/img_13.jpg" alt="芯片隔离工艺：器件之间的绝缘防火墙 图 13" loading="lazy"><figcaption>图 13</figcaption></figure></div></div>
+<div class="post-foot" style="margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)">原文：<a href="https://mp.weixin.qq.com/s?__biz=MzYzODk5NjQyNg==&amp;mid=2247484295&amp;idx=1&amp;sn=b738d9c34136a61275fa7e28a5b50466&amp;chksm=f0d81922c7af9034a42fbea46066fbce4d38cc14beb9a6f744f4beecd55cae1a6d072d273dc3#rd" target="_blank" rel="noopener">微信公众平台 · 氧域纪元</a> · 归档时间 2026-12-10</div>
+</article></div><button class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到顶部">↑</button>
+</body></html>

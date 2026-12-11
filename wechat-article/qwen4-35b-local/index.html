@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>用了两天Qwen4-35B-A3B，只能说。。。</title>
+<meta name="description" content="本地部署 Qwen4-35B-A3B 两天实测：22GB 魔改 2080 Ti 上的运行体验、速度与可用性评估。">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb;--code:#f2f4f7;--kw:#0550ae;--str:#0a3069}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff;--code:#262a32;--kw:#79c0ff;--str:#a5d6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+.post-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.post-meta{font-size:13px;color:var(--sub);margin-bottom:8px}
+.post h1{font-size:25px;margin:0 0 10px;line-height:1.45}
+.post-body{font-size:15px;overflow-wrap:anywhere}
+.post-body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.post-body p{margin:12px 0}.post-body strong{color:var(--accent)}
+.post-body a{color:var(--accent)}
+.post-body pre{background:var(--code);border-radius:8px;padding:14px;font-size:13px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;line-height:1.6;border:1px solid var(--line)}
+.post-body code{background:var(--code);border-radius:4px;padding:2px 5px;font-size:13px;color:var(--fg)}
+.post-body pre code{background:transparent;padding:0;color:var(--fg)}
+.post-body h2,.post-body h3{color:var(--accent);margin-top:26px}
+.post-body .kwd{color:var(--kw)}.post-body .str{color:var(--str)}
+.post-body blockquote{margin:14px 0;padding:10px 16px;border-left:4px solid var(--accent);background:var(--code);color:var(--sub);border-radius:0 6px 6px 0}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:14px}
+.crumb a{color:var(--accent);text-decoration:none}
+@media(max-width:640px){.post{padding:20px}.post h1{font-size:20px}}
+</style></head><body><div class="wrap">
+<div class="crumb"><a href="../../index.html">返回归档索引</a> / AINLP 新增文章</div>
+<article class="post"><div class="post-head"><div class="post-meta">AINLP（nlpjob）· 2026-12-10 · 全文归档（含图与代码块）</div>
+<h1>用了两天Qwen4-35B-A3B，只能说。。。</h1>
+<div class="post-meta">原文：<a href="https://mp.weixin.qq.com/s/3ZCXoJ_C4rl9QdtlQktQ5Q" target="_blank" rel="noopener">mp.weixin.qq.com</a></div></div>
+<div class="post-body">
+<div class="rich_media_content js_underline_content defaultNoSetting" id="js_content" style="visibility: hidden; opacity: 0; "><p><p><span><span>先说结论：Qwen4-35B-A3B算得上目前本地部署的最强候选，不过还无法作为我日常使用的主力工具；如果遇到只能离线、本地部署的特殊场景，它完全可以顶上。</span></span></p><p><span>前两天我在一张22GB魔改RTX 2080 Ti上跑通了Qwen4-35B-A3B，写了一篇<a href="https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&amp;mid=2650458376&amp;idx=1&amp;sn=03d6bca42a4a32478c82ad66b465a777&amp;scene=21#wechat_redirect">魔改2080 Ti续命，单卡跑起Qwen4-35B-A3B</a>，主要验证能不能跑起来。第一次测试留了两个问题：模型放在机械硬盘里冷启动要等四分多钟，以及还没试更长的上下文。</span></p><h2><span><span>先把本地环境压榨到位</span></span></h2><p><span>这两天我又找时间继续优化了一下，先是把固态硬盘的空间腾了出来，把两份合计34.7GiB的GGUF权重从机械盘搬上NVMe固态，同一口径下的冷启动直接从276.5秒压到33.8秒。接着在64K上下文下，把推理引擎从llama.cpp换成Strata做了同环境对照：从4K到60K的五组冷输入里，首字等待几乎砍半，最长的60K输入从69.10秒降到36.15秒；短代码生成的中位速度也从91.5 token/s提到了140.0 token/s。</span></p><p><p><img alt="同一组64K配置冷输入对照，横轴为输入长度，纵轴为首字等待时间" src="assets/img_00.png"/></p><p><span>同一组64K配置冷输入对照，横轴为输入长度，纵轴为首字等待时间</span></p></p><p><span>64K跑稳后继续往上推，最终在Strata上切到了四路128K、INT8 KV缓存并开启批量MTP。常驻后显存占到21453/22528 MiB，几乎把22GB显存吃干榨净。</span></p><p><p><img src="assets/img_01.png"/></p></p><p><span>客户端这边也同步给Mac上的DeepSeek Harness扩到了128K上下文，并补上单轮截断自动续跑。底座折腾完，下面直接看这两天的四个真实任务实测。</span></p><h2><span><span>鹈鹕骑自行车不到两分钟就交卷</span></span></h2><p><span>第一个是经典的鹈鹕骑自行车，提示词很直接：用 Three.js 生成一只骑自行车的鹈鹕，支持视角控制与骑行动画。</span></p><p><p><img src="assets/img_02.png"/></p></p><p><span>Qwen4-35B-A3B只用了1分41秒就把单文件页面交了出来，汇报里腿部IK行程、2.2:1传动比、翅膀轻扇、路面滚动写得头头是道。结果点开浏览器一看，这效果一言难尽：</span></p><span></span><h2><span><span>给小朋友做国际象棋教学视频</span></span></h2><p><span>接着换个带点实用性的任务，刚好家里小朋友最近闹着要和我玩国际象棋，我自己一点也不懂，正打算顺手学一下，干脆直接让它来干：帮我做一个国际象棋教学视频，面向零基础的人。</span></p><p><p><img src="assets/img_03.png"/></p></p><p><span>它先自己摸排了一圈本机工具，确认有ffmpeg、PIL和edge-tts的中文女声后，自己拆出12个教学场景，写脚本、逐帧画棋盘再配音合成。第一轮大概花了15分钟，吐出来一支3分多钟的视频：</span></p><p><p><img src="assets/img_04.png"/></p></p><p><span>点开听了一遍，发现配音夹着明显噪音。把问题丢回给Qwen4后，它没瞎改参数，而是写调试脚本一路追到根因。定位完，它把静音字节修成偶数、重建音轨，顺带连渲染脚本一起改好了：</span></p><p><p><img src="assets/img_05.png"/></p></p><p><span>下面是修完噪音后的成品。画面和声音都像模像样，不过我看得还是云里雾里，也不太确定它有没有讲错，懂国际象棋的朋友可以帮忙把把关：</span></p><span></span><h2><span><span>陆家嘴三维实景折腾了十几分钟</span></span></h2><p><span>我又想试试3D能力，让它做个上海陆家嘴三维实景，不过把 </span><code><span>three.js</span></code><span> 打成了 </span><code><span>tree.js</span></code><span>。Qwen倒是秒懂，老老实实照着Three.js去搭东方明珠、三件套和黄浦江，中途还自己起无头Chrome截图检查，发现递归调用把渲染栈干爆了也自己修掉了，整整跑了17分钟：</span></p><p><p><img src="assets/img_06.png"/></p></p><p><span>来来回回折腾了好几轮，但点开最终成品，这效果基本就不指望了：</span></p><p><p><img src="assets/img_07.png"/></p></p><h2><span><span>分析财报和做 PPT</span></span></h2><p><span>最后切回最贴近日常办公的财报分析和PPT制作。我让它解读英伟达最新财报和近期相关事件，结果手一滑又打了错别字，把“事件”写成了“时间”：</span></p><p><p><img src="assets/img_08.png"/></p></p><p><span>第一轮花了大约 11 分钟，它自己抓完FY2027 Q3财报原文和股价数据，在虚拟环境装好 </span><code><span>python-pptx</span></code><span> 搭出了13页深色主题报告。中间我纠正了一下是要补近期相关事件，它接着去翻美国司法部起诉新闻稿、10-Q延迟和美媒报道，把时间线、治理页、风险对照和结论页全部重写了一遍，两轮加起来不到20分钟：</span></p><p><p><img src="assets/img_09.png"/></p></p><p><span>打开最终生成的13页PPT，这份成品的表现明显上了个台阶，数据口径、版式留白和重点提炼都挺稳：</span></p><p><p><img src="assets/img_10.png"/></p></p><p><p><img src="assets/img_11.png"/></p></p><h2><span><span>最后</span></span></h2><p><span>看了一眼DeepSeek Harness底部的整轮统计：这波实测一共跑了17轮、305步，消耗22.9M token，缓存命中率84%，平均生成速度122 token/s，和前面压测出的速度基本吻合，本地跑起来感觉也挺流畅。</span></p><p><span>整体用下来，Qwen4-35B-A3B的能力也很清楚：<span>写脚本、查资料、排工程bug、做财报整理和PPT这类偏逻辑与工具调用的活儿，表现比预期稳得多；一旦碰上强审美或复杂3D视觉还原，就明显力不从心。</span><span>想靠它替代旗舰大模型当日常主力还不够，但放在手边处理离线、敏感或高频长程的本地任务，已经足够好用了。</span></span></p></p></div>
+</div></article></div>
+<button class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到顶部">↑</button>
+</body></html>

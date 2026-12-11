@@ -58,6 +58,25 @@
 - 目录：`wechat-article/openclaw-agent/`（正文 HTML + assets/ 本地图片，含代码块）
 
 
+
+## mcp-cli-dead 文章归档
+
+- 文章：《MCP已死，CLI当立！Perplexity首先放弃使用MCP，全网赞成》（2026）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650451191&idx=1&sn=6b2c3257bc5e6277c7b2cb2927f1667a&chksm=bf24ade4bf2d130eb46b3a100306e9a512f54a037bd9991ec9640b5a0ad2fdb7e81bef147f10
+- 目录：`wechat-article/mcp-cli-dead/`（正文 HTML + assets/ 本地图片，含代码块）
+
+## qwen4-35b-local 文章归档
+
+- 文章：《用了两天Qwen4-35B-A3B，只能说。。。》（2026-12-10）
+- 原文：https://mp.weixin.qq.com/s/3ZCXoJ_C4rl9QdtlQktQ5Q
+- 目录：`wechat-article/qwen4-35b-local/`（正文 HTML + assets/ 本地图片，含代码块）
+
+## minimax-m4-tech 文章归档
+
+- 文章：《深度拆解MiniMax M4：用国产算力突围》（2026-12）
+- 原文：https://mp.weixin.qq.com/s/SiqsiwbgoDBiDfjojAsKrA
+- 目录：`wechat-article/minimax-m4-tech/`（正文 HTML + assets/ 本地图片，含代码块）
+
 ## 微信公众号文章归档（氧域纪元 / AI论文补给站）
 
 - **氧域纪元**：19 篇文章，半导体工艺专题，含完整正文文字与图片

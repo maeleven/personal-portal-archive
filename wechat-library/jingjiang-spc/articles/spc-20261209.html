@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>什么样的业务适合做SPC？记住三个关键词</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+body[data-theme="dark"]{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}
+body[data-theme="light"]{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow)}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.topbar .actions{display:flex;gap:8px}
+button{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 11px;font-size:13px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.wrap{max-width:860px;margin:24px auto;padding:0 16px}
+h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+.article{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:24px 28px;box-shadow:var(--shadow)}
+.article p,.article section,.article li,.article blockquote{margin:0 0 16px}
+.article h2{font-size:21px;margin:28px 0 14px;padding-left:10px;border-left:4px solid var(--accent)}
+.article h3,.article h4{font-size:18px;margin:24px 0 12px}
+.article ul,.article ol{padding-left:24px}
+.article li{margin-bottom:8px}
+.article blockquote{border-left:4px solid var(--accent);background:var(--code-bg);padding:12px 16px;border-radius:0 6px 6px 0;color:var(--muted)}
+.article img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.article pre{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+.article code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+.article :not(pre)>code{background:var(--code-bg);padding:2px 5px;border-radius:4px;font-size:13.5px}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.article th,.article td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+.article th{background:var(--code-bg)}
+#toTop{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:18px;background:var(--accent);color:#fff;border:none;box-shadow:var(--shadow)}
+#toTop.show{display:flex}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin:28px 0}
+@media(max-width:600px){.article{padding:16px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="../index.html">← 返回目录</a>
+  <div class="actions">
+    <button onclick="toggleTheme()" id="themeBtn">切换主题</button>
+  </div>
+</div>
+<div class="wrap">
+  <h1>什么样的业务适合做SPC？记住三个关键词</h1>
+  <div class="article">
+<div class="timeline-body">
+<p>经常有人问，SPC适合哪些行业？</p>
+<p>汽车零部件行业适合吗？电子行业适合吗？食品行业适合吗？家具行业适合吗？</p>
+<p>其实，我觉得这个问题可以换一个角度来思考。</p>
+<p>与其研究哪些行业适合做SPC，不如研究什么样的业务适合做SPC。</p>
+<p>即使在同一家企业中，有些业务非常适合应用SPC，有些业务却没有太大的必要。</p>
+<p>那么，如何判断呢？</p>
+<p>我总结了三个关键词：<strong>高频、重复、可量化。</strong></p>
+<h2>一、高频：有没有持续产生的数据？</h2>
+<p>SPC研究的是过程的变化，而不是某一次的结果。</p>
+<p>如果一个业务每个月只产生一个数据，那么积累25个数据就需要两年多的时间。</p>
+<p>即使能够进行统计分析，其及时发现异常的价值也可能比较有限。</p>
+<p>但如果一个业务每天产生几十个、几百个，甚至几万个数据，情况就完全不一样了。</p>
+<p>例如：</p>
+<ul>
+<li>机械加工过程中的产品尺寸；</li>
+<li>食品生产过程中的灌装重量；</li>
+<li>注塑过程中的产品重量；</li>
+<li>自动化设备的加工时间；</li>
+<li>生产过程中的温度、压力、电流。</li>
+</ul>
+<p>这些数据不断产生，我们就有机会持续观察过程的变化，及时发现异常。</p>
+<p>当然，高频是相对的。</p>
+<p>对于一个生产周期较长的产品，每天检测一次可能已经足够；对于一条高速生产线，每小时检测一次可能都不够。</p>
+<p>也不是说低频业务就不能应用SPC。</p>
+<p>关键在于数据产生的频率，能否满足我们识别过程变化和及时采取措施的需要。</p>
+<h2>二、重复：是不是在观察同一个过程？</h2>
+<p>这一点非常重要，也很容易被忽略。</p>
+<p>有大量的数据，不代表就适合做SPC。</p>
+<p>例如一家物流企业，每天有几百辆货车发往全国各地。</p>
+<p>我们能不能把所有货车的运输时间放在一起做控制图？</p>
+<p>显然不太合理。</p>
+<p>广州到佛山的运输时间，与广州到北京的运输时间，本身就存在很大的差异。</p>
+<p>把这些数据混在一起，分析出来的变异，很大程度上只是不同运输路线之间的差异，而不是运输过程本身的变化。</p>
+<p>但如果我们研究的是广州到佛山这条固定路线，在相近的运输条件下，每次运输所需要的时间，就有了应用SPC的基础。</p>
+<p>再比如自动化仓库。</p>
+<p>仓库每天可能有几千次自动移库任务。如果我们对相同类型、相近距离的移库任务进行持续监控，就有机会发现设备运行效率的变化。</p>
+<p>某台设备以前完成一次移库任务平均需要60秒，最近逐渐增加到了70秒、80秒。</p>
+<p>设备没有故障，任务也都顺利完成了，但过程已经发生了变化。</p>
+<p>这就是SPC可以发挥作用的地方。</p>
+<p>制造企业中也存在大量类似的情况。</p>
+<p>不同产品、不同设备、不同工艺条件的数据，不能因为检测项目名称相同，就随意放在一起分析。</p>
+<p>当然，如果能够通过合理的分层、标准化等方法消除这些差异，也可以对不同过程进行综合监控。</p>
+<p>所以，这里所说的重复，不是要求每一次业务活动完全相同，而是要求我们观察的过程具有足够的可比性。</p>
+<h2>三、可量化：能不能用数据描述这个过程？</h2>
+<p>SPC是一种基于数据的过程管理方法。</p>
+<p>如果一个业务无法通过数据进行描述，那么应用SPC就比较困难。</p>
+<p>不过，很多看起来难以量化的业务，实际上只是我们还没有找到合适的指标。</p>
+<p>例如设备运行状态。</p>
+<p>我们可能习惯用正常、异常、良好、不良来描述设备状态。</p>
+<p>但如果进一步研究，就会发现设备运行状态可以通过很多数据来反映：</p>
+<ul>
+<li>单次加工时间；</li>
+<li>运行电流；</li>
+<li>振动幅度；</li>
+<li>设备温度；</li>
+<li>单位产品能耗；</li>
+<li>故障发生次数。</li>
+</ul>
+<p>再比如仓库运行效率。</p>
+<p>除了统计每天完成多少出入库任务，还可以研究单次任务执行时间、设备等待时间、移库时间等。</p>
+<p>甚至是研发工作，也有适合应用SPC的场景。</p>
+<p>研发项目本身可能是一次性的，不一定适合直接应用SPC。但研发过程中反复进行的实验、试制、性能测试，却可能具备应用SPC的条件。</p>
+<p>另外，可量化并不意味着必须能够测量出长度、重量、温度这样的连续型数据。</p>
+<p>不合格品数量、不合格率、单位产品缺陷数等计数型数据，同样可以应用SPC。</p>
+<p>关键是数据要有明确的定义，采集方式要相对一致，能够真实反映我们所关注的过程。</p>
+<h2>四、重新看看制造企业里的这些业务</h2>
+<p>如果按照高频、重复、可量化这三个条件，重新审视一家制造企业，就会发现，适合应用SPC的业务远比我们想象的多。</p>
+<table>
+<thead>
+<tr>
+<th>业务领域</th>
+<th>可以研究的SPC应用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>研发</td>
+<td>重复实验数据、产品性能测试、试制过程参数</td>
+</tr>
+<tr>
+<td>采购</td>
+<td>来料检测数据、供应商批次质量稳定性</td>
+</tr>
+<tr>
+<td>生产</td>
+<td>加工时间、生产节拍、工艺参数、材料利用率</td>
+</tr>
+<tr>
+<td>质量</td>
+<td>产品尺寸、重量、性能、不合格率、缺陷数量</td>
+</tr>
+<tr>
+<td>设备</td>
+<td>运行温度、电流、振动、加工时间</td>
+</tr>
+<tr>
+<td>能源</td>
+<td>单位产品耗电量、耗水量、耗气量</td>
+</tr>
+<tr>
+<td>物流</td>
+<td>固定路线运输时间、仓库移库时间</td>
+</tr>
+<tr>
+<td>自动化</td>
+<td>AGV任务执行时间、机器人作业周期</td>
+</tr>
+</tbody>
+</table>
+<p>这些业务有些属于质量管理，有些属于生产管理，有些属于设备管理，还有些属于物流管理。</p>
+<p>但从统计学的角度来看，它们并没有那么大的区别。</p>
+<p>它们都是持续运行的过程，都可能存在变异，都可能发生异常，也都有进一步改善的空间。</p>
+<p>这也是为什么我一直认为，SPC不应该只是质量部门的工具。</p>
+<h2>五、有些业务，我们一直在统计，却没有进行统计过程控制</h2>
+<p>这一点，我觉得很值得企业管理人员思考。</p>
+<p>现在很多制造企业已经建设了MES、ERP、QMS、WMS等信息系统，也积累了大量的数据。</p>
+<p>但这些数据是如何使用的呢？</p>
+<p>很多时候，我们只是统计每天、每周、每个月的结果。</p>
+<p>例如：</p>
+<ul>
+<li>这个月的平均加工时间是多少？</li>
+<li>这个月的材料利用率是多少？</li>
+<li>这个月的平均运输时间是多少？</li>
+<li>这个月的单位产品能耗是多少？</li>
+</ul>
+<p>这些统计当然有价值，但它们更多是在告诉我们过去发生了什么。</p>
+<p>假设某条生产线的单件加工时间，原来稳定在30秒左右，最近逐渐增加到了32秒。</p>
+<p>如果我们只是每个月统计一次平均加工时间，这种变化可能会被大量历史数据所掩盖。</p>
+<p>等到月底发现生产效率下降的时候，问题可能已经持续了很长时间。</p>
+<p>如果我们能够持续监控加工时间的变化，就有机会更早发现问题。</p>
+<p>同样的数据，不同的使用方式，产生的管理价值可能完全不同。</p>
+<p><strong>有数据、有统计报表，并不代表企业已经在进行统计过程控制。</strong></p>
+<p>很多企业其实并不缺少SPC所需要的数据，只是还没有想到可以用SPC的方法来管理这些数据。</p>
+<h2>六、适合做SPC，不代表一定要做SPC</h2>
+<p>前面讲了三个关键词，但我还想补充一个问题。</p>
+<p>如果一个业务同时满足高频、重复、可量化三个条件，是不是就一定要做SPC？</p>
+<p>也不一定。</p>
+<p>我们还需要考虑：</p>
+<ul>
+<li>这个过程发生变化，会给企业带来什么影响？</li>
+<li>发现异常之后，有没有办法调查原因、采取措施？</li>
+<li>降低过程变异，能不能改善质量、降低成本或者提高效率？</li>
+</ul>
+<p>如果一个过程虽然有大量的数据，但它的变化对企业经营几乎没有影响，那么投入大量资源进行监控，可能没有太大的必要。</p>
+<p>反过来，有些过程虽然数据产生的频率不高，但一旦发生异常，就可能造成严重的质量问题或者经济损失，同样值得重视。</p>
+<p>还有一些高频数据，例如设备每秒采集的温度、电流和振动数据，相邻数据之间可能存在很强的相关性。</p>
+<p>这类数据也不能简单地套用传统控制图，而需要选择合适的统计方法。</p>
+<p>SPC不是控制图越多越好，也不是监控的数据越多越好。</p>
+<p>我们最终还是要回到企业管理的目的。</p>
+<p><strong>发现有价值的异常，控制有影响的变异，改善有经济意义的过程。</strong></p>
+<h2>七、写在最后</h2>
+<p>如果你在一家制造企业工作，不妨抽一点时间，重新看看企业里的各项业务。</p>
+<ul>
+<li>看看哪些业务每天都在重复进行。</li>
+<li>看看哪些业务每天都在产生大量的数据。</li>
+<li>看看哪些业务的波动正在影响产品质量、生产效率或者经营成本。</li>
+</ul>
+<p>你可能会发现，很多以前从来没有考虑过应用SPC的地方，其实非常适合应用SPC。</p>
+<p>甚至不需要增加新的检测设备，也不需要增加新的数据采集工作，因为这些数据可能早就存在于企业的信息系统中了。</p>
+<p>我们缺少的，可能只是一种看待数据和管理过程的新思路。</p>
+<p>以后再有人问我，什么行业适合做SPC，我可能不会直接回答他。</p>
+<p>我会反过来问三个问题：</p>
+<ul>
+<li>你的业务是否高频发生？</li>
+<li>你的业务是否重复进行？</li>
+<li>你的业务是否可以量化？</li>
+</ul>
+<p>如果三个答案都是肯定的，那么这个业务就值得研究一下SPC的应用价值。</p>
+<p>至于它属于质量部门、生产部门、研发部门，还是物流部门，其实没有那么重要。</p>
+<p>毕竟，过程变异并不会因为企业划分了不同的部门，就停止发生。</p>
+
+  </div>
+  <div class="foot">文章归档 · 第 202 / 202 篇</div>
+</div>
+<button id="toTop" title="回到顶部">↑</button>
+<script>
+const btn=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{btn.classList.toggle('show',window.scrollY>400)});
+btn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+function toggleTheme(){
+  const b=document.body, cur=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  const dark=cur==='#0d1117'||b.dataset.theme==='dark';
+  b.dataset.theme=dark?'light':'dark';
+}
+</script>
+</body>
+</html>

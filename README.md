@@ -9,7 +9,7 @@
 | 公众号 | 文章数 | 图片数 | 入口 |
 |---|---:|---:|---|
 | AINLP（nlpjob） | 256 | 2976 | [总目录](docs/index.html) |
-| 精讲 SPC | 200 | 900 | [SPC 目录](wechat-library/jingjiang-spc/index.html) |
+| 精讲 SPC | 202 | 900 | [SPC 目录](wechat-library/jingjiang-spc/index.html) |
 | 硅基火花 | 70 | 481 | [硅基火花目录](wechat-library/guiji-huohua/index.html) |
 
 根目录 `index.html` 为统一门户，可从这里进入三个归档。
@@ -90,4 +90,12 @@
 
 - 总目录：[index.html](wechat-library/xinhai-shiyi/index.html)
 - 文章清单：[manifest.json](wechat-library/xinhai-shiyi/manifest.json)
+
+
+## 精讲SPC 文章归档
+
+已归档精讲SPC文章 202 篇（含官网历史补全与微信公众号增量文章），全文与图片均本地化，仅保留站内相对链接。
+
+- 目录入口：[wechat-library/jingjiang-spc/index.html](wechat-library/jingjiang-spc/index.html)
+- 本次新增：官网历史 id 94；微信文章 id 20261209（2026-12-09《什么样的业务适合做SPC？记住三个关键词》）
 

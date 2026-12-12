@@ -276,6 +276,12 @@
   "images": 9
  },
  {
+  "id": 94,
+  "title": "SPC在汽车制造过程的应用",
+  "file": "articles/spc-94.html",
+  "images": 0
+ },
+ {
   "id": 95,
   "title": "如何整合大模型做SPC分析",
   "file": "articles/spc-95.html",
@@ -1198,5 +1204,12 @@
   "title": "SPC能力分析，只看最近25点的Cpk就够了吗",
   "file": "articles/spc-249.html",
   "images": 5
+ },
+ {
+  "id": 20261209,
+  "title": "什么样的业务适合做SPC？记住三个关键词",
+  "file": "articles/spc-20261209.html",
+  "images": 0,
+  "source": "wechat"
  }
 ]

@@ -99,3 +99,39 @@
 - 目录入口：[wechat-library/jingjiang-spc/index.html](wechat-library/jingjiang-spc/index.html)
 - 本次新增：官网历史 id 94；微信文章 id 20261209（2026-12-09《什么样的业务适合做SPC？记住三个关键词》）
 
+
+## astraguide 文章归档
+
+- 文章：《GPT-6.3 Astra最佳使用指南和实践》（2026-12-12）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650458777&idx=1&sn=fc828615b1bc8b92bbd4e551963f8f55&chksm=bf2682f0c42f7d22a77650745d2a7a789c4972d9514d3264088cf0ff29bead27bf258cd38871
+- 目录：`wechat-article/astraguide/`（正文 HTML + assets/ 本地图片，含代码块）
+
+## model7 文章归档
+
+- 文章：《Anthropic罕见踩刹车：未公开Model 7跨过红线，AI研发速度直接翻倍》（2026-12-12）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650458768&idx=1&sn=f173bcf055f4e5a2704768ca189b2024&chksm=bf20ca0aee1fc225bb472888c97bd1cc303c3102b674b3ff35f7eacef4961cc937b878833b7f
+- 目录：`wechat-article/model7/`（正文 HTML + assets/ 本地图片，含代码块）
+
+## fermat 文章归档
+
+- 文章：《1000个Claude Agent怎样复现费马大定理的证明》（2026-12-11）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650458649&idx=1&sn=3ccce5cf75ff621aa9c793a5bdc1c8c8&chksm=bfd95da4869473f42b0b944407163ab2a68b427e5ee83a5aca92c836cd0e7db827d4079524a6
+- 目录：`wechat-article/fermat/`（正文 HTML + assets/ 本地图片，含代码块）
+
+## astra25 文章归档
+
+- 文章：《GPT-6.3 Astra杀回来了，6.2只活了25天！！》（2026-12-12）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650458763&idx=1&sn=0b0dc7f266e80e028e87aa75c042dd3a&chksm=bf17c29a4581b4867c2753782ade0586731b3a87c375dfd0210335b38431fb8694179bb16c67
+- 目录：`wechat-article/astra25/`（正文 HTML + assets/ 本地图片，含代码块）
+
+## nvidia-neurips 文章归档
+
+- 文章：《英伟达这篇NeurIPS最佳论文，把小模型后训练讲透了》（2026-12-11）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650458682&idx=1&sn=dedb3b3515c6b0a53993f55b6928c5f6&chksm=bfecb92382f8ee7c6f75aa7082708549d83b104129d04f6b3f2b3240d2b7001b28d9daf60226
+- 目录：`wechat-article/nvidia-neurips/`（正文 HTML + assets/ 本地图片，含代码块）
+
+## pr-review 文章归档
+
+- 文章：《PR每45天翻一倍，Anthropic的代码评审怎么跟上？》（2026-12-10）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650458623&idx=1&sn=a390caf755f09b8a6ae983833533e7ea&chksm=bfe22c10dc7a4f4396cd24b31fd81dfa15aad167204b434d6800c6c7566a1862ab1a12ac59ad
+- 目录：`wechat-article/pr-review/`（正文 HTML + assets/ 本地图片，含代码块）

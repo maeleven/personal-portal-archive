@@ -135,3 +135,9 @@
 - 文章：《PR每45天翻一倍，Anthropic的代码评审怎么跟上？》（2026-12-10）
 - 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650458623&idx=1&sn=a390caf755f09b8a6ae983833533e7ea&chksm=bfe22c10dc7a4f4396cd24b31fd81dfa15aad167204b434d6800c6c7566a1862ab1a12ac59ad
 - 目录：`wechat-article/pr-review/`（正文 HTML + assets/ 本地图片，含代码块）
+
+## openai-astral-video 文章归档
+
+- 文章：《OpenAI工程师亲述：用GPT-6.3 Astra执导自己的发布视频》（2026-12-13）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650458890&idx=1&sn=2920e3a13e91bbbe16b57213cf97dc92&chksm=bfe865a0dcff495e3a3b48ecc796ee40d32d6a079d27244ec39ed75e6ad54c21f7d29427e69b
+- 目录：`wechat-article/openai-astral-video/`（正文 HTML + assets/ 本地图片，含代码块）

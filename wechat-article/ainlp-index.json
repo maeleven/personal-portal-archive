@@ -107,6 +107,15 @@
       "file": "wechat-article/pr-review/index.html",
       "images": 5,
       "pre": 0
+    },
+    {
+      "title": "OpenAI工程师亲述：用GPT-6.3 Astra执导自己的发布视频",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650458890&idx=1&sn=2920e3a13e91bbbe16b57213cf97dc92&chksm=bfe865a0dcff495e3a3b48ecc796ee40d32d6a079d27244ec39ed75e6ad54c21f7d29427e69b",
+      "slug": "openai-astral-video",
+      "pub": "2026-12-13",
+      "file": "wechat-article/openai-astral-video/index.html",
+      "images": 6,
+      "pre": 0
     }
   ],
   "library": 256

@@ -55,7 +55,7 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <p>这时候，你可以想想 <strong>CUSUM（累积和）控制图</strong>。</p>
 <p>它不盯单点跳不跳 3σ，而是把“相对目标的偏离”一点一点累积起来。小漂移、慢性偏移，往往比常规控制图更早露头。</p>
 <p>网上公式一大堆，看着头晕。我干脆用 Excel 把<strong>单值</strong>、<strong>子组</strong>两套都手搓了一遍，做成可改数据、公式全透明的模板。文末有完整文件，直接下就能复算。</p>
-<p><em>（也顺便说一声：我们做的 <strong>斌果 SPC</strong>，现在也已经支持 CUSUM 控制图了。Excel 适合把算法吃透；产线实时看图、自动判异、多项目看板，还是软件省事。）</em></p>
+<p><em>（也顺便说一声：我们做的 <strong>斌果 SPC</strong>，现在也已经支持 CUSUM 控制图了。Excel 适合把算法吃透；产线实时看图、自动判异、多项目看板，还是软件省事。）</em></p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>版本升级只在服务器上做一次，各终端下次打开浏览器就是新版本。</li><li>每块板的追溯记到序列号，审厂时按VDA6.3调取当时的记录。</li><li>按手头的事选专题：看监控、做采集、出报告，或把异常收到关闭。</li></ul></aside>
 <h2>先讲清楚：CUSUM 在算什么？</h2>
 <p>常规的休哈特控制图只看<strong>当前点</strong>；而 CUSUM控制图带有“记忆”。</p>
 <p>它的核心思想只有三步：</p>
@@ -81,7 +81,7 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <h3>单值</h3>
 <p><img alt="image.png" loading="lazy" src="../assets/203_img05.png"/></p>
 <h4>1. 表头结构</h4>
-<p>主要包含：<code>序号</code>、<code>Xj</code>（测量值）、<code>ci</code>（偏差）、<code>C+i</code>（上累积）、<code>C-i</code>（下累积）、<code>极差</code>（移动极差 MR），以及 <code>UCL</code> / <code>LCL</code> / <code>CL</code>。</p>
+<p>主要包含：<code>序号</code>、<code>Xj</code>（测量值）、<code>ci</code>（偏差）、<code>C+i</code>（上累积）、<code>C-i</code>（下累积）、<code>极差</code>（移动极差 MR），以及 <code>UCL</code> / <code>LCL</code> / <code>CL</code>。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>按设备、班次和模具把过程能力拆开，先看是哪一层把整体拉低。</li><li>方案按工序来看：机加工、贴片、紧固件热处理，以及新能源三电。</li><li>浏览器里做CPK模拟、回归、T检验、分布拟合和方差分析。</li></ul></aside>
 <h4>2. 右侧参数区（以 K 列和 L 列为例）</h4>
 <table>
 <thead>
@@ -279,10 +279,10 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 </ul>
 <p><strong>建议组合拳：</strong> 常规巡检用常规控制图监控大突变，对质量要求极高的关键特性/易漂移工序，并行叠加 CUSUM 进行早期预警。</p>
 <h3>如果需要模板</h3>
+<p>如果觉得上面的太难无法复刻，Excel我们已经做好了，v下面两个v信获取：</p>
 
- </div>
   </div>
-  <div class="foot">文章归档 · 第 154 / 200 篇</div>
+  <div class="foot">文章归档 · 第 155 / 202 篇</div>
 </div>
 <button id="toTop" title="回到顶部">↑</button>
 <script>

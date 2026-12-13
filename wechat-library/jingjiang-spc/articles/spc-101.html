@@ -50,8 +50,8 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
   <div class="article">
 <div class="timeline-body">
 <p data-pm-slice="0 0 []" data-sourcepos="3:1-3:209">在使用统计过程控制 (SPC) 分析有子组的检测数据时，我们可以采用多种控制图来监控过程的稳定性和变异性。常见的 <span data-pm-slice="0 0 []">X̄</span>-S 控制图和 <span data-pm-slice="0 0 []">X̄</span>-R 控制图实际上是两种控制图的组合。为了更清晰地理解它们的应用和差异，本文将把这些组合拆分成单个的控制图进行说明。</p>
-<p data-sourcepos="5:1-5:137">对于有子组的检测数据，主要的计量型控制图包括以下四种：<span data-pm-slice="0 0 []">X̄ </span>控制图、R 控制图、S 控制图 和 <span data-pm-slice="0 0 []">X̄ </span>的移动极差控制图。它们各自基于不同的统计量，适用于不同的场景，并提供关于过程稳定性的不同观察角度。</p>
-
+<p data-sourcepos="5:1-5:137">对于有子组的检测数据，主要的计量型控制图包括以下四种：<span data-pm-slice="0 0 []">X̄ </span>控制图、R 控制图、S 控制图 和 <span data-pm-slice="0 0 []">X̄ </span>的移动极差控制图。它们各自基于不同的统计量，适用于不同的场景，并提供关于过程稳定性的不同观察角度。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>物料号对照和每一次外部访问都留有记录，事后能核对谁看过。</li><li>注塑机的设定温度一改，后面读到的实测值就进入另一个检测项目。</li><li>先找和自己工序相近的那一篇，再对照里面的采集方式和判异。</li></ul></aside>
+<section data-pm-slice="0 0 []"></section>
 <h2><strong>X̄ 控制图 (X-bar Chart)</strong></h2>
 <ul class="list-paddingleft-1">
 <li><strong>原理:</strong>
@@ -73,7 +73,7 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <section> <span data-pm-slice="0 0 []">X̄ </span>图主要关注数据的集中趋势，而不直接反映数据的离散程度。、</section>
 </li>
 </ul>
-
+<section data-pm-slice="1 4 []"></section>
 <h2><strong>R 控制图 (Range Chart)</strong></h2>
 <ul class="list-paddingleft-1">
 <li><strong>原理:</strong>
@@ -98,7 +98,7 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <section> R 图直接反映子组内部数据的波动范围，计算简单，但当子组样本容量较大时，对过程变异的估计可能不如 S 图精确。</section>
 </li>
 </ul>
-
+<section data-pm-slice="1 4 []"></section>
 <h2><strong>S 控制图 (Standard Deviation Chart)</strong></h2>
 <ul class="list-paddingleft-1">
 <li><strong>原理:</strong>
@@ -120,7 +120,7 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <section> S 图与 R 图类似，都用于监控过程的变异性，但 S 图使用标准差作为衡量变异的指标，对样本信息的利用率更高，因此在较大样本容量下更灵敏。</section>
 </li>
 </ul>
-
+<section data-pm-slice="1 4 []"></section>
 <h2><strong>S均值的移动极差控制图 ( X̄ -Moving Range Chart for Subgroups)</strong></h2>
 <ul class="list-paddingleft-1">
 <li><strong>原理:</strong>
@@ -147,13 +147,14 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <section> 与标准的 <span data-pm-slice="0 0 []">X̄</span>-R/S 图不同，<span data-pm-slice="0 0 []">X̄</span>-移动极差图的变异性评估是基于<strong>组间</strong>的均值差异，而不是直接利用组内的变异信息。它更关注相邻子组平均水平的稳定性。</section>
 </li>
 </ul>
-
-<section><img loading="lazy" src="../assets/101_img01.png"/></section>
-
+<section></section>
+<section><img alt="" loading="lazy" src="../assets/101_img01.png" width="600"/></section>
+<section data-pm-slice="1 4 []"></section>
 <h2><strong>总结</strong></h2>
-<p data-sourcepos="47:1-47:320">选择合适的控制图对于有效地监控有子组的检测数据至关重要。在大多数情况下，<strong><span data-pm-slice="0 0 []">X̄ </span>控制图与 R 控制图（小样本容量）或 S 控制图（大样本容量）的组合 ( <span data-pm-slice="0 0 []">X̄</span>-R 和 <span data-pm-slice="0 0 []">X̄</span>-S 控制图)</strong> 是监控过程中心趋势和变异性的标准方法。均值的移动极差控制图则提供了一种额外的视角，侧重于监控相邻子组平均水平的波动。理解每种控制图的原理、应用场景和差异，能够帮助质量专业人员更有效地进行过程监控和改进。</p> </div>
+<p data-sourcepos="47:1-47:320">选择合适的控制图对于有效地监控有子组的检测数据至关重要。在大多数情况下，<strong><span data-pm-slice="0 0 []">X̄ </span>控制图与 R 控制图（小样本容量）或 S 控制图（大样本容量）的组合 ( <span data-pm-slice="0 0 []">X̄</span>-R 和 <span data-pm-slice="0 0 []">X̄</span>-S 控制图)</strong> 是监控过程中心趋势和变异性的标准方法。均值的移动极差控制图则提供了一种额外的视角，侧重于监控相邻子组平均水平的波动。理解每种控制图的原理、应用场景和差异，能够帮助质量专业人员更有效地进行过程监控和改进。</p>
+
   </div>
-  <div class="foot">文章归档 · 第 53 / 200 篇</div>
+  <div class="foot">文章归档 · 第 54 / 202 篇</div>
 </div>
 <button id="toTop" title="回到顶部">↑</button>
 <script>

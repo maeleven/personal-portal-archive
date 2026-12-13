@@ -61,7 +61,7 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <p>比如刀具磨损等的偏移，我们工程师是很清楚的，知道在刀具的正常使用周期内依然是没有问题的。</p>
 <p>但也有一些做法，就是人工定义控制限，比如加减3.5个sigma，这样报警确实减少了，但一些原本应该发现的问题就会被掩盖了。</p>
 <h2>二、不改变控制限，改变判异规则</h2>
-<p>一般控制图都会用到一个点超出3sigma这个判异规则，但海量数据，偶尔出现越界点也不罕见。</p>
+<p>一般控制图都会用到一个点超出3sigma这个判异规则，但海量数据，偶尔出现越界点也不罕见。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>涂布、卷绕和绕线的连续参数，经MQTT或OPC UA进入SPC。</li><li>现场过程诊断和软件实施可以写在同一份合同里，一起派人到厂。</li><li>质检电脑用浏览器访问，Windows、统信或麒麟都不必装客户端。</li></ul></aside>
 <p>我们可以尝试设计另一个判异规则</p>
 <p>比如同时使用：</p>
 <ul>
@@ -87,14 +87,15 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <p><img alt="image.png" loading="lazy" src="../assets/233_img05.png"/></p>
 <p>我们是这样考虑的：只要这个检测项还有未关闭OCAP单据的时候，后续异常会自动关联到现有的OACA单，就不要重复处理单据，并且能保留异常记录。</p>
 <h2>最后</h2>
-<p><strong>所有必须要求SPC软件能到不同的检测项目配置不同的判异规则。</strong></p>
+<p><strong>所有必须要求SPC软件能到不同的检测项目配置不同的判异规则。</strong></p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>车间工控机和平板用浏览器打开控制图，不用逐台安装客户端。</li><li>供应商端暂时离线时，厂内监控继续用本地数据，现场不中断。</li><li>200℃和100℃是两套过程，按当前生效的设定温度分开建立项目。</li></ul></aside>
 <p>比如50个点有2个，4sigma，这些都需要根据各个检测特性单独评估参数。</p>
 <p>希望能尽量减少误报，但真正的异常又要能尽快发现。</p>
 <p>面对海量的数据，<strong>如果要求每一个异常点都做OCAP，很难做下去，并且浪费很多人力资源。</strong></p>
 <p>但也不能为了减少工作量而放宽控制限来隐藏真正需要关注的异常。</p>
-<p>这时候就需要我们从判异规则、报警去重、异常事件合并、OCAP处理机制等方面组合一个合理的方案。</p> </div>
+<p>这时候就需要我们从判异规则、报警去重、异常事件合并、OCAP处理机制等方面组合一个合理的方案。</p>
+
   </div>
-  <div class="foot">文章归档 · 第 184 / 200 篇</div>
+  <div class="foot">文章归档 · 第 185 / 202 篇</div>
 </div>
 <button id="toTop" title="回到顶部">↑</button>
 <script>

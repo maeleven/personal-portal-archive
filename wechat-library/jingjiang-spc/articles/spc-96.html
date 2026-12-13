@@ -50,7 +50,7 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
   <div class="article">
 <div class="timeline-body">
 <section>在智能制造时代，AI技术正深刻变革着质量管理领域。本文介绍一种基于人工智能的 SPC 分析方法 (AI-SPC)， 该方法利用机器学习算法预测检测数据未来趋势， 实现更精准的异常预警， 助力企业提升产品质量、降低生产成本， 迈向智能化质量管理新阶段。</section>
-<section><img loading="lazy" src="../assets/96_img01.png"/></section>
+<section><img alt="" loading="lazy" src="../assets/96_img01.png" width="800"/></section>
 <section>本文主要分为四部分：</section>
 <ol class="list-paddingleft-1">
 <li>
@@ -66,10 +66,10 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <section>应用价值</section>
 </li>
 </ol>
-
+<section></section>
 <section><strong>一、流程设计</strong></section>
 <section>下面一个SPC整合AI预测的流程图。</section>
-<section><img loading="lazy" src="../assets/96_img02.png"/></section>
+<section><img alt="" loading="lazy" src="../assets/96_img02.png" width="800"/></section>
 <section><strong>①定时检测需要重建预测模型的检测项目</strong></section>
 <section>为了保证预测模型的有效性和准确性，需要对检测项目设定模型重建周期。重建周期可以基于时间间隔（例如：每周、每月）或者数据更新量来设定。只有当检测项目的新增检测数据量达到预设阈值，或者距离上次模型重建时间超过设定周期时，才会触发模型重建。</section>
 <section><strong>② 模型重建：多算法模型训练与优选</strong></section>
@@ -77,7 +77,7 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <section><strong>③ 记录并存储最佳预测模型：</strong></section>
 <section>系统将记录并存储每个检测项目的最佳预测模型信息，包括：最优算法名称及版本、模型参数、预测效果评估指标 (例如：RMSE、MAE)、模型训练时使用的特征变量 等关键信息。这些信息将存储在数据库中，并与对应的检测项目关联，方便后续的模型调用、效果追踪和管理，为后续模型优化和性能监控提供依据。</section>
 <section><strong>④预测未来N个点</strong></section>
-<section>基于最佳模型预测未来N个检测点：根据用户设定的预测步长 N (例如：预测未来 3 个、5 个、10 个检测点)，系统将调用已存储的最佳预测模型，对未来 N 个检测点的数据进行预测，并记录预测结果。预测步长 N 的设定可以根据实际生产需求和预警提前量来确定。预测结果将以数据表或图表的形式进行存储，以便后续分析和展示，为预测型SPC控制图的绘制提供数据基础。⑤把预测果并入实际值</section>
+<section>基于最佳模型预测未来N个检测点：根据用户设定的预测步长 N (例如：预测未来 3 个、5 个、10 个检测点)，系统将调用已存储的最佳预测模型，对未来 N 个检测点的数据进行预测，并记录预测结果。预测步长 N 的设定可以根据实际生产需求和预警提前量来确定。预测结果将以数据表或图表的形式进行存储，以便后续分析和展示，为预测型SPC控制图的绘制提供数据基础。⑤把预测果并入实际值</section><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>每篇写清数据从哪台设备或哪个系统来，最后进了哪个检测项目。</li><li>方案按工序来看：机加工、贴片、紧固件热处理，以及新能源三电。</li><li>采购前先确认部署边界：服务器放在厂内，车间用浏览器访问。</li></ul></aside>
 <section><strong>⑤把预测结果并入实际值</strong></section>
 <section>预测值与实际值融合，构建AI-SPC控制图：系统将把预测得到的未来 N 个检测点的预测值与已有的实际检测数据进行整合，在传统的 SPC 控制图基础上，增加预测值曲线，形成 AI-SPC 预测控制图。例如，可以将预测值以虚线或不同颜色线条的形式添加到 X-bar 控制图中， 使得控制图不仅展示历史数据，也包含了未来趋势的预测信息，帮助用户更全面地掌握过程状态。</section>
 <section><strong>⑥执行八大判异规则</strong></section>
@@ -85,8 +85,8 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <section><strong>⑦异常预警</strong></section>
 <section>异常预警与多渠道通知：当系统检测到 AI-SPC 控制图出现判异信号 (即触发了设定的判异规则) 时， 表明预测未来可能发生质量异常或过程波动。系统将立即启动异常预警机制，通过预设的接口 (例如：API 接口)、电子邮件、企业微信、短信等多种渠道，向相关人员 (例如：质量管理人员、生产线负责人) 发送实时预警通知， 通知内容可以包含：异常发生的检测项目、判异规则类型、预测异常趋势、以及建议的处置措施等信息。</section>
 <section><strong>⑧新的检测数据进来</strong></section>
-<section>数据驱动的持续优化：新数据更新与模型自迭代：随着新的检测数据不断产生，系统将持续监测检测项目的新增数据量。当新增数据量达到预设阈值时，系统将自动触发模型重建流程 (返回步骤 ①)， 使用最新的检测数据重新训练模型，并进行模型优选，实现预测模型的自迭代和持续优化， 确保模型始终能够捕捉最新的数据特征，并提供最准确的预测。整个流程形成一个数据驱动的闭环系统， 不断学习和适应新的数据模式， 从而实现更智能、更精准的 SPC 分析，为质量管理提供持续的价值。</section>
-
+<section>数据驱动的持续优化：新数据更新与模型自迭代：随着新的检测数据不断产生，系统将持续监测检测项目的新增数据量。当新增数据量达到预设阈值时，系统将自动触发模型重建流程 (返回步骤 ①)， 使用最新的检测数据重新训练模型，并进行模型优选，实现预测模型的自迭代和持续优化， 确保模型始终能够捕捉最新的数据特征，并提供最准确的预测。整个流程形成一个数据驱动的闭环系统， 不断学习和适应新的数据模式， 从而实现更智能、更精准的 SPC 分析，为质量管理提供持续的价值。</section><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>规格和规则先绑在检测项目上，分析、监控和看板用的是同一批数。</li><li>服务器授权一次买断，不按年收取授权费，也不限用户和检测点。</li><li>巡检会看备份是否成功、访问并发和数据库，做完给出书面报告。</li></ul></aside>
+<section></section>
 <section><strong>二、核心理念</strong></section>
 <ol class="list-paddingleft-1">
 <li>
@@ -99,7 +99,7 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <section><strong>预警与优化：</strong>  AI-SPC流程在预警与优化方面，体现出智能质量管理的前瞻性。<strong>多渠道预警机制</strong>保证了异常信息的实时触达，为企业争取了宝贵的响应时间。更重要的是，<strong>数据驱动的模型自迭代更新</strong>机制，赋予了系统持续学习与进化的能力，确保AI-SPC系统能够长期保持最佳性能，不断适应生产过程的变化。</section>
 </li>
 </ol>
-
+<section></section>
 <section><strong>三、特点与优势</strong></section>
 <section>AI-SPC系统融合了人工智能与统计过程控制的优势，展现出以下显著特点与优势：</section>
 <ol class="list-paddingleft-1" data-sourcepos="15:1-20:0">
@@ -119,7 +119,7 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <section><strong>实时预警：提供更长的问题响应时间。</strong>  基于预测结果的实时预警机制，为企业提供了更长的响应时间，有助于在问题发生前采取措施，降低质量损失。</section>
 </li>
 </ol>
-
+<section></section>
 <section><strong>四、应用价值</strong></section>
 <section>AI-SPC技术的应用，将为企业带来显著的价值提升：</section>
 <ol class="list-paddingleft-1" data-sourcepos="25:1-28:0">
@@ -132,9 +132,10 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <li>
 <section><strong>效率提升：自动化分析替代人工操作。</strong>  AI-SPC的自动化特性，解放了质量管理人员的重复性劳动，使其能够更专注于质量改进和优化等高价值工作，提升整体质量管理效率。</section>
 </li>
-</ol> </div>
+</ol>
+
   </div>
-  <div class="foot">文章归档 · 第 48 / 200 篇</div>
+  <div class="foot">文章归档 · 第 49 / 202 篇</div>
 </div>
 <button id="toTop" title="回到顶部">↑</button>
 <script>

@@ -51,7 +51,7 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <div class="timeline-body">
 <p>SPC系统里面存放了很多检测数据，有一些共同来源的检测项目之间可能存在相关性的。一般来说，我们会把这些检测项目数据整理出来，用minitab或者excel，两两一组去做相关分析和回归分析，并且调整滞后期，以寻找最佳的前置影响。</p>
 <p>如果检测项目两两之间的检测日期不能完全严格一直<strong>对齐数据</strong>（比如就差了几秒的，但都是同一批/同一时刻的），那就更麻烦了。</p>
-<p>这样做很麻烦，需要整理数据，再放到工具去分析，每个滞后期也要分析，才能寻找到或者寻找不到规律。</p>
+<p>这样做很麻烦，需要整理数据，再放到工具去分析，每个滞后期也要分析，才能寻找到或者寻找不到规律。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>这项解析是针对该设备的定制开发，不是所有CanNeed设备的内置功能。</li><li>系统判异后可向印刷机下发暂停指令，避免缺陷板进入回流焊。</li><li>重复性再现性的百分比和有效分辨率，写在同一份MSA报告里。</li></ul></aside>
 <p>看我们SPC产品是怎么做的。</p>
 <h2><strong>1、特点</strong></h2>
 <ul class="list-paddingleft-1">
@@ -66,18 +66,18 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 </li>
 <li>
 <p>在一个系统，<span style="color: #b96ad9;"><strong>点点鼠标</strong></span>就可以完成，无需一个一个整理数据到excel、minitab等分析工具处理</p>
-
+<p> </p>
 <p>接下来我们看看具体操作：</p>
 </li>
 </ul>
-
+<p> </p>
 <h2><strong>2、选中需要分析的检测项目</strong></h2>
 <p>我们在检测项目列表中选择你需要做相关分析的检测项目（要求是单值的）</p>
-<p><img loading="lazy" src="../assets/75_img01.png"/></p>
+<p><img alt="" height="378" loading="lazy" src="../assets/75_img01.png" width="601"/></p>
 <p>点击相关分析按钮，打开下面的页面：</p>
-
+<p> </p>
 <h2><strong>3、确定参数</strong></h2>
-<p><img loading="lazy" src="../assets/75_img02.png"/></p>
+<p><img alt="" height="260" loading="lazy" src="../assets/75_img02.png" width="567"/></p>
 <ul class="list-paddingleft-1">
 <li>
 <p>确认检测项目<strong>有记录</strong></p>
@@ -95,15 +95,16 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <p><strong>N：</strong>对齐后的记录数可能很多，可以提取最新的N个记录做分析。</p>
 </li>
 </ul>
-
+<p> </p>
 <h2><strong>4、分析结果<br/></strong></h2>
 <p>我们填写滞后从0到2，看不同的滞后期的相关性。</p>
-<p><img loading="lazy" src="../assets/75_img03.png"/></p>
+<p><img alt="" height="746" loading="lazy" src="../assets/75_img03.png" width="538"/></p>
 <p>从上面滞后0到2这三种滞后期的散点图和回归分析，可以看出，<strong>滞后2的相关性比较明显</strong>。也就是说这检测项目1的N-2期对检测项目2的N期影响明显。</p>
 <p><strong>理论我们都熟识，都知道很好用，但没有一个好的工具，你是无法用起来的，我们就是一个这样的好工具。</strong></p>
- </div>
+<p> </p>
+
   </div>
-  <div class="foot">文章归档 · 第 28 / 200 篇</div>
+  <div class="foot">文章归档 · 第 28 / 202 篇</div>
 </div>
 <button id="toTop" title="回到顶部">↑</button>
 <script>

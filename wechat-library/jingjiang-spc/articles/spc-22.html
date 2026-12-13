@@ -51,19 +51,20 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <div class="timeline-body">
 <p> <span style="font-family: Cambria Math;font-style:italic;">np</span>  控制图用于监测工艺过程中的不合格品数的变化是否处于可控状态，一般用于每批样本数  <span style="font-family: Cambria Math;font-style:italic;">n</span>  固定不变的情况。由于受监测的不合格品数等于每批样本大小  <span style="font-family: Cambria Math;font-style:italic;">n</span>  与不合格品率  <span style="font-family: Cambria Math;font-style:italic;">p</span>  的乘积 <span style="font-family: Cambria Math;font-style:italic;">np</span> ，因此不合格品数控制制图也叫做 <span style="font-family: Cambria Math;font-style:italic;">np</span> 控制图。
 </p>
-<p>确定不合格品数控制图的控制限采用 <span style="font-family: Cambria Math;font-style:italic;">3σ</span> 方法，不合格品数随机变量 <span style="font-family: Cambria Math;font-style:italic;">D</span> 的均值 <span style="font-family: Cambria Math;font-style:italic;">μ<sub>D</sub>=np</span> ，标准偏差，因此不合格品数控制图（ <span style="font-family: Cambria Math;font-style:italic;">np</span> 图）的中心线和上下限控制限为：</p>
-
-<p>一般情况下并不知道总体分布的参数 <span style="font-family: Cambria Math;font-style:italic;">p</span> ，按照下面的方法对参数 <span style="font-family: Cambria Math;font-style:italic;">p</span> 进行估计。</p>
+<p>确定不合格品数控制图的控制限采用 <span style="font-family: Cambria Math;font-style:italic;">3σ</span> 方法，不合格品数随机变量 <span style="font-family: Cambria Math;font-style:italic;">D</span> 的均值 <span style="font-family: Cambria Math;font-style:italic;">μ<sub>D</sub>=np</span> ，标准偏差<img alt="" loading="lazy" src="../assets/22_img01.png" title="不合格品数控制图（ np 图）"/>，因此不合格品数控制图（ <span style="font-family: Cambria Math;font-style:italic;">np</span> 图）的中心线和上下限控制限为：</p>
+<img alt="" loading="lazy" src="../assets/22_img02.png" title="不合格品数控制图（ np 图）"/>
+<p>一般情况下并不知道总体分布的参数 <span style="font-family: Cambria Math;font-style:italic;">p</span> ，按照下面的方法对参数 <span style="font-family: Cambria Math;font-style:italic;">p</span> 进行估计。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>知识库按控制图和过程能力收文章，用来把算法名称和术语对齐。</li><li>相关系数画成热力图，哪些参数一起变化，可以先从颜色看出来。</li><li>分层CPK、相关回归和当班数据放在一起看，找出该调整的参数。</li></ul></aside>
 <p>设一共检验m批产品，每批产品包括的样本数和不合格品数分别为 <span style="font-family: Cambria Math;font-style:italic;">n<sub>i</sub>和D<sub>i</sub>（i=1,2,3...,m）</span> ，则可以用下面的公式得到的值作为总体参数 <span style="font-family: Cambria Math;font-style:italic;">p</span> 的估计值。</p>
-
+<img alt="" loading="lazy" src="../assets/22_img03.png" title="不合格品数控制图（ np 图）"/>
 <p>如果每批样本量相同，均为 <span style="font-family: Cambria Math;font-style:italic;">n</span> ，则可以用每批产品的不合格品率 <span style="font-family: Cambria Math;font-style:italic;">p<sub>i</sub>=D<sub>i</sub>/n（i=1,2,3...,m）</span> 的平均值作为参数 <span style="font-family: Cambria Math;font-style:italic;">p</span> 的估计值。</p>
-
+<img alt="" loading="lazy" src="../assets/22_img04.png" title="不合格品数控制图（ np 图）"/>
 <p>因此，不合格品数控制图的中心线和上下控制限为：</p>
-
+<img alt="" loading="lazy" src="../assets/22_img05.png" title="不合格品数控制图（ np 图）"/>
 <p>由于不合格品数不可能为负值，如果就算的下控制限 <span style="font-family: Cambria Math;font-style:italic;">LCL</span> 为负值，则取下控制限 <span style="font-family: Cambria Math;font-style:italic;">LCL=0</span> 。</p>
-<p>点击这里查看我们的不合格品数控制图（ np 控制图）的demo演示</p> </div>
+<p>点击这里查看我们的不合格品数控制图（ np 控制图）的demo演示</p>
+
   </div>
-  <div class="foot">文章归档 · 第 18 / 200 篇</div>
+  <div class="foot">文章归档 · 第 18 / 202 篇</div>
 </div>
 <button id="toTop" title="回到顶部">↑</button>
 <script>

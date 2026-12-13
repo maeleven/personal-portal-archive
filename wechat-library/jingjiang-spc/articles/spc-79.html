@@ -50,8 +50,8 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
   <div class="article">
 <div class="timeline-body">
 <p>在统计过程控制（SPC）中，规格限和控制限是两个核心概念。虽然它们都在质量管理和过程监控中发挥重要作用，但它们在定义、来源和用途上有所不同。本文将详细解释这两个概念，并主要讨论它们可能是单边或双边的情况，及其对SPC指标的影响。</p>
-<p><img loading="lazy" src="../assets/79_img01.png"/></p>
-
+<p><img alt="" height="360" loading="lazy" src="../assets/79_img01.png" width="661"/></p>
+<h2> </h2>
 <h2><strong>规格限（Specification Limits）</strong></h2>
 <p>规格限是由客户、设计规范或行业标准规定的产品或过程特性的可接受范围。它定义了产品或服务必须达到的质量要求。规格限通常包括上规格限（USL，Upper Specification Limit）和下规格限（LSL，Lower Specification Limit），用于评估产品是否符合预期质量标准。如果产品特性超出规格限，就被认为是不合格的。</p>
 <p><strong>规格限可以是单边或双边的：</strong></p>
@@ -63,10 +63,10 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <p>或者只关心不超过某个最大值时，只设定上规格限（USL）。</p>
 </li>
 </ul>
-
+<h2> </h2>
 <h2><strong>控制限（Control Limits）</strong></h2>
 <p>控制限是基于过程数据的统计分析结果，用于监控过程的稳定性。控制限通常由上控制限（UCL，Upper Control Limit）和下控制限（LCL，Lower Control Limit）组成，它们反映过程在正常状态下（正态分布）的绝大部分数据的自然波动范围。</p>
-<p><strong>控制限通常是双边的</strong>，这是因为它们的主要作用是<strong>检测过程的稳定性和异常情况</strong>。控制限的计算通常基于正态分布下的6σ原则，即3σ范围内的数据点被视为正常的过程波动，超过此范围的数据点则被视为异常信号（正态分布下，超出上下控制限的概率不到1%）。</p>
+<p><strong>控制限通常是双边的</strong>，这是因为它们的主要作用是<strong>检测过程的稳定性和异常情况</strong>。控制限的计算通常基于正态分布下的6σ原则，即3σ范围内的数据点被视为正常的过程波动，超过此范围的数据点则被视为异常信号（正态分布下，超出上下控制限的概率不到1%）。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>告警发给谁、阈值多少、升级找谁，都可以按检测项目分开设置。</li><li>新版手册的Cwk、加权移动平均、累积和与OCAP，这里逐项对照。</li><li>采集支持HTTP、MQTT、TCP、OPC UA、Modbus和共享目录。</li></ul></aside>
 <p>无论规格限是单边还是双边，控制限都用于判断过程是否稳定，都应该有上下控制限来判定稳定性。</p>
 <p>例如，即使<strong>规格限</strong>只要求特性值大于某个最小值（如大于100），<strong>控制限</strong>仍然会根据数据计算上下控制限（如UCL=200，LCL=50）：</p>
 <ol class="list-paddingleft-1">
@@ -77,8 +77,8 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <p><strong>异常与稳定性：</strong>即使过程特性符合规格限，如果过程表现出过大的波动（如数据点超出UCL或LCL），也可能意味着过程不稳定。控制限帮助识别这种潜在的不稳定性。</p>
 </li>
 </ol>
-<p>如果我们规格限是单边的（假如只有LSL)，但控制限依然会有双边，超出上下控制限依然会判异（告警），但我们对于超出LCL的数据点应该重点、特别的关注，而对于超出UCL的数据点，可以根据需要进行分析或者忽略。</p>
-
+<p>如果我们规格限是单边的（假如只有LSL)，但控制限依然会有双边，超出上下控制限依然会判异（告警），但我们对于超出LCL的数据点应该重点、特别的关注，而对于超出UCL的数据点，可以根据需要进行分析或者忽略。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>规格和规则先绑在检测项目上，分析、监控和看板用的是同一批数。</li><li>同一个检测项目同时只留一张未关闭的单，新事件挂到这张单上。</li><li>车间工控机和平板用浏览器打开控制图，不用逐台安装客户端。</li></ul></aside>
+<h2> </h2>
 <h2><strong>规格限与控制限对SPC指标的影响</strong></h2>
 <p>当规格限是单边时，会对某些SPC指标产生影响，特别是能力指数相关的指标，如 Ca、 Ppk 和 Cpk。</p>
 <ul class="list-paddingleft-1">
@@ -89,13 +89,14 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <p>Ppk和 Cpk用于衡量过程性能和能力。对于单边规格限，Ppk 和 Cpk 的计算只考虑现有规格限的方向。例如：</p>
 </li>
 <ul class="list-paddingleft-1">
-<li>只有上规格限（USL）时：<img loading="lazy" src="../assets/79_img02.png"/></li>
-<li>只有下规格限（LSL）时：<img loading="lazy" src="../assets/79_img03.png"/></li>
+<li>只有上规格限（USL）时：<img alt="" height="20" loading="lazy" src="../assets/79_img02.png" width="91"/></li>
+<li>只有下规格限（LSL）时：<img alt="" height="24" loading="lazy" src="../assets/79_img03.png" width="97"/></li>
 </ul>
 </ul>
-<p>在这些情况下，单边规格限仅评估一个方向的过程能力，这可能导致对过程的全面性评估有所欠缺。特别是在单边规格限的情况下，<strong>更应该用双边的控制限</strong>来监控过程的稳定性。</p> </div>
+<p>在这些情况下，单边规格限仅评估一个方向的过程能力，这可能导致对过程的全面性评估有所欠缺。特别是在单边规格限的情况下，<strong>更应该用双边的控制限</strong>来监控过程的稳定性。</p>
+
   </div>
-  <div class="foot">文章归档 · 第 32 / 200 篇</div>
+  <div class="foot">文章归档 · 第 32 / 202 篇</div>
 </div>
 <button id="toTop" title="回到顶部">↑</button>
 <script>

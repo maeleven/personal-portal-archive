@@ -1,8 +1,9 @@
 <!DOCTYPE html>
+
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>SPC的数据采集方式和案例汇总</title>
 <style>
 :root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
@@ -40,20 +41,20 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 </head>
 <body>
 <div class="topbar">
-  <a href="../index.html">← 返回目录</a>
-  <div class="actions">
-    <button onclick="toggleTheme()" id="themeBtn">切换主题</button>
-  </div>
+<a href="../index.html">← 返回目录</a>
+<div class="actions">
+<button id="themeBtn" onclick="toggleTheme()">切换主题</button>
+</div>
 </div>
 <div class="wrap">
-  <h1>SPC的数据采集方式和案例汇总</h1>
-  <div class="article">
+<h1>SPC的数据采集方式和案例汇总</h1>
+<div class="article">
 <div class="timeline-body">
 <section>SPC分析软件，是否有好用的数据同步/录入方式，这是很重要的功能，甚至决定了SPC项目能不能推广起来的。</section>
 <section>我们的SPC软件支持的检测项目数据录入/同步的方式有：在线手工录入、Excel批量导入、HTTP接口同步、MQTT、TCP、OPC等方式，下面介绍一下各种录入/同步的方式和应用。</section>
-
+<section data-pm-slice="1 4 []"></section>
 <section><strong>一、SPC数据录入/同步方式</strong></section>
-
+<section></section>
 <section data-pm-slice="0 0 []">
 <section>
 <section>
@@ -61,7 +62,7 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 </section>
 </section>
 </section>
-<section><img loading="lazy" src="../assets/104_img01.png"/></section>
+<section><img alt="" loading="lazy" src="../assets/104_img01.png" width="600"/></section>
 <ul class="list-paddingleft-1">
 <li>
 <section>支持单行、多行录入</section>
@@ -73,7 +74,7 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <section>支持录入的属性字段自定义</section>
 </li>
 </ul>
-
+<section></section>
 <section data-pm-slice="0 0 []">
 <section>
 <section>
@@ -81,7 +82,7 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 </section>
 </section>
 </section>
-<section><img loading="lazy" src="../assets/104_img02.png"/></section>
+<section><img alt="" loading="lazy" src="../assets/104_img02.png" width="600"/></section>
 <ul class="list-paddingleft-1">
 <li>
 <section>支持多个检测项目</section>
@@ -99,7 +100,7 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <section><span data-pm-slice='1 1 ["para",null]'>支持录入的属性字段自定义</span></section>
 </li>
 </ul>
-
+<section></section>
 <section data-pm-slice="0 0 []">
 <section>
 <section>
@@ -107,7 +108,7 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 </section>
 </section>
 </section>
-<p><img loading="lazy" src="../assets/104_img03.png"/></p>
+<p><img alt="" loading="lazy" src="../assets/104_img03.png" width="600"/></p>
 <ul class="list-paddingleft-1">
 <li>
 <section>支持xlsx文件</section>
@@ -128,7 +129,7 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <section>支持重复数据不导入</section>
 </li>
 </ul>
-
+<section></section>
 <section data-pm-slice="0 0 []">
 <section>
 <section>
@@ -136,7 +137,7 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 </section>
 </section>
 </section>
-<section><img loading="lazy" src="../assets/104_img04.png"/></section>
+<section><img alt="" loading="lazy" src="../assets/104_img04.png" width="600"/></section>
 <ul class="list-paddingleft-1">
 <li>
 <section>支持接口认证/不认证</section>
@@ -157,7 +158,7 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <section>出现重复日期，支持跳过/更新/强制增加分钟、秒插入</section>
 </li>
 </ul>
-
+<section></section>
 <section data-pm-slice="0 0 []">
 <section>
 <section>
@@ -167,7 +168,7 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 </section>
 <p>MQTT 是一种基于标准的消息传递协议或规则集，用于机器对机器的通信。智能传感器、可穿戴设备和其他物联网（IoT）设备通常必须通过带宽有限的资源受限网络传输和接收数据。它是一个三方协议，有服务器方、发布方、订阅方，我们的SPC的MQTT是订阅方。</p>
 <section>订阅配置</section>
-<section><img loading="lazy" src="../assets/104_img05.png"/></section>
+<section><img alt="" loading="lazy" src="../assets/104_img05.png" width="600"/></section>
 <ul class="list-paddingleft-1">
 <li>
 <section>支持用户名密码校验</section>
@@ -182,10 +183,10 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <section>支持MQTT服务独立部署</section>
 </li>
 </ul>
-
+<section></section>
 <section>模拟发布方发布</section>
-<section><img loading="lazy" src="../assets/104_img06.png"/></section>
-
+<section><img alt="" loading="lazy" src="../assets/104_img06.png" width="600"/></section>
+<section></section>
 <section data-pm-slice="0 0 []">
 <section>
 <section>
@@ -193,10 +194,10 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 </section>
 </section>
 </section>
-<p>OPC UA 实现了与各种 PLC 品牌和型号的无缝通信和数据交换。 它消除了对专有协议的需求，简化了来自不同供应商的设备环境中的连接。 </p>
+<p>OPC UA 实现了与各种 PLC 品牌和型号的无缝通信和数据交换。 它消除了对专有协议的需求，简化了来自不同供应商的设备环境中的连接。 </p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>实测值一写入，控制图和过程能力看板跟着更新，不用再手抄。</li><li>已经导入过的文件不会再读第二次，同一行测量不会重复入库。</li><li>报告里可以附上文字解读，也能按维度切片之后导出Excel。</li></ul></aside>
 <p>与 Modbus 等传统 PLC 通信协议相比，OPC UA 在易于设置、安全通信和访问更丰富的数据方面具有显著优势。 OPC UA 在安全性、灵活性和用户友好性方面优于传统协议。  </p>
 <p>我们SPC提供的OPC服务是主动方，我们会根据配置定期去OPC服务器获取数据。</p>
-<section><img loading="lazy" src="../assets/104_img07.png"/></section>
+<section><img alt="" loading="lazy" src="../assets/104_img07.png" width="600"/></section>
 <ul class="list-paddingleft-1">
 <li>
 <section>支持采样频率</section>
@@ -211,8 +212,8 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <section>支持属性同步</section>
 </li>
 </ul>
-
-
+<section></section>
+<section></section>
 <section data-pm-slice="0 0 []">
 <section>
 <section>
@@ -221,15 +222,19 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 </section>
 </section>
 <section><span data-pm-slice='1 1 ["para",{"tagName":"section","attributes":{},"namespaceURI":"http://www.w3.org/1999/xhtml"}]'>我们SPC提供TCP Server服务端口，设备只需要作为TCP Client主动向我们的SPC TCP Server推送数据，即可实现数据同步。同步内容格式和MQTT、HTTP一样的格式的JSON。</span></section>
-<section><img loading="lazy" src="../assets/104_img08.png"/></section>
-
-
-
+<section><img alt="" loading="lazy" src="../assets/104_img08.png" width="600"/></section>
+<section></section>
+<section data-pm-slice="1 4 []"></section>
+<section></section>
 <section><strong>二、案例</strong></section>
-
-
-
-
+<section><strong> </strong></section>
+<section><span data-pm-slice='1 1 ["para",{"tagName":"section","attributes":{},"namespaceURI":"http://www.w3.org/1999/xhtml"}]'> </span></section>
+<section data-pm-slice="0 0 []">
+<section>
+<section></section>
+</section>
+</section>
+<section></section>
 <section data-pm-slice="0 0 []">
 <section>
 <section>
@@ -238,10 +243,10 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 </section>
 </section>
 <section>梅特勒的在线重量计，每称重一包都会用 TCP Server发送一个重量数据。我们开发了一个小程序，配置好当前生产的产品、班次和需要同步到的目标检测项目，监听着TCP Server的数据，实时保存都SPC系统。</section>
-<section><img loading="lazy" src="../assets/104_img09.png"/></section>
+<section><img alt="" loading="lazy" src="../assets/104_img09.png" width="600"/></section>
 <section>并且在车间上用大屏实时监控。</section>
-<section><img loading="lazy" src="../assets/104_img10.png"/></section>
-
+<section><img alt="" loading="lazy" src="../assets/104_img10.png" width="600"/></section>
+<section><span data-pm-slice='1 1 ["para",{"tagName":"section","attributes":{},"namespaceURI":"http://www.w3.org/1999/xhtml"}]'> </span></section>
 <section data-pm-slice="0 0 []">
 <section>
 <section>
@@ -250,7 +255,7 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 </section>
 </section>
 <p>客户的检测数据保存在MES/QMS/LIMS中，当客户在这些系统中录入检测数据，这些系统会即可调用HTTP接口，把数据同步到SPC系统中。</p>
-
+<section><span data-pm-slice='1 1 ["para",{"tagName":"section","attributes":{},"namespaceURI":"http://www.w3.org/1999/xhtml"}]'> </span></section>
 <section data-pm-slice="0 0 []">
 <section>
 <section>
@@ -259,14 +264,18 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 </section>
 </section>
 <p>一些业务系统或者数采中心，没有开发调用接口的能力，但可以通过数据库同步，我们开发了一个实时监控业务系统数据库，如果发现数据有更新，就通过设定的规则，把数据同步到SPC系统。</p>
-<section><img loading="lazy" src="../assets/104_img11.png"/></section>
-
-
-
+<section><img loading="lazy" src="../assets/104_img11.png" width="600"/></section>
+<section></section>
+<section data-pm-slice="0 0 []">
+<section>
+<section></section>
+</section>
+</section>
+<p> </p>
 <hr/>
- </div>
-  </div>
-  <div class="foot">文章归档 · 第 56 / 200 篇</div>
+<div class="rich_media_content js_underline_content autoTypeSetting24psection" id="js_content"></div>
+</div>
+<div class="foot">文章归档 · 第 57 / 202 篇</div>
 </div>
 <button id="toTop" title="回到顶部">↑</button>
 <script>
@@ -279,5 +288,5 @@ function toggleTheme(){
   b.dataset.theme=dark?'light':'dark';
 }
 </script>
-</body>
+</div></body>
 </html>

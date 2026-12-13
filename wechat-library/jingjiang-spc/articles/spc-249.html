@@ -59,7 +59,7 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <p><img alt="image.png" loading="lazy" src="../assets/249_img02.png"/></p>
 <p>看板上要盯一条曲线，用动态看板的<strong>折线图</strong>。分析维度选日、周或月，显示项里勾上 CPK。最新点个数填要看几个周期，最近 12 周就填 12。折线上每一个点，是那一天、那一周或那一个月的 Cpk。数据比较密的项目，分析维度还可以选小时。</p>
 <p>要一次对很多检测项、拉一张表，用分析工具里的<strong>历史分析</strong>。选好时间范围和检测项，分析维度同样选日、周或月，分析项目勾上 Cpk。出来的表，一行是一个检测项上的一项指标，一列是一个周期。季度回顾用这张表，比对着报告上最新 25 点的那一个数更合适。历史分析里还可以按季、按两月来切。</p>
-<p>一个周期里的点太少，这一格会空着。空着就说明这段没有足够数据，不要把它读成 Cpk 等于 0。</p>
+<p>一个周期里的点太少，这一格会空着。空着就说明这段没有足够数据，不要把它读成 Cpk 等于 0。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>这一页是培训用的交互动画，产线上的CPK在控制图和看板里看。</li><li>给客户参观时打开这个模式，大屏和看板、分析报告都不标红点。</li><li>高强度螺栓用I-MR看小样本，硬度计通过API把结果传进来。</li></ul></aside>
 <h2><strong>二、窗口宽度不变，每次只往前挪一条</strong></h2>
 <p>周期 Cpk 按日历切，一天一个数，这一天里的点全部算进去。滚动 Cpk 不看日历。窗口宽度固定，每进来新的检测值，窗口就往前挪。</p>
 <p><img alt="image.png" loading="lazy" src="../assets/249_img03.png"/></p>
@@ -70,16 +70,17 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <p>报告上的 Cpk 把这一窗里的点放在一起算。白班、夜班、1 号机、3 号机，A班组、BCD班组，只要都记在这个检测项下，就进同一个数。</p>
 <p><img alt="image.png" loading="lazy" src="../assets/249_img04.png"/></p>
 <p>总的 Cpk 1.33，A班组可能是 0.92，B班组可能是 0.88。合在一起看，过程刚刚达标。拆开看，该查的是某一个班，或某一台设备。</p>
-<p>检测数据上如果带了班组、设备这类字段，有两个地方可以拆。</p>
+<p>检测数据上如果带了班组、设备这类字段，有两个地方可以拆。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>蓝牙量具、TCP、MQTT和API，都能把实测值直接送进检测项目。</li><li>过程监控留在供应商自己的SPC里，控制图按厂内检测项目来看。</li><li>分层锁定变差来源之后，用来决定哪台机、哪套模具优先排产。</li></ul></aside>
 <p>要放在一张图上比，用动态看板的<strong>多折线对比图</strong>。属性维度选班组或设备，分析项目选 CPK。分析维度还可以再选周或月，每条线就是一个班组或一台设备在各周期上的 Cpk。哪一条在哪一周掉下去，图上直接分开。</p>
 <p>属性来自录入时带上的字段。检测记录里没有班组、没有设备，这两个入口都拆不开。</p>
 <h2><strong>四、四种角度放在一起看</strong></h2>
 <p>打开一个你已经在跟的检测项。报告上最近 25 点的 Cpk 留着。再看它最近 12 周各是多少，最近 20 个宽度为 25 的滚动窗口往哪边走，以及夜班、白班各自是多少。</p>
 <p>四种角度讲的是同一个故事，这个 1.36 就能代表当前过程。讲的不是同一个故事，你就知道先问哪一周、哪一个窗口、哪一班。</p>
 <p>最后我们可以把这些图形放在一个看板上看：</p>
-<p><img alt="image.png" loading="lazy" src="../assets/249_img05.png"/></p> </div>
+<p><img alt="image.png" loading="lazy" src="../assets/249_img05.png"/></p>
+
   </div>
-  <div class="foot">文章归档 · 第 200 / 200 篇</div>
+  <div class="foot">文章归档 · 第 201 / 202 篇</div>
 </div>
 <button id="toTop" title="回到顶部">↑</button>
 <script>

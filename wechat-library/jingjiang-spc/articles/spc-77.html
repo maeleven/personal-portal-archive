@@ -53,10 +53,10 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <p>我们抽取了100件，每件称量它的重量，就有100个重量数据，我们如何根据这个数据判定这一批产品的重量是否和我们的标准200g一致呢？</p>
 <p>数据如下：</p>
 <p><em>201.67,202.33,196.55,197.94,199.76,195.77,198.74,199.81,197.87,198.49,198.32,199.14,197.74,200.36,199.34,197.67,200.29,200.98,200.75,202.73,200.11,201.47,200.47,201.23,201.76,204.01,203,200.3,201.34,197.02,198.01,196.63,200.96,201.84,199.06,201.19,196.05,198.24,198.34,201.16,199,199.12,202.25,200.77,198.83,201,200.1,199.7,199.93,199.86,202.2,198.8,201.31,200.96,199.83,202.44,198.76,197.26,197.17,201.26,200.59,197.6,201.03,203.05,199.63,197.48,200.34,200.42,197.59,198.16,197.9,198.05,199.36,202.68,198.53,201.11,197.29,200.38,200.02,201.64,199.89,199.5,195.33,203.19,199.45,199.66,202.58,201.08,198.01,199.08,200.82,197.92,199.55,198.81,201.74,201.54,199.58,198.09,197.81,201.56</em></p>
-
+<p> </p>
 <h2><strong>SPC分析<br/></strong></h2>
 <p>如果用SPC分析，如下：</p>
-<p><img loading="lazy" src="../assets/77_img01.png"/></p>
+<p><img alt="" height="484" loading="lazy" src="../assets/77_img01.png" width="768"/></p>
 <p>会有以下这些问题：</p>
 <ul class="list-paddingleft-1">
 <li>
@@ -72,12 +72,12 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <p>SPC分析通常是基于<strong>时间顺序</strong>的，在这种情况下，样本的顺序确实会影响控制图的分析和判异。因此，如果我们无法确定抽检样本的顺序，那么使用SPC控制图来进行分析可能会带来不准确的结论。</p>
 </li>
 </ul>
-
-<p>所以，这个案例不应该用SPC分析。而是应该用：</p>
-
+<p> </p>
+<p>所以，这个案例不应该用SPC分析。而是应该用：</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>把人、机、料、法、环、测写进每次测量，再对照长期标准和当班排产。</li><li>一次采集同时做厂内控制图，并向一汽-大众SQPRO准备质量数据。</li><li>告警发给谁、阈值多少、升级找谁，都可以按检测项目分开设置。</li></ul></aside>
+<p> </p>
 <h2><strong>单样本 T 检验</strong></h2>
 <p>单样本 T 检验可以用来判断样本均值是否显著不同于目标值。假设检验的原假设是样本均值等于目标值（200g），备择假设是样本均值不等于目标值。</p>
-<p><img loading="lazy" src="../assets/77_img02.png"/></p>
+<p><img alt="" height="363" loading="lazy" src="../assets/77_img02.png" width="806"/></p>
 <p>结果是：</p>
 <ul class="list-paddingleft-1">
 <li>
@@ -102,17 +102,17 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <p><strong>样本均值与目标值200.0没有显著差异，无法拒绝原假设。（样本均值和目标值一致）。</strong></p>
 </li>
 </ul>
-
+<p> </p>
 <p>上面的T检验，就是<strong>有根有据(</strong>详细根据，请查阅单样本T检验的理论<strong>)</strong>的说明在95%的置信水平，认为样本均值和目标值一致。</p>
-
+<p><strong> </strong></p>
 <h2><strong>T检验的计算过程<br/></strong></h2>
-<p>假设我们要检验的样本均值是<img loading="lazy" src="../assets/77_img03.png"/>，样本标准差是<em>s</em>，样本大小是 𝑛，目标均值是 𝜇 （200g），那么 t 值可以通过以下公式计算：</p>
-<p><img loading="lazy" src="../assets/77_img04.png"/></p>
+<p>假设我们要检验的样本均值是<img alt="" height="19" loading="lazy" src="../assets/77_img03.png" width="22"/>，样本标准差是<em>s</em>，样本大小是 𝑛，目标均值是 𝜇 （200g），那么 t 值可以通过以下公式计算：</p>
+<p><img alt="" height="49" loading="lazy" src="../assets/77_img04.png" width="115"/></p>
 <p>置信区间公式：</p>
-
-<p><img loading="lazy" src="../assets/77_img05.png"/></p>
-<p><img loading="lazy" src="../assets/77_img06.png"/></p>
-
+<p> </p>
+<p><img alt="" height="49" loading="lazy" src="../assets/77_img05.png" width="195"/></p>
+<p><img alt="" height="30" loading="lazy" src="../assets/77_img06.png" width="443"/></p>
+<p> </p>
 <p>t 统计量和 p 值：</p>
 <ul class="list-paddingleft-1">
 <li>
@@ -120,7 +120,7 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 </li>
 <li>
 <p>如果 p 值大于显著水平，则无法拒绝原假设，认为样本均值与200g没有显著差异。</p>
-
+<p> </p>
 </li>
 </ul>
 <p>置信区间：</p>
@@ -132,11 +132,12 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <p>如果200g不在置信区间内，则可以认为样本均值显著不同于200g。</p>
 </li>
 </ul>
-
+<p> </p>
 <p>用T统计量/P值和置信区间，这两种方法都可以判断样本的重量是否与目标值200g一致。</p>
-<p><strong>SPC并不适用于判断样本是否和规格中心一致，SPC是一个异常分析的工具。判断样本是否和规格中心一致，推荐使用单样本T检验。</strong></p> </div>
+<p><strong>SPC并不适用于判断样本是否和规格中心一致，SPC是一个异常分析的工具。判断样本是否和规格中心一致，推荐使用单样本T检验。</strong></p>
+
   </div>
-  <div class="foot">文章归档 · 第 30 / 200 篇</div>
+  <div class="foot">文章归档 · 第 30 / 202 篇</div>
 </div>
 <button id="toTop" title="回到顶部">↑</button>
 <script>

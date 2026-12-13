@@ -188,7 +188,7 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <p>假设每组 n=5：</p>
 <p><code>=Sigma/SQRT(5)</code></p>
 <p>这一点很重要。</p>
-<p>我们自己用 Excel 和 Minitab 对结果的时候，一开始就遇到了这个问题：</p>
+<p>我们自己用 Excel 和 Minitab 对结果的时候，一开始就遇到了这个问题：</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>系统判异后可向印刷机下发暂停指令，避免缺陷板进入回流焊。</li><li>实测值一写入，控制图和过程能力看板跟着更新，不用再手抄。</li><li>对比表按浏览器访问、数据放在哪里，以及用户和检测点怎么计价。</li></ul></aside>
 <p><strong>合并标准差已经和 Minitab 一模一样，但 UCL、LCL 就是对不上。</strong></p>
 <p>最后发现原因就是这里。</p>
 <p>Sigma 对了，但控制限里面少除了一个 √n。</p>
@@ -303,7 +303,7 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <p><strong>过程到底欠了多少“偏差账”。</strong></p>
 <p>一次小偏差没关系。</p>
 <p>连续很多次朝同一个方向偏，这笔账就越积越多，最后触发报警。</p>
-<p>因此 CUSUM 对持续的小均值变化非常敏感。</p>
+<p>因此 CUSUM 对持续的小均值变化非常敏感。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>正式系统部署在企业自己的服务器上，车间和办公室用浏览器访问。</li><li>从低 Ppk 项目继续核对规格、控制限、绑定配置和班组趋势。</li><li>每篇写清数据从哪台设备或哪个系统来，最后进了哪个检测项目。</li></ul></aside>
 <h2>十三、有了 EWMA 和 CUSUM，是不是就不用 Xbar-R、I-MR 了？</h2>
 <p>当然不是。</p>
 <p>这可能反而是使用时间加权控制图时最应该注意的问题。</p>
@@ -339,9 +339,10 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <p><strong>大异常，普通控制图往往看得很清楚。</strong></p>
 <p><strong>真正难发现的，反而是那些每次只偏一点点，却一直在偏的过程。</strong></p>
 <p>而这，恰恰是 EWMA 和 CUSUM 存在的意义。</p>
-<p>本文基于我们用excel实现的这两个控制图（和minitab一模一样）通过AI编写。</p> </div>
+<p>本文基于我们用excel实现的这两个控制图（和minitab一模一样）通过AI编写。</p>
+
   </div>
-  <div class="foot">文章归档 · 第 157 / 200 篇</div>
+  <div class="foot">文章归档 · 第 158 / 202 篇</div>
 </div>
 <button id="toTop" title="回到顶部">↑</button>
 <script>

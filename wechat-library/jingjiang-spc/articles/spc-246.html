@@ -81,7 +81,7 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <li>Shapiro-Wilk Test（夏皮罗-威尔克检验）</li>
 </ol>
 <p>它们的目标都是检查数据是否符合正态分布，但检查的侧重点不同。</p>
-
+<p><img alt="Assessing Normality: Tests, QQ Plots, and Heuristics" loading="lazy" src="../assets/246_img02.jpg"/></p>
 <p>我们可以把它们理解为三个不同的质量检查员。</p>
 <h3>1）Anderson-Darling：特别关注数据两端的尾部</h3>
 <p>想象一下，一批产品尺寸数据，大部分都集中在50附近。</p>
@@ -116,7 +116,7 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <p>举个生产现场的例子：</p>
 <p>某项化学浓度指标，大部分数据集中在较低区域，少量数据向高值方向延伸。</p>
 <p>这时，数据可能出现明显的右偏。</p>
-<p>D'Agostino-Pearson检验就可以从偏度和峰度的角度，帮助工程师判断这种分布特征是否明显偏离正态分布。</p>
+<p>D'Agostino-Pearson检验就可以从偏度和峰度的角度，帮助工程师判断这种分布特征是否明显偏离正态分布。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>规格限、判异规则和告警人都绑在检测项目上，功能介绍照此展开。</li><li>线性去势、FFT和自相关，把缓慢漂移和周期性跳动拆成两段。</li><li>读进来的点按产品归入控制图，同时保留批号、流转卡、班次和操作者。</li></ul></aside>
 <h3>3）Shapiro-Wilk：综合观察整组数据是否符合正态分布的预期</h3>
 <p>Shapiro-Wilk是非常常见的一种正态性检验方法。</p>
 <p>它的计算原理相对复杂，我们不需要记住公式。</p>
@@ -255,7 +255,7 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <h2>六、三种检验结果不一致，到底应该相信哪一个？</h2>
 <p>这是很多质量工程师最关心的问题。</p>
 <p>我的建议是：</p>
-<p><strong>不要简单地选择P值最大的那个方法，也不要只因为某一种方法不通过，就直接判定整批数据不能使用。</strong></p>
+<p><strong>不要简单地选择P值最大的那个方法，也不要只因为某一种方法不通过，就直接判定整批数据不能使用。</strong></p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>按设备、班次和模具把过程能力拆开，先看是哪一层把整体拉低。</li><li>先找和自己工序相近的那一篇，再对照里面的采集方式和判异。</li><li>十三个专题从这里进入：分层排产、大屏、采集、MSA和异常闭环。</li></ul></aside>
 <p>更合理的分析顺序是：</p>
 <p>第一步：先观察直方图。</p>
 <p>看看数据是否明显偏态、双峰、长尾，或者存在异常聚集。</p>
@@ -283,7 +283,7 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 </ul>
 <p>工程师无需在不同工具之间反复切换，就可以在同一界面中观察数据分布并比较不同检验结果。</p>
 <p>结合系统中的控制图分析及非正态导入数据CPK分析工具，还可以进一步开展过程稳定性和过程能力评价。</p>
-<p><img alt="image.png" loading="lazy" src="../assets/246_img02.png"/></p>
+<p><img alt="image.png" loading="lazy" src="../assets/246_img03.png"/></p>
 <h2>结语：不要只看P值，更要看懂数据</h2>
 <p>正态性检验看起来只是一个简单的统计分析工具，但真正使用起来，需要理解它背后的统计逻辑。</p>
 <p>Anderson-Darling、D'Agostino-Pearson和Shapiro-Wilk，虽然都是正态性检验方法，但它们的统计原理和关注重点并不相同。</p>
@@ -291,10 +291,11 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <p>对于质量工程师而言，真正重要的不是让三种检验都得到一个漂亮的结果，而是通过统计检验、分布图形和生产现场信息，正确理解数据的分布特征。</p>
 <p><strong>先看分布，再看检验；先理解数据，再评价过程能力。</strong></p>
 <p>斌果SPC，让统计分析更直观，让质量判断更有依据。</p>
-<p><img alt="image.png" loading="lazy" src="../assets/246_img03.png"/></p>
-<p><img alt="image.png" loading="lazy" src="../assets/246_img04.png"/></p> </div>
+<p><img alt="image.png" loading="lazy" src="../assets/246_img04.png"/></p>
+<p><img alt="image.png" loading="lazy" src="../assets/246_img05.png"/></p>
+
   </div>
-  <div class="foot">文章归档 · 第 197 / 200 篇</div>
+  <div class="foot">文章归档 · 第 198 / 202 篇</div>
 </div>
 <button id="toTop" title="回到顶部">↑</button>
 <script>

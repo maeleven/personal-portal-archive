@@ -75,7 +75,7 @@ y['fcst'] = svm.predict(y)
 </pre>
 <p>输入一个y，定义分成两类（自动一类正常，一类不正常），
 
-字段fcst记录了预测的分类结果，有两个分类0和1，但我们不知道哪一类才算正常，我们一个合理的假定，分类中多的是正常的，少的是异常的。</p>
+字段fcst记录了预测的分类结果，有两个分类0和1，但我们不知道哪一类才算正常，我们一个合理的假定，分类中多的是正常的，少的是异常的。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>蓝牙量具、TCP、MQTT和API，都能把实测值直接送进检测项目。</li><li>涂布、卷绕和绕线的连续参数，经MQTT或OPC UA进入SPC。</li><li>原厂人员到现场做过程诊断，专项课题按DMAIC的步骤往下推进。</li></ul></aside>
 <h4>3）异常判定的处理</h4>
 <pre>
 	<code>
@@ -95,20 +95,20 @@ y = y[['data','isAbnormal']]
 </pre>
 <p>记录分类为1的数量和分类为0的数量，最终用字段isAbnormal记录是否异常，0为正常，1为异常。</p>
 <p>结果如下：</p>
-
+<img alt="SPC支持向量机SVM算法异常判断" loading="lazy" src="../assets/16_img01.png"/>
 <p>至此，我们已经完成了一种机器学习的异常检测。</p>
 <h3>SPC系统实现：</h3>
 <p>接下来看看我们在SPC系统上的实现。</p>
 <p>我们把支持向量机得到的异常点，直接显示在SPC控制图上，请看下图。也可以选择不显示(看起来异常判定结果不太理想)。</p>
-
-<p>这样我们就可以在SPC控制图上显示其他异常判定算法的异常判定结果了。现在知道机器学习怎么和SPC结合在一起如何使用了吧。</p>
+<img alt="SPC支持向量机SVM算法异常判断" loading="lazy" src="../assets/16_img02.png"/>
+<p>这样我们就可以在SPC控制图上显示其他异常判定算法的异常判定结果了。现在知道机器学习怎么和SPC结合在一起如何使用了吧。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>桌面统计软件里做好的项目，可以迁到浏览器，给全厂看当前生产。</li><li>质检电脑用浏览器访问，Windows、统信或麒麟都不必装客户端。</li><li>系统判异后可向印刷机下发暂停指令，避免缺陷板进入回流焊。</li></ul></aside>
 如果你想了解上面的功能的测试，
 
 <p>下方链接可以在线体验和上图完成一样的功能。</p>
+<p>http://www.simplespc.cn/demos/single1.php</p>
 
-</div>
   </div>
-  <div class="foot">文章归档 · 第 12 / 200 篇</div>
+  <div class="foot">文章归档 · 第 12 / 202 篇</div>
 </div>
 <button id="toTop" title="回到顶部">↑</button>
 <script>

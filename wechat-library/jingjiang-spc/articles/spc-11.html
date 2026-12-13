@@ -62,11 +62,11 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <li>计算每一类中中心点作为新的中心点。	</li>
 <li>重复以上步骤，直到每一类中心在每次迭代后变化不大为止。也可以多次随机初始化中心点，然后选择运行结果最好的一个。</li>
 </ul>
-
+<img alt="机器学习K均值异常检测" loading="lazy" src="../assets/11_img01.png"/>
 <p>随机选择2个点（k=2）C1和C2,将剩下的所有点,根据距离C1和C2的距离的远近，划分给C1或者C2</p>
-
+<img alt="机器学习K均值异常检测" loading="lazy" src="../assets/11_img02.png"/>
 <p>根据获得的两类点，重新计算两类点中的质心（到该类所有点的距离最短）重新将所有的点归到两个新的质心的其中之一。
-重复上面的过程，直到每一类中心在每次迭代后变化不大为止。</p>
+重复上面的过程，直到每一类中心在每次迭代后变化不大为止。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>从开单走到关闭要按预置流程，效果验证通过后这张单才关闭。</li><li>还在每台电脑装客户端、按节点加价时，看浏览器方案差在哪里。</li><li>山东铭冠用CanNeed ZM-370测金属片的长度、宽度和直角度。</li></ul></aside>
 <h3>k均值Python实现算法如下：</h3>
 <p>简单一点，我们用一维数据来演示（检测数据很多是一维的）。</p>
 <h4>1）导入机器学习模块（这里我们使用了scikit-learn）</h4>
@@ -107,20 +107,20 @@ y = y[['data','isAbnormal']]
 </pre>
 <p>记录分类为1的数量和分类为0的数量，最终用字段isAbnormal记录是否异常，0为正常，1为异常。</p>
 <p>结果如下：</p>
-
-<p>至此，我们已经完成了一种机器学习的异常检测。</p>
+<img alt="机器学习K均值异常检测" loading="lazy" src="../assets/11_img03.png"/>
+<p>至此，我们已经完成了一种机器学习的异常检测。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>对比表按浏览器访问、数据放在哪里，以及用户和检测点怎么计价。</li><li>高强度螺栓用I-MR看小样本，硬度计通过API把结果传进来。</li><li>计量型量具R&amp;R、线性偏倚和属性Kappa，按AIAG手册出报告。</li></ul></aside>
 <h3>SPC系统实现：</h3>
 <p>接下来看看我们在SPC系统上的实现。</p>
 <p>我们把K均值算法得到的异常点，直接显示在SPC控制图上，请看下图。也可以选择不显示。</p>
-
+<img alt="机器学习K均值异常检测" loading="lazy" src="../assets/11_img04.png"/>
 <p>这样我们就可以在SPC控制图上显示其他异常判定算法的异常判定结果了。现在知道机器学习怎么和SPC结合在一起如何使用了吧。</p>
 如果你想了解上面的功能的测试，
 
 <p>下方链接可以在线体验和上图完成一样的功能。</p>
+<p>http://www.simplespc.cn/demos/single1.php</p>
 
-</div>
   </div>
-  <div class="foot">文章归档 · 第 7 / 200 篇</div>
+  <div class="foot">文章归档 · 第 7 / 202 篇</div>
 </div>
 <button id="toTop" title="回到顶部">↑</button>
 <script>

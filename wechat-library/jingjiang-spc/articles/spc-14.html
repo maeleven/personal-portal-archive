@@ -51,14 +51,15 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <div class="timeline-body">
 <p>生产现场或者实验室，很多情况下我们依然需要手工录入检测数据，很多质量人想知道在录入新的一个检测数据的时候知道新的这个数据点是否会对前面N个数据点产生满足判异规则的异常点，以方便进行质量改善活动。当前市面上的LIMS/QMS产品没有这样的功能。</p>
 <p>我们的动态在线SPC控制图是核心的功能，如何将这种核心的功能应用到上述的场景中？我们给出这样的一个答案。</p>
-<p>我们不做LIMS，但我们可以通过一个在线网页通过LIMS/QMS的接口录入数据到LIMS/QMS中，在录入的过程中调用我们的SPC控制台，将最新的数据点加入控制图中，看看是否有异常点产生，这样就满足是实时录入数据的时候查看SPC功能。</p>
+<p>我们不做LIMS，但我们可以通过一个在线网页通过LIMS/QMS的接口录入数据到LIMS/QMS中，在录入的过程中调用我们的SPC控制台，将最新的数据点加入控制图中，看看是否有异常点产生，这样就满足是实时录入数据的时候查看SPC功能。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>这一页是培训用的交互动画，产线上的CPK在控制图和看板里看。</li><li>正式系统部署在企业自己的服务器上，车间和办公室用浏览器访问。</li><li>系统只发出标准告警信号，亮灯或停机由现场的MES和PLC执行。</li></ul></aside>
 <p>如下动图：</p>
-
+<p><img alt="录入最新检测值，判断是否触发SPC判异规则" loading="lazy" src="../assets/14_img01.gif"/>
+</p>
 <p>通过上图，可以清晰的看到我们在录入一个新的数据的时候，SPC控制台是如何变化的，还清晰的看到录入一个非常大的值，马上在控制图显示出异常点。</p>
+<p>演示地址如下：http://simplespc.cn/demos/input1.php</p>
 
-</div>
   </div>
-  <div class="foot">文章归档 · 第 10 / 200 篇</div>
+  <div class="foot">文章归档 · 第 10 / 202 篇</div>
 </div>
 <button id="toTop" title="回到顶部">↑</button>
 <script>

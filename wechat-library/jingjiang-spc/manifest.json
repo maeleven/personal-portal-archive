@@ -3,73 +3,73 @@
   "id": 1,
   "title": "原来SPC应用如此简单，有了它工作不再困难",
   "file": "articles/spc-1.html",
-  "images": 0
+  "images": 5
  },
  {
   "id": 2,
   "title": "这才是你理想中的SPC软件",
   "file": "articles/spc-2.html",
-  "images": 0
+  "images": 4
  },
  {
   "id": 6,
   "title": "SPC控制图为什么是±3σ而不是±2σ或者±4σ",
   "file": "articles/spc-6.html",
-  "images": 0
+  "images": 3
  },
  {
   "id": 7,
   "title": "SPC控制图的样品子组大小为什么建议4或者5",
   "file": "articles/spc-7.html",
-  "images": 0
+  "images": 1
  },
  {
   "id": 9,
   "title": "中心极限定理的最最通俗解释",
   "file": "articles/spc-9.html",
-  "images": 0
+  "images": 3
  },
  {
   "id": 10,
   "title": "强力推荐：实时动态多SPC大屏控制台实",
   "file": "articles/spc-10.html",
-  "images": 0
+  "images": 2
  },
  {
   "id": 11,
   "title": "古老的SPC也可以用机器学习（一）-k均值算法",
   "file": "articles/spc-11.html",
-  "images": 0
+  "images": 4
  },
  {
   "id": 12,
   "title": "原来古老的SPC控制图可以这样玩创新的",
   "file": "articles/spc-12.html",
-  "images": 0
+  "images": 5
  },
  {
   "id": 13,
   "title": "古老的SPC也可以用机器学习（二）-孤立森林算法",
   "file": "articles/spc-13.html",
-  "images": 0
+  "images": 3
  },
  {
   "id": 14,
   "title": "录入最新检测值，判断是否触发SPC判异规则",
   "file": "articles/spc-14.html",
-  "images": 0
+  "images": 1
  },
  {
   "id": 15,
   "title": "制造业生产质量业务大数据设计方案分享",
   "file": "articles/spc-15.html",
-  "images": 0
+  "images": 30
  },
  {
   "id": 16,
   "title": "古老的SPC也可以用机器学习（三）-支持向量机算法",
   "file": "articles/spc-16.html",
-  "images": 0
+  "images": 2
  },
  {
   "id": 17,
@@ -81,55 +81,55 @@
   "id": 18,
   "title": "回归分析与业务系统整合设计、实现和DEMO",
   "file": "articles/spc-18.html",
-  "images": 0
+  "images": 3
  },
  {
   "id": 19,
   "title": "在线一键分析报告",
   "file": "articles/spc-19.html",
-  "images": 0
+  "images": 2
  },
  {
   "id": 20,
   "title": "如何正确选择合适的SPC控制图",
   "file": "articles/spc-20.html",
-  "images": 0
+  "images": 2
  },
  {
   "id": 21,
   "title": "SPC控制图-缺陷数控制图（C控制图）",
   "file": "articles/spc-21.html",
-  "images": 0
+  "images": 3
  },
  {
   "id": 22,
   "title": "SPC控制图-不合格品数控制图（np图）",
   "file": "articles/spc-22.html",
-  "images": 0
+  "images": 5
  },
  {
   "id": 23,
   "title": "SPC8大判异规则的概率计算 和如何自定义SPC判异规则让SPC控制图更敏感",
   "file": "articles/spc-23.html",
-  "images": 0
+  "images": 19
  },
  {
   "id": 24,
   "title": "全新的简易SPC软件产品即将发布",
   "file": "articles/spc-24.html",
-  "images": 0
+  "images": 7
  },
  {
   "id": 25,
   "title": "全新的简易SPC系统发布",
   "file": "articles/spc-25.html",
-  "images": 0
+  "images": 25
  },
  {
   "id": 26,
   "title": "SPC是什么意思？通俗一点告诉你",
   "file": "articles/spc-26.html",
-  "images": 0
+  "images": 9
  },
  {
   "id": 69,
@@ -1185,7 +1185,7 @@
   "id": 246,
   "title": "为什么三种正态性检验，得出的结果可能不一样？看懂P值，不要再误判数据是否正态！",
   "file": "articles/spc-246.html",
-  "images": 4
+  "images": 5
  },
  {
   "id": 247,

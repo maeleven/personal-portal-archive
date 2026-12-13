@@ -56,13 +56,13 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 <p>一般是这样的：</p>
 <p>我们用SPC软件获得SPC分析的数据，如控制图的异常点清单、过程能力数据，发送给大模型，让大模型解读这些数据。</p>
 <p><strong>看我们的简易SPC是如何实现的：<br/></strong></p>
-<p>1、我们简易SPC接入了<span class="">chatgpt</span>大模型</p>
+<p>1、我们简易SPC接入了<span class="">chatgpt</span>大模型</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>山东铭冠用CanNeed ZM-370测金属片的长度、宽度和直角度。</li><li>新版手册的Cwk、加权移动平均、累积和与OCAP，这里逐项对照。</li><li>边缘节点在厂内做判异和看板，与总部断网时现场监控继续跑。</li></ul></aside>
 <p>2、在我们的SPC分析报告页面：</p>
-<p><img loading="lazy" src="../assets/95_img01.png"/></p>
-<p>点击右下角的聊天图标<img loading="lazy" src="../assets/95_img02.png"/></p>
-<p><img loading="lazy" src="../assets/95_img03.png"/></p>
+<p><img alt="" loading="lazy" src="../assets/95_img01.png" width="800"/></p>
+<p>点击右下角的聊天图标<img alt="" height="33" loading="lazy" src="../assets/95_img02.png" width="34"/></p>
+<p><img alt="" loading="lazy" src="../assets/95_img03.png" width="800"/></p>
 <p>我们会把这个分析报告的SPC分析结果发送给大模型，结果如下：</p>
-<p><img loading="lazy" src="../assets/95_img04.png"/></p>
+<p><img alt="" loading="lazy" src="../assets/95_img04.png" width="800"/></p>
 <p>大模型全部回复内容如下：</p>
 <p><span style="color: #ba372a;">从提供的SPC（统计过程控制）分析报告来看，关于"灵芝皇口服液-PH值"的质量检测，以下是一些关键的洞察和分析：</span></p>
 <h3><span style="color: #ba372a;">个体控制图（I Chart）分析</span></h3>
@@ -152,9 +152,9 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 </li>
 </ul>
 <p><span style="color: #ba372a;">总之，当前的生产过程需要改进以确保产品的PH值在规格范围内，进一步提升产品质量和一致性。</span></p>
-
+<p> </p>
 <p>我们接着再问大模型：</p>
-<p><img loading="lazy" src="../assets/95_img05.png"/></p>
+<p><img alt="" loading="lazy" src="../assets/95_img05.png" width="800"/></p>
 <p>大模型回复的全部内容如下：</p>
 <p><span style="color: #ba372a;">在分析“灵芝皇口服液-PH值”的SPC分析结果时，让我们逐步查看具体细节，尤其是过程能力（Process Capability）指标和控制图上反映出的问题。</span></p>
 <h3><span style="color: #ba372a;">I Chart 分析</span></h3>
@@ -217,7 +217,7 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 </li>
 </ul>
 <h3><span style="color: #ba372a;">违反控制规则：</span></h3>
-<p><span style="color: #ba372a;">在SPC图上，“一个点超出规格限”有多处点被标出，显示了过程存在不稳定因素。</span></p>
+<p><span style="color: #ba372a;">在SPC图上，“一个点超出规格限”有多处点被标出，显示了过程存在不稳定因素。</span></p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>连续过程的DCS和OPC采集还在对接，SAP检验数据已经接进系统。</li><li>滤掉近期没有新数据的项目，大屏只留这一班真正在做的尺寸。</li><li>过程监控留在供应商自己的SPC里，控制图按厂内检测项目来看。</li></ul></aside>
 <h3><span style="color: #ba372a;">全部PROCESS能力：</span></h3>
 <p><span style="color: #ba372a;">从Cp、Cpk等指标中，显然过程目前广告出于较高不合格风险，尤其是有较多的产品超出下规格限。</span></p>
 <h3><span style="color: #ba372a;">改进建议：</span></h3>
@@ -251,10 +251,11 @@ h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bot
 </ul>
 </ol>
 <p><span style="color: #ba372a;">希望这能帮助您更好地理解目前的过程能力状况和潜在改进方向。如果还有其他具体问题或需要帮助的部分，欢迎随时提问！</span></p>
+<p> </p>
+<p>这样接入大模型，才是SPC应用大模型的最佳方法，从软件中得到SPC分析结果，把结果给大模型，从大模型的回复中，再做成一个更完善的SPC分析汇报报告。</p>
 
-<p>这样接入大模型，才是SPC应用大模型的最佳方法，从软件中得到SPC分析结果，把结果给大模型，从大模型的回复中，再做成一个更完善的SPC分析汇报报告。</p> </div>
   </div>
-  <div class="foot">文章归档 · 第 47 / 200 篇</div>
+  <div class="foot">文章归档 · 第 48 / 202 篇</div>
 </div>
 <button id="toTop" title="回到顶部">↑</button>
 <script>

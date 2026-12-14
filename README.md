@@ -141,3 +141,33 @@
 - 文章：《OpenAI工程师亲述：用GPT-6.3 Astra执导自己的发布视频》（2026-12-13）
 - 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650458890&idx=1&sn=2920e3a13e91bbbe16b57213cf97dc92&chksm=bfe865a0dcff495e3a3b48ecc796ee40d32d6a079d27244ec39ed75e6ad54c21f7d29427e69b
 - 目录：`wechat-article/openai-astral-video/`（正文 HTML + assets/ 本地图片，含代码块）
+
+## langchain-agent-report 文章归档
+
+- 文章：《LangChain 2027 Agent工程现状报告：安全成头号阻力，87%团队已做评测》（2026-12-14）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650458952&idx=1&sn=47a24fd904f602f086ff831bfd99f2d5&chksm=bf3de0204c15c90d9c90519fd29b7e2180855ff643bc98114794a1a67566ed6a349c0340cd8b
+- 目录：`wechat-article/langchain-agent-report/`（正文 HTML + assets/ 本地图片，含代码块）
+
+## deepseek-v41-flash-1214 文章归档
+
+- 文章：《DeepSeek V4.1 Flash最新版来了：自写昇腾算子效率达3.57倍》（2026-12-14）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650458967&idx=1&sn=5bb65e9fc0d888f087df03f61ed7f5bf&chksm=bf90e4a0f7429c60281fd7a710bfd85b6bba9a2edc29a91f2df73f0226e822b2be7c3d5a3fc7
+- 目录：`wechat-article/deepseek-v41-flash-1214/`（正文 HTML + assets/ 本地图片，含代码块）
+
+## qwen-moe-expert-trick 文章归档
+
+- 文章：《6行代码零训练，魔改Qwen4-35B-A3B专家翻倍反而更快更省》（2026-12-13）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650458910&idx=1&sn=fa32d0ca7d5a022390f0717207d7e5b0&chksm=bf6021034f20c98f51d2447492dc574a41bffb97586af93d1b6bf16c9ffb811587e25e57d87b
+- 目录：`wechat-article/qwen-moe-expert-trick/`（正文 HTML + assets/ 本地图片，含代码块）
+
+## astra-36h-demos 文章归档
+
+- 文章：《GPT-6.3 Astra上线36小时，这波神仙玩法把视频模型看傻了》（2026-12-13）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650458882&idx=1&sn=e568193caa3c72cf9d3a964dd339bb59&chksm=bf3a74ea7fbad28d97f15b2775f803569f4ecbe485f71e449e1b9ae50cbf8594bdb87788f937
+- 目录：`wechat-article/astra-36h-demos/`（正文 HTML + assets/ 本地图片，含代码块）
+
+## simon-willison-astra-test 文章归档
+
+- 文章：《Simon Willison实测：GPT-6.3 Astra在视频创作和3D建模上强得离谱》（2026-12-14）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650458916&idx=1&sn=47cb5a3b15d85d103024193e3cf72dbb&chksm=bfd9e70d0b42b425d7545d633f1f211030014553bb9fae222be78ce8cbde420716121a0b2d12
+- 目录：`wechat-article/simon-willison-astra-test/`（正文 HTML + assets/ 本地图片，含代码块）

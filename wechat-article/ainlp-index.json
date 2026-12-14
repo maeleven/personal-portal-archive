@@ -116,6 +116,51 @@
       "file": "wechat-article/openai-astral-video/index.html",
       "images": 6,
       "pre": 0
+    },
+    {
+      "title": "LangChain 2027 Agent工程现状报告：安全成头号阻力，87%团队已做评测",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650458952&idx=1&sn=47a24fd904f602f086ff831bfd99f2d5&chksm=bf3de0204c15c90d9c90519fd29b7e2180855ff643bc98114794a1a67566ed6a349c0340cd8b",
+      "slug": "langchain-agent-report",
+      "pub": "2026-12-14",
+      "file": "wechat-article/langchain-agent-report/index.html",
+      "images": 5,
+      "pre": 0
+    },
+    {
+      "title": "DeepSeek V4.1 Flash最新版来了：自写昇腾算子效率达3.57倍",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650458967&idx=1&sn=5bb65e9fc0d888f087df03f61ed7f5bf&chksm=bf90e4a0f7429c60281fd7a710bfd85b6bba9a2edc29a91f2df73f0226e822b2be7c3d5a3fc7",
+      "slug": "deepseek-v41-flash-1214",
+      "pub": "2026-12-14",
+      "file": "wechat-article/deepseek-v41-flash-1214/index.html",
+      "images": 6,
+      "pre": 0
+    },
+    {
+      "title": "6行代码零训练，魔改Qwen4-35B-A3B专家翻倍反而更快更省",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650458910&idx=1&sn=fa32d0ca7d5a022390f0717207d7e5b0&chksm=bf6021034f20c98f51d2447492dc574a41bffb97586af93d1b6bf16c9ffb811587e25e57d87b",
+      "slug": "qwen-moe-expert-trick",
+      "pub": "2026-12-13",
+      "file": "wechat-article/qwen-moe-expert-trick/index.html",
+      "images": 6,
+      "pre": 2
+    },
+    {
+      "title": "GPT-6.3 Astra上线36小时，这波神仙玩法把视频模型看傻了",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650458882&idx=1&sn=e568193caa3c72cf9d3a964dd339bb59&chksm=bf3a74ea7fbad28d97f15b2775f803569f4ecbe485f71e449e1b9ae50cbf8594bdb87788f937",
+      "slug": "astra-36h-demos",
+      "pub": "2026-12-13",
+      "file": "wechat-article/astra-36h-demos/index.html",
+      "images": 12,
+      "pre": 0
+    },
+    {
+      "title": "Simon Willison实测：GPT-6.3 Astra在视频创作和3D建模上强得离谱",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650458916&idx=1&sn=47cb5a3b15d85d103024193e3cf72dbb&chksm=bfd9e70d0b42b425d7545d633f1f211030014553bb9fae222be78ce8cbde420716121a0b2d12",
+      "slug": "simon-willison-astra-test",
+      "pub": "2026-12-14",
+      "file": "wechat-article/simon-willison-astra-test/index.html",
+      "images": 15,
+      "pre": 1
     }
   ],
   "library": 256

@@ -171,3 +171,33 @@
 - 文章：《Simon Willison实测：GPT-6.3 Astra在视频创作和3D建模上强得离谱》（2026-12-14）
 - 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650458916&idx=1&sn=47cb5a3b15d85d103024193e3cf72dbb&chksm=bfd9e70d0b42b425d7545d633f1f211030014553bb9fae222be78ce8cbde420716121a0b2d12
 - 目录：`wechat-article/simon-willison-astra-test/`（正文 HTML + assets/ 本地图片，含代码块）
+
+## skydive-open-alternatives 文章归档
+
+- 文章：《OpenAI Skydive刚发两天，开源平替卷出五条路线》（2026-12-16）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459179&idx=1&sn=2bbcf62c33e1d9580c19e1e2865c1660&chksm=bf207d0f57f3d4c08eef10dd1d20ec08be9cc3f648a16e6abd7c1cba2207ccc9583ce38ad86d
+- 目录：`wechat-article/skydive-open-alternatives/`（正文 HTML + assets/ 本地图片，含代码块）
+
+## iapo-aaai2027 文章归档
+
+- 文章：《AAAI 2027｜腾讯微信团队提出 IAPO：基于影响依赖图的多轮对话信用分配》（2026-12-16）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459179&idx=2&sn=a7479e220a1ef4d408d0dfba4fd8e1af&chksm=bf8c4fc1405c237a12feed71621fa89f12b32fc6ec41c2fcd0f5e5d06094f7148bb5e25bb464
+- 目录：`wechat-article/iapo-aaai2027/`（正文 HTML + assets/ 本地图片，含代码块）
+
+## claude-code-10-tips 文章归档
+
+- 文章：《大胆提大需求：Anthropic工程师的10条Claude Code心得》（2026-12-15）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459126&idx=1&sn=3b22c9962ba6f1a4fd61a94ef83a8c88&chksm=bf524ee1958016e30feafc19586ca92142819ea27be085640d45fab1bd0155f376dfe5e7d943
+- 目录：`wechat-article/claude-code-10-tips/`（正文 HTML + assets/ 本地图片，含代码块）
+
+## gemini-decision-2 文章归档
+
+- 文章：《甩开Jev 13分登顶！Google发布Gemini Decision 2，原生吃下音视频和PDF》（2026-12-16）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459099&idx=1&sn=34acfccf3a83a2ec3b6d944f08dcfa48&chksm=bf9e0a2eb8a1b22cf7c1840914510f801a7894c53ab2aa4bbd8a2b5d48d447653c56c25fbb7e
+- 目录：`wechat-article/gemini-decision-2/`（正文 HTML + assets/ 本地图片，含代码块）
+
+## claude-docs-chaos-loop 文章归档
+
+- 文章：《Anthropic复盘：用"混沌循环"硬扛20亿请求，Claude Docs上线仅60次服务端报错》（2026-12-15）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459066&idx=1&sn=ed61ea9d0f064d85dac096f4ca08a773&chksm=bf26097b409135d916e0796ccc2d9f84bd91ed38c0a3d4683abfa940de3b6167361f4e6799c3
+- 目录：`wechat-article/claude-docs-chaos-loop/`（正文 HTML + assets/ 本地图片，含代码块）

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一文看懂 Spacer：为什么太薄太厚都不行？</title><meta name="description" content="氧域纪元 公众号文章归档：一文看懂 Spacer：为什么太薄太厚都不行？">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb;--code:#f2f4f7;--kw:#0550ae;--str:#0a3069}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff;--code:#262a32;--kw:#79c0ff;--str:#a5d6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+.post-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.post-meta{font-size:13px;color:var(--sub);margin-bottom:8px}
+.post h1{font-size:25px;margin:0 0 10px;line-height:1.45}
+.post-body{font-size:15px;overflow-wrap:anywhere}
+.post-body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.post-body p{margin:12px 0}.post-body strong{color:var(--accent)}
+.post-body a{color:var(--accent)}
+.post-body pre{background:var(--code);border-radius:8px;padding:14px;font-size:13px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;line-height:1.6;border:1px solid var(--line)}
+.post-body code{background:var(--code);border-radius:4px;padding:2px 5px;font-size:13px;color:var(--fg)}
+.post-body pre code{background:transparent;padding:0;color:var(--fg)}
+.post-body h2,.post-body h3{color:var(--accent);margin-top:26px}
+.post-body .kwd{color:var(--kw)}.post-body .str{color:var(--str)}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:14px}
+.crumb a{color:var(--accent);text-decoration:none}
+@media(max-width:640px){.post{padding:20px}.post h1{font-size:20px}}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:24px}
+.gallery figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.gallery img{width:100%;height:auto;display:block;cursor:zoom-in}
+.gallery figcaption{padding:8px 12px;font-size:12px;color:var(--sub);text-align:center}
+</style></head><body><div class="wrap">
+<div class="crumb"><a href="../index.html">氧域纪元归档</a> / 文章</div>
+<article class="post">
+<div class="post-head"><div class="post-meta"><span class="date">2026-12-15</span> · 氧域纪元 · 全文归档</div>
+<h1>一文看懂 Spacer：为什么太薄太厚都不行？</h1></div>
+<div class="post-body">
+<p>Spacer 不只是栅极两侧的一层介质，更是源漏掺杂位置的“定位尺”。它的厚度和轮廓，会直接影响栅边电场、寄生电容、串联电阻与器件可靠性。</p>
+<p>标准 LDD 流程中，栅极图形化后先进行 LDD 注入，再共形沉积 SiO₂、SiN 或 SiCN 等介质，经各向异性刻蚀留下侧墙；随后以 Spacer 为掩膜注入重掺杂源漏并退火激活。LDD 位于栅边与重掺杂区之间。重掺杂源漏若直接贴近栅极，漏端高电场会加剧热载流子注入和栅氧损伤；较低掺杂的延伸区可分散电场，改善可靠性。理想情况下，重掺杂区外沿到栅边的距离近似由 Spacer 底部宽度决定；实际还会受注入歧散、退火扩散和侧墙轮廓影响。</p>
+<p>Spacer 太薄，重掺杂区会靠近栅极，栅边电场强、C_ov 增大，可能带来击穿和可靠性风险；但延伸区较短，源漏串联电阻相对较小。Spacer 太厚，重掺杂区被推远，电场和 C_ov 下降，LDD 延伸区却会变长，Rs、Rd 增大，驱动能力下降。因此，工艺窗口不是“越薄越好”或“越厚越好”，而是在电场、电容与电阻之间取得平衡。</p>
+<p>关键控制项包括沉积厚度、台阶覆盖、左右一致性、刻蚀回刻轮廓、材料选择比和注入对准。刻蚀既要保留侧壁，也要保证对 SiO₂ 栅氧、硅和多晶硅的选择比，避免栅氧损失、栅极损伤和底部残留。注入对准偏差还可能造成源漏不对称或偏移量异常。过薄或刻蚀损失可能使重掺杂侵入栅边；过厚会增大掺杂偏移；Footing 属于底部残留或轮廓异常，并不等同于厚度过大；左右 Spacer 不对称，则会造成源漏结构失配。</p>
+<p>异常排查不能只看终点电学参数。应结合 SEM/TEM 观察截面和底部形貌，用 CD 与轮廓量测监控几何尺寸，再通过 Vt、Ids Mapping 以及 C-V、I-V、Rs 和驱动电流，区分掺杂位置、介质电荷、界面状态与几何形貌的贡献。若出现片内离散、双峰或局部异常，应先复测并 Hold，再沿沉积、刻蚀、注入和退火定位首次异常节点。截面、CD、电学 Mapping 与晶圆分布需要相互印证，形成“形貌—尺寸—电学—工艺”的反馈闭环，而不是仅凭终点 CD 回调单一参数。</p>
+<p>Spacer 用一段可控的横向距离，换取器件性能、可靠性与良率的平衡。在先进节点中，它还会与接触孔、源漏外延和退火协同，微小尺寸偏差可能被后续工艺放大。</p>
+<div class="gallery"><figure><img src="assets/img_01.jpg" alt="一文看懂 Spacer：为什么太薄太厚都不行？ 图 1" loading="lazy"><figcaption>图 1</figcaption></figure><figure><img src="assets/img_02.png" alt="一文看懂 Spacer：为什么太薄太厚都不行？ 图 2" loading="lazy"><figcaption>图 2</figcaption></figure><figure><img src="assets/img_03.jpg" alt="一文看懂 Spacer：为什么太薄太厚都不行？ 图 3" loading="lazy"><figcaption>图 3</figcaption></figure><figure><img src="assets/img_04.png" alt="一文看懂 Spacer：为什么太薄太厚都不行？ 图 4" loading="lazy"><figcaption>图 4</figcaption></figure><figure><img src="assets/img_05.png" alt="一文看懂 Spacer：为什么太薄太厚都不行？ 图 5" loading="lazy"><figcaption>图 5</figcaption></figure></div>
+</div>
+<div class="post-foot" style="margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)">原文：<a href="https://mp.weixin.qq.com/s?__biz=MzYzODk5NjQyNg==&amp;mid=2247484692&amp;idx=1&amp;sn=03443cbc9752e5fc7f65079b3807ec36&amp;chksm=f0d81fb1c7af96a72f4a388a73e9daace2dde32e3257f37336dbc105b1878cd7ce4e33476c01" target="_blank" rel="noopener">微信公众平台 · 氧域纪元</a> · 归档时间 2026-12-16</div>
+</article></div><button class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到顶部">↑</button>
+</body></html>

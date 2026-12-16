@@ -6,7 +6,7 @@
       "short": "yuyu-jiyuan",
       "biz": "MzYzODk5NjQyNg==",
       "gh_id": "gh_19a9887c67db",
-      "count": 19
+      "count": 20
     },
     {
       "name": "AI论文补给站",
@@ -176,6 +176,14 @@
       "account": "AI论文补给站",
       "dir": "wechat-library/ai-paper-supply/ai-paper-20261209-9445b1",
       "images": 6
+    },
+    {
+      "title": "一文看懂 Spacer：为什么太薄太厚都不行？",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzYzODk5NjQyNg==&mid=2247484692&idx=1&sn=03443cbc9752e5fc7f65079b3807ec36&chksm=f0d81fb1c7af96a72f4a388a73e9daace2dde32e3257f37336dbc105b1878cd7ce4e33476c01",
+      "date": "2026-12-15",
+      "account": "氧域纪元",
+      "dir": "wechat-library/yuyu-jiyuan/yuyu-20261215-86797b",
+      "images": 5
     }
   ]
 }

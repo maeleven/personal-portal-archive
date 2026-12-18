@@ -13,7 +13,7 @@
       "short": "ai-paper-supply",
       "biz": "MzY4NTQzNTE3Nw==",
       "gh_id": "gh_8e884fb46f6f",
-      "count": 1
+      "count": 2
     }
   ],
   "articles": [
@@ -183,6 +183,14 @@
       "date": "2026-12-15",
       "account": "氧域纪元",
       "dir": "wechat-library/yuyu-jiyuan/yuyu-20261215-86797b",
+      "images": 5
+    },
+    {
+      "title": "ICLR 2026：用文言文越狱大模型成功率100%",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzY4NTQzNTE3Nw==&mid=2247483666&idx=1&sn=24e58887283363e2f9db8a81a785ee31&chksm=f28f4c86787501c9fc9445ac2f4a3924758e10c0f1c204b8981f370900a1bc1df9bbd10ed13b#rd",
+      "date": "2026-09-01",
+      "account": "AI论文补给站",
+      "dir": "wechat-library/ai-paper-supply/ai-paper-20260901-82ddd5",
       "images": 5
     }
   ]

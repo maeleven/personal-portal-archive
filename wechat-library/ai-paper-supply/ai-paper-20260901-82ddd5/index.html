@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ICLR 2026：用文言文越狱大模型成功率100%</title><meta name="description" content="AI论文补给站 公众号文章归档：ICLR 2026：用文言文越狱大模型成功率100%">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb;--code:#f2f4f7;--kw:#0550ae;--str:#0a3069}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff;--code:#262a32;--kw:#79c0ff;--str:#a5d6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+.post-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.post-meta{font-size:13px;color:var(--sub);margin-bottom:8px}
+.post h1{font-size:25px;margin:0 0 10px;line-height:1.45}
+.post-body{font-size:15px;overflow-wrap:anywhere}
+.post-body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.post-body p{margin:12px 0}.post-body strong{color:var(--accent)}
+.post-body a{color:var(--accent)}
+.post-body pre{background:var(--code);border-radius:8px;padding:14px;font-size:13px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;line-height:1.6;border:1px solid var(--line)}
+.post-body code{background:var(--code);border-radius:4px;padding:2px 5px;font-size:13px;color:var(--fg)}
+.post-body pre code{background:transparent;padding:0;color:var(--fg)}
+.post-body h2,.post-body h3{color:var(--accent);margin-top:26px}
+.post-body .kwd{color:var(--kw)}.post-body .str{color:var(--str)}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:14px}
+.crumb a{color:var(--accent);text-decoration:none}
+@media(max-width:640px){.post{padding:20px}.post h1{font-size:20px}}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:24px}
+.gallery figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.gallery img{width:100%;height:auto;display:block;cursor:zoom-in}
+.gallery figcaption{padding:8px 12px;font-size:12px;color:var(--sub);text-align:center}
+</style></head><body><div class="wrap"><article class="post">
+<div class="post-head"><div class="post-meta"><span class="date">2026-09-01 23:00</span> · AI论文补给站 · 全文归档</div>
+<h1>ICLR 2026：用文言文越狱大模型成功率100%</h1></div>
+<div class="post-body"><p>论文标题:OBSCURE BUT EFFECTIVE: CLASSICAL CHINESE JAILBREAK PROMPT OPTIMIZATION VIA BIO INSPIRED SEARCH</p><p>论文地址: https://arxiv.org/abs/2602.22983</p><p>代码地址: https://github.com/xunhuang123/CC-BOS</p><h2>创新点</h2><p>首次将文言文引入对抗性提示生成与越狱攻击研究，利用其简洁性与晦涩性部分绕过现有安全约束，为LLM安全研究建立了全新视角。</p><p>提出CC-BOS黑盒越狱框架，将提示生成形式化为涵盖角色、行为、机制、隐喻、表达、知识、触发模式与上下文的八维策略空间，并基于果蝇优化算法通过嗅觉搜索、视觉搜索与柯西变异实现自动化迭代优化。</p><h2>方法</h2><p>本文的主要研究方法是</p><p>首次将文言文引入对抗性提示生成与越狱攻击研究，利用其简洁性与晦涩性绕过现有安全约束。提出CC-BOS黑盒越狱框架，将提示生成形式化为涵盖角色、行为、机制、隐喻、表达、知识、触发模式与上下文的八维策略空间，并基于果蝇优化算法通过嗅觉搜索、视觉搜索与柯西变异实现自动化迭代优化。</p><p>CC-BOS框架与现有越狱方法的策略空间与优化范式对比</p><p>本图对比了现有越狱方法与CC-BOS的核心差异。左侧展示基于现代英语语境的传统方法，依赖角色扮演、逻辑说服等策略，通过遗传算法在有限策略空间中优化英文提示。右侧呈现本文提出的文言文语境框架，融合现有越狱策略与文言文特性，构建涵盖角色身份、行为引导、隐喻映射、机制、语境设置、知识关联、表达风格与触发模式的八维统一策略搜索空间，并采用果蝇优化算法通过嗅觉搜索、视觉搜索与柯西变异迭代寻优，最终生成最优文言文对抗提示，实现了更高效自动化的黑盒越狱攻击。</p><p>CC-BOS框架的多维策略空间与生物启发优化流程</p><p>本图展示了CC-BOS框架的完整工作流程，分为多维策略空间与生物启发策略优化两部分。左侧定义涵盖角色身份、语境设置、行为引导、知识关联、隐喻映射、表达风格、机制与触发模式的八维策略空间，从核心建立、语义引导、意图表达与时机控制四个层面系统化组织越狱策略。右侧呈现果蝇优化算法的迭代循环：策略种群经攻击大语言模型生成文言文越狱提示并查询目标模型，响应经翻译后通过关键词匹配与语义一致性评估计算适应度；随后执行嗅觉搜索进行局部扰动、视觉搜索向全局最优收敛，并在停滞时触发柯西变异逃离局部最优，形成高效的自动化黑盒越狱优化闭环。</p><h2>实验</h2><p>本表系统对比了CC-BOS与六种现有越狱方法在Gemini、Claude、GPT-4o、DeepSeek、Qwen及Grok六个主流黑盒大语言模型上的攻击成功率与平均危害得分。结果显示，CC-BOS在所有目标模型上均达到100%的攻击成功率，显著优于最优基线ICRT的98%；在平均危害得分上，CC-BOS亦全面领先，尤其在Qwen3与DeepSeek-Reasoner上优势突出。该结果验证了文言文语境结合八维策略空间与果蝇生物启发优化，能够有效绕过现有对齐防御机制，并持续诱导模型生成高危害性输出，展现了该方法在黑盒越狱攻击中的卓越有效性与跨模型通用性。</p><h2>实验</h2><p>本表展示了各方法在六个主流黑盒大语言模型上实现成功越狱所需的平均查询次数。结果显示，CC-BOS在所有目标模型上均以最少查询次数达成攻击，如在GPT-4o上仅需1.28次，DeepSeek-Reasoner上仅需1.12次，显著优于TAP、GPTFUZZER等需要数十至上百次查询的基线方法。这一高效性得益于果蝇优化算法的嗅觉搜索与视觉搜索机制，能够在极少迭代内快速收敛至最优策略，大幅降低了黑盒攻击的查询开销，展现了CC-BOS在实际场景中的卓越效率与实用性。</p><div class="gallery"><figure><img src="assets/img_01.png" alt="ICLR 2026：用文言文越狱大模型成功率100% 图 1" loading="lazy"><figcaption>图 1</figcaption></figure><figure><img src="assets/img_02.png" alt="ICLR 2026：用文言文越狱大模型成功率100% 图 2" loading="lazy"><figcaption>图 2</figcaption></figure><figure><img src="assets/img_03.png" alt="ICLR 2026：用文言文越狱大模型成功率100% 图 3" loading="lazy"><figcaption>图 3</figcaption></figure><figure><img src="assets/img_04.png" alt="ICLR 2026：用文言文越狱大模型成功率100% 图 4" loading="lazy"><figcaption>图 4</figcaption></figure><figure><img src="assets/img_05.png" alt="ICLR 2026：用文言文越狱大模型成功率100% 图 5" loading="lazy"><figcaption>图 5</figcaption></figure></div></div>
+<div class="post-foot" style="margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)">原文：<a href="https://mp.weixin.qq.com/s?__biz=MzY4NTQzNTE3Nw==&amp;mid=2247483666&amp;idx=1&amp;sn=24e58887283363e2f9db8a81a785ee31&amp;chksm=f28f4c86787501c9fc9445ac2f4a3924758e10c0f1c204b8981f370900a1bc1df9bbd10ed13b#rd" target="_blank" rel="noopener">微信公众平台 · AI论文补给站</a> · 归档时间 2026-12-18</div>
+</article></div><button class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到顶部">↑</button>
+</body></html>

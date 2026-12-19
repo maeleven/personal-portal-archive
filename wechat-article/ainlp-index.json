@@ -206,6 +206,15 @@
       "file": "wechat-article/claude-docs-chaos-loop/index.html",
       "images": 3,
       "pre": 0
+    },
+    {
+      "title": "Kimi赢在智能，DeepSeek赢在效率",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459454&idx=1&sn=979f58ff32a38289a93f85e1e4f0b959&chksm=bf25b81da4b5090185e352ee57407f14ac146a28e04a7867c7f8feaaea0a89950b71e1cec839",
+      "slug": "kimi-deepseek-aa-benchmark",
+      "pub": "2026-12-19",
+      "file": "wechat-article/kimi-deepseek-aa-benchmark/index.html",
+      "images": 6,
+      "pre": 0
     }
   ],
   "library": 256

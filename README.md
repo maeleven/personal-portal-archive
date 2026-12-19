@@ -202,3 +202,9 @@
 - 文章：《Anthropic复盘：用"混沌循环"硬扛20亿请求，Claude Docs上线仅60次服务端报错》（2026-12-15）
 - 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459066&idx=1&sn=ed61ea9d0f064d85dac096f4ca08a773&chksm=bf26097b409135d916e0796ccc2d9f84bd91ed38c0a3d4683abfa940de3b6167361f4e6799c3
 - 目录：`wechat-article/claude-docs-chaos-loop/`（正文 HTML + assets/ 本地图片，含代码块）
+
+## kimi-deepseek-aa-benchmark 文章归档
+
+- 文章：《Kimi赢在智能，DeepSeek赢在效率》（2026-12-19）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459454&idx=1&sn=979f58ff32a38289a93f85e1e4f0b959&chksm=bf25b81da4b5090185e352ee57407f14ac146a28e04a7867c7f8feaaea0a89950b71e1cec839
+- 目录：`wechat-article/kimi-deepseek-aa-benchmark/`（正文 HTML + assets/ 本地图片）

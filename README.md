@@ -208,3 +208,33 @@
 - 文章：《Kimi赢在智能，DeepSeek赢在效率》（2026-12-19）
 - 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459454&idx=1&sn=979f58ff32a38289a93f85e1e4f0b959&chksm=bf25b81da4b5090185e352ee57407f14ac146a28e04a7867c7f8feaaea0a89950b71e1cec839
 - 目录：`wechat-article/kimi-deepseek-aa-benchmark/`（正文 HTML + assets/ 本地图片）
+
+## gemini-helium 文章归档
+
+- 文章：《谷歌发布Gemini Helium：追平Opus 5.5，成本只要三分之一》（2026-12-19）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459427&idx=1&sn=364095153b372bb9d370b4f52058c5aa&chksm=bf5b00820be87427d876e84f5dc906cdd5d3d73229fb07cfd8df691cf1207acb9a932a7affdb
+- 目录：`wechat-article/gemini-helium/`（正文 HTML + assets/ 本地图片）
+
+## qwen3-8b-linux-pte 文章归档
+
+- 文章：《不改模型一个字节，他把Qwen3-8B微调塞进20KB的Linux页表》（2026-12-19）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459455&idx=1&sn=ef9dbc339396958406de854b4e19dced&chksm=bf45ecf8adf458dd4f1f1c4de256b551588a4f8be1428083d902933531a2eab625461d434136
+- 目录：`wechat-article/qwen3-8b-linux-pte/`（正文 HTML + assets/ 本地图片）
+
+## anthropic-ai-native-sdlc 文章归档
+
+- 文章：《Anthropic公开内部打法：AI原生软件开发怎么落地》（2026-12-20）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459531&idx=1&sn=a57fc36e21299a6c01e679c2e2d0d331&chksm=bf29309c773100ddc977fbf692359ce985f680ebb6f75d07566497a103ddef8a03eb3d6e851a
+- 目录：`wechat-article/anthropic-ai-native-sdlc/`（正文 HTML + assets/ 本地图片）
+
+## rust-amd-cuda 文章归档
+
+- 文章：《10MB纯Rust让AMD显卡直跑CUDA，还跑赢了官方ROCm》（2026-12-20）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459532&idx=1&sn=1b145881e7bb6fce5f4019bd1a3346c4&chksm=bffce25d4ac536b5ca19f58488cfc3728897e3e51a7c1044bedad34e5a488320c4b48dbed676
+- 目录：`wechat-article/rust-amd-cuda/`（正文 HTML + assets/ 本地图片）
+
+## muse-glimmer-15 文章归档
+
+- 文章：《Meta开源Muse Glimmer 1.5：30B单卡本地跑，编程反超Qwen4》（2026-12-20）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459533&idx=1&sn=3d94d11c35f61fe7cd5ceeaca819499e&chksm=bfca5073a3d5813615b11652d2fa7944b83259a06456113a02882d2c0ecf5938b5d0063f14d0
+- 目录：`wechat-article/muse-glimmer-15/`（正文 HTML + assets/ 本地图片）

@@ -238,3 +238,33 @@
 - 文章：《Meta开源Muse Glimmer 1.5：30B单卡本地跑，编程反超Qwen4》（2026-12-20）
 - 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459533&idx=1&sn=3d94d11c35f61fe7cd5ceeaca819499e&chksm=bfca5073a3d5813615b11652d2fa7944b83259a06456113a02882d2c0ecf5938b5d0063f14d0
 - 目录：`wechat-article/muse-glimmer-15/`（正文 HTML + assets/ 本地图片）
+
+## unsloth-qwen4-finetune 文章归档
+
+- 文章：《Unsloth发布Qwen4微调指南：8GB显存就能本地训》（2026-12-21）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459629&idx=1&sn=6b00afc8ac58c7446afeceb51a924abe&chksm=bf61fd7cb5abc8d755603c03aca4b65a17ca4c9f25d3e049aaff74c749f3692823a3b3bd645b
+- 目录：`wechat-article/unsloth-qwen4-finetune/`（正文 HTML + assets/ 本地图片，含代码块）
+
+## pretrain-tech-atlas 文章归档
+
+- 文章：《Anthropic封锁预训练研究犯众怒，有人把354项预训练技术图谱全开源了》（2026-12-21）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459573&idx=1&sn=fe53f94887408044a2b760e9a966aab1&chksm=bf43eb57dbed27315dd98c32cddbcb9e3c4f1bf72ffcd1e8854414f8924d3e5ae8382eaeadcc
+- 目录：`wechat-article/pretrain-tech-atlas/`（正文 HTML + assets/ 本地图片）
+
+## ds4-inference 文章归档
+
+- 文章：《Redis作者做的推理引擎ds4，把前沿大MoE塞进个人电脑》（2026-12-21）
+- 来源：https://www.52nlp.cn/ainlp-4e5601cd248e9aea89eb（AINLP 官方同步站 52nlp.cn；微信原文链接未检索到，正文同源）
+- 目录：`wechat-article/ds4-inference/`（正文 HTML + assets/ 本地图片）
+
+## looped-transformer-qwen4 文章归档
+
+- 文章：《循环Transformer、Qwen4实测与开放权重差距》（2026-12-20）
+- 来源：https://www.52nlp.cn/ainlp-974b87fa2418736bb46a（AINLP 官方同步站 52nlp.cn；微信原文链接未检索到，正文同源）
+- 目录：`wechat-article/looped-transformer-qwen4/`（正文 HTML + assets/ 本地图片）
+
+## anthropic-rattle 文章归档
+
+- 文章：《Anthropic悄悄造了门新语言Rattle，压根没打算让人来学》（2026-12-19）
+- 来源：https://www.52nlp.cn/ainlp-f3f67b82bf7dcb10c14a（AINLP 官方同步站 52nlp.cn；微信原文链接未检索到，正文同源）
+- 目录：`wechat-article/anthropic-rattle/`（正文 HTML + assets/ 本地图片）

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anthropic悄悄造了门新语言Rattle，压根没打算让人来学</title>
+<meta name="description" content="Anthropic 开源类 Rust 语言 Rattle，用数学证明把 AI 生成代码从源码验证到机器码，面向 Agent 主导的编程时代。">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb;--code:#f2f4f7;--kw:#0550ae;--str:#0a3069}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff;--code:#262a32;--kw:#79c0ff;--str:#a5d6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+.post-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.post-meta{font-size:13px;color:var(--sub);margin-bottom:8px}
+.post h1{font-size:25px;margin:0 0 10px;line-height:1.45}
+.post-body{font-size:15px;overflow-wrap:anywhere}
+.post-body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.post-body p{margin:12px 0}.post-body strong{color:var(--accent)}
+.post-body a{color:var(--accent)}
+.post-body pre{background:var(--code);border-radius:8px;padding:14px;font-size:13px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;line-height:1.6;border:1px solid var(--line)}
+.post-body code{background:var(--code);border-radius:4px;padding:2px 5px;font-size:13px;color:var(--fg)}
+.post-body pre code{background:transparent;padding:0;color:var(--fg)}
+.post-body h2,.post-body h3{color:var(--accent);margin-top:26px}
+.post-body .kwd{color:var(--kw)}.post-body .str{color:var(--str)}
+.post-body blockquote{margin:14px 0;padding:10px 16px;border-left:4px solid var(--accent);background:var(--code);color:var(--sub);border-radius:0 6px 6px 0}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:14px}
+.crumb a{color:var(--accent);text-decoration:none}
+@media(max-width:640px){.post{padding:20px}.post h1{font-size:20px}}
+
+</style>
+</head><body><div class="wrap">
+<div class="crumb"><a href="../../index.html">公众号归档</a> / <a href="../index.html">AINLP</a> / 本文</div>
+<article class="post">
+<div class="post-head">
+<div class="post-meta">AINLP · 2026-12-19 · AINLP官方同步站52nlp.cn（微信原文链接未检索到）</div>
+<h1>Anthropic悄悄造了门新语言Rattle，压根没打算让人来学</h1>
+</div>
+<div class="post-body">
+<section style="font-size:16px;color:#3d3e3b;line-height:1.82;text-align:justify">
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">昨天，GitHub上突然冒出一个新项目：anthropics/rattle。页面右侧的简介、网址和标签全空着，里面就孤零零一次提交，可不到一天星标直接飙破<strong style="font-weight:700;color:#202428">1.15万</strong>，Hacker News也冲上了600多赞。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">这是Anthropic从零造的一门全新系统编程语言，开头却冷冰冰写着“研究预览、不维护、不接受贡献”。可根目录里整整齐齐摆着<code style="color:#1e6bb8;font-size:14px">CLAUDE.md</code>、<code style="color:#1e6bb8;font-size:14px">AGENTS.md</code>和两份写给AI看的技能文档，第一句话就在叮嘱模型：这既不是Rust，也不是Lean或Agda，动笔写代码和证明前先读手册。</p>
+<figure><img alt="" decoding="async" src="assets/anthropic-rattle_img00.png" style="display:block;max-width:100%;height:auto;"/></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">HN评论区有条热评一针见血：“我早就猜到大模型实验室会开始造自己的编程语言，而且没一门是打算给人类去学的。”</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">别让人类审代码了</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">用过Claude Code或Codex写大项目的人，最近大概都有同感：AI一晚上能吐出几万行代码，真正头疼的是到底谁来审。靠人眼一行行看PR肯定扛不住，只靠跑单元测试，模型又最擅长对着测试打补丁糊弄。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Anthropic的思路很干脆：当未来大部分软件都由大模型来写，形式化验证就是守住正确性与安全的关键。换句话说，干脆别指望人类去读实现了：人只需要写清几百行数学规范，规定程序必须满足什么条件；剩下的几万行代码甚至手写汇编，全交给AI去写，顺带把数学证明一起交出来。证明过不了，连编译都别想通过。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">为了让大模型少走弯路，Rattle在语法和类型系统上贴着Rust来，支持从普通Rust方言渐进切入，却允许函数直接挂上数学契约。比如最普通的数组取值，只要调用方在编译期交出“索引绝不越界”的证明，底层干脆连运行时边界检查都删掉，直接拿裸指针硬取。更狠的是，常见验证工具大多证到源码就停手，Rattle直接把证明一路打穿到了最终在CPU上运行的<strong style="font-weight:700;color:#202428">x86机器码字节</strong>。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">为了托住这整条链，Anthropic顺手干了两件听着有点疯的事。先是用Rust从零搓了个叫<strong style="font-weight:700;color:#202428">AnTT</strong>的证明助手，专门适配AI批量生成的大代码库，16核大约6分钟就能冷启动验完从Lean Mathlib转译过来的<strong style="font-weight:700;color:#202428">23万多条数学定理</strong>，顺带把一份尚未经过同行评审的1.4GB广义黎曼猜想Lean证明也塞进去跑通了校验。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">紧接着，他们又用Lean建了一套可执行的x86处理器与Linux形式化模型，完整到能直接跑Ubuntu 26.04的未修改真实软件：4核Linux 7.0直接启到命令行，KVM里拉起第二个Linux，GCC、Python、带JIT的Java、nginx和Doom全在里面跑了起来。最魔幻的演示是把<strong style="font-weight:700;color:#202428">Lean本身跑在这个x86模型上，反过来核验关于这个模型自身的证明</strong>，一口气跑了7.2亿步、耗时50分钟，把套娃玩到了底。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">过了证明还跑赢C库</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">搞系统开发的人听到“形式化验证”，下意识就会皱眉：那是学院派慢吞吞的玩具吧？Anthropic直接放出了两个硬活，把这套老印象砸得稀碎。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">第一个拿最卷底层性能的压缩库zlib开刀。他们先用约500行直观的Rattle代码定死参考规范，再往底下塞进三套满足同一份定理的实现，其中一套还在压缩和校验和里嵌了6个手写内联AVX-512汇编内核——连汇编指令都逐条过了数学证明。至于压缩里怎么找重复字节的启发式搜索，压根不用写证明，只要输出过一遍带契约的写入器，搜得再花哨最多压缩率差一点，绝不可能吐出损坏数据。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">按Lean社区lean-zip实验的惯例，测试跑的是不含校验和的raw deflate裸流。在AMD服务器上测42个未调优的公开文件，光把lean-zip原算法搬进Rattle，解压速度就从原版的400 MiB/s猛跳到<strong style="font-weight:700;color:#202428">1,014 MiB/s</strong>，单靠Rattle这套验证编译器就快了2.5倍多；换上调优后的纯Rattle解码器，速度直接干到<strong style="font-weight:700;color:#202428">1,880 MiB/s</strong>，达到同场最快未验证C库libdeflate（1,179 MiB/s）的<strong style="font-weight:700;color:#202428">1.5倍多</strong>。</p>
+<figure><img alt="42个公开测试文件上的raw deflate解压吞吐对比（灰色为未验证库，彩色为形式化验证实现）" decoding="async" src="assets/anthropic-rattle_img01.png" style="display:block;max-width:100%;height:auto;"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">42个公开测试文件上的raw deflate解压吞吐对比（灰色为未验证库，彩色为形式化验证实现）</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">压缩端同样凶猛，除了最左侧牺牲速度抠极限压缩率的窄区间外，Rattle把一众工业级C和Rust库全压在了身下，内联AVX-512汇编又把高吞吐端往上顶了一截。当然这版专门针对AMD Zen 5调优过，还没补全流式处理和预设字典，目的就是展示过了数学证明照样能压榨出顶级性能。</p>
+<figure><img alt="42个公开测试文件上的raw deflate压缩率与速度帕累托曲线（越靠左上越好）" decoding="async" src="assets/anthropic-rattle_img02.png" style="display:block;max-width:100%;height:auto;"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">42个公开测试文件上的raw deflate压缩率与速度帕累托曲线（越靠左上越好）</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">第二个硬活更直观。他们把1986年的光线追踪物理方程写进约170行规范，一路证到8路AVX2向量化、多线程加速树和浮点误差上限，顺带锁死了数据竞争和死锁，直接渲染出了下面这张590万个几何体的书房实图。</p>
+<figure><img alt="" decoding="async" src="assets/anthropic-rattle_img03.jpg" style="display:block;max-width:100%;height:auto;"/></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">拿它跟接入了未验证标杆Intel Embree 4.4的C++基线对比：在27个和几千个几何体的小场景里，Rattle确实偏慢，耗时是Embree的1.2到1.6倍；可进到520万到1,140万几何体的百万级大场景，Rattle哪怕光建加速树就比Embree慢四五倍，硬是靠验证过的AVX2光线遍历把<strong style="font-weight:700;color:#202428">含建树在内的总耗时扳成了Embree的0.9到1.0倍</strong>。</p>
+<figure><img alt="" decoding="async" src="assets/anthropic-rattle_img04.png" style="display:block;max-width:100%;height:auto;"/></figure>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">一天后就被现实泼冷水</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">刚上线一天，开发者Modestas Valauskas就往Rattle里丢了三段极短的代码，把号称“经过形式化验证的解析器”直接干趴了。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">翻车的写法简单到让人哭笑不得：在<code style="color:#1e6bb8;font-size:14px">match</code>分支里加一行不影响逻辑的提示属性，放在数字<code style="color:#1e6bb8;font-size:14px">1</code>前面能过，换成字符<code style="color:#1e6bb8;font-size:14px">'a'</code>前面就直接报错；把一个trait起名叫<code style="color:#1e6bb8;font-size:14px">spec</code>，单独写会报错，后面随便多拼个<code style="color:#1e6bb8;font-size:14px">+ Sized</code>却能通过；把带约束的返回类型和架构契约写在一起时，解析器看到<code style="color:#1e6bb8;font-size:14px">for</code>就认错路，直接判成语法错误。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">过了数学证明的解析器怎么还能出Bug？Valauskas拿数学家捉狮子的笑话点破了要害：<strong style="font-weight:700;color:#202428">数学证明只能保证代码听规范的话，保证不了写规范的人没犯迷糊</strong>。这三种写法在Rattle自己定下的文法规则里确实不合法，证明一字没撒谎，漏掉角落的是规范本身。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">除了规范容易写漏，Rattle整条证明链条本身也还有几处没封死。一段代码从源码变成可执行程序，要走“语法解析→转成中间代码→优化生成机器码”三步——Rattle只给语法解析和后半段机器码生成做了严格证明，中间把源码翻成中间代码那一步目前全靠信任，已知还会静默翻错。前面的翻译要是错了，后面证得再严密，证的也是另一段程序。Anthropic自己派AI对<code style="color:#1e6bb8;font-size:14px">rattle/</code>目录做过一轮攻防审计，后端确实没测出误编译，前端和契约里照样扫出几十个Bug。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">往底层看也一样：新写的AnTT证明核心还没人逐行通读过，缓存失效和公理加载顺序都存在让错误证明混过关的已知漏洞；用来跑Ubuntu真软件测试的那套x86模型是用Lean写的，而编译器做证明实际用着另一套AnTT写的版本，两边目前只靠默认等价，并没有互相证明。加上目前只支持x86-64 Linux，12核32GB内存光从源码把编译器编出来就得等四到六个小时，普通开发者眼下基本没法拿来干活。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">最后</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Anthropic把Rattle标成“不维护、不接受贡献”，显然压根没打算拉外部开发者过来替代Rust。更合理的解释，就像HN里不少工程师猜的那样：这是Anthropic自己在尝试用大模型重写底层核心依赖、测试AI规模化写数学证明时，顺手放出来的一份阶段性实验品。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">哪怕眼下还远不能用于生产，Rattle已经打破了形式化验证“必然跑得慢”的老印象，连内联汇编都能过证明还跑赢手写C库。可那三个解析器Bug同样说明，就算机器能把底层实现一路锁死到CPU指令，只要源头的规范写偏了一角，Bug照样跑出来。往后生成代码和生成证明都会越来越便宜，最难替掉人的地方，反倒变成了能不能把需求本身说清楚。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">相关链接</span></h2>
+<ul style="color:#1e6bb8">
+<li>
+<section style="color:#66727d;font-size:13.5px;line-height:1.65;text-align:left;font-weight:normal">GitHub项目（anthropics/rattle）：https://github.com/anthropics/rattle</section>
+</li>
+</ul>
+
+</section>
+
+</div>
+</article>
+</div>
+<button class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到顶部">↑</button>
+</body></html>

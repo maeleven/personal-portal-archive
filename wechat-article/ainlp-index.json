@@ -260,6 +260,54 @@
       "file": "wechat-article/muse-glimmer-15/index.html",
       "images": 5,
       "pre": 0
+    },
+    {
+      "title": "Unsloth发布Qwen4微调指南：8GB显存就能本地训",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459629&idx=1&sn=6b00afc8ac58c7446afeceb51a924abe&chksm=bf61fd7cb5abc8d755603c03aca4b65a17ca4c9f25d3e049aaff74c749f3692823a3b3bd645b",
+      "slug": "unsloth-qwen4-finetune",
+      "pub": "2026-12-21",
+      "file": "wechat-article/unsloth-qwen4-finetune/index.html",
+      "images": 6,
+      "pre": 3
+    },
+    {
+      "title": "Anthropic封锁预训练研究犯众怒，有人把354项预训练技术图谱全开源了",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459573&idx=1&sn=fe53f94887408044a2b760e9a966aab1&chksm=bf43eb57dbed27315dd98c32cddbcb9e3c4f1bf72ffcd1e8854414f8924d3e5ae8382eaeadcc",
+      "slug": "pretrain-tech-atlas",
+      "pub": "2026-12-21",
+      "file": "wechat-article/pretrain-tech-atlas/index.html",
+      "images": 8,
+      "pre": 0
+    },
+    {
+      "title": "Redis作者做的推理引擎ds4，把前沿大MoE塞进个人电脑",
+      "url": "https://www.52nlp.cn/ainlp-4e5601cd248e9aea89eb",
+      "slug": "ds4-inference",
+      "pub": "2026-12-21",
+      "file": "wechat-article/ds4-inference/index.html",
+      "images": 3,
+      "pre": 0,
+      "source": "52nlp.cn 官方同步站（微信原文链接未检索到）"
+    },
+    {
+      "title": "循环Transformer、Qwen4实测与开放权重差距",
+      "url": "https://www.52nlp.cn/ainlp-974b87fa2418736bb46a",
+      "slug": "looped-transformer-qwen4",
+      "pub": "2026-12-20",
+      "file": "wechat-article/looped-transformer-qwen4/index.html",
+      "images": 30,
+      "pre": 0,
+      "source": "52nlp.cn 官方同步站（微信原文链接未检索到）"
+    },
+    {
+      "title": "Anthropic悄悄造了门新语言Rattle，压根没打算让人来学",
+      "url": "https://www.52nlp.cn/ainlp-f3f67b82bf7dcb10c14a",
+      "slug": "anthropic-rattle",
+      "pub": "2026-12-19",
+      "file": "wechat-article/anthropic-rattle/index.html",
+      "images": 5,
+      "pre": 0,
+      "source": "52nlp.cn 官方同步站（微信原文链接未检索到）"
     }
   ],
   "library": 256

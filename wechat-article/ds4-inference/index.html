@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Redis作者做的推理引擎ds4，把前沿大MoE塞进个人电脑</title>
+<meta name="description" content="Redis 作者 antirez 用纯 C 写出本地推理引擎 ds4，支持 Metal/CUDA/ROCm，让 96GB 内存的电脑也能跑前沿大 MoE 模型。">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb;--code:#f2f4f7;--kw:#0550ae;--str:#0a3069}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff;--code:#262a32;--kw:#79c0ff;--str:#a5d6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+.post-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.post-meta{font-size:13px;color:var(--sub);margin-bottom:8px}
+.post h1{font-size:25px;margin:0 0 10px;line-height:1.45}
+.post-body{font-size:15px;overflow-wrap:anywhere}
+.post-body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.post-body p{margin:12px 0}.post-body strong{color:var(--accent)}
+.post-body a{color:var(--accent)}
+.post-body pre{background:var(--code);border-radius:8px;padding:14px;font-size:13px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;line-height:1.6;border:1px solid var(--line)}
+.post-body code{background:var(--code);border-radius:4px;padding:2px 5px;font-size:13px;color:var(--fg)}
+.post-body pre code{background:transparent;padding:0;color:var(--fg)}
+.post-body h2,.post-body h3{color:var(--accent);margin-top:26px}
+.post-body .kwd{color:var(--kw)}.post-body .str{color:var(--str)}
+.post-body blockquote{margin:14px 0;padding:10px 16px;border-left:4px solid var(--accent);background:var(--code);color:var(--sub);border-radius:0 6px 6px 0}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:14px}
+.crumb a{color:var(--accent);text-decoration:none}
+@media(max-width:640px){.post{padding:20px}.post h1{font-size:20px}}
+
+</style>
+</head><body><div class="wrap">
+<div class="crumb"><a href="../../index.html">公众号归档</a> / <a href="../index.html">AINLP</a> / 本文</div>
+<article class="post">
+<div class="post-head">
+<div class="post-meta">AINLP · 2026-12-21 · AINLP官方同步站52nlp.cn（微信原文链接未检索到）</div>
+<h1>Redis作者做的推理引擎ds4，把前沿大MoE塞进个人电脑</h1>
+</div>
+<div class="post-body">
+<section style="font-size:16px;color:#3d3e3b;line-height:1.82;text-align:justify">
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>熟悉开源基础设施的开发者，大多知道Salvatore Sanfilippo，网名antirez。当年他写出的Redis，靠极简、干净的C代码成为后端标配。他本人一直以代码洁癖和性能执念著称，是开源圈极具代表性的老派C程序员。</span></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>今年5月起，这位Redis作者转向大模型本地推理，写了一套名叫DwarfStar的引擎，简称ds4。半年多时间，项目在GitHub攒下2.5万星标，累计近1,200次提交。最近几天，团队又扩展优化了Mistral 5 Nano和Flash的三端推理。</span></p>
+<figure><span><img alt="antirez/ds4项目主页，已获2.5万星标" decoding="async" src="assets/ds4-inference_img00.png" style="display:block;max-width:100%;height:auto;"/></span><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center"><span>antirez/ds4项目主页，已获2.5万星标</span></figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>开源界早有llama.cpp、vLLM和Ollama，antirez另起一套的思路很直接。他不做大而全的通用运行器，只盯着个人电脑，把少数几款最强开源模型跑透。让人意外的是，这位以手写C闻名的老炮，还在首页直接写明：ds4是在AI编程Agent的强力辅助下完成的。</span></p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left"><span>故意做窄的原生引擎</span></span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>通用框架要兼容无数模型和格式，免不了层层抽象。ds4反着来，核心用C语言写，再配原生Metal、CUDA和ROCm后端，不链接GGML。</span></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>从模型加载、提示词模板到KV管理，再到服务接口和内置编程助手，全写在一套代码里。模型也绑定自家GGUF格式，不承诺兼容所有第三方权重。</span></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>模型清单同样克制。主力只覆盖几款当红开源MoE，包括DeepSeek V4、GLM 5.3，以及Qwen4和Mistral 5。antirez把原则讲得很清楚：只追桌面跑得动的前沿模型，一旦出现更好的替代者，旧模型随时下架。</span></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>硬件瞄准桌上真能摆下的三类主力。苹果生态看64GB以上内存的Mac，走Metal。NVIDIA看DGX Spark和Ada多卡，走CUDA。AMD则盯紧Strix Halo主机，走ROCm。</span></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>多机和多卡也一并打通了。两台128GB Mac经由RDMA直连，就能跑张量并行，轻松装下4-bit的DeepSeek Flash。手头有老一点的Ada多卡机器也能派上用场，8张L40S跑16路并发，DeepSeek V4 Flash合计吐字仍能冲到约126 tok/s。</span></p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left"><span>量化和SSD流式推理</span></span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>要把几百B参数的大MoE塞进桌面机，ds4靠两手硬功夫：不对称量化，以及按需读盘的SSD流式调度。</span></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>先看量化。团队拿Mistral 5 Nano做过拆解，总参95B、激活7B。它的MoE专家有上下两层矩阵，中间夹着一次正向激活平方。前层矩阵哪怕有一点舍入误差，经过平方就会被明显放大。</span></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>拿Redis源码前256个token测对数困惑度，原版MXFP4专家得分0.636。两层粗暴压成2-bit，指标直接飙到1.643。只把后层换回MXFP4，几乎没救回来，仍停在1.610。反过来只把前层换回MXFP4，后层留2-bit，指标立刻拉回0.701。</span></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>顺着这个实验，团队定了前层MXFP4、后层Q2_K的混合配方。Nano体积从51.38GiB降到42.54GiB，精度几乎没掉。</span></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>如果内存更紧，必须两层全压2-bit，转换脚本会先测出前层输入最强的四个方向，离线微调缩放因子或码值，推理时零额外开销。实测Redis代码样本，这套校准把Nano的2-bit对数困惑度，从0.8116压到0.5714。大一号的422B Flash，校准后也从0.5362降到了0.3480。</span></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>再看SSD流式推理。每个token都要用的非路由权重，ds4死锁在内存里。稀疏激活的路由专家留在本地高速SSD，按需读进缓存。</span></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>拿Metal后端跑DeepSeek V4.1 Flash来说。路由器挑出6个专家后，GPU一边算共享专家，系统一边异步从SSD读缺失的专家。排在前面的专家一进内存，GPU就提前开算输出投影，不用干等最后一块读完。</span></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>遇到自带几十GB n-gram查表的新模型，ds4干脆把大表留在硬盘。比如Qwen3.8 Flash Next的Q2版，主权重41.73GiB。那张95.37GiB的BF16查表留在硬盘后，64GB Mac就能直接跑。</span></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>Qwen4-35B-A3B的Q4版也是同路子，62GiB模型里有38GiB查表留在SSD。官方拿8,192 token长文输入加96 token输出，在三台机器上测了热盘贪心解码速度：</span></p>
+<table style="font-size:14px;line-height:1.65;color:#3d3e3b">
+<tbody>
+<tr>
+<th style="text-align:left;font-weight:700;color:#202428">
+<section><span>测试机器</span></section>
+</th>
+<th style="text-align:left;font-weight:700;color:#202428">
+<section><span>后端</span></section>
+</th>
+<th style="text-align:left;font-weight:700;color:#202428">
+<section><span>读入速度</span></section>
+</th>
+<th style="text-align:left;font-weight:700;color:#202428">
+<section><span>常规生成</span></section>
+</th>
+<th style="text-align:left;font-weight:700;color:#202428">
+<section><span>开启MTP</span></section>
+</th>
+</tr>
+<tr>
+<td style="text-align:left">
+<section><span>M5 Max 40核GPU</span></section>
+</td>
+<td style="text-align:left">
+<section><span>Metal</span></section>
+</td>
+<td style="text-align:left">
+<section><span>1,832 tok/s</span></section>
+</td>
+<td style="text-align:left">
+<section><span>69.2 tok/s</span></section>
+</td>
+<td style="text-align:left">
+<section><span>79.3 tok/s</span></section>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+<section><span>DGX Spark</span></section>
+</td>
+<td style="text-align:left">
+<section><span>CUDA</span></section>
+</td>
+<td style="text-align:left">
+<section><span>2,300 tok/s</span></section>
+</td>
+<td style="text-align:left">
+<section><span>35.7 tok/s</span></section>
+</td>
+<td style="text-align:left">
+<section><span>40.5 tok/s</span></section>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+<section><span>Gorgon Halo Radeon 8065S</span></section>
+</td>
+<td style="text-align:left">
+<section><span>ROCm</span></section>
+</td>
+<td style="text-align:left">
+<section><span>1,445 tok/s</span></section>
+</td>
+<td style="text-align:left">
+<section><span>25.5 tok/s</span></section>
+</td>
+<td style="text-align:left">
+<section><span>30.1 tok/s</span></section>
+</td>
+</tr>
+</tbody>
+</table>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>换到1,024 token的Redis源码续写，开启多token预测后速度还能再涨一截。M5 Max从71提到105 tok/s。DGX Spark从36提到50 tok/s，Gorgon Halo也从26涨到38 tok/s。</span></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>面对更重的DeepSeek V4 Flash Q2，官方在128GB M5 Max上跑过全上下文扫描。2K上下文吐字39.35 tok/s，拉到32K仍有34.36 tok/s。哪怕撑满64K，依然稳在27.64 tok/s。</span></p>
+<figure><span><img alt="128GB M5 Max运行DeepSeek V4 Flash Q2的速度曲线" decoding="async" src="assets/ds4-inference_img01.png" style="display:block;max-width:100%;height:auto;"/></span><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center"><span>128GB M5 Max运行DeepSeek V4 Flash Q2的速度曲线</span></figcaption></figure>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left"><span>顺手装进编程Agent</span></span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>ds4不只是命令行聊天工具，它顺手把本地编程链路也接通了。</span></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>最特别的是内置的ds4-agent。它不经HTTP中转，直接和推理引擎跑在同一进程里，对话历史和KV状态绑在一起。聊到一半可以存下KV快照，下次切回直接续聊，省去重新预填充的等待。硬盘紧张时，也能剥掉KV数据，只留文字记录。</span></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>日志设计同样务实。每轮对话和工具调用按行存成纯文本，只记消息内容，以及工具名称、路径和执行结果，刻意省掉思考过程和冗长输出。哪怕长对话触发上下文压缩，Agent照样能用grep翻查早先操作，不会被噪音淹没。</span></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>如果平时用Claude Code、Codex CLI或OpenCode，启动内置的ds4-server，就能直接挂上本地接口。项目还带了回归评测和实时向量引导，不用重算KV缓存，就能微调回复风格。</span></p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left"><span>公开承认AI写代码</span></span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>打开ds4主页，最让人多看两眼的，就是antirez贴在显眼处的“AI全量披露”。由一位写了几十年C代码的老派程序员说出这番话，显得格外坦率。</span></p>
+<figure><span><img alt="antirez在首页写下的AI全量披露与llama.cpp致谢" decoding="async" src="assets/ds4-inference_img02.png" style="display:block;max-width:100%;height:auto;"/></span><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center"><span>antirez在首页写下的AI全量披露与llama.cpp致谢</span></figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>他直接摊牌：这套软件由AI编程Agent强力辅助完成，人类负责点子、测试和排障。他甚至干脆写明，如果接受不了AI辅助开发的代码，这套软件就不适合你。</span></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>紧接着，他专门致谢Georgi Gerganov和llama.cpp。虽然ds4不链接GGML，但量化格式和底层算子都踩在llama.cpp的路上，许可证里也留着GGML的版权声明。</span></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>这背后，是antirez对AI时代开源软件的新判断。</span></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>现在哪怕不精通底层细节，用户也能指挥编程Agent低成本改源码。开源项目不必再为照顾每种冷门硬件，把自己越写越臃肿。更合理的做法，是交付精干、跑过严格测试的“工作样板”，先把主流场景打透。剩下冷门硬件调优或新模型适配，让用户指挥自己的Agent去改，往往比等上游合并快得多。</span></p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left"><span>最后</span></span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>ds4目前还标着Beta状态，迭代极快，也需要配套专属GGUF权重。比起一键点开的图形客户端，它的上手门槛高出一截。</span></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>但如果你手头正好有大内存Mac、DGX Spark，或是Strix Halo与Ada多卡机器，想把前沿大MoE在本地跑出极限吞吐，ds4很值得测一轮。它把窄场景桌面推理压得很深，也留下了老牌系统程序员，和AI Agent搭档写代码的真实样本。</span></p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left"><span>相关链接</span></span></h2>
+<ul style="color:#1e6bb8">
+<li>
+<section style="color:#66727d;font-size:13.5px;line-height:1.65;text-align:left;font-weight:normal"><span>DwarfStar开源项目主页：https://github.com/antirez/ds4</span></section>
+</li>
+</ul>
+
+</section>
+
+</div>
+</article>
+</div>
+<button class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到顶部">↑</button>
+</body></html>

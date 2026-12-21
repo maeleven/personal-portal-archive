@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>循环Transformer、Qwen4实测与开放权重差距</title>
+<meta name="description" content="Sebastian Raschka 月度盘点：Looped Transformer 架构、Qwen4 在 DGX Spark 上的实测，以及开源权重与闭源模型的差距。">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb;--code:#f2f4f7;--kw:#0550ae;--str:#0a3069}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff;--code:#262a32;--kw:#79c0ff;--str:#a5d6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+.post-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.post-meta{font-size:13px;color:var(--sub);margin-bottom:8px}
+.post h1{font-size:25px;margin:0 0 10px;line-height:1.45}
+.post-body{font-size:15px;overflow-wrap:anywhere}
+.post-body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.post-body p{margin:12px 0}.post-body strong{color:var(--accent)}
+.post-body a{color:var(--accent)}
+.post-body pre{background:var(--code);border-radius:8px;padding:14px;font-size:13px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;line-height:1.6;border:1px solid var(--line)}
+.post-body code{background:var(--code);border-radius:4px;padding:2px 5px;font-size:13px;color:var(--fg)}
+.post-body pre code{background:transparent;padding:0;color:var(--fg)}
+.post-body h2,.post-body h3{color:var(--accent);margin-top:26px}
+.post-body .kwd{color:var(--kw)}.post-body .str{color:var(--str)}
+.post-body blockquote{margin:14px 0;padding:10px 16px;border-left:4px solid var(--accent);background:var(--code);color:var(--sub);border-radius:0 6px 6px 0}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:14px}
+.crumb a{color:var(--accent);text-decoration:none}
+@media(max-width:640px){.post{padding:20px}.post h1{font-size:20px}}
+
+</style>
+</head><body><div class="wrap">
+<div class="crumb"><a href="../../index.html">公众号归档</a> / <a href="../index.html">AINLP</a> / 本文</div>
+<article class="post">
+<div class="post-head">
+<div class="post-meta">AINLP · 2026-12-20 · AINLP官方同步站52nlp.cn（微信原文链接未检索到）</div>
+<h1>循环Transformer、Qwen4实测与开放权重差距</h1>
+</div>
+<div class="post-body">
+<section style="font-size:16px;color:#3d3e3b;line-height:1.82;text-align:justify">
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Sebastian Raschka在这期Ahead of AI中，把近期的架构观察与本地实验整理成一篇12月研究汇总，以下是全文翻译。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">2026年12月LLM研究汇总</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">在较长的Ahead of AI文章之间，我经常会在Substack Notes和其他平台发表短文，讨论或分享一些比较及时的LLM与AI进展。我把其中几篇整理在这里，包括新的开放权重模型发布，以及闭源模型方面一些有意思的发展。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">上周末，我参加了一场读书会，围绕《Build a Reasoning Model (From Scratch)》进行问答。当讨论转向最近的LLM研究进展时，我此前在Substack Notes等地方分享的许多图，正好派上了用场，帮助回答了几位参与者的问题。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">这让我想到，如果你只读我每月通过邮件发送的Ahead of AI长文，可能会错过大多数这些短小、但希望也有意思的笔记。因此，除了常规技术文章，我想试着每个月再发一篇这样的汇总。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">文末还有一个简短投票。我想知道，除了常规文章，你是否也愿意收到更多这样的汇总。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">研究笔记与实验</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">这些笔记按时间顺序排列，因为其中几篇相互承接。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">顺便说一下，如果你正在Substack的<a href="https://magazine.sebastianraschka.com/p/roundup-looped-transformers-qwen4">本文网页版</a>阅读，可以利用左侧目录，直接跳到最感兴趣的主题。</p>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left"><a href="https://sebastianraschka.com/blog/2026/open-october-llm-architecture-releases.html">开放的十月 LLM架构汇总</a>（11月3日）</span></h3>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">补一补上个月发布的10种开放大模型架构。没错，是10种！十月发生的事情真不少。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我想，可以把它叫作“开放的十月”。</p>
+<ol style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section><a href="https://sebastianraschka.com/llm-architecture-gallery/models/kolibri-1-78b/">Kolibri-1</a>，78B参数：一款来自德国、颇有特点的模型，采用经典的分组查询注意力（GQA）与滑动窗口注意力（SWA）模块。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><a href="https://sebastianraschka.com/llm-architecture-gallery/models/ling-3-1-flash/">Ling 3.1 Flash</a>，560B参数：使用Kimi Delta Attention，每第8层使用受DeepSeek启发的门控多头潜在注意力（MLA）。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><a href="https://sebastianraschka.com/llm-architecture-gallery/models/muse-spark-open-816b-a42b/">Muse Spark Open</a>，816B参数：除了Muse Glimmer，这是Meta自Llama以来首次重要的开放权重发布。使用经典GQA+SWA，同时加入LatentMoE。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><a href="https://sebastianraschka.com/llm-architecture-gallery/models/nemotron-3-5-super-vl-120b-a12b/">Nemotron 3.5 Super VL</a>，120B参数：将Mamba-2层与仅8个注意力层结合，也使用LatentMoE。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><a href="https://sebastianraschka.com/llm-architecture-gallery/models/dory1-0-4b/">Dory1.0</a>，4B参数：采用循环Transformer设计。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><a href="https://sebastianraschka.com/llm-architecture-gallery/models/reflection-beam-501b/">Reflection Beam</a>，501B参数：采用GQA+SWA架构。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><a href="https://sebastianraschka.com/llm-architecture-gallery/models/recursive-flint-40b-a2-5b/">Recursive Flint</a>，40B参数：“Recursive”是公司名。架构本身是相当常规的MoE，使用GQA与SWA。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><a href="https://sebastianraschka.com/llm-architecture-gallery/models/minimax-m3-1-flash-428b/">MiniMax M3.1-Flash</a>，428B参数：使用自家的MiniMax Sparse Attention模块。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><a href="https://sebastianraschka.com/llm-architecture-gallery/models/lfm3-1-7b/">LFM3</a>，1.7B参数：混合架构，将短卷积与注意力结合。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><a href="https://sebastianraschka.com/llm-architecture-gallery/models/mistral-large-4/">Mistral Large 4</a>，1T参数：结合MLA与稀疏注意力。</section>
+</li>
+</ol>
+<figure><a href="https://substackcdn.com/image/fetch/$s_!VnmR!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa2af4d4b-07fb-4ebc-b399-e968391f86d9_4644x4644.png"><img alt="图1。十月发布的10款模型的架构图与资料卡。" decoding="async" src="assets/looped-transformer-qwen4_img00.png" style="display:block;max-width:100%;height:auto;"/></a><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图1。十月发布的10款模型的<a href="https://sebastianraschka.com/llm-architecture-gallery/">架构图与资料卡</a>。</figcaption></figure>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left"><a href="https://sebastianraschka.com/blog/2026/full-to-hybrid-attention.html">从全注意力走向混合注意力</a>（11月10日）</span></h3>
+
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">2025年，仍有很多模型全程采用全注意力，同时开始转向“部分层采用全注意力”的混合架构。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">2026年上半年，这种向“部分全注意力”混合架构演进的趋势仍在延续。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">到了2026年下半年，“部分层采用全注意力”的混合模型，与完全不再使用全注意力的模型，各占一半。没错，全程采用全注意力的模型也已经消失了。</p>
+<figure><a href="https://substackcdn.com/image/fetch/$s_!RZYP!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3688b808-178a-4808-a5a5-3312b71c895c_2002x1384.png"><img alt="图2。LLM架构图集中，全注意力的使用情况如何随时间变化。" decoding="async" src="assets/looped-transformer-qwen4_img01.png" style="display:block;max-width:100%;height:auto;"/></a><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图2。<a href="https://sebastianraschka.com/llm-architecture-gallery/">LLM架构图集</a>中，全注意力的使用情况如何随时间变化。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">图例中各项的含义如下：</p>
+<ul style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section>全程全注意力：每一层都采用全局MHA、GQA、稠密MLA或CCA。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>部分全注意力：将全局全注意力与以下模块混合使用，包括滑动窗口或分块注意力、Gated DeltaNet、KDA、Mamba-2、Lightning Attention、卷积、稀疏注意力。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>不使用全注意力：没有任何稠密全局注意力层。</section>
+</li>
+</ul>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">主要趋势是降低长上下文的使用成本。这让这些架构更适合长文档与长对话、大型代码库，以及需要大量工具调用的Agent场景。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">这里有两种不同的效率收益：</p>
+<ol style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section>注意力计算更少。稀疏注意力等方法会从上下文中选择token或块，只在选出的子集上执行昂贵的注意力运算。它仍然可以检索远处位置的信息。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>有些架构保留上下文所需的内存更少。Gated DeltaNet等循环层会维护一个固定大小的状态。这确实省内存，但压缩历史会给精确检索带来困难，所以它们通常与传统注意力方法混合使用，包括稀疏注意力和全注意力。</section>
+</li>
+</ol>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left"><a href="https://sebastianraschka.com/blog/2026/us-china-open-weight-feedback-loop.html">中美开放权重模型的相互促进</a>（11月21日）</span></h3>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我认真地认为，没有中国的开放权重模型，美国的开放权重模型不会这么好，反过来也一样。没有开放权重模型，闭源模型也不会这么好、这么便宜。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">竞争是好事。</p>
+<figure><a href="https://sebastianraschka.com/images/blog/2026/us-china-open-weight-feedback-loop/how-llms-build-on-each-other.webp?v=2"><img alt="图3。中美大模型共享架构思路的时间线。" decoding="async" src="assets/looped-transformer-qwen4_img02.png" style="display:block;max-width:100%;height:auto;"/></a><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图3。中美大模型共享架构思路的时间线。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我最近的《<a href="https://magazine.sebastianraschka.com/p/how-us-and-chinese-llms-build-on">中美大模型如何相互借鉴</a>》一文中，有这张图的更新版本：</p>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left"><a href="https://magazine.sebastianraschka.com/p/how-us-and-chinese-llms-build-on">中美大模型如何相互借鉴</a></span></h3>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><a href="https://substack.com/profile/27393275-sebastian-raschka-phd">Sebastian Raschka博士</a> · 12月12日</p>
+<figure><a href="https://magazine.sebastianraschka.com/p/how-us-and-chinese-llms-build-on"><img alt="" decoding="async" src="assets/looped-transformer-qwen4_img03.png" style="display:block;max-width:100%;height:auto;"/></a></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我最近在Substack的一则短笔记中写道，没有中国的开放权重模型，美国的开放权重模型不会这么好，反过来也一样。没有开放权重模型，闭源模型也不会这么好、这么便宜。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><a href="https://magazine.sebastianraschka.com/p/how-us-and-chinese-llms-build-on">阅读全文</a></p>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left"><a href="https://sebastianraschka.com/blog/2026/pretraining-is-still-not-plateauing.html">预训练仍未进入平台期</a>（11月22日）</span></h3>
+
+<figure><a href="https://substackcdn.com/image/fetch/$s_!6oOW!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6d5391bf-f9d9-420a-b570-e290199933a1_1720x1036.png"><img alt="图4。OpenAI基础模型的对数困惑度随时间的变化，来源为《Perplexity and Intelligence》。" decoding="async" src="assets/looped-transformer-qwen4_img04.png" style="display:block;max-width:100%;height:auto;"/></a><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图4。OpenAI基础模型的对数困惑度随时间的变化，来源为《<a href="https://openai.com/index/perplexity-and-intelligence/">Perplexity and Intelligence</a>》。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我去年就一直在说，预训练还没有进入平台期，但它比较枯燥。用于推理的可验证奖励强化学习（RLVR），以及Agent运行框架，吸引了大多数人的注意。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">不过，预训练仍然非常重要，它为后续通过RLVR和运行框架工程取得进展奠定基础：</p>
+<ul style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section>预训练赋予模型知识。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>后训练，包括监督微调和RLVR，让模型能够调用这些知识。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>运行框架让模型能够应用这些知识。</section>
+</li>
+</ul>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">图中报告的是对数困惑度，它衡量的是下一个token的预测，并不衡量任务解决成功率。不过，它与经过多轮后训练后的实际使用表现，仍然有这么强的相关性，这一点很有意思。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">假设我写下“I really like chocolate”。给定“I really like”之后，大模型会为“chocolate”分配多大概率？例如，若为10%，这个token的损失就是-ln(0.1)≈2.3。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">将所有目标token的这些损失取平均，就得到熟悉的交叉熵损失，也就是图中的对数困惑度。要得到困惑度本身，只需对损失取指数，在PyTorch中就是<code style="color:#1e6bb8;font-size:14px">torch.exp(loss)</code>。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我在<a href="https://github.com/rasbt/LLMs-from-scratch/blob/main/ch05/01_main-chapter-code/ch05.ipynb">《LLMs from Scratch》Notebook的5.1.2节</a>中，用PyTorch完整演示了这个计算过程。《<a href="https://amzn.to/4aAKiFY">Build a Reasoning Model (From Scratch)</a>》也讲到了它。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我还是很想看到一张相同的图，只是把横轴换成训练FLOPs。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">总之，我预计大实验室还会继续投入预训练。它不会像2025年和2026年的RLVR那样，成为人们津津乐道的热门工作。但有些收益可能仍然来自相当枯燥的事情，比如确定训练数据混合中应该放入多少代码。</p>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left"><a href="https://sebastianraschka.com/blog/2026/algorithmic-secrets-in-llm-research.html">放慢前沿进展 还是抽走梯子</a>（12月1日）</span></h3>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Anthropic从公开研究中获益极大，包括最初的Transformer架构、缩放定律，以及训练和后训练方面的许多进展。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">因此，读到Dario Amodei在《<a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2">We Must Pace the Frontier, Part 2</a>》中呼吁将“算法秘密”与模型权重一并保护时，我有些怀疑。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">保护权重不被窃取，当然应该。但举例来说，最初的Transformer架构在2017年会被算作“算法秘密”吗？</p>
+
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Anthropic一直没有公开Claude的权重。其他美国实验室则分享了部分模型的权重，包括<a href="https://ai.google.dev/gemma">Google的Gemma</a>、<a href="https://openai.com/index/introducing-gpt-oss/">OpenAI的gpt-oss</a>、<a href="https://x.ai/news/grok-os">xAI的Grok-1</a>，以及<a href="https://research.meta.ai/blog/muse-spark-open">Meta的Muse Spark Open</a>。</p>
+
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">研究思路也从中国实验室流向了美国实验室。</p>
+<ul style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section>已成为大模型常用组件的旋转位置嵌入（RoPE），来自追一科技的<a href="https://arxiv.org/abs/2104.09864">RoFormer</a>。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>组相对策略优化（GRPO）来自<a href="https://arxiv.org/abs/2402.03300">DeepSeekMath</a>。DeepSeek后来用它训练了<a href="https://arxiv.org/abs/2501.12948">DeepSeek-R1</a>。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>DeepSeek在<a href="https://arxiv.org/abs/2405.04434">DeepSeek-V2</a>中引入了多头潜在注意力（MLA），AMD后来在<a href="https://arxiv.org/abs/2609.00791">Instella-MoE</a>中采用了它。</section>
+</li>
+</ul>
+<figure><a href="https://substackcdn.com/image/fetch/$s_!O_3A!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff3912cff-1256-43f6-b61a-0d7a9728dcd9_1842x770.png"><img alt="图5。美国模型采用的6项中国LLM研究思路。来源为《中美开放权重模型的相互促进》。" decoding="async" src="assets/looped-transformer-qwen4_img05.png" style="display:block;max-width:100%;height:auto;"/></a><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图5。美国模型采用的6项中国LLM研究思路。来源为《<a href="https://sebastianraschka.com/blog/2026/us-china-open-weight-feedback-loop.html">中美开放权重模型的相互促进</a>》。</figcaption></figure>
+
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left"><a href="https://sebastianraschka.com/blog/2026/amazon-ergo-1-1t-architecture-notes.html">Amazon Ergo 1.1T架构笔记</a>（12月2日）</span></h3>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">几乎毫无预兆，Amazon昨天就发布了一款1.1T参数的开放权重大模型。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Amazon创始人Jeff Bezos<a href="https://x.com/JeffBezos/status/2127828099622695164">说</a>：“微调它、修改它，把它用到你的商业产品里。”本周早些时候，Dario Amodei，也就是Anthropic，刚发表了<a href="https://darioamodei.com/post/we-must-pace-the-frontier">呼吁放慢前沿进展的文章</a>，这番表态来得很及时。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">在性能方面，<a href="https://sebastianraschka.com/llm-architecture-gallery/models/amazon-ergo-1-1t-a55b/">Amazon Ergo 1.1T</a>也刚刚在<a href="https://artificialanalysis.ai/models/amazon-ergo">Artificial Analysis（AA）智能指数</a>中领跑美国开放权重模型，只落后于Kimi K3.1 Pro。</p>
+<figure><a href="https://substackcdn.com/image/fetch/$s_!5Xm0!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fdab49a20-6d27-4225-b72e-63dd5b0f1fc1_1760x2140.webp"><img alt="图6。Amazon Ergo的架构及发布时的智能指数得分，见LLM架构图集中的Amazon Ergo。" decoding="async" src="assets/looped-transformer-qwen4_img06.png" style="display:block;max-width:100%;height:auto;"/></a><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图6。Amazon Ergo的架构及发布时的智能指数得分，见<a href="https://sebastianraschka.com/llm-architecture-gallery/#card-amazon-ergo-1-1t-a55b">LLM架构图集中的Amazon Ergo</a>。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">按体量计算，Ergo在开放权重模型中排第五。</p>
+<ol style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section>Kimi K3：总参数2.8T，激活参数104B。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Kimi K3.1 Pro：总参数2.8T，激活参数104B。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>DeepSeek V4-Pro：总参数1.6T，激活参数49B。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>LongCat-2.5：总参数1.6T，激活参数约48B。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Amazon Ergo：总参数1.1T，激活参数55B。</section>
+</li>
+</ol>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Ergo采用经典的<a href="https://magazine.sebastianraschka.com/i/191674053/4-sliding-window-attention-swa">滑动窗口注意力与分组查询注意力组合</a>，也是一款<a href="https://magazine.sebastianraschka.com/i/224926947/62-nope-layers">RoPE+NoPE混合架构</a>。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">这是相当经典、但经过验证的设计。它的良好表现，我想已经说明了问题。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">有一点或许比较突出：FFN/MoE专家采用平方ReLU，代替了SwiGLU，与Nemotron 3 Nano 30B-A3B和Nemotron 3 Super 120B-A12B等模型类似。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">总之，这是一次相当不错的发布，也为开放权重生态增添了一个好模型。</p>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left"><a href="https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html">开放权重模型落后多远</a>（12月3日）</span></h3>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">今天几项密码学相关消息发布后，我开始好奇，开放权重模型距离闭源前沿到底有多远，并想用一些数字来验证。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">于是，我画出了2024年5月至2026年12月的开放权重模型滞后时间。AA智能指数适合比较新发布的模型，但不同版本使用的评测会变。为了用同一尺度跨时间比较，我采用了<a href="https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index">AA进展指数v1</a>。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">下面这张图该怎么读？对于图中每次主要的开放权重模型发布，先取权重公开那一天，再往前找：第一个分数达到或超过它的、公开可用的闭源模型，是什么时候发布的？两个日期的差，就是开放权重时的滞后天数。例如，<a href="https://sebastianraschka.com/llm-architecture-gallery/#card-kimi-k3-1-pro">Kimi K3.1 Pro</a>开放权重当天，得分与64天前发布的Claude Fable 5.1相当。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">对其他几次主要开放权重发布做同样的计算，我得到的差距约为2至6个月。Llama 3.1 405B落后71天，<a href="https://sebastianraschka.com/llm-architecture-gallery/#card-deepseek-r1">DeepSeek-R1</a>落后130天，<a href="https://sebastianraschka.com/llm-architecture-gallery/#card-kimi-k3">Kimi K3</a>落后95天，<a href="https://sebastianraschka.com/llm-architecture-gallery/#card-amazon-ergo-1-1t-a55b">Amazon Ergo</a>落后175天。</p>
+<figure><a href="https://substackcdn.com/image/fetch/$s_!8ZSk!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F065fd36f-bdbf-4aa1-94c1-a6747fb37705_1410x1748.webp"><img alt="图7。开放权重模型追平闭源模型得分所需的时间。" decoding="async" src="assets/looped-transformer-qwen4_img07.png" style="display:block;max-width:100%;height:auto;"/></a><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图7。开放权重模型追平闭源模型得分所需的时间。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">图中Kimi K3.1 Pro有两个数字，它们的读法需要说明：</p>
+<ul style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section>曲线中的64天，是11月4日Kimi开放权重时的滞后时间。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>表格中的93天，是12月3日作图时的差距，距离开放权重已过去29天。</section>
+</li>
+</ul>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">按这个指标，作图时中美两国的开放权重领跑模型大约相差3个月。不过，据说Anthropic和OpenAI这类闭源实验室，内部有能力更强的模型，可能早已用这些内部模型达到相应分数。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">如果你喜欢这篇汇总，愿意支持我的工作，可以考虑<a href="https://magazine.sebastianraschka.com/subscribe">成为付费订阅者</a>，或买一本我的《<a href="https://amzn.to/4aAKiFY">Build a Reasoning Model (From Scratch)</a>》。你的支持，能让我把更多时间投入这些文章中的实验和配图。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><a href="https://magazine.sebastianraschka.com/subscribe">订阅</a></p>
+<figure><img alt="Build a Reasoning Model (From Scratch)" decoding="async" src="assets/looped-transformer-qwen4_img08.png" style="display:block;max-width:100%;height:auto;"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center"><a href="https://amzn.to/4aAKiFY">Build a Reasoning Model (From Scratch)</a></figcaption></figure>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left"><a href="https://sebastianraschka.com/blog/2026/good-morning-qwen4.html">早上好Qwen4 这一周真热闹</a>（12月4日）</span></h3>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">与Qwen3.6-35B-A3B一样，Qwen4的40层中有30层使用<a href="https://magazine.sebastianraschka.com/i/191674053/7-hybrid-attention">Gated DeltaNet</a>。其余10层，则从全局<a href="https://magazine.sebastianraschka.com/i/191674053/6-gated-attention">门控注意力</a>换成了Qwen Sparse Attention（QSA）。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Qwen3.8-Flash-Next此前已经采用这种架构。不过，Qwen4把这个较具实验性质的设计，带到了一个相当紧凑的35B模型上，体量比Flash-Next的125B小得多。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">顺便说一句，“35B”，也就是350亿参数，可能有点误导。它还使用了一张20B参数的n-gram表，因此，核心模型与嵌入参数合起来约为55B。我在最近介绍中美开放权重模型的<a href="https://magazine.sebastianraschka.com/p/how-us-and-chinese-llms-build-on">Substack文章</a>第19节中，简单讲过n-gram嵌入。</p>
+<figure><a href="https://substackcdn.com/image/fetch/$s_!SaTO!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ffed9a46d-3c5e-4bbb-a496-48804f8482a9_3130x1894.webp"><img alt="图8。Qwen4的架构、基准得分及DGX Spark上的性能。" decoding="async" src="assets/looped-transformer-qwen4_img09.png" style="display:block;max-width:100%;height:auto;"/></a><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图8。Qwen4的架构、基准得分及DGX Spark上的性能。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">为了看看实际运行效果，我刚在DGX Spark上用llama.cpp，对比了Qwen4和熟悉的稠密模型Qwen3.8-27B。下面的测试使用8K上下文和4-bit的Q4_K_M权重：</p>
+<ul style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section>Qwen4的生成速度约为55 token/s，Qwen3.8-27B为11.5 token/s，前者是后者的4.8倍。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>提示词处理速度为2.5倍。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Qwen4的峰值内存为32.5 GiB，Qwen3.8-27B为20.2 GiB。</section>
+</li>
+</ul>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我还在DGX Spark上，用相同的4-bit设置比较了Qwen3.6-35B-A3B与Qwen4-35B-A3B。前者没有n-gram表。仅仅加载Qwen4，就多占了约12 GiB内存，分别为32.0 GiB和20.4 GiB，当时我连提示词都还没有输入。</p>
+<figure><img alt="图9。各模型单独占用的内存，不包括DGX Spark空闲时的内存占用。原始截图。" decoding="async" src="assets/looped-transformer-qwen4_img10.png" style="display:block;max-width:100%;height:auto;"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图9。各模型单独占用的内存，不包括DGX Spark空闲时的内存占用。<a href="https://sebastianraschka.com/images/blog/2026/good-morning-qwen4/dgx-spark-memory-qwen4-vs-qwen36.png">原始截图</a>。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">多出的这12 GiB，大部分来自Qwen4那张20B参数的n-gram表。我于是很好奇，如果把表留在Spark的SSD上，只在需要时加载对应的行，token生成会慢多少？</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我通过llama.cpp的<code style="color:#1e6bb8;font-size:14px">--lazy-mode on</code>试了一下，几乎拿回了全部12 GiB，峰值时少占10.9 GiB。如图所示，使用512-token提示词时，生成速度只慢了约5%；使用4096-token提示词时，只慢了3.5%。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">每种设置下，我都让Qwen4-35B-A3B使用Q4_K_M权重，每轮生成256个token，预热后运行6轮，取速度中位数。</p>
+<figure><a href="https://substackcdn.com/image/fetch/$s_!AjxF!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6e1fd598-5d99-4752-abfd-315fd588e033_1920x1402.png"><img alt="图10。DGX Spark上，Qwen4开启和关闭lazy mode时的内存占用。" decoding="async" src="assets/looped-transformer-qwen4_img11.png" style="display:block;max-width:100%;height:auto;"/></a><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图10。DGX Spark上，Qwen4开启和关闭lazy mode时的内存占用。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Qwen4-35B-A3B才发布一天，但它可能会成为我在DGX Spark上日常使用的本地模型。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">和往常一样，更多信息及高清配图，都可以在我的<a href="https://sebastianraschka.com/llm-architecture-gallery/">LLM架构图集</a>中找到。</p>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left"><a href="https://sebastianraschka.com/blog/2026/openai-pretraining-loss-vs-benchmark-scores.html">从OpenAI损失曲线看后训练</a>（12月8日）</span></h3>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">最近，OpenAI提出用预训练损失作为LLM进展的代理指标。我觉得，可以借此观察一下后训练的贡献。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">下图将预训练模型在留出代码数据上的基础模型损失，也就是对数困惑度，与其发布的后训练模型在<a href="https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index">AA进展指数v1</a>中的得分放在一起。这个指数结合了MMLU-Pro、AIME 2024、LiveCodeBench等多项基准。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">这里沿用OpenAI的叫法，使用“对数困惑度”一词。不过，在自然对数下，困惑度=e^(loss)，因此ln(困惑度)=loss。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">它其实就是预训练损失，也称为平均负对数似然（NLL）或交叉熵。读过我的《<a href="https://amzn.to/4fqvn0D">Build A Large Language Model (From Scratch)</a>》和《<a href="https://amzn.to/4aAKiFY">Build A Reasoning Model (From Scratch)</a>》这两本<a href="https://sebastianraschka.com/books/">书</a>，你可能已经很熟悉了。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><a href="https://artificialanalysis.ai/methodology/progress-index">进展指数</a>使用经过重新缩放的对数胜算尺度。对于给定任务，无论处于尺度的哪个位置，指数增加相同数值，都会让估计的成功胜算乘以同一个系数。</p>
+<figure><a href="https://substackcdn.com/image/fetch/$s_!cQku!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F33b8e91f-8f56-4821-8789-466382585d5d_1640x1400.png"><img alt="图11。预训练损失与AA进展指数v1得分随时间的变化。损失数据来自OpenAI博客。" decoding="async" src="assets/looped-transformer-qwen4_img12.png" style="display:block;max-width:100%;height:auto;"/></a><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图11。预训练损失与<a href="https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index">AA进展指数v1</a>得分随时间的变化。损失数据来自<a href="https://openai.com/index/perplexity-and-intelligence/">OpenAI博客</a>。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">为了更容易比较，我按照GPT-3.5到GPT-4的斜率对齐了两侧坐标轴。不过，两种指标，也就是对数困惑度和指数得分，可能存在非线性关系。只看留出代码上的预训练损失，GPT-4o与o1-preview几乎没有差别。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">如果以基础模型的对数困惑度为横轴、AA得分为纵轴作图，会怎样？下图中，o1-preview几乎处在与GPT-4o相同的横坐标上，纵坐标却高出不少。</p>
+<figure><a href="https://substackcdn.com/image/fetch/$s_!HLS8!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9b491015-0b9f-4bb0-b898-b17a6d80aac8_1828x1450.png"><img alt="图12。以基础模型对数困惑度为横轴，绘制AA进展指数得分。" decoding="async" src="assets/looped-transformer-qwen4_img13.png" style="display:block;max-width:100%;height:auto;"/></a><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图12。以基础模型对数困惑度为横轴，绘制AA进展指数得分。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我认为，预训练进步对于AA得分所体现的整体陡峭上升趋势，仍然不可或缺。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">如果OpenAI的同事看到了这篇文章，而且手头还有些闲置算力，我很想看看：固定GPT-4o基础模型，再应用从2024年第二季度到今天的所有后训练方法，得到的斜率会有什么不同。</p>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left"><a href="https://sebastianraschka.com/blog/2026/learning-to-code-with-agents.html">Agent都会写代码了 还值得学编程吗</a>（12月9日）</span></h3>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">经常有人问我，现在还值不值得学编程。作为一般原则，我仍然认为，同时理解工具和问题本身，才能更充分地发挥Agent的作用。因此，我建议两条路一起走：</p>
+<ol style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section>理解代码与基础知识，才能提出正确的问题、形成判断力，并把Agent引向正确方向。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>学会与Agent一起开发。这有助于自动处理繁琐工作、加快速度，也能避免落后。</section>
+</li>
+</ol>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left"><a href="https://sebastianraschka.com/blog/2026/inkling-2-mini-base-looped-transformer.html">循环Transformer Inkling 2 Mini Base</a>（12月11日）</span></h3>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">将相同的12个Transformer层运行3遍，而非1遍，生成一个token会多花多久？</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Thinking Machines发布新的开放权重<a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base">Inkling 2 Mini基础模型</a>时，我开始好奇这个问题。基础模型的发布，比我们希望看到的还少，而这一个恰好采用循环Transformer。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">模型卡给出的信息如下：</p>
+<ul style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section>共24层，中间12层共享权重，运行3遍，每个token总共经过48次层计算。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>混合专家模型（MoE），每个token从128个专家中选8个。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>混合局部与全局注意力。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>总参数26.4B，激活参数5.4B。只运行1遍时为3.4B，每多一轮循环，激活参数增加约1.0B。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>NVFP4/MXFP8格式的checkpoint约20 GB，单台DGX Spark就能运行。</section>
+</li>
+</ul>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">这是SFT和RL之前的checkpoint。如果研究者想看循环的收益有多少在预训练后就已存在、后训练又带来了什么，它或许是一块不错的试验田。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">下面是我几周前画的架构图，基础模型使用相同设计。</p>
+<figure><a href="https://substackcdn.com/image/fetch/$s_!IgZb!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd46f5ade-dc18-478d-91a9-f8cc1bd03711_3686x3427.webp"><img alt="图13。Inkling 2 Mini的循环Transformer架构。" decoding="async" src="assets/looped-transformer-qwen4_img14.png" style="display:block;max-width:100%;height:auto;"/></a><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图13。<a href="https://sebastianraschka.com/llm-architecture-gallery/models/inkling-2-mini/">Inkling 2 Mini</a>的循环Transformer架构。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">在DGX Spark上测量多次运行的耗时（12月12日）</strong></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Inkling 2 Mini只循环中间12层，也就是第7至18层。由于运行次数固定为3遍，我改用Thinking Machines的<a href="https://huggingface.co/thinkingmachines/TML-d24-varloop-research">可变循环次数研究checkpoint</a>，在DGX Spark上用vLLM 0.35.0比较运行1遍、2遍和3遍。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">使用4096-token提示词时，我测得的解码速度如下：</p>
+<ul style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section>1遍：68.0 token/s，即14.7 ms/token。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>2遍：48.6 token/s，即20.6 ms/token。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>3遍：37.8 token/s，即26.4 ms/token。</section>
+</li>
+</ul>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">每轮生成128个token，batch size为1，不使用推测解码。每种设置运行5轮，取中位数。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">为什么从1遍增加到2遍，少了19.4 token/s，而从2遍增加到3遍，只少了10.8 token/s？在68 token/s下，生成一个token需要1000/68≈14.7 ms。把上面对应的耗时相减，第二遍增加5.9 ms，也就是20.6−14.7；第三遍增加5.8 ms，也就是26.4−20.6。两次几乎完全一样！</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">对于本地大模型来说，37.8 token/s仍然相当流畅。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">为什么不直接多加几层</strong></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">循环并不天然比增加等量层数，带来更强的潜在推理能力。两种方法都让模型在生成下一个token之前，执行更多计算。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">用<a href="https://sebastianraschka.com/llm-architecture-gallery/models/nanbeige-4-2-3b/">Nanbeige4.2-3B</a>举一个更简单的例子。它将相同的22个Transformer块运行两遍，与一个由44个同样大小的块组成的常规Transformer相比，有什么不同？</p>
+<figure><a href="https://substackcdn.com/image/fetch/$s_!qdMD!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6e954573-cfc7-4009-a374-61fc24d9210c_1920x778.png"><img alt="图14。相同22层运行两遍，与44个不同层运行一遍的比较。" decoding="async" src="assets/looped-transformer-qwen4_img15.png" style="display:block;max-width:100%;height:auto;"/></a><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图14。相同22层运行两遍，与44个不同层运行一遍的比较。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">循环在实际中有帮助吗？<a href="https://arxiv.org/pdf/2502.17416">Saunshi等人</a>在相同计算预算下，比较了循环两遍的12层Transformer与常规24层Transformer。</p>
+<figure><a href="https://substackcdn.com/image/fetch/$s_!gQbX!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F96bbb04f-29fb-4667-88a0-4c454cdb154c_1920x778.png"><img alt="图15。常规Transformer与循环Transformer的基准得分，↓越低越好，↑越高越好。来源为Saunshi等人ICLR 2025论文的表3。" decoding="async" src="assets/looped-transformer-qwen4_img16.png" style="display:block;max-width:100%;height:auto;"/></a><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图15。常规Transformer与循环Transformer的基准得分，↓越低越好，↑越高越好。来源为<a href="https://arxiv.org/pdf/2502.17416">Saunshi等人ICLR 2025论文的表3</a>。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我觉得特别有意思的是，验证集困惑度更高，也就是表现更差的模型，反而解出了更多数学应用题。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">每100道数学应用题，循环两遍的12层模型平均多解出5道，正确率分别为34.3%和29.3%。它的Transformer块参数量还只有一半！在基础推理能力上，也能看到类似趋势，分别为51.2%和47.5%。闭卷问答则是常规24层模型更好。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">更多循环Transformer的内容，可以看我《<a href="https://magazine.sebastianraschka.com/p/gpt-6-astra-looped-transformers-and">GPT-6 Astra、循环Transformer与隐藏推理</a>》一文中的图6：</p>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left"><a href="https://magazine.sebastianraschka.com/p/gpt-6-astra-looped-transformers-and">GPT-6 Astra、循环Transformer与隐藏推理</a></span></h3>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><a href="https://substack.com/profile/27393275-sebastian-raschka-phd">Sebastian Raschka博士</a> · 9月9日</p>
+<figure><a href="https://magazine.sebastianraschka.com/p/gpt-6-astra-looped-transformers-and"><img alt="" decoding="async" src="assets/looped-transformer-qwen4_img17.png" style="display:block;max-width:100%;height:auto;"/></a></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">过去几周发生了很多事。我想，OpenAI的GPT-6 Astra现在一定是大家最关心的话题，尤其是它的表现、循环Transformer与循环深度，以及Astra正在“隐藏”推理轨迹，也就是思维链的传闻。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><a href="https://magazine.sebastianraschka.com/p/gpt-6-astra-looped-transformers-and">阅读全文</a></p>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left"><a href="https://sebastianraschka.com/blog/2026/gpt-competition-math-without-chain-of-thought.html">把Anthropic Model 7放回背景中理解</a>（12月11日）</span></h3>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">没有思维链的推理、GPT-6 Astra与循环Transformer假说。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">对于Inkling 2 Mini，我们确切知道它重复使用哪些层。那能不能只看基准得分，就判断一个模型是不是循环Transformer？</p>
+
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">暂且假设Model 7与Inkling 2 Mini一样，会多次运行部分层，以增加每个token的计算量。我无法从报告中确认这一点。如果让这些层只运行1遍，下面图中Model 7的分数会变化多少，又或者会不会变化？</p>
+<figure><a href="https://substackcdn.com/image/fetch/$s_!9APD!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fcbd864f1-1909-4814-af32-5a7d469ae98a_2040x1748.png"><img alt="图16。Anthropic模型在不使用思维链的合成推理任务上的表现。来源为Anthropic《2026年12月对齐风险更新》第20页的图5.1.2.A。" decoding="async" src="assets/looped-transformer-qwen4_img18.png" style="display:block;max-width:100%;height:auto;"/></a><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图16。Anthropic模型在不使用思维链的合成推理任务上的表现。来源为<a href="https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf#page=20">Anthropic《2026年12月对齐风险更新》第20页的图5.1.2.A</a>。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">请原谅图中没有注明纵轴的含义，Anthropic就是这样报告的。纵轴上的数值，代表他们自己定义的“指数”。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">无论如何，在我看来，仅凭这张图，还看不出Model 7在这里取得了新的突破。几个月前，Astra身上就出现过同样的情况，它也采用循环架构。我把它画在下面了。这张图依据公开基准数据，使用不同的纵轴。</p>
+<figure><a href="https://substackcdn.com/image/fetch/$s_!4XOv!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ffd938b6d-7ff7-469b-bb63-c0f92e47d12d_2040x1052.png"><img alt="图17。各GPT模型在不使用思维链时解出竞赛数学题的比例。数据来自AA榜单及英国AI安全研究所数学评测结果的表5。" decoding="async" src="assets/looped-transformer-qwen4_img19.png" style="display:block;max-width:100%;height:auto;"/></a><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图17。各GPT模型在不使用思维链时解出竞赛数学题的比例。数据来自<a href="https://artificialanalysis.ai/leaderboards/models">AA榜单</a>及<a href="https://arxiv.org/html/2612.03862v1#A3.T5">英国AI安全研究所数学评测结果的表5</a>。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">这里想说的是，循环Transformer确实可以比上一代模型更进一步。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">但这不代表CoT已经过时。前两张图展示的，都是不使用CoT时的表现。如果循环Transformer在增加潜在空间计算，也就是推理的同时，再使用CoT推理，表现还能更好，见下图。</p>
+<figure><a href="https://substackcdn.com/image/fetch/$s_!fkAg!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F58f38a90-50c0-4a61-b387-81b58aa1bffc_2040x1179.png"><img alt="图18。GPT-6 Astra分别开启和关闭CoT时，在不同OTIS Mock AIME评测中的成绩。数据来自AA榜单、英国AI安全研究所无CoT结果及Epoch AI模拟AIME结果。" decoding="async" src="assets/looped-transformer-qwen4_img20.png" style="display:block;max-width:100%;height:auto;"/></a><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图18。GPT-6 Astra分别开启和关闭CoT时，在不同OTIS Mock AIME评测中的成绩。数据来自<a href="https://artificialanalysis.ai/leaderboards/models">AA榜单</a>、<a href="https://arxiv.org/html/2612.03862v1#A3.T5">英国AI安全研究所无CoT结果</a>及<a href="https://epoch.ai/benchmarks/otis-mock-aime-2024-2025">Epoch AI模拟AIME结果</a>。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">展望2027年，我预计会有越来越多的架构采用循环设计。CoT仍会继续存在，也仍然重要，只是会更节省token。</p>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left"><a href="https://sebastianraschka.com/blog/2026/open-weight-llms-mistral-llama-qwen.html">欧洲在开放权重模型时间线中处于什么位置</a>（12月13日）</span></h3>
+
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">应很多人的要求，这里再给出中美与欧洲之间的版本，展示开放权重大模型如何相互借鉴。</p>
+<figure><a href="https://substackcdn.com/image/fetch/$s_!w7jg!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1ee6407e-2c09-4f07-92ed-33100ab6f3d6_6872x6126.webp"><img alt="图19。中美欧大模型如何相互借鉴，来自我最近的《中美大模型如何相互借鉴》。" decoding="async" src="assets/looped-transformer-qwen4_img21.png" style="display:block;max-width:100%;height:auto;"/></a><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图19。中美欧大模型如何相互借鉴，来自我最近的《<a href="https://magazine.sebastianraschka.com/p/how-us-and-chinese-llms-build-on">中美大模型如何相互借鉴</a>》。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">例如，<a href="https://arxiv.org/abs/2310.06825">Mistral 7B</a>采用了美国Google的<a href="https://arxiv.org/abs/2305.13245">分组查询注意力（GQA）</a>，以及中国RoFormer团队的<a href="https://arxiv.org/abs/2104.09864">旋转位置嵌入（RoPE）</a>。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">反方向又有哪些例子？这就难找得多了。事实上，这张图中我只想出了两个。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">第一个是RMSNorm。爱丁堡大学和苏黎世大学的<a href="https://arxiv.org/abs/1910.07467">Biao Zhang与Rico Sennrich</a>在2019年提出了它。4年后，Meta在<a href="https://arxiv.org/abs/2302.13971">最初的LLaMA</a>中，用它替换了LayerNorm。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">第二个是DeltaNet。2021年，瑞士AI实验室IDSIA的<a href="https://proceedings.mlr.press/v139/schlag21a.html">Schlag、Irie与Schmidhuber</a>将delta规则用于线性注意力。<a href="https://arxiv.org/abs/2412.06464">Yang等人</a>后来把这种更新方法与Mamba-2的衰减门结合，形成Gated DeltaNet。<a href="https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct">Qwen3-Next</a>在48层中，有36层使用了它。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我在《<a href="https://magazine.sebastianraschka.com/p/how-us-and-chinese-llms-build-on">中美大模型如何相互借鉴</a>》第20节中，进一步讨论了这些联系。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">在11月那篇《<a href="https://magazine.sebastianraschka.com/p/how-us-and-chinese-llms-build-on">中美大模型如何相互借鉴</a>》前面的部分，我也放了这张图的中美版本，以及完整文章链接。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">除了RMSNorm和DeltaNet，你还能想到第三个例子吗？很想看到相应论文，为图中再添一根向左的箭头。</p>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left"><a href="https://sebastianraschka.com/blog/2026/updated-llm-memory-calculator.html">更新LLM内存计算器</a>（12月14日）</span></h3>
+
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">后来，<a href="https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/">LLM内存计算器</a>成了我的<a href="https://sebastianraschka.com/llm-architecture-gallery/">LLM架构图集</a>中访问量最高的页面之一。上周末，我给它稍微改了改外观。现在，选定模型之后，可以在内存估算旁直接看到架构图，整体也更好看了一点。</p>
+<figure><a href="https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/?model=qwen3-8-27b&amp;tokens=32768&amp;batch=1&amp;weight=8&amp;kv=8&amp;display=GB&amp;budget=24&amp;unit=GB"><img alt="图20。重新设计的LLM内存计算器截图。" decoding="async" src="assets/looped-transformer-qwen4_img22.png" style="display:block;max-width:100%;height:auto;"/></a><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图20。重新设计的<a href="https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/">LLM内存计算器</a>截图。</figcaption></figure>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left"><a href="https://sebastianraschka.com/blog/2026/kimi-k3-1-pro-vs-deepseek-v4-1-flash.html">Kimi赢在智能 DeepSeek赢在效率</a>（12月16日）</span></h3>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">独立评测的数据出来了。<a href="https://sebastianraschka.com/llm-architecture-gallery/models/kimi-k3-1-pro/">Kimi K3.1 Pro</a>仍在AA智能指数中领先其他开放权重模型，<a href="https://sebastianraschka.com/llm-architecture-gallery/models/deepseek-v4-1-flash-1214/">DeepSeek V4.1 Flash 1214</a>的单任务成本则低得多。截至12月16日，最强的开放权重模型<a href="https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html">落后闭源前沿106天</a>。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">106天是怎么得出的？智能指数会在不同版本中更换基准，因此，我使用AA的<a href="https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index">进展指数v1</a>，比较不同时期的模型。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Claude Fable 5.1是第一个公开可用、进展指数得分达到或超过Kimi的337分的闭源大模型。它在9月1日推出，比Kimi于11月4日开放权重早64天。12月3日，我<a href="https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html">绘制几款开放权重模型的差距</a>时，Kimi落后93天。又过了13天，Kimi仍领跑开放权重模型，于是就有了93+13=106天。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">在AA的主指数中，DeepSeek V4.1 Flash 1214与Kimi K3.1 Pro相比如何？下面的图21，按模型发布日期画出了最新智能指数得分。</p>
+<figure><a href="https://sebastianraschka.com/images/blog/2026/kimi-k3-1-pro-vs-deepseek-v4-1-flash/intelligence-and-efficiency.webp"><img alt="图21。本图使用AA智能指数v5.0.2。Kimi K3.1 Pro在10月就出现，是因为它在11月4日开放权重之前，已经通过API提供服务。" decoding="async" src="assets/looped-transformer-qwen4_img23.png" style="display:block;max-width:100%;height:auto;"/></a><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图21。本图使用<a href="https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index">AA智能指数v5.0.2</a>。Kimi K3.1 Pro在10月就出现，是因为它在11月4日开放权重之前，已经<a href="https://www.kimi.com/en/blog/kimi-k3-1-pro">通过API提供服务</a>。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">架构没有变化，DeepSeek就从<a href="https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017">1017版的32.4分</a>提高到<a href="https://artificialanalysis.ai/models/deepseek-v4-1-flash">1214版的40.6分</a>，我觉得这个进步很可观。不过，它仍落后于<a href="https://artificialanalysis.ai/models/kimi-k3-1-pro">46.6分的Kimi K3.1 Pro</a>。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我尤其感兴趣的是，DeepSeek每个任务生成的输出token，几乎是Kimi的3倍，分别为20.8万与7.2万。但通过API运行的费用，仍不到Kimi的四分之一，分别为0.86美元与3.68美元。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">从<a href="https://sebastianraschka.com/llm-architecture-gallery/?compare=deepseek-v4-1-flash-1214,kimi-k3-1-pro#architecture-diff-tool">我画的架构图</a>，也就是上图底部，可以看到，DeepSeek在9月最初发布V4.1 Flash时，重新采用了编码器—解码器结构，Kimi的设计则更优雅一些。<a href="https://api-docs.deepseek.com/updates/">DeepSeek表示</a>，V4.1 Flash同时用NVIDIA GPU和华为昇腾950DT芯片训练。它的开源推理引擎<a href="https://github.com/deepseek-ai/DeepInfer">DeepInfer</a>也支持这两类硬件。我很好奇，昇腾硬件在多大程度上影响了这个架构选择。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">12月17日更新</strong></p>
+
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">智能指数的9项基准中，两项是<a href="https://www.tbench.ai/?version=4.1">Terminal-Bench 4.1</a>与<a href="https://www.terminal-bench-science.ai/">Terminal-Bench-Science</a>。这两项里，AA都使用<a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking">mini-swe-agent</a>，一个极简运行框架。它执行LLM生成的shell命令，再将输出反馈给模型。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我个人很喜欢在各项基准中使用同一套极简框架。所有LLM都在相同环境中接受测试，也不太需要担心某个团队针对特定基准优化框架，甚至可能对它过拟合。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">但日常编程中，有多少人会用mini-swe-agent？可能一个也没有。我猜，多数人用的是模型的原生框架。例如，在Kimi Code CLI中运行Kimi K3.1 Pro，在DeepSeek Harness中运行DeepSeek V4.1 Flash 1214。如果要在两个编程Agent中作选择，我也想看看各模型在自家框架中的表现，至少也要看看Pi、OpenCode这类常用框架。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">运行框架会带来什么差别？假设LLM修改文件、运行单元测试、阅读报错，再修改文件，如此反复。AA的设置中，每次测试的输出都会成为LLM输入的一部分。如果连续5次得到同一份可能很长的Python异常回溯，上下文窗口中就会有5份副本。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">减少输入token的一种方法，是用一段摘要替换较早的消息，记录LLM到目前为止已经尝试过什么，如图22。这也称为上下文压缩，AA运行mini-swe-agent时没有采用。</p>
+<figure><a href="https://substackcdn.com/image/fetch/$s_!EIF-!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc02f1518-28e1-49b5-a329-1a2f535aa562_2400x1130.png"><img alt="图22。两种情况下的上下文窗口大小相同。运行框架概括前4次测试，保留第5次的完整异常回溯，LLM仍能看到哪一行触发了KeyError。方框未按比例绘制。" decoding="async" src="assets/looped-transformer-qwen4_img24.png" style="display:block;max-width:100%;height:auto;"/></a><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图22。两种情况下的上下文窗口大小相同。运行框架概括前4次测试，保留第5次的完整异常回溯，LLM仍能看到哪一行触发了KeyError。方框未按比例绘制。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">还记得前面每个任务20.8万个输出token吗？在Terminal-Bench-Science中，DeepSeek平均每个任务生成约65万个输出token。任务描述与全部shell命令的输出，也要占上下文空间。<a href="https://x.com/ArtificialAnlys/status/2132946751778955542">AA报告称</a>，DeepSeek在该基准中的尝试，约41%触及100万token上限，被计为失败。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">AA在Terminal-Bench-Science上测得约30%的成功率。<a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214#introduction">DeepSeek公布的成绩为46.5%</a>，使用的是<a href="https://code.claude.com/docs/en/how-claude-code-works">会压缩上下文的Claude Code</a>。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">仅解决Terminal-Bench-Science的上下文窗口问题，能否将DeepSeek从41提高到52？<a href="https://x.com/rasbt/status/2133316214940213509">讨论中出现过52这个数字</a>。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">即使把所有耗尽上下文的尝试都算成功，我也算不到52。这样会将它的Terminal-Bench-Science得分提高到约71%，即30%+41%。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Terminal-Bench-Science只占智能指数的15%，额外41个百分点会带来0.15×41=6.15个指数分。其他8项不变，得到40.64+6.15≈46.8，略高于Kimi的46.55。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">当然，图22所做的，只是给第6次测试腾出了空间。下一次仍可能报出同样的KeyError。我很想看看，在同一框架中重新跑这些任务，分别开启、关闭上下文压缩，DeepSeek实际能解决多少道。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">目前，我们可以利用已公布的结果做两件事。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">1. 换入DeepSeek自己的基准成绩会怎样</strong></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">下图中，我把AA测得的两项Terminal-Bench得分，换成DeepSeek使用Claude Code公布的成绩。其他7项得分，以及<a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking">AA的基准权重</a>，都保持不变。</p>
+<ul style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section>图23中第一个空心圆，只替换Terminal-Bench-Science得分，用46.5%替换AA的30.48%，增加0.15×（46.5−30.48）≈2.40分。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>第二个空心圆还替换了Terminal-Bench 4.1得分。差距约为前者的一半，分别为61.1%和53.03%，权重也更小，分别为10%与15%。因此，只再增加0.10×（61.1−53.03）≈0.81分。</section>
+</li>
+</ul>
+<figure><a href="https://substackcdn.com/image/fetch/$s_!HVVk!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F697c14f9-0ce0-412b-8f26-c39b8b8ff1bd_2220x1185.png"><img alt="图23。空心圆是根据DeepSeek使用Claude Code的结果作出的估算。计算采用12月16日AA公布的未取整得分，Kimi成绩保持不变。" decoding="async" src="assets/looped-transformer-qwen4_img25.png" style="display:block;max-width:100%;height:auto;"/></a><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图23。空心圆是根据<a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214#introduction">DeepSeek使用Claude Code的结果</a>作出的估算。计算采用12月16日<a href="https://artificialanalysis.ai/models/deepseek-v4-1-flash">AA公布的未取整得分</a>，Kimi成绩保持不变。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">最后得到40.64+2.40+0.81=43.85，约44分。Kimi的领先幅度从5.91缩小到2.70分。AA和DeepSeek用了不同框架，不能把这3.21分增长全部归因于上下文压缩。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">如果DeepSeek在其余7项基准中的一些测试里，也耗尽了上下文呢？我没找到每项基准发生这种情况的比例。因此，不会把图23中的43.85解读为上限。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">7项基准中，有一项FrontierCode-AA 2.0，至少可以比较两种框架。DeepSeek在<a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking">AA的Stirrup框架</a>中得分<a href="https://artificialanalysis.ai/models/deepseek-v4-1-flash">28.40%</a>，在<a href="https://artificialanalysis.ai/agents/coding-agents">自家框架中得分29.49%</a>。它也占指数15%的权重，如果替换，还会增加0.15×（29.49−28.40）≈0.16分。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">2. 使用各模型的原生编程Agent会怎样</strong></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">好在AA还单独发布了<a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/deepseek-harness-vs-kimi-code-cli">编程Agent指数</a>。这里使用DeepSeek Harness（DSH）评测DeepSeek V4.1 Flash 1214，使用Kimi Code CLI评测Kimi K3.1 Pro。DSH会压缩上下文，<a href="https://x.com/ArtificialAnlys/status/2133008110524805444">DeepSeek所有运行都没有触及100万token上限</a>。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">如果图21改画编程Agent指数，会是什么样？图24中，DeepSeek从10月的36.83分提高到了12月的48.99分，比Kimi K3.1 Pro的48.64分高0.35分。</p>
+<figure><a href="https://substackcdn.com/image/fetch/$s_!kSog!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2de48a1a-4fa8-4713-b464-67e565b61428_2220x1662.png"><img alt="图24。图21中的21次发布，AA给出了其中15次在原生框架下的编程Agent指数v2.1成绩。我选取每次发布得分最高的推理强度设置。阶梯线表示各模型系列截至当时的最佳成绩。" decoding="async" src="assets/looped-transformer-qwen4_img26.png" style="display:block;max-width:100%;height:auto;"/></a><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图24。图21中的21次发布，AA给出了其中15次在原生框架下的<a href="https://artificialanalysis.ai/agents/coding-agents">编程Agent指数v2.1成绩</a>。我选取每次发布得分最高的推理强度设置。阶梯线表示各模型系列截至当时的最佳成绩。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">AA把两者都取整为49分。有意思的是，两个编程Agent得到这个分数的方式很不一样，见图25。</p>
+<figure><a href="https://substackcdn.com/image/fetch/$s_!9U4Z!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F99f2fab5-ac22-46ff-9041-e19761a0100c_2220x1308.png"><img alt="图25。AA编程Agent指数v2.1对三项基准赋予相同权重。按取整得分计算，DeepSeek在前两项分别领先6个和7个百分点，Kimi在Terminal-Bench 4.1上追回全部13个百分点。" decoding="async" src="assets/looped-transformer-qwen4_img27.png" style="display:block;max-width:100%;height:auto;"/></a><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图25。<a href="https://artificialanalysis.ai/methodology/coding-agents-benchmarking">AA编程Agent指数v2.1</a>对三项基准赋予相同权重。按取整得分计算，DeepSeek在前两项分别领先6个和7个百分点，Kimi在Terminal-Bench 4.1上追回全部13个百分点。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">这里有个重要细节。编程Agent指数包含Terminal-Bench 4.1，DeepSeek在mini-swe-agent中得分53%，在DSH中得分54%。但它不包含Terminal-Bench-Science，恰恰是DeepSeek频繁耗尽上下文的那项基准。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">每个任务的API费用又如何？在编程Agent指数中，AA估算DeepSeek为0.43美元，Kimi为2.94美元。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">一点私事 重拾专注一件事的乐趣</span></h2>
+
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">不知道你是否也有同感，我觉得研究AI、与AI一起工作，既让人兴奋，也很消耗精力。如今同时处理这么多任务，我经常觉得注意力四散。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">总体感觉是，做成的事更多了，人也更疲惫，更难集中精神。因此，为了重新训练一点专注力，也为了更好地享受生活，我开始每天留出时间，只做一件事。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">例如，我喜欢早上喝茶时，离开电脑，至少读45分钟书。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">现在，这件事有了一套挺舒服的安排。我把链接发给AI Agent，可以复制粘贴，也可以转发邮件。它会把文章排好版，上传到我的电子墨水阅读器。早上，我只需要端着茶坐下来，打开阅读器就行。</p>
+<figure><img alt="我用AI Agent做的一件事，竟然是帮助自己减少坐在电脑前的时间，想想还有点讽刺。" decoding="async" src="assets/looped-transformer-qwen4_img28.jpg" style="display:block;max-width:100%;height:auto;"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">我用AI Agent做的一件事，竟然是帮助自己减少坐在电脑前的时间，想想还有点讽刺。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我通常先这样读一两份新闻汇总，例如swyx的<a href="https://latent.space/news/">AI通讯</a>，再读一篇前一天看到的好技术文章或论文，或者阅读器里已经放了一阵子的文章。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">或者，直接从桌上拿一本纸质教材。虽然开始得晚了一些，我现在已经把Nathan Lambert的<a href="https://www.manning.com/books/reinforcement-learning-from-human-feedback">RLHF一书</a>读到一半左右了。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">晚上，我喜欢睡前花30至60分钟读书，放松下来，同样远离屏幕。这时，我会选有趣的非技术读物，读起来不会让我想放下书，马上开始规划项目或记笔记。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">最近，我很喜欢读日本小说的译本。刚读完伊坂幸太郎的《<a href="https://www.goodreads.com/book/show/208456682-hotel-lucky-seven">Hotel Lucky Seven</a>》，这是《Bullet Train》的续作，轻松又有趣。如果你有类似作品推荐，我很想听听。</p>
+<figure><img alt="" decoding="async" src="assets/looped-transformer-qwen4_img29.jpg" style="display:block;max-width:100%;height:auto;"/></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">有意思的是，我今年也重新发现了电子游戏的乐趣。读书时，尤其看电影时，我的思绪仍会偶尔飘走，想到工作。玩电子游戏需要更集中，奇妙的是，这时我反而觉得大脑得到了休息。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">现在，我尽量每周挤出一两个小时玩游戏，通常在周末。达到项目里程碑时，它也是很好的小奖励。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我正在Switch 2上玩《<a href="https://www.gamestop.com/video-games/nintendo-switch-2/products/elden-ring-tarnished-edition---nintendo-switch-2/20034462.html">艾尔登法环</a>》，这台机器最初是为家庭游戏买的。作为塞尔达粉丝，除了《时之笛》重制版，我玩过系列所有正传作品。现在玩这个游戏也很开心，而且总盼着能再玩一会儿。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">目前，我已经玩了约25个小时。按这个速度，估计整个2027年才能通关！</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">一个简短投票</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">除了常规技术文章，你希望我继续发布这样的汇总吗？</p>
+<ul style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section>希望，大约每月一次。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>希望，但频率低一些，例如每季度一次。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>不希望，保持常规文章就好。</section>
+</li>
+</ul>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><a href="https://magazine.sebastianraschka.com/p/roundup-looped-transformers-qwen4#poll-2031090">前往原文参与投票</a></p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">相关链接</span></h2>
+<ul style="color:#1e6bb8">
+<li>
+<section style="color:#66727d;font-size:13.5px;line-height:1.65;text-align:left;font-weight:normal"><a href="https://magazine.sebastianraschka.com/p/roundup-looped-transformers-qwen4">英文原文</a></section>
+</li>
+<li>
+<section style="color:#66727d;font-size:13.5px;line-height:1.65;text-align:left;font-weight:normal"><a href="https://sebastianraschka.com/llm-architecture-gallery/">LLM架构图集</a></section>
+</li>
+<li>
+<section style="color:#66727d;font-size:13.5px;line-height:1.65;text-align:left;font-weight:normal"><a href="https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/">LLM内存计算器</a></section>
+</li>
+</ul>
+
+</section>
+
+</div>
+</article>
+</div>
+<button class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到顶部">↑</button>
+</body></html>

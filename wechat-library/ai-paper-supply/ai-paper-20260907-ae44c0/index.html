@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>宣传一篇Agent大模型全场景后训练新作</title><meta name="description" content="AI论文补给站 公众号文章归档：宣传一篇Agent大模型全场景后训练新作">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb;--code:#f2f4f7;--kw:#0550ae;--str:#0a3069}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff;--code:#262a32;--kw:#79c0ff;--str:#a5d6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+.post-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.post-meta{font-size:13px;color:var(--sub);margin-bottom:8px}
+.post h1{font-size:25px;margin:0 0 10px;line-height:1.45}
+.post-body{font-size:15px;overflow-wrap:anywhere}
+.post-body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.post-body p{margin:12px 0}.post-body strong{color:var(--accent)}
+.post-body a{color:var(--accent)}
+.post-body pre{background:var(--code);border-radius:8px;padding:14px;font-size:13px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;line-height:1.6;border:1px solid var(--line)}
+.post-body code{background:var(--code);border-radius:4px;padding:2px 5px;font-size:13px;color:var(--fg)}
+.post-body pre code{background:transparent;padding:0;color:var(--fg)}
+.post-body h2,.post-body h3{color:var(--accent);margin-top:26px}
+.post-body .kwd{color:var(--kw)}.post-body .str{color:var(--str)}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:14px}
+.crumb a{color:var(--accent);text-decoration:none}
+@media(max-width:640px){.post{padding:20px}.post h1{font-size:20px}}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:24px}
+.gallery figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.gallery img{width:100%;height:auto;display:block;cursor:zoom-in}
+.gallery figcaption{padding:8px 12px;font-size:12px;color:var(--sub);text-align:center}
+</style></head><body><div class="wrap"><article class="post">
+<div class="post-head"><div class="post-meta"><span class="date">2026-09-07 23:00</span> · AI论文补给站 · 全文归档</div>
+<h1>宣传一篇Agent大模型全场景后训练新作</h1></div>
+<div class="post-body"><p>论文标题:AgentOmnia: Scaling Agentic Models for Full-Scenario Applications</p>
+<p>论文地址：https://arxiv.org/abs/2607.23124v1</p>
+<h2>创新点</h2>
+<p>设计领域 × 能力 × 原子难度可扩展分类体系，以此对齐数据构建、模型训练与评测诊断环节，并基于该分类体系搭建细粒度评测基准 OmniaBench，实现对智能体缺陷的精细化定位，弥补现有智能体评测缺少分层诊断能力的不足。</p>
+<p>建立多层次后训练优化体系，利用程序、求解器与验证器提供可靠正确性监督信号，结合监督微调、在线智能体强化学习以及回退课程策略开展迭代训练，形成一套适配交互式智能体的自提升学习方案，不再单纯依赖人工标注轨迹完成优化。</p>
+<h2>方法</h2>
+<p>本文提出面向全场景智能体缩放的 AgentOmnia 整体框架，首先构建由领域、能力、原子难度构成的可扩展分类体系，依托该体系统一指导任务空间定义、数据集合成、后训练流程与评测诊断环节，并搭建细粒度评测基准 OmniaBench 以实现模型缺陷的精准定位，在此基础上采用双向环境‑任务合成方法，结合工具依赖建模、程序结构化流水线与求解器流水线，自动大规模生成具备状态转移特性的交互式环境与动态任务，获取海量可验证的智能交互轨迹，研究以 Qwen3‑30B‑A3B‑Thinking‑2507 作为基础模型，借助程序执行模块、求解器与验证器自动生成可靠的正确性监督信号，依次开展监督微调、在线智能体强化学习与回退课程策略完成多层次后训练优化，摒弃对人工标注轨迹的重度依赖，在评测阶段采集模型失败样本并转化为产品需求文档，形成评测诊断、故障解析、定向迭代优化的自进化闭环，最后在自建 OmniaBench 以及 τ²‑Bench、DeepPlanning、VitaBench 等主流智能体测试集上开展多组对照实验，通过量化指标验证整套框架的性能增益与缩放潜力，完成对所提全场景智能体迭代范式的有效性检验。</p>
+<h2>模型综合排名与多基准、多维度评测结果可视化</h2>
+<p>本图从整体排名、跨基准泛化性能、领域分布、能力维度与原子难度分层多个层面完成对 AgentOmnia 及多个主流智能体基线模型的定量对比分析，左侧条形图基于宏平均分数展示各模型总体性能位次，直观体现 AgentOmnia‑30B‑A3B 相较于基础 Qwen3‑30B‑A3B 实现 18.83 个百分点的显著提升并跻身顶尖模型行列，上侧四幅柱状图在 OmniaBench 挑战性子集、τ²‑Bench、DeepPlanning、VitaBench 四类独立评测基准上开展横向对照，证实所提模型在多类外部测试集上均具备稳定的性能增益，下方柱状图进一步在 ToC、ToB、ToE 三大应用领域统计任务通过率，量化该模型在全场景下的适配优势，两幅雷达图则分别从十种核心能力类型与八类原子难度因子完成细粒度诊断，清晰呈现 AgentOmnia 在各类能力与不同难度任务上均衡且突出的综合表现，多视角的可视化结果共同验证了整套智能体优化框架的有效性与跨场景泛化能力。</p>
+<h2>AgentOmnia 全场景智能体自进化整体技术流水线示意图</h2>
+<p>本图系统刻画了 AgentOmnia 从分类体系构建、数据集生成、后训练迭代到故障驱动自进化的完整技术链路，首先依托公开调研、真实应用分析与失效案例总结建立领域、能力、原子难度三维全场景分类体系，并以此为指导构建三轴评测基准 OmniaBench，随后启动数据合成模块，并行完成交互环境与动态任务的自动生成，依托用户仿真与特权信息获取得到大量带有状态转移特性的交互轨迹数据，所生成数据输入后训练阶段依次实施监督微调冷启动与智能体强化学习优化，在模型评测环节采集失效样本，经由诊断智能体形成诊断报告，结合业务、产品等外部信号输入 PRD 生成器产出产品需求文档，再将文档反馈至数据合成模块形成数据更新与模型迭代的闭环自进化机制，完整展现了该方法摆脱人工轨迹依赖、持续迭代优化智能体能力的核心设计思路。</p>
+<h2>全场景三维分类体系架构与空间分布可视化</h2>
+<p>本图阐释本文提出的领域‑能力‑原子难度三轴分层分类体系，领域轴将应用场景划分为面向消费者 ToC、面向企业 ToB、面向员工 ToE 三大顶层分支，并逐层细化为 90 个一级领域与 354 个二级领域，能力轴归纳出任务理解、规划决策、工具调用、代码操作等十种智能体必备核心能力，原子难度轴凝练出目标模糊约束、动态多步规划、长上下文证据、状态演化等八类复杂任务固有难点，中间部分借助三维立方体示意图与 t‑SNE 降维投影直观呈现二级领域样本在三维分类空间内的分布特征，该分类体系实现任务空间的系统化拆解，为数据集构建、模型训练以及细粒度评测诊断提供统一的标准化依据，解决现有智能体任务划分零散、评测缺乏分层定位手段的问题。</p>
+<h2>实验</h2>
+<p>该表格系统呈现本文构建的三维全场景分类体系的构成依据与规模参数，从领域、能力、原子难度三个视角完成规范化定义，在领域维度进一步划分为面向消费者 ToC、面向企业 ToB、面向员工 ToE 三类应用类型，ToC 类别以多应用商店与面向普通用户的应用类目作为构建基础，形成 22 个一级领域与 101 个二级领域，ToB 类别依托 GDPval 范式任务以及行业分类标准进行搭建，包含 38 个一级领域与 186 个二级领域，ToE 类别取自 GDPval 数据集与行业模板所提供的通用员工业务任务，覆盖 30 个一级领域与 67 个二级领域，三类场景整合后形成总计 90 个一级领域、354 个二级领域的标准化真实世界领域分类，能力维度立足于通用智能体的执行需求提炼得到 10 项独立能力维度，原子难度维度从用户、环境、工具调用与交互过程中归纳出 8 类核心挑战因子，整套分类体系拥有明确的来源依据与清晰的层级划分，为后续任务数据集构建、模型后训练以及多维度细粒度评测基准 OmniaBench 的建立提供统一、可量化的任务空间规范，弥补现有智能体评测缺少系统化分层分类框架的缺陷。</p>
+<div class="gallery"><figure><img src="assets/img_01.png" alt="宣传一篇Agent大模型全场景后训练新作 图 1" loading="lazy"><figcaption>图 1</figcaption></figure><figure><img src="assets/img_02.png" alt="宣传一篇Agent大模型全场景后训练新作 图 2" loading="lazy"><figcaption>图 2</figcaption></figure><figure><img src="assets/img_03.png" alt="宣传一篇Agent大模型全场景后训练新作 图 3" loading="lazy"><figcaption>图 3</figcaption></figure><figure><img src="assets/img_04.png" alt="宣传一篇Agent大模型全场景后训练新作 图 4" loading="lazy"><figcaption>图 4</figcaption></figure><figure><img src="assets/img_05.png" alt="宣传一篇Agent大模型全场景后训练新作 图 5" loading="lazy"><figcaption>图 5</figcaption></figure></div></div>
+<div class="post-foot" style="margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)">原文：<a href="https://mp.weixin.qq.com/s?__biz=MzY4NTQzNTE3Nw==&amp;mid=2247483757&amp;idx=1&amp;sn=da78289d42276614decd4b3ed91f46dc&amp;chksm=f2c395c1f412cb08437c4e0aadc55bacccbcf9dc1d6221b5527173d1adb11628590431e0ecd0#rd" target="_blank" rel="noopener">微信公众平台 · AI论文补给站</a> · 归档时间 2026-12-21</div>
+</article></div><button class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到顶部">↑</button>
+</body></html>

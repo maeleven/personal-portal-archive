@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>谷歌的重磅炸弹 可能终结整个transformer</title><meta name="description" content="AI论文补给站 公众号文章归档：谷歌的重磅炸弹 可能终结整个transformer">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb;--code:#f2f4f7;--kw:#0550ae;--str:#0a3069}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff;--code:#262a32;--kw:#79c0ff;--str:#a5d6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+.post-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.post-meta{font-size:13px;color:var(--sub);margin-bottom:8px}
+.post h1{font-size:25px;margin:0 0 10px;line-height:1.45}
+.post-body{font-size:15px;overflow-wrap:anywhere}
+.post-body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.post-body p{margin:12px 0}.post-body strong{color:var(--accent)}
+.post-body a{color:var(--accent)}
+.post-body pre{background:var(--code);border-radius:8px;padding:14px;font-size:13px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;line-height:1.6;border:1px solid var(--line)}
+.post-body code{background:var(--code);border-radius:4px;padding:2px 5px;font-size:13px;color:var(--fg)}
+.post-body pre code{background:transparent;padding:0;color:var(--fg)}
+.post-body h2,.post-body h3{color:var(--accent);margin-top:26px}
+.post-body .kwd{color:var(--kw)}.post-body .str{color:var(--str)}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:14px}
+.crumb a{color:var(--accent);text-decoration:none}
+@media(max-width:640px){.post{padding:20px}.post h1{font-size:20px}}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:24px}
+.gallery figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.gallery img{width:100%;height:auto;display:block;cursor:zoom-in}
+.gallery figcaption{padding:8px 12px;font-size:12px;color:var(--sub);text-align:center}
+</style></head><body><div class="wrap"><article class="post">
+<div class="post-head"><div class="post-meta"><span class="date">2026-09-03 23:00</span> · AI论文补给站 · 全文归档</div>
+<h1>谷歌的重磅炸弹 可能终结整个transformer</h1></div>
+<div class="post-body"><p>论文标题:MEMORY CACHING: RNNS WITH GROWING MEMORY</p>
+<p>论文地址:https://arxiv.org/abs/2602.24281</p>
+<p>代码地址:https://github.com/kmccleary3301/memory_caching</p>
+<h2>创新点</h2>
+<p>提出了一种简单但有效的通用技术 Memory Caching，通过对序列进行分段，并将每段压缩后的记忆状态（隐藏状态）缓存为检查点，使 RNN 的有效记忆容量随序列长度增长。</p>
+<p>在极端设定下（segment size = 1，使用无值的向量记忆），Memory Caching 等价于门控全局注意力（gated global softmax attention），从而从第一性原理重新&quot;发现&quot;了注意力机制。</p>
+<h2>方法</h2>
+<p>本文以循环神经网络为基础框架，针对传统循环神经网络存在的记忆容量有限、长时序信息易发生遗忘的缺陷，提出具备可增长记忆结构的循环神经网络，其核心研究方法是引入动态扩展的外部记忆存储模块，网络不再维持固定大小的记忆缓存，能够依据输入序列的时序特征自适应地分配、新增记忆条目，在模型前向传播过程中同步完成记忆的写入、读取与更新操作，同时设计对应的寻址与记忆衰减机制，对不同时效的历史信息实施差异化管理，避免记忆冗余与早期信息被覆盖，研究过程中将所提增长记忆结构嵌入循环神经网络体系，在长序列建模任务上与常规固定记忆容量的循环神经网络开展对照实验，通过对长距离依赖捕获能力、序列预测精度以及计算资源开销的综合评估，验证动态增长记忆机制缓解长时序梯度消失、提升长期信息留存能力的有效性。</p>
+<h2>增长记忆循环神经网络的缓存记忆与在线记忆聚合机制示意图</h2>
+<p>本图系统呈现了具备增长记忆结构的循环神经网络的核心记忆组织与聚合范式，模型将历史时序信息划分为缓存记忆与在线记忆两类存储单元，其中缓存记忆由多个固定容量的记忆立方体构成，分别对应输入序列中不同的历史分段，而在线记忆则专门承载当前时刻最新进入的信息，图中以红色标记的当前 token 直接映射至在线记忆模块，体现了新旧信息在存储层面的分离。在信息读取阶段，模型通过聚合模块将全部缓存记忆与在线记忆进行融合，并提供两种差异化的聚合策略，其一为残差记忆聚合，以等权累加的方式将各层缓存记忆与在线记忆求和后与查询向量相乘，保留所有历史记忆的完整贡献；其二为记忆汤聚合，在缓存记忆部分引入可学习的权重系数 λ_l，对不同时间深度的历史记忆实施差异化加权，使模型能够自适应地调节各层缓存记忆的重要性，从而在长期信息保留与近期信息强调之间取得平衡。该架构通过记忆数量随序列长度动态增长的设计，突破了传统循环神经网络固定隐状态容量的限制，同时借助两种聚合策略为不同任务场景提供了灵活的记忆融合方案。</p>
+<h2>基于路由器的动态记忆选择与有效记忆更新机制示意图</h2>
+<p>本图揭示了增长记忆循环神经网络中记忆访问的动态路由机制，在缓存记忆数量持续增长的背景下，模型并非对全部历史记忆进行无差别读取，而是引入路由器模块实现记忆的选择性访问。输入序列的每个分段首先经过池化操作，将该段内的时序信息压缩为固定维度的表征，随后各分段的池化结果共同输入路由器，路由器依据当前查询需求判定哪些缓存记忆与当前任务相关，被选中的记忆以黑色实线标识并执行活跃读取，未被选中的记忆则以灰色虚线标识处于静默状态，由此大幅降低了长序列场景下的记忆访问计算开销。图右侧进一步阐明了模型有效记忆的构成与更新逻辑，有效记忆由活跃记忆写入单元、活跃记忆读取单元与非活跃记忆单元共同组成，其中红色标记的活跃写入单元对应在线记忆的更新，浅橙色标记的活跃读取单元为路由器选中的缓存记忆，白色标记的非活跃记忆则暂不参与当前时刻的计算，模型在每个时间步通过记忆更新操作维护有效记忆集合，并基于选中的记忆内容生成当前输出 y_t。该路由机制使模型在记忆容量持续增长的同时保持了可控的计算复杂度，实现了记忆规模与推理效率之间的协调。</p>
+<h2>恒定大小分段与对数大小分段的记忆组织策略对比示意图</h2>
+<p>本图对比了两种记忆分段策略在序列推进过程中的记忆组织差异，左侧恒定大小分段策略将输入序列按固定长度划分为等长分段，每个分段对应一个缓存记忆单元，在 Token 33 时刻，序列被划分为四个长度为 8 的分段（分别覆盖 token 1 至 8、9 至 16、17 至 24、25 至 32），第 33 个 token 作为当前信息存入在线记忆；当序列推进至 Token 37 时刻，新增的 token 33 至 36 构成第五个分段，其长度仅为 4，尚未达到固定分段长度，体现了恒定大小策略在序列边界处产生不完整分段的特性。右侧对数大小分段策略则采用随时间深度递增的分段长度，越久远的历史信息覆盖越长的序列区间，在 Token 33 时刻，早期记忆覆盖较宽的时间范围而近期记忆保持较精细的时间分辨率；当序列推进至 Token 37 时刻，对数策略通过合并或扩展分段的方式适应序列增长，避免了记忆数量的线性膨胀。</p>
+<h2>实验</h2>
+<p>该表格以 S‑NIAH 基准测试集作为评测载体，划分出 S‑NIAH‑1 密钥检索、S‑NIAH‑2 杂糅数字检索、S‑NIAH‑3 杂糅 UUID 检索三类长序列依赖任务，并设置 4K、8K、16K 三种不断增大的上下文长度，量化对比 Transformer、DLA、Titans (LMM) 基线模型叠加 Log‑Linear++、GRM、Memory Soup、SSC 各类记忆增强模块后的长距离信息召回精度，用以验证增长记忆机制对超长时序依赖建模能力的提升效果，从整体实验结果可以观察到，随着上下文长度由 4K 增长至 16K，绝大多数模型的准确率呈现明显衰减趋势，且任务检索目标的识别难度越高，性能下降幅度越显著，S‑NIAH‑3 任务因 UUID 无规律特征导致检索难度最大，各类模型在长上下文条件下精度跌落最为严重，原生 Transformer 在短上下文场景具备可观性能，但当序列延伸至 16K 时在 S‑NIAH‑3 任务上精度仅剩余 40.8%，显现出自注意力架构在捕获极长距离关联信息时存在固有缺陷，DLA 基础模型长文本记忆能力薄弱，叠加 Log‑Linear++ 之后性能获得一定改善，但在 16K 超长上下文下依旧存在严重退化。</p>
+<div class="gallery"><figure><img src="assets/img_01.png" alt="谷歌的重磅炸弹 可能终结整个transformer 图 1" loading="lazy"><figcaption>图 1</figcaption></figure><figure><img src="assets/img_02.png" alt="谷歌的重磅炸弹 可能终结整个transformer 图 2" loading="lazy"><figcaption>图 2</figcaption></figure><figure><img src="assets/img_03.png" alt="谷歌的重磅炸弹 可能终结整个transformer 图 3" loading="lazy"><figcaption>图 3</figcaption></figure><figure><img src="assets/img_04.png" alt="谷歌的重磅炸弹 可能终结整个transformer 图 4" loading="lazy"><figcaption>图 4</figcaption></figure><figure><img src="assets/img_05.png" alt="谷歌的重磅炸弹 可能终结整个transformer 图 5" loading="lazy"><figcaption>图 5</figcaption></figure></div></div>
+<div class="post-foot" style="margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)">原文：<a href="https://mp.weixin.qq.com/s?__biz=MzY4NTQzNTE3Nw==&amp;mid=2247483696&amp;idx=1&amp;sn=ded07699f7e02d4f313cff2b27f5765b&amp;chksm=f2aa1e06514966e6564bcd31db19537ee5f9b09b0630ba1cf79603f3d81db82e875d38ab9421#rd" target="_blank" rel="noopener">微信公众平台 · AI论文补给站</a> · 归档时间 2026-12-21</div>
+</article></div><button class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到顶部">↑</button>
+</body></html>

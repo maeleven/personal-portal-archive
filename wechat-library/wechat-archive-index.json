@@ -13,7 +13,7 @@
       "short": "ai-paper-supply",
       "biz": "MzY4NTQzNTE3Nw==",
       "gh_id": "gh_8e884fb46f6f",
-      "count": 2
+      "count": 4
     }
   ],
   "articles": [
@@ -191,6 +191,22 @@
       "date": "2026-09-01",
       "account": "AI论文补给站",
       "dir": "wechat-library/ai-paper-supply/ai-paper-20260901-82ddd5",
+      "images": 5
+    },
+    {
+      "title": "宣传一篇Agent大模型全场景后训练新作",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzY4NTQzNTE3Nw==&mid=2247483757&idx=1&sn=da78289d42276614decd4b3ed91f46dc&chksm=f2c395c1f412cb08437c4e0aadc55bacccbcf9dc1d6221b5527173d1adb11628590431e0ecd0#rd",
+      "date": "2026-09-07",
+      "account": "AI论文补给站",
+      "dir": "wechat-library/ai-paper-supply/ai-paper-20260907-ae44c0",
+      "images": 5
+    },
+    {
+      "title": "谷歌的重磅炸弹 可能终结整个transformer",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzY4NTQzNTE3Nw==&mid=2247483696&idx=1&sn=ded07699f7e02d4f313cff2b27f5765b&chksm=f2aa1e06514966e6564bcd31db19537ee5f9b09b0630ba1cf79603f3d81db82e875d38ab9421#rd",
+      "date": "2026-09-03",
+      "account": "AI论文补给站",
+      "dir": "wechat-library/ai-paper-supply/ai-paper-20260903-21e3f4",
       "images": 5
     }
   ]

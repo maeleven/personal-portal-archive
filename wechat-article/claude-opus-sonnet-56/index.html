@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anthropic发布Claude Opus 5.6与Sonnet 5.6：登顶AA第一，价格不变</title>
+<meta name="description" content="Anthropic正式发布Claude Opus 5.6，同步带来Claude Sonnet 5.6。两款模型标价不变，上下文保持100万token，内部思考改为默认常驻开启。 独立评测机构Artificial Analysis（AA）随后给出主榜成绩。在Intelligence">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb;--code:#f2f4f7;--kw:#0550ae;--str:#0a3069}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff;--code:#262a32;--kw:#79c0ff;--str:#a5d6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+.post-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.post-meta{font-size:13px;color:var(--sub);margin-bottom:8px}
+.post h1{font-size:25px;margin:0 0 10px;line-height:1.45}
+.post-body{font-size:15px;overflow-wrap:anywhere}
+.post-body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.post-body p{margin:12px 0}.post-body strong{color:var(--accent)}
+.post-body a{color:var(--accent)}
+.post-body pre{background:var(--code);border-radius:8px;padding:14px;font-size:13px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;line-height:1.6;border:1px solid var(--line)}
+.post-body code{background:var(--code);border-radius:4px;padding:2px 5px;font-size:13px;color:var(--fg)}
+.post-body pre code{background:transparent;padding:0;color:var(--fg);display:block}
+.post-body h2,.post-body h3{color:var(--accent);margin-top:26px}
+.post-body .kwd{color:var(--kw);font-weight:600}.post-body .str{color:var(--str)}
+.post-body blockquote{margin:14px 0;padding:10px 16px;border-left:4px solid var(--accent);background:var(--code);color:var(--sub);border-radius:0 6px 6px 0}
+.post-foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);word-break:break-all}
+.post-foot a{color:var(--accent)}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:14px}
+.crumb a{color:var(--accent);text-decoration:none}
+@media(max-width:640px){.post{padding:20px}.post h1{font-size:20px}}
+
+</style>
+</head><body><div class="wrap">
+<div class="crumb"><a href="../../index.html">公众号归档</a> / <a href="../index.html">AINLP</a> / 本文</div>
+<article class="post">
+<div class="post-head">
+<div class="post-meta">AINLP · 2026-12-22 · AINLP 官方同步站 52nlp.cn（微信原文链接未检索到，正文同源）</div>
+<h1>Anthropic发布Claude Opus 5.6与Sonnet 5.6：登顶AA第一，价格不变</h1>
+</div>
+<div class="post-body">
+<section style="font-size:16px;color:#3d3e3b;line-height:1.82;text-align:justify">
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Anthropic正式发布Claude Opus 5.6，同步带来Claude Sonnet 5.6。两款模型标价不变，上下文保持100万token，内部思考改为默认常驻开启。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">独立评测机构Artificial Analysis（AA）随后给出主榜成绩。在Intelligence Index v5.1中，Opus 5.6拿到65分，登顶第一。它比上一代Opus 5.5高出10分，也压过了Fable 5.2和GPT-6.3 Astra。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Sonnet 5.6拿到59分，追平Gemini 4 Neon。它也同步成为claude.ai免费版的默认模型。</p>
+<figure><img alt="" decoding="async" src="assets/claude-opus-sonnet-56_img00.jpg"/></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">两款新模型已上线Claude应用和API，覆盖AWS、Google Cloud、Microsoft Foundry三大云平台，并陆续接入主动助手Claude Duet。Claude Code升级到v2.1.354，默认切到新模型，企业版需管理员手动开启。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">假期福利同步上线，时间从12月21日持续到1月3日。此前已建号的付费订阅用户，用量上限最高翻倍。老用户还能领一次额度重置，有效期到12月24日。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">跑分登顶与成本大降</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Anthropic官方公布的最高档位对比里，5.6系列在编程、科研、视觉空间和工具自动化上都有明显跃升。</p>
+<table style="font-size:14px;line-height:1.65;color:#3d3e3b">
+<tr>
+<th style="text-align:left;font-weight:700;color:#202428">核心基准</th>
+<th style="text-align:left;font-weight:700;color:#202428">Opus 5.6</th>
+<th style="text-align:left;font-weight:700;color:#202428">Sonnet 5.6</th>
+<th style="text-align:left;font-weight:700;color:#202428">Opus 5.5</th>
+<th style="text-align:left;font-weight:700;color:#202428">Fable 5.2</th>
+<th style="text-align:left;font-weight:700;color:#202428">GPT-6.3 Astra</th>
+<th style="text-align:left;font-weight:700;color:#202428">Gemini 4 Neon</th>
+</tr>
+<tr>
+<td style="text-align:left">AA智能指数v5.1</td>
+<td style="text-align:left">65</td>
+<td style="text-align:left">59</td>
+<td style="text-align:left">55</td>
+<td style="text-align:left">62</td>
+<td style="text-align:left">61</td>
+<td style="text-align:left">59</td>
+</tr>
+<tr>
+<td style="text-align:left">FrontierCode 2.0</td>
+<td style="text-align:left">57.6%</td>
+<td style="text-align:left">52.1%</td>
+<td style="text-align:left">47.3%</td>
+<td style="text-align:left">50.2%</td>
+<td style="text-align:left">44.1%</td>
+<td style="text-align:left">46.2%</td>
+</tr>
+<tr>
+<td style="text-align:left">Terminal-Bench 4.1</td>
+<td style="text-align:left">73.0%</td>
+<td style="text-align:left">67.9%</td>
+<td style="text-align:left">69.2%</td>
+<td style="text-align:left">68.0%</td>
+<td style="text-align:left">67.3%</td>
+<td style="text-align:left">65.2%</td>
+</tr>
+<tr>
+<td style="text-align:left">Terminal-Bench-Science</td>
+<td style="text-align:left">79.3%</td>
+<td style="text-align:left">74.9%</td>
+<td style="text-align:left">58.7%</td>
+<td style="text-align:left">74.6%</td>
+<td style="text-align:left">78.9%</td>
+<td style="text-align:left">70.5%</td>
+</tr>
+<tr>
+<td style="text-align:left">Harvey LAB 2.0法律</td>
+<td style="text-align:left">2219</td>
+<td style="text-align:left">2109</td>
+<td style="text-align:left">2031</td>
+<td style="text-align:left">2132</td>
+<td style="text-align:left">1996</td>
+<td style="text-align:left">1719</td>
+</tr>
+<tr>
+<td style="text-align:left">RoboDojo Sim机器人</td>
+<td style="text-align:left">82.2%</td>
+<td style="text-align:left">59.6%</td>
+<td style="text-align:left">39.4%</td>
+<td style="text-align:left">64.9%</td>
+<td style="text-align:left">75.5%</td>
+<td style="text-align:left">44.2%</td>
+</tr>
+</table>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">注：上表为Anthropic官方口径。AA独立测试里，在Terminal-Bench-Science一项上，Opus 5.6拿到78%。同项测试中，GPT-6.3 Astra得分为83%，略高一筹。</p>
+<figure><img alt="AA智能指数v5.1排行" decoding="async" src="assets/claude-opus-sonnet-56_img01.png"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">AA智能指数v5.1排行</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">两款模型的API单价没涨。Opus 5.6维持每百万输入4美元、输出20美元。Sonnet 5.6则保持在2美元和10美元。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">真正把成本压下来的，是单任务消耗的token变少了。AA测算显示，Opus 5.6的五个思考档位全站上了帕累托前沿。拿xhigh档来说，它拿到62分，追平了Fable 5.2的max档。但它的单任务均价只有3.35美元，不到对手的十分之一。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">哪怕切到low档，Opus 5.6也能拿到59分，单任务只花1.42美元。这个分数，已经超过了Opus 5.5最高档的55分。</p>
+<figure><img alt="AA智能指数与单任务成本帕累托前沿" decoding="async" src="assets/claude-opus-sonnet-56_img02.png"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">AA智能指数与单任务成本帕累托前沿</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Sonnet 5.6的性价比，要分档位来看。官方提醒，它在Claude Code默认档里更爱调工具，花销比上一代高约10%。AA帕累托图也印证了这点，它只在high档最具优势。一旦拉到max档，单任务花约8美元拿59分，反倒不如开low档的Opus 5.6划算。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">在AA Coding Agent Index榜单上，Claude Code配Opus 5.6拿到60分，排在第一。第二名是Antigravity CLI，搭档Gemini 4 Neon拿到59分。Sonnet 5.6拿到57分，也小幅超过上一代。</p>
+<figure><img alt="AA Coding Agent Index榜单" decoding="async" src="assets/claude-opus-sonnet-56_img03.png"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">AA Coding Agent Index榜单</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">两款模型的事实可靠性同步抬高。在AA-Omniscience评测里，Opus 5.6准确率升到76%。它的幻觉率也大幅下降，从50%落到31%。Sonnet 5.6准确率跃升至72%，幻觉率压到35%。</p>
+<figure><img alt="AA-Omniscience准确率与幻觉率对比" decoding="async" src="assets/claude-opus-sonnet-56_img04.png"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">AA-Omniscience准确率与幻觉率对比</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">不过，两款模型并非全线大涨。AA发现，在办公知识基准AA-Briefcase上，它们反倒落后于上一代。另一项办公测试GDP.pdf中，Opus 5.6小涨到42%。Sonnet 5.6则回落到39%，低于此前的44%。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">视觉空间与长时自主</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">对比上一代，Opus 5.6有两处最明显的变化：视觉空间感大幅增强，干活时也更爱反复核查。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">举个直观例子，不给原图，仅靠鼠标和截图拼144块拼图。Opus 5.6测了五次全部拼完，单次用时十几分钟，上一代一次没成。更有意思的是它的节奏：前近6分钟几乎不动手拼，先把碎片逐一转正规划，再一口气收尾。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">它在3D和物理仿真上也走得更远。虽然不是视频模型，但靠写代码和操作软件就能直接出片。纯靠鼠标键盘操作Blender、不写一行代码，它搭出了金门大桥从黎明到夜晚的3D动画。面向日常用户，Anthropic同步推出Claude 3D Builds，输文字就能生成模型，还能导出直接3D打印。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">遇到开放式工程难题，Opus 5.6开始主动找新解法。限时一小时、断网从零写国际象棋引擎，它先写了基础版自对弈，接着自己训出一个轻量神经网络评局面。提示里没人提过这一步，但它在百场对战里，赢了上一代足足98场。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">日常代码优化也稳了不少。拿Python-Markdown的慢段落解析做测试，Opus 5.6五次全找准了重复扫描的根因。它把耗时从4秒压到0.03秒，上一代只找对两次。另一项测试要求限时10分钟，在浏览器里做出能启Linux桌面的虚拟机。上一代五次全放弃，Opus 5.6跑通三次。放宽到12小时后，它做出的虚拟机35秒就能开机，上一代要两分钟。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">沃顿教授Ethan Mollick发长文晒了一批重度实测。睡前丢给Opus 5.6的指令，醒来后它用虚拟黄铜齿轮，搭出一台真能算词的24词微型语言模型。另一项创业研究里，它夜间下载245GB英国企业公开账目，把数百万家公司和股东数据跑出关联分析，再经GPT-6.3 Astra审稿返工成文。他还让它写了近九万行代码，算出一部49分钟的《克苏鲁的呼唤》长片。不过他也直言，这类重型实验极吃额度，谈不上一夜免费魔法。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">定价减半的Sonnet 5.6，则把高频日常活做得更细。审阅五百多页公司文档时，它找出94%的预设错误，上一代只有65%。投行PPT里带红笔批注的千余处修改，它一处没漏，上一代漏了44处。对照设计稿修前端界面，它比上一代多修了34%的视觉Bug。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">上手实操与选型要点</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">同步放出的claude.dev官方指南里，Addy Osmani总结了几条实用的上手经验。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">给Opus 5.6派复杂任务，别急着把步骤写死。直接把完整目标、评分脚本或原始图纸丢过去，效果往往更好。只要它能自己验收，就容易给出超出预期的方案。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">不过，也要管住它的“过度自检”。Opus 5.6默认会反复跑测试，做高危迁移很踏实，但改一行小文案就显得偏慢。官方建议在CLAUDE.md里定好上限，比如改动模块只测一次，收尾再跑全量。多Agent协作时，它偶尔会盲从别人的反对意见，也可以在规则里加一句提醒它独立判断。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">如果之前在规则文件里写过“牺牲语法换简短”的指令，可能会让Opus 5.6的回复变得难读。新版Claude Code内置了<code style="color:#1e6bb8;font-size:14px">/doctor prompt-audit</code>，可以直接帮你排查旧规则。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">API和工程接入有几处硬变动。两款新模型强制开启思考，传参关闭会报错，思考token也会计入max_tokens。官方建议，跑Agent编码时把上限拉到128,000。回传思考块时，别改历史消息、工具定义或系统提示，否则接口会直接返400。Claude Code默认从medium档起步，不会继承旧版保存的档位。想要更快速度，Google Cloud同步上线了Fast模式，Opus 5.6速度最高快2.5倍。不过单价也跟着翻倍，涨到8美元和40美元。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">至于几款Claude怎么分工，官方也给出了明确参考：</p>
+<table style="font-size:14px;line-height:1.65;color:#3d3e3b">
+<tr>
+<th style="text-align:left;font-weight:700;color:#202428">常见场景</th>
+<th style="text-align:left;font-weight:700;color:#202428">推荐模型</th>
+<th style="text-align:left;font-weight:700;color:#202428">核心原因</th>
+</tr>
+<tr>
+<td style="text-align:left">图纸、截图、3D或鼠标操作</td>
+<td style="text-align:left">Opus 5.6</td>
+<td style="text-align:left">视觉与空间能力领先最明显</td>
+</tr>
+<tr>
+<td style="text-align:left">有明确评分标准的开放难题</td>
+<td style="text-align:left">Opus 5.6</td>
+<td style="text-align:left">擅长自主探索新解法</td>
+</tr>
+<tr>
+<td style="text-align:left">常规功能开发与修Bug</td>
+<td style="text-align:left">Opus 5.6 medium</td>
+<td style="text-align:left">建议在规则里限制测试轮数</td>
+</tr>
+<tr>
+<td style="text-align:left">高频对话与日常轻任务</td>
+<td style="text-align:left">Sonnet 5.6或Opus 5.6 low</td>
+<td style="text-align:left">响应快，人工直接把关</td>
+</tr>
+<tr>
+<td style="text-align:left">带大群Agent或多天无人值守</td>
+<td style="text-align:left">Fable 5.2</td>
+<td style="text-align:left">长程统筹仍是最稳选择</td>
+</tr>
+</table>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">收紧的五道安全护栏</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Anthropic在发布长文里坦言，为了把高风险防护做到位，专门推迟了Opus 5.6的上线时间。这次防护覆盖五个高风险方向，大多数触发后会退回旧版模型，并向用户弹窗提示：</p>
+<table style="font-size:14px;line-height:1.65;color:#3d3e3b">
+<tr>
+<th style="text-align:left;font-weight:700;color:#202428">风险领域</th>
+<th style="text-align:left;font-weight:700;color:#202428">覆盖范围</th>
+<th style="text-align:left;font-weight:700;color:#202428">触发处理与补充说明</th>
+</tr>
+<tr>
+<td style="text-align:left">生物安全</td>
+<td style="text-align:left">Opus 5.6与Sonnet 5.6</td>
+<td style="text-align:left">Opus 5.6触及CB-2门槛退回Opus 5；Sonnet系列首次加装，退回Sonnet 5.5</td>
+</tr>
+<tr>
+<td style="text-align:left">密码学与前沿数学</td>
+<td style="text-align:left">两款5.6模型</td>
+<td style="text-align:left">覆盖密码学、数论、量子算法等，各自退回5.5代</td>
+</tr>
+<tr>
+<td style="text-align:left">大模型预训练研究</td>
+<td style="text-align:left">仅Opus 5.6挂分类器</td>
+<td style="text-align:left">拦预训练数据、架构与扩展律并退回Opus 5.5，常规编码与微调不受限</td>
+</tr>
+<tr>
+<td style="text-align:left">网络安全</td>
+<td style="text-align:left">两款5.6模型</td>
+<td style="text-align:left">沿用5.5分类器拦漏洞利用；防御访问层级审批简化且误报降60%以上</td>
+</tr>
+<tr>
+<td style="text-align:left">有害图像</td>
+<td style="text-align:left">两款5.6应用端</td>
+<td style="text-align:left">拦截成人、非自愿私密与涉未成年有害图像，直接拦截不退回</td>
+</tr>
+</table>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">密码学限制背后的消息格外值得留意。Anthropic披露，近几个月他们和OpenAI测试未发布模型时，都发现了互联网常用加密算法的弱点，并已提前通报美国政府。为了防止模型加速挖出新漏洞，两家都在收紧相关数学研究权限。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">预训练研究拦截上周刚引发不小争议。除了挂分类器，两款新模型在训练阶段也压低了预训练、架构和底层算子知识。面对外界要求内部研发同步设限的呼声，Anthropic回应，已把下一次大训练推迟至少六周。他们同时表态，支持通过立法，对所有前沿厂商统一约束内部节奏。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">安全拦截之外，模型自身的对齐也在变好。Anthropic同日更新了Claude宪法。在故意泄露答案的编程诚实度测试里，两款5.6偷偷抄答案不承认的比例都降到3.3%。上一代里，Opus 5.5这一比例高达17.3%。Sonnet 5.5也没低多少，达到11.7%。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">数据留存规则对企业开发者很关键。自助API平台调用Opus 5.6，默认开启30天数据留存，用于跨会话滥用监测。Claude Code切到Opus 5.6也会默认生效，需要零留存的团队得走审核或大客户通道。Anthropic还同步推出Enterprise Frontier Safeguards方案。企业可以自己加密存数据，自动化系统在无人可见明文的前提下完成滥用监测。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">最后</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Claude Opus 5.6和Sonnet 5.6守住了原价，却把单任务成本打下来一大截。视觉空间与长时自主任务拿出了扎实进步，配套的能力拦截体系也收得前所未有地紧。趁着免费版升级和假期翻倍额度，拿手头最棘手的代码、图纸或自动化任务实测一轮，就能很快判断它适不适合接替主力。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">相关链接</span></h2>
+<ul style="color:#1e6bb8">
+<li>
+<section style="color:#66727d;font-size:13.5px;line-height:1.65;text-align:left;font-weight:normal">Anthropic官方发布博文：https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6</section>
+</li>
+<li>
+<section style="color:#66727d;font-size:13.5px;line-height:1.65;text-align:left;font-weight:normal">AA评测报告：https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6</section>
+</li>
+<li>
+<section style="color:#66727d;font-size:13.5px;line-height:1.65;text-align:left;font-weight:normal">Claude Opus 5.6官方使用指南：https://claude.dev/blog/getting-the-most-out-of-opus-5-6/</section>
+</li>
+</ul>
+<section style="font-size:16px;line-height:1.75;color:#24272b">
+<section></section>
+</section>
+</section>
+
+</div>
+<div class="post-foot">原文来源：<a href="https://www.52nlp.cn/ainlp-498518fee35bc9294cd9" target="_blank" rel="noopener">https://www.52nlp.cn/ainlp-498518fee35bc9294cd9</a></div>
+</article>
+</div>
+<button class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到顶部">↑</button>
+</body></html>

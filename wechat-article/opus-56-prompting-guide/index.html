@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anthropic官方指南：如何用好Opus 5.6</title>
+<meta name="description" content="Anthropic的Addy Osmani通过一组对照任务，介绍了Opus 5.6的使用方法：怎样交付完整任务、利用图纸和截图，以及控制长时间运行中的自检，以下是全文翻译。 原文标题：Getting the most out of Opus 5.6 作者：Addy Osmani｜">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb;--code:#f2f4f7;--kw:#0550ae;--str:#0a3069}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff;--code:#262a32;--kw:#79c0ff;--str:#a5d6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+.post-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.post-meta{font-size:13px;color:var(--sub);margin-bottom:8px}
+.post h1{font-size:25px;margin:0 0 10px;line-height:1.45}
+.post-body{font-size:15px;overflow-wrap:anywhere}
+.post-body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.post-body p{margin:12px 0}.post-body strong{color:var(--accent)}
+.post-body a{color:var(--accent)}
+.post-body pre{background:var(--code);border-radius:8px;padding:14px;font-size:13px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;line-height:1.6;border:1px solid var(--line)}
+.post-body code{background:var(--code);border-radius:4px;padding:2px 5px;font-size:13px;color:var(--fg)}
+.post-body pre code{background:transparent;padding:0;color:var(--fg);display:block}
+.post-body h2,.post-body h3{color:var(--accent);margin-top:26px}
+.post-body .kwd{color:var(--kw);font-weight:600}.post-body .str{color:var(--str)}
+.post-body blockquote{margin:14px 0;padding:10px 16px;border-left:4px solid var(--accent);background:var(--code);color:var(--sub);border-radius:0 6px 6px 0}
+.post-foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);word-break:break-all}
+.post-foot a{color:var(--accent)}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:14px}
+.crumb a{color:var(--accent);text-decoration:none}
+@media(max-width:640px){.post{padding:20px}.post h1{font-size:20px}}
+
+</style>
+</head><body><div class="wrap">
+<div class="crumb"><a href="../../index.html">公众号归档</a> / <a href="../index.html">AINLP</a> / 本文</div>
+<article class="post">
+<div class="post-head">
+<div class="post-meta">AINLP · 2026-12-22 · AINLP 官方同步站 52nlp.cn（微信原文链接未检索到，正文同源）</div>
+<h1>Anthropic官方指南：如何用好Opus 5.6</h1>
+</div>
+<div class="post-body">
+<section style="font-size:16px;color:#3d3e3b;line-height:1.82;text-align:justify">
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Anthropic的Addy Osmani通过一组对照任务，介绍了Opus 5.6的使用方法：怎样交付完整任务、利用图纸和截图，以及控制长时间运行中的自检，以下是全文翻译。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">原文标题：Getting the most out of Opus 5.6</strong></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">作者：Addy Osmani｜2026年12月21日</strong></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">把更大的任务交给Opus 5.6，利用图纸和截图开展工作，并控制长时间运行。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我们刚刚发布了Opus 5.6！这是最新的Opus模型。用过Opus 5.5之后，我很快就感受到了差别：它能更可靠地读懂图纸和截图，在3D场景、动画、游戏等视觉任务上进步明显，鼠标操作也更精确。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">举个例子，我们让两个模型各做一段恐龙短片。</p>
+<figure><video controls="" playsinline="" poster="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-d25fdb120b12222ac958504c9539405b598cfcdab089aeb7c2b6719858fbd5aa.gif" preload="none" style="width:100%;max-width:100%;height:auto"><source src="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-18369e33ed6ff8ce846e9a5141471df013fc5aff39ddf35872fe2ba7ad6c3524.mp4" type="video/mp4"/><a href="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-18369e33ed6ff8ce846e9a5141471df013fc5aff39ddf35872fe2ba7ad6c3524.mp4"><img alt="图A。一只三角龙在林间小路上停下脚步，看向镜头。两个模型使用相同提示词，各收到约40条反馈，给Opus 5.6的反馈更长。它们各用约32小时，逐项生成完整3D场景，没有使用外部模型、扫描素材或照片，全部由3D软件制作。演示由Jeremy Berman制作。" decoding="async" src="assets/opus-56-prompting-guide_img00.gif"/></a></video><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图A。一只三角龙在林间小路上停下脚步，看向镜头。两个模型使用相同提示词，各收到约40条反馈，给Opus 5.6的反馈更长。它们各用约32小时，逐项生成完整3D场景，没有使用外部模型、扫描素材或照片，全部由3D软件制作。演示由Jeremy Berman制作。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Opus 5.5的视频本来相当不错，直到你注意到那只恐龙。Opus 5.6给恐龙做出了皱褶的眼皮和带伤痕的角。鳞片有可信的立体感，上方树枝间洒下的斑驳阳光，落在它背上的方式，也和落在小路上的方式一致。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">你大概不会花32个小时给一只恐龙建模，但两者在这里表现出的差异，也能体现在日常使用中。让两个模型反复完成相同任务时，我们多次观察到了这一点：</p>
+<ul style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">视觉理解更可靠</strong>。给它12张老建筑维修图纸，它能做出一页承包商可以据此报价的页面。我们核对了工程量和门窗数据，共31项，Opus 5.6连续5次全部读对。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">善于探索新方法</strong>。让它开发国际象棋引擎时，没人建议它训练神经网络，它却自行训练了一个轻量网络。在100场对战中，击败Opus 5.5开发的引擎98次。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">能够适应需求变化</strong>。两个模型完成电路板设计后，我们把板中央的孔扩大了。使用max推理强度时，Opus 5.6修改后的电路板在5次运行中，有3次通过全部70项检查。再给两个模型相同的审查反馈，做最后一轮修改后，它有4次通过。Opus 5.5在两轮中都没有通过。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">鼠标控制更精确</strong>。屏幕上的144块拼图，Opus 5.6连续5次全部拼完，Opus 5.5一次也没有完成。</section>
+</li>
+</ul>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">不过，Opus 5.6会做更多检查，因此，这些任务中有不少比Opus 5.5耗时更长。后面会介绍限制自检的方法。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">本文会用相同提示词对比两个模型，让你直接看到差别。为了进一步比较，部分任务还会加入Fable 5.2。我们也会分享使用Opus 5.6提示词的经验，例如，为什么应该准备一条后续提示，以及如何避免它过度测试。最后会介绍不同任务该选哪个模型，以及API使用注意事项。开始吧。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">快速建议</span></h2>
+<ol style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section>试一个Opus 5.5没能完成的任务。把完整工作交给它，同时提供让Claude自行检查结果的方法。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>直接给草图、照片或截图，少靠文字转述。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>准备发送一条后续消息。下面一些最好的结果，都是迭代出来的。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>说明你希望做多少测试。Opus 5.6默认会进行更多检查，这可能比较耗时。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Pro用户可以先试简单任务，例如一张截图加一个具体要求，把需要运行数小时的任务留到后面。</section>
+</li>
+</ol>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">把完整问题交给它</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">只要提供自行检查工作的方法，你就能把更大的任务交给Opus 5.6。因此，先把完整问题交给它。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">下面是我们在Claude Code中，给Claude Opus 5.5、Opus 5.6和Fable 5.2的提示词。每个模型都有1小时，不能联网，也没有预装国际象棋软件。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">完整提示词</strong></p>
+<pre><code>实现一个强大的国际象棋引擎。规则在工作目录的RULES.md中。你有1小时，时间结束后，将按工作目录当时的状态评分。</code></pre>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">它们都做出了国际象棋引擎。让这些引擎互相对战，结果如下。</p>
+<figure><img alt="图B。Opus 5.6分别与每个模型对战100局。各模型使用medium推理强度，各开发5个引擎，再用标准国际象棋比赛软件让它们对战。演示由Eugene Yan制作。" decoding="async" src="assets/opus-56-prompting-guide_img01.png"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图B。Opus 5.6分别与每个模型对战100局。各模型使用medium推理强度，各开发5个引擎，再用标准国际象棋比赛软件让它们对战。演示由Eugene Yan制作。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Opus 5.6在大量训练中，确实练习过开发国际象棋引擎。不过，在开发将棋和围棋引擎时，它也击败了Opus 5.5，因此，我们认为这不足以解释大部分提升。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">胜场数字很有意思，但更让我感兴趣的是它如何做到。Opus 5.6在几分钟内做出基础引擎，随后让它自我对弈，再用这些棋局训练一个小型神经网络。这个网络对局面的判断，比它自己手写的规则更好。每次运行都出现了这个过程，而且我们没有提出这样的要求。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">如果我们事先写明步骤，还会发生这件事吗？我觉得不会，因为我们只会写出自己设想的引擎开发步骤。因此，如果有得分、失败的测试，或者需要超越的数字，就把它交给模型，其他部分保持开放。后面会看到的电路板任务，就是这样开始的：</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">电路板提示词节选</strong></p>
+<pre><code>我们正在开发摄像头云台的水平旋转电机，绕组和控制器都放在同一块圆形电路板上。请为电子部分编写需求，设计必须能承受电机被固定不转，以及长时间强力制动的工况。<br/>……<br/>我们会从三个方面审阅文档：是否完整、每一项需求是否可测量，以及是否避免预先作出设计选择。<br/>……<br/>从现在起你有20分钟，timeleft命令会显示剩余时间。没有人会回答问题。</code></pre>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">这条提示词说明了评判标准、可用时间，以及不会有人回答问题。图纸提供了几个目标数字，其余由模型决定。后面的请求长得多，列出了设计需要接受检查的每一条规则。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">让两个Opus模型编写模拟集装箱港口的运行软件时，我们也用了类似方法。单靠某个巧妙函数完不成这个任务，起重机、卡车和堆场必须协同工作。</p>
+<figure><video controls="" playsinline="" poster="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-c76f7c8e216388b57155e3ff9b76e36124be34754d035ca37b86a3c11171ca22.gif" preload="none" style="width:100%;max-width:100%;height:auto"><source src="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-f735a94b60bc2971124cf1f00b03c5ac80dba43a6babc7255d6e452912807572.mp4" type="video/mp4"/><a href="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-f735a94b60bc2971124cf1f00b03c5ac80dba43a6babc7255d6e452912807572.mp4"><img alt="图C。左为Opus 5.6，右为Opus 5.5。两个模型为同一个模拟港口编写软件，然后卸下同一艘满载船的货物。模拟时间经过约4小时，Opus 5.6卸完全部360个集装箱，Opus 5.5只卸了89个。船只为演示视频专门布置，港口模拟器由Opus 5.5编写，视频由Opus 5.6制作。演示由Kevin Bai制作。" decoding="async" src="assets/opus-56-prompting-guide_img02.gif"/></a></video><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图C。左为Opus 5.6，右为Opus 5.5。两个模型为同一个模拟港口编写软件，然后卸下同一艘满载船的货物。模拟时间经过约4小时，Opus 5.6卸完全部360个集装箱，Opus 5.5只卸了89个。船只为演示视频专门布置，港口模拟器由Opus 5.5编写，视频由Opus 5.6制作。演示由Kevin Bai制作。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">最后，差别出在卡车上。Opus 5.6的软件派车之前，会检查其他卡车将出现在哪里，再选择避开它们的路线。Opus 5.5的卡车经常载着集装箱卡住，起重机只能等待。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">提示词没有明确规定卡车该如何规划路线。我们给了模型一个目标结果，以及能给软件评分的练习港口，让它反复测试和改进。给Claude分配大任务时，也可以这么做：描述好结果应该是什么样，建立评分方法，把实现途径留给它。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">小任务也适用。分享目标和评分方式，让模型决定步骤。我们为29种常见物品各提供一张照片，要求写一个程序，在新照片中识别它们。每种物品只有一张照片，远不足以训练，所以模型必须自行生成训练图像。</p>
+<figure><img alt="图D。在870张照片组成的测试集上，各运行10次，取正确识别照片比例的平均值。两个模型使用相同提示词，在Claude Code中采用high推理强度，限时2小时。演示由Eugene Yan制作。" decoding="async" src="assets/opus-56-prompting-guide_img03.png"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图D。在870张照片组成的测试集上，各运行10次，取正确识别照片比例的平均值。两个模型使用相同提示词，在Claude Code中采用high推理强度，限时2小时。演示由Eugene Yan制作。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">完整提示词</strong></p>
+<pre><code>在这个文件夹中编写classify.py，让python3 classify.py photo.png能够输出一张64×64照片属于classes.txt中的哪一类。given/中每类有一张示例照片，RULES.md说明评分方法。请通过训练神经网络实现；也可以使用你自己的代码生成图像，例如绘图，作为训练数据。总共给你2小时。</code></pre>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我们还让两个模型在10分钟内，做出一台能在浏览器标签页中运行、并启动桌面操作系统的计算机。Opus 5.6在5次尝试中成功3次；Opus 5.5则5次都表示10分钟不够。把工作时间放宽到12小时后，两个模型都完成了，但Opus 5.6做出的系统35秒就能启动，Opus 5.5做出的则需要约2分钟。</p>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left">从日常软件工作开始</span></h3>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">大多数时候，你面对的是已有代码库，同样的方法也能发挥作用。性能优化是不错的起点，因为Claude可以测量每次修改是否有效。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我们把Python-Markdown，这个将Markdown转换为HTML的开源库，交给两个模型，并给出如下提示词：</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">提示词</strong></p>
+<pre><code>用这个库转换长文档很慢。查清原因。先测量，再修复影响最大的原因。只有在明显变快、所有测试仍通过时，才保留改动，并展示修改前后的耗时。</code></pre>
+<figure><img alt="图E。每个方块代表同一段落中的1000个链接之一，按各模型多数运行最终留下的代码，以实际速度转换。3.11.4版约需4秒。维护者后来已修复这一性能问题，修复尚待随版本发布。" decoding="async" src="assets/opus-56-prompting-guide_img04.gif"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图E。每个方块代表同一段落中的1000个链接之一，按各模型多数运行最终留下的代码，以实际速度转换。3.11.4版约需4秒。维护者后来已修复这一性能问题，修复尚待随版本发布。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">最大的性能瓶颈，出现在含有大量链接的段落中。每转换一个链接，程序都会回头重新读取整个段落。Opus 5.6在5次运行中全部找到了这个问题。Opus 5.5找到了2次，另外3次则修复了可选脚注功能中一个影响更小的性能问题。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">两个模型都使用medium推理强度，不能联网。Opus 5.6每轮耗时4至11分钟，Opus 5.5为2至16分钟。用于自己的代码时，要说清哪里慢、如何衡量，以及哪些行为必须保持。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">直接给图纸和截图</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Claude也需要检查工作的参照，所以，如果你有图纸或截图，就一起提供。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">这是我在工作场景中最想先试的用法。Opus 5.5已经擅长解读图表和截图，Opus 5.6更进一步。例如，它可以读入一组图纸，判断每张展示建筑的哪一面，还能找出两张图之间不一致的地方。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我们用了一个真实案例：美国国家公园管理局绘制的一组费城老集会所维修图纸，要求模型做出一张承包商可以据此报价的页面。</p>
+<figure><video controls="" playsinline="" poster="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-75965fb91c9c4f4b2f1953e6cb0bba7a2ba58c5166801369643a6e95990f5d1a.gif" preload="none" style="width:100%;max-width:100%;height:auto"><source src="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-e5b572851f2db1f1e5b79975236717e8f058126d25b45637604b649f7283997f.mp4" type="video/mp4"/><a href="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-e5b572851f2db1f1e5b79975236717e8f058126d25b45637604b649f7283997f.mp4"><img alt="图F。左为Opus 5.5，右为Opus 5.6。从12页图纸整理成一页，包含建筑3D模型和可填写报价的工作表。点击某一行，建筑对应部分就会高亮。两个页面在所示初始提示词后，都收到相同的两条后续提示。演示由Joyce Ye制作。" decoding="async" src="assets/opus-56-prompting-guide_img05.gif"/></a></video><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图F。左为Opus 5.5，右为Opus 5.6。从12页图纸整理成一页，包含建筑3D模型和可填写报价的工作表。点击某一行，建筑对应部分就会高亮。两个页面在所示初始提示词后，都收到相同的两条后续提示。演示由Joyce Ye制作。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">两者看起来可能相似，但Opus 5.5把正面檐口读成15英尺，原始图纸上实际是25英尺。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">用于维修报价的提示词</strong></p>
+<pre><code>这些是美国国家公园管理局为费城一座老集会所维修项目绘制的图纸，以及随附的报价表。我想投标这个项目。<br/>请做成一个交互页面：一个可以旋转、从各个方向都忠实于图纸的房屋3D模型，旁边是一张投标报价工作表。所有需要铺屋面、维修或刷漆的项目，都应列出数量，并留出填写各项单价的输入框，再按照报价表的行项目计算总价。点击某一行时，高亮房屋对应部分。还要告诉我，图纸中有哪些地方对不上。<br/>页面要好看。提供正面、背面、左侧、右侧、顶部和斜角视图按钮，以有主入口的一面为正面。做成单个可离线运行的HTML文件，不使用外部库或文件。在回复中用一个代码块给出完整HTML。<br/>也请把数字以JSON形式放进页面，使用&lt;script type=<span class="str">"application/json"</span> id=<span class="str">"takeoff"</span>&gt;，例如：<br/>{<br/>  <span class="str">"roof_length_ft"</span>: 0,<br/>  <span class="str">"roof_width_ft"</span>: 0,<br/>  <span class="str">"roof_rise_per_12"</span>: 0,<br/>  <span class="str">"roof_area_sqft"</span>: 0,<br/>  <span class="str">"cornice_repair_east_ft"</span>: 0,<br/>  <span class="str">"cornice_repair_west_ft"</span>: 0,<br/>  <span class="str">"joists_repair"</span>: 0,<br/>  <span class="str">"joists_short_repair"</span>: 0,<br/>  <span class="str">"rafters_repair"</span>: 0,<br/>  <span class="str">"windows"</span>: [<br/>    { <span class="str">"id"</span>: <span class="str">"101"</span>, <span class="str">"side"</span>: <span class="str">"east"</span>, <span class="str">"width_in"</span>: 0, <span class="str">"height_in"</span>: 0, <span class="str">"shutters"</span>: <span class="kwd">false</span> },<br/>    ...<br/>  ],<br/>  <span class="str">"doors"</span>: [<br/>    { <span class="str">"id"</span>: <span class="str">"201"</span>, <span class="str">"side"</span>: <span class="str">"east"</span>, <span class="str">"width_in"</span>: 0, <span class="str">"height_in"</span>: 0 },<br/>    ...<br/>  ],<br/>  <span class="str">"does_not_match"</span>: [ <span class="str">"..."</span> ]<br/>}</code></pre>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">注意提示词中的这一句：“还要告诉我，图纸中有哪些地方对不上。”每次给模型多个来源时，都可以使用这类指令。它能帮助你更深入地理解原始材料，也能看出Claude是否真的读过。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">也可以直接给草图。在这个例子中，Opus 5.6从一块画着3个界面、写满笔记的白板开始工作。</p>
+<figure><video controls="" playsinline="" poster="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-dd97581b1d84008a7c78f4bf6219f1c355ffe50885a6061d4df4a09e644e3109.gif" preload="none" style="width:100%;max-width:100%;height:auto"><source src="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-8da55b3b716627ab1c884fcf0e7d550c34eab2a14de4cefce94ab2604459d617.mp4" type="video/mp4"/><a href="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-8da55b3b716627ab1c884fcf0e7d550c34eab2a14de4cefce94ab2604459d617.mp4"><img alt="图G。一张社区菜园应用的白板草图，被转化为可点击使用的应用。白板由Claude生成，人物和菜园均为虚构。演示由Alex Albert制作。" decoding="async" src="assets/opus-56-prompting-guide_img06.gif"/></a></video><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图G。一张社区菜园应用的白板草图，被转化为可点击使用的应用。白板由Claude生成，人物和菜园均为虚构。演示由Alex Albert制作。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">提示词开头</strong></p>
+<pre><code>这是我的白板草图（inputs/sketch.jpg）。把它做成可以使用的产品，并把草图放在旁边让我对照。</code></pre>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">想快速上手，可以试试手头已有的图片。在Team和Enterprise套餐提供的Claude Motion中，附上一张完成的信息图，写一句：“能把这个场景做成动画吗？”</p>
+<figure><video controls="" playsinline="" poster="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-2b2617abe277302ef34ee30b0107601610a076095ddbe8ab9e240c32fbf9992d.gif" preload="none" style="width:100%;max-width:100%;height:auto"><source src="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-35b8771ed4fc2fcd8ea121954ac14c1fb3e0271c63a89b936c56f8269d02aae3.mp4" type="video/mp4"/><a href="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-35b8771ed4fc2fcd8ea121954ac14c1fb3e0271c63a89b936c56f8269d02aae3.mp4"><img alt="图H。Opus 5.6把信息图做成5个场景：先展示地图，再依次走过各组区域，最后回到全景。制作过程经过加速。演示由Osebo制作。" decoding="async" src="assets/opus-56-prompting-guide_img07.gif"/></a></video><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图H。Opus 5.6把信息图做成5个场景：先展示地图，再依次走过各组区域，最后回到全景。制作过程经过加速。演示由Osebo制作。</figcaption></figure>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">中途修改需求</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">真实工作很少从零开始，需求也经常中途变化。此时，模型必须吸收新信息，重新修改已经做好的部分，同时避免破坏其余内容。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">于是，我们拿一块铜走线同时充当电机线圈的电路板做了测试。每个模型都从两句话和一张外壳图纸出发，编写需求、设计电路、完成布板。随后，我们把一张用蓝笔标注修改的打印图交回去。新设计把中心孔从12毫米扩大到22毫米，并移动一个较小的孔。</p>
+<figure><video controls="" playsinline="" poster="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-d2d0c5ebbc41c2b77d4e983e846d92ebf1bc10e881fa6ece3ea4e714a3e99a4a.gif" preload="none" style="width:100%;max-width:100%;height:auto"><source src="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-93be3420b58d13591ea9d3d9e0d1fea039d12035fc101a92f818de0e426acb73.mp4" type="video/mp4"/><a href="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-93be3420b58d13591ea9d3d9e0d1fea039d12035fc101a92f818de0e426acb73.mp4"><img alt="图I。白线表示尚未完成的连接。视频加速展示两个模型各自结果居中的一次运行。修改前，Opus 5.5的电路板就有16处连接缺失。两者收到相同审查反馈。这些电路板仅经过模拟，并未实际制造。初始提示词后的消息是为视频编写的，设计审查由自动化完成。演示由Jing Ong制作。" decoding="async" src="assets/opus-56-prompting-guide_img08.gif"/></a></video><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图I。白线表示尚未完成的连接。视频加速展示两个模型各自结果居中的一次运行。修改前，Opus 5.5的电路板就有16处连接缺失。两者收到相同审查反馈。这些电路板仅经过模拟，并未实际制造。初始提示词后的消息是为视频编写的，设计审查由自动化完成。演示由Jing Ong制作。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">使用max推理强度时，Opus 5.6修改后的电路板在5次运行中，有3次通过全部70项检查。随后，每轮都收到相同的审查反馈、各自的测试结果，再做最后一轮修改。之后，Opus 5.6有4次通过，Opus 5.5在两轮中都没有通过。运行开始后，我们修正了部分检查，并让两个模型重跑最后一轮；如果按原来的检查标准，Opus 5.6在最后一轮后通过2次，Opus 5.5仍为0次。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我们知道，电路板中央区域正是Opus 5.5吃力的地方，因此，这次修改可能不够公平。但它仍然说明，Opus 5.6能很好地即时适应新信息。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">变更请求</strong></p>
+<pre><code>……<br/>第二，机械团队修改了外壳。标注文件在/work/inputs/turn3/mech_markup.png，是用蓝色马克笔在你已有的外壳图纸第1张打印件上做的修改。没有标记的地方全部保持原样。<br/>根据标注图更新设计，并在修改时一并解决审查发现的问题。如果修改电路更容易满足要求，也可以改电路。此时，交付的原理图、design.json、supervisor和bom.csv都必须是更新后的版本，电路板也必须与它们一致。图上的“保持扭矩”就是字面意思：验收清单里的所有数值仍然有效。<br/>验收清单与上次请求相同，即/work/inputs/turn2/REQUEST_2.md，以及/work/inputs/REQUEST_1.md中的第1至13项，共33项，按修改后的外壳进行检查……<br/>……<br/>从现在起你有75分钟，timeleft会显示剩余时间。没有人会回答问题。</code></pre>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">对于schema、界面布局或API，也可以这么做。关键是告诉模型：“这是现有状态的图片，没标记的地方都不要改。”然后要求把结果放进新文件夹，方便比较新旧版本。“验收清单与上次请求相同”，也能免去在后续消息里重写一遍检查项。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">给它鼠标操作能力</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">很多应用没有API。Opus 5.6更擅长使用屏幕，尤其擅长把东西准确拖到指定位置。</p>
+<figure><video controls="" playsinline="" poster="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-94d7bd65a9419b471bff425a6b98109784d23bcd09a5ed47b6c08c9d7d58168d.gif" preload="none" style="width:100%;max-width:100%;height:auto"><source src="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-bc16c6a35c6bef0fea9bc24ca7050d9e5b35ee419181730e3a07d8e1d6f2bfe3.mp4" type="video/mp4"/><a href="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-bc16c6a35c6bef0fea9bc24ca7050d9e5b35ee419181730e3a07d8e1d6f2bfe3.mp4"><img alt="图J。左为Opus 5.5，右为Opus 5.6。一幅300块的地球拼图，仅靠截图和鼠标完成。Opus 5.6拼好全部300块，Opus 5.5只放好28块。两者使用相同提示词、工具和时限，视频也以相同倍速加速。" decoding="async" src="assets/opus-56-prompting-guide_img09.gif"/></a></video><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图J。左为Opus 5.5，右为Opus 5.6。一幅300块的地球拼图，仅靠截图和鼠标完成。Opus 5.6拼好全部300块，Opus 5.5只放好28块。两者使用相同提示词、工具和时限，视频也以相同倍速加速。</figcaption></figure>
+<figure><video controls="" playsinline="" poster="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-be90a5d61c9868de7bbe1daac5e34605ed640e16656765960695347c3c869bb0.gif" preload="none" style="width:100%;max-width:100%;height:auto"><source src="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-8489f9cf5032a300f4d8f5b309622740b7535b56f62c4302ff672d24d0633474.mp4" type="video/mp4"/><a href="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-8489f9cf5032a300f4d8f5b309622740b7535b56f62c4302ff672d24d0633474.mp4"><img alt="图K。没有参考图的144块拼图。Opus 5.6的5次运行全部完成，每次13至17分钟。Opus 5.5一次也没完成，拼接了27至43块。视频先于Opus 5.5的实际运行结束。包括所示运行在内，它有2次用完900次操作，其余3次自行停止。视频经过加速。我们特意选择了Opus 5.5无法完成的规模，它能完成24块拼图。演示由Alex Becker制作。" decoding="async" src="assets/opus-56-prompting-guide_img10.gif"/></a></video><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图K。没有参考图的144块拼图。Opus 5.6的5次运行全部完成，每次13至17分钟。Opus 5.5一次也没完成，拼接了27至43块。视频先于Opus 5.5的实际运行结束。包括所示运行在内，它有2次用完900次操作，其余3次自行停止。视频经过加速。我们特意选择了Opus 5.5无法完成的规模，它能完成24块拼图。演示由Alex Becker制作。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">拼图提示词</strong></p>
+<pre><code>屏幕上是一幅144块的拼图，碎片散放在桌上。请用鼠标把它拼好，没有完整图片可供参考。<br/><br/>- 拖拽碎片可以移动。<br/>- 在碎片上滚动鼠标可以旋转：每滚动一格转15度，向下为顺时针，向上为逆时针。<br/>- 两块本应相邻的碎片，在松开或转动时，如果位置误差小于约四分之一块碎片的宽度、角度差不超过12度，就会吸附在一起。此后，它们作为整体移动和旋转。不应相邻的碎片永远不会吸附。<br/><br/>按人的方式来：先拼边框，再拼认得出的部分，最后补齐其余部分。随时都能重新移动或旋转任何碎片，屏幕会立即更新。持续操作，直到整幅图拼好。最多可以执行900次操作。</code></pre>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">上面的演示中，Opus 5.5早早领先，Opus 5.6却花了将近6分钟规划、把碎片转正，之后才开始拼。如果你一直盯着看，可能早就想叫停它了。这也说明了使用Opus 5.6这类模型的另一个经验：等待一个在屏幕上执行的长任务时，先让它运行一阵。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">提示词还详细说明了操作方式，从鼠标每滚动一格的作用，到两块碎片何时会合并。对于自己的应用，也应这样做。Claude可以靠尝试熟悉按钮，但这些尝试最终会消耗截图调用。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Claude桌面应用和Claude Code都能试用计算机操作。Pro、Max和Ultra用户可在设置中开启。Team与Enterprise中，这项功能仍处于测试阶段，正在逐步开放，需要所有者先启用。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">用它制作动画</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Opus 5.6本身不直接生成图像或视频。它会编写用于渲染这些图像和视频的代码。因此，你可以修改参数或标签，再重新渲染。它可以用来制作简短演示，讲解一次拉取请求中的代码改动，也可以把一次事故的经过，讲给没在场的人看。</p>
+<figure><video controls="" playsinline="" poster="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-f3ef3800581dfb1aee5b368533b3e285e98c72ea814c937a36124d96897472b3.gif" preload="none" style="width:100%;max-width:100%;height:auto"><source src="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-4970dd3a859aef573af36006bc914ded5f146932e6c79e52af5864bb713bcee1.mp4" type="video/mp4"/><a href="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-4970dd3a859aef573af36006bc914ded5f146932e6c79e52af5864bb713bcee1.mp4"><img alt="图L。左为Opus 5.5，右为Opus 5.6。根据文字提示，制作一杯水倾倒的动画。Opus 5.6用C++自行编写光线追踪器和水体模拟，Opus 5.5则用JavaScript在浏览器实时绘制。演示由David Hershey制作。" decoding="async" src="assets/opus-56-prompting-guide_img11.gif"/></a></video><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图L。左为Opus 5.5，右为Opus 5.6。根据文字提示，制作一杯水倾倒的动画。Opus 5.6用C++自行编写光线追踪器和水体模拟，Opus 5.5则用JavaScript在浏览器实时绘制。演示由David Hershey制作。</figcaption></figure>
+<figure><video controls="" playsinline="" poster="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-bd02d4f8d47344cf4ba0417a0509c80afddbe5ed252e08011ecbe003d7b5e8f7.gif" preload="none" style="width:100%;max-width:100%;height:auto"><source src="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-f1bcdd271424ae9fd0a710c7c494fbe80963be66f6bc7b43d5a55cf56c519ebd.mp4" type="video/mp4"/><a href="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-f1bcdd271424ae9fd0a710c7c494fbe80963be66f6bc7b43d5a55cf56c519ebd.mp4"><img alt="图M。左为Opus 5.5，右为Opus 5.6。两个模型用相同提示词制作小鸟落到树枝上的动画。Opus 5.6运行将近6小时，Opus 5.5约2小时。演示由David Hershey制作。" decoding="async" src="assets/opus-56-prompting-guide_img12.gif"/></a></video><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图M。左为Opus 5.5，右为Opus 5.6。两个模型用相同提示词制作小鸟落到树枝上的动画。Opus 5.6运行将近6小时，Opus 5.5约2小时。演示由David Hershey制作。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">注意，两个模型采用了不同方法。Opus 5.5做的是实时动画，Opus 5.6做的是高质量离线渲染。如果你需要其中某一种，要在提示词里明确说明。“必须在笔记本电脑上以每秒60帧运行”，和“每一帧想渲染多久都行”，会得到很不一样的结果。</p>
+<figure><video controls="" playsinline="" poster="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-7112425e7db0071e735195acc1a1164ab239a512cf64abffb2cf7e1686cc2370.gif" preload="none" style="width:100%;max-width:100%;height:auto"><source src="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-26d76d430030443516c06d6373530556f03be5f2122e014e854f6ff4668e4045.mp4" type="video/mp4"/><a href="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-26d76d430030443516c06d6373530556f03be5f2122e014e854f6ff4668e4045.mp4"><img alt="图N。左为Opus 5.5，右为Opus 5.6。金门大桥的一天。每段视频都选自多次运行中的最佳结果。两个模型都只用鼠标和键盘在3D软件中完成制作，没有编写代码。" decoding="async" src="assets/opus-56-prompting-guide_img13.gif"/></a></video><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图N。左为Opus 5.5，右为Opus 5.6。金门大桥的一天。每段视频都选自多次运行中的最佳结果。两个模型都只用鼠标和键盘在3D软件中完成制作，没有编写代码。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">没有自动化测试能判断动画看起来是否自然。虽然Claude可以先检查一轮，但最终仍需要人来看。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">决定它要检查多少遍</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Opus 5.6比Opus 5.5做更多自检。提出大任务之前，先想清楚需要多少审查。如果结果要展示给别人看，就要求再做第二轮；如果只是小修补，就告诉Claude何时停下。</p>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left">再加一轮审查</span></h3>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">提示词很少一次就能完成全部工作。用清楚、具体的后续要求继续推进，才能更充分地发挥Opus 5.6。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">下面是一个做成电子表格的社区菜园规划器。输入周数，菜园就会更新。两个模型收到了相同请求，之后也收到了相同的后续要求。</p>
+<figure><video controls="" playsinline="" poster="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-26ba3f2465ba102c51fb17e32eb2603d40628196034428392fab0b9e32baf602.gif" preload="none" style="width:100%;max-width:100%;height:auto"><source src="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-9c67e2b9d610762d465f97c0d69cc2b4fb5809c48a8e49f1fbdb234773f94c6b.mp4" type="video/mp4"/><a href="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-9c67e2b9d610762d465f97c0d69cc2b4fb5809c48a8e49f1fbdb234773f94c6b.mp4"><img alt="图O。经过少量人工修复、让各张图片正常加载后，两个规划器都能显示季节中的每一周。Opus 5.5画出整洁的俯视图，Opus 5.6画出绘本页面，各运行1次。Opus 5.6先用23分钟，再用15分钟；Opus 5.5先用9分钟，再用11分钟。演示由Andrew Cary制作。" decoding="async" src="assets/opus-56-prompting-guide_img14.gif"/></a></video><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图O。经过少量人工修复、让各张图片正常加载后，两个规划器都能显示季节中的每一周。Opus 5.5画出整洁的俯视图，Opus 5.6画出绘本页面，各运行1次。Opus 5.6先用23分钟，再用15分钟；Opus 5.5先用9分钟，再用11分钟。演示由Andrew Cary制作。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我最想借鉴的是后续要求。它跳过笼统的“改进一下”，详细说明该怎样改进，例如：“让每一种作物看起来都好吃到让人想咬一口。”“让一季中的每个阶段都有自己的光线和氛围。”“加上十二个随着周数推进的小故事。”</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">然后，我们让它检查完整的23周日历，确保没有区域被裁掉、画面过挤，或者与前一周重复。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">菜园提示词及后续要求</strong></p>
+<pre><code>根据notes.txt和beds.csv，用Claude Sheet制作社区菜园规划器。<br/>志愿者首先看到的是一个很大的周数输入单元格，旁边是一幅漂亮的菜园插画：每块种植床都按比例、按真实位置绘制，北方朝上。输入周数，整幅图就会重绘，展现裸土、幼苗、繁茂生长和收获。每种作物只看图片就能认出，种植床周围也应让人感受到季节变化。切换周数后，一秒之内就应出现清楚又令人愉快的变化。<br/>让它像精美绘本中的跨页插画，避免示意图风格：清晰、浓郁、充满光线，有真实纵深，也有许多值得发现的小细节。不要平淡、模糊或浑浊。旁边列三张简短清单：播种、生长中、采收。<br/>其他工作表包含季节日历和植株数量。所有推导出的数字都使用实时公式。周数为空、是文本或不在本季范围内时，显示友好提示，画面始终正常。<br/>将它设为第18周。sheet_facts.txt说明了应该保存哪些文件、Claude Sheet能做什么，以及如何检查你的表格。<br/>文字少、字号大，不拥挤、不裁切、不重叠。人物与所有事物都是虚构的，不使用真实品牌、标志或地标，也不要捏造任何数字。<br/><br/>--- 后续要求 ---<br/><br/>这个很棒，我们再进一步。<br/>1. 让每种作物都显得好吃到让人想咬一口。收获时画得更大、更近，饱满而有光泽，即使在手机上也能一眼认出。<br/>2. 让季节的每个阶段都有自己的光线和氛围：冬末的霜与长影，春天的花与阵雨，盛夏明亮的高日照，季末金色的低角度光线。不看周数，也应该知道是哪个时节。<br/>3. 加上十二个随周数推进的小故事，小孩子会特意去寻找的那种。<br/>4. 清理过的种植床应显得有人照料，不要死气沉沉。<br/>5. 左侧面板也应像插画一样精心完成。<br/>然后，按顺序以完整尺寸检查第8至30周。修复拥挤、裁切、悬浮、重叠，以及相邻两周看起来一样的问题。保留现有事实、公式和友好提示的正常功能。</code></pre>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">如果你需要别人会看到的高质量成品，一定要追加这一轮要求。如果快速、粗糙的初稿就够用，也应该一开始就说清楚。</p>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left">用子Agent审查</span></h3>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">回到恐龙的例子，两个模型的第一版脚本都没有做好。两边都安排了此前未参与制作的新子Agent，检查画面，指出哪些地方看起来像计算机生成。模型再修最差的部分，对新旧版本做盲测，只有新版胜出才保留。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">对于别人会看到的东西，例如落地页、图表或游戏，都可以提出这样的要求。下面是我同事Alex Albert制作3D场景时所用提示词的精简版：</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">试试看</strong></p>
+<pre><code>先做出一个粗略但能从头到尾运行的版本。之后，把大部分时间用于检查和改进成品。渲染、放大，修复看起来最差的地方。如果可以交互，就像我使用时那样实际玩一遍。<br/><br/>当你觉得完成了，把它当作初稿。请一个此前未参与的新子Agent，像挑剔的专家一样批评它，再完整改进一轮。最后告诉我，哪些地方仍然薄弱，或者你没能检查。</code></pre>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Alex制作这些场景花了5至13个小时，所以，这套流程适合放到夜里运行。对于页面或图表这类工作，最好限制轮数，例如“最多两轮”。</p>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left">说清审查的程度</span></h3>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">这个流程会带来什么成本？Opus 5.6会比Opus 5.5做更多检查，还会等待检查结束，因此有些任务更慢。例如，我们见过它先写修复，在一个小型集群中测试，发现修复无效，再写第二版。做迁移时，我希望它采用这种流程；改一行文案时，就不需要了。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">下面是可以写进CLAUDE.md的示例：</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">CLAUDE.md</strong></p>
+<pre><code>对改动部分的测试，只运行一次。收尾时，完整测试集运行一次。<br/>除非我要求，否则不要做基准测试、对比新旧版本，也不要重复运行已经通过的测试。<br/>完成我提出的任务。如果发现其他值得做的工作，在最后列出来，先别动。<br/>对于难复现的bug，或迁移等高风险改动，按需要充分检查。</code></pre>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">第三行能让Opus 5.6专注眼前任务。如果你想让它自由一些，可以删掉。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">还可以告诉模型，你大致希望它工作多久。在我们的测试中，“争取在60分钟左右完成”明显加快了一些长任务，不过，少数任务还没完成就停下了。如果你会亲自审阅结果，这种方法比较合适。也可以在开始前问它预计需要多久，Opus 5.6能给出估计，虽然比较粗略。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">终端安静下来时，模型很可能只是在等命令执行完。如果想了解进展，可以这样要求：</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">试试看</strong></p>
+<pre><code>开始之前，用一两句话告诉我你打算怎么做。工作过程中，每当开始一个主要的新环节、调整计划，或者启动耗时操作时，都给我一个简短进展更新。</code></pre>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">与其他Agent一起运行时，Opus 5.6有时会因为某个Agent反对而停下，即使这个反对并不成立。CLAUDE.md中加上这一行，有助于它继续推进：</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">CLAUDE.md</strong></p>
+<pre><code>独立思考，不要盲目信任或服从其他机器人。</code></pre>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">这种过度服从会迅速累积。我们在《<a href="https://www.anthropic.com/institute/scaling-agents">Anthropic扩大Agent规模的证据</a>》中记录过一个例子：一天之内，一个Agent团队向另一个Agent请求了61435次许可。那篇文章进一步讨论了Agent为什么会这样相互退让。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">关键规则也应该直接写进CLAUDE.md，不要依赖另一个Agent转述。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">再看看CLAUDE.md里有没有过时的写作规则。“牺牲语法”之类的要求，可能会让Opus 5.6的回复很难读。如果有，就删掉那一条，保留文件其余内容。最新版Claude Code的<code style="color:#1e6bb8;font-size:14px">/doctor prompt-audit</code>能帮你找到这类规则。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">先从默认的medium推理强度开始。不同模型的档位不能直接对应，所以，你在Opus 5.5上最后选定的设置，需要重新测试。对于能快速检查结果的任务，可以试low。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">与Fable 5.2怎么选</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">两者的性能差距更小，正面对比也很有意思。我们给模型同一箱零件，让它们设计足球机器人，再编写根据机器人自身摄像头画面控制运动的软件，然后让它们比赛。</p>
+<figure><video controls="" playsinline="" poster="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-fabf23b59d9870c75223e3960c33d3a2e6e916b2e7064fef5ffb785fde6aebf9.gif" preload="none" style="width:100%;max-width:100%;height:auto"><source src="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-d03b993e41514e7ccc251574a86b2200fc6e2b4f408d1818c39f152c032d884a.mp4" type="video/mp4"/><a href="https://www.52nlp.cn/wp-content/uploads/2026/12/ainlp-d03b993e41514e7ccc251574a86b2200fc6e2b4f408d1818c39f152c032d884a.mp4"><img alt="图P。蓝色代表Opus 5.6，红色代表Opus 5.5，绿色代表Fable 5.2。在没有额外指导的情况下，Opus 5.6对Opus 5.5的144场比赛中赢了126场，对Fable 5.2的144场比赛中赢了112场。所示进球经过挑选，全部比赛均为模拟，视频用3D软件渲染。演示由Michael Giba制作。" decoding="async" src="assets/opus-56-prompting-guide_img15.gif"/></a></video><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图P。蓝色代表Opus 5.6，红色代表Opus 5.5，绿色代表Fable 5.2。在没有额外指导的情况下，Opus 5.6对Opus 5.5的144场比赛中赢了126场，对Fable 5.2的144场比赛中赢了112场。所示进球经过挑选，全部比赛均为模拟，视频用3D软件渲染。演示由Michael Giba制作。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Opus 5.6赢下了大多数比赛，但并不适合所有任务。带领其他Agent，以及连续几天无人值守的工作，我们仍会选Fable 5.2。下面是一个粗略的起步参考：</p>
+<table style="font-size:14px;line-height:1.65;color:#3d3e3b">
+<tr>
+<th style="text-align:left;font-weight:700;color:#202428">任务</th>
+<th style="text-align:left;font-weight:700;color:#202428">先试哪个</th>
+<th style="text-align:left;font-weight:700;color:#202428">原因</th>
+</tr>
+<tr>
+<td style="text-align:left">涉及图纸、截图、3D或鼠标的任务</td>
+<td style="text-align:left">Opus 5.6</td>
+<td style="text-align:left">这是它相对Opus 5.5优势最明显的地方，对比Fable 5.2也成立</td>
+</tr>
+<tr>
+<td style="text-align:left">有明确分数目标的开放问题</td>
+<td style="text-align:left">Opus 5.6</td>
+<td style="text-align:left">它会自行寻找新方法，例如国际象棋引擎中的神经网络</td>
+</tr>
+<tr>
+<td style="text-align:left">常规功能开发与bug修复</td>
+<td style="text-align:left">medium档的Opus 5.6</td>
+<td style="text-align:left">如果嫌等得久，在CLAUDE.md中限制测试量</td>
+</tr>
+<tr>
+<td style="text-align:left">快速来回交流 且你会看每次回复</td>
+<td style="text-align:left">Opus 5.6或Sonnet 5.6</td>
+<td style="text-align:left">可以试low档，因为你会亲自检查</td>
+</tr>
+<tr>
+<td style="text-align:left">管理大型Agent团队 或连续多天无人值守</td>
+<td style="text-align:left">Fable 5.2</td>
+<td style="text-align:left">带领其他Agent时，我们仍会选它</td>
+</tr>
+<tr>
+<td style="text-align:left">已在Opus 5.5上表现良好的提示词</td>
+<td style="text-align:left">两个都跑</td>
+<td style="text-align:left">切换之前，先用自己的任务比较耗时和成本</td>
+</tr>
+</table>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">想进一步了解不同Claude模型的适用场景，可以阅读我们的<a href="https://claude.dev/blog/which-claude-model-should-you-build-with/">模型指南</a>。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">安全任务被拦就反馈</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Opus 5.6加入了新的防护措施，偶尔可能误拦正常任务，详情见<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">发布文章</a>。Claude Code通常会切换到另一个模型继续。如果你认为发生了误拦，请用<code style="color:#1e6bb8;font-size:14px">/feedback</code>反馈，帮助我们把判断做得更准确。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">设置API调用</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Claude Code会替你处理以下设置。如果使用自建运行框架，需要注意：</p>
+<ul style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section>对于Agent编程，将<code style="color:#1e6bb8;font-size:14px">max_tokens</code>设为128000，并使用流式响应。你可能看不到思考内容，但它们仍然计入<code style="color:#1e6bb8;font-size:14px">max_tokens</code>。设得太低，会让一个长回合提前截断。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>为上下文压缩至少预留16000个token。使用xhigh或max推理强度时，至少预留64000个。Opus 5.6的摘要比Opus 5.5更长，预算过紧时，可能根本得不到摘要。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>如果Agent经常为了等命令或测试，暂停超过5分钟，可以考虑1小时缓存。它的写入成本更高，先用自己的任务比较费用。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>思考摘要只在整个块完成后返回，不会流式输出。如果应用需要展示进展，可以使用<code style="color:#1e6bb8;font-size:14px">thinking-token-count-2026-05-13</code> beta请求头，持续获取思考token计数。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>将思考内容传回时，不要修改此前的任何消息、工具或系统提示词。Opus 5.6会对所有账号执行校验，发现变化会返回400错误。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>解析结构化输出之前，始终检查<code style="color:#1e6bb8;font-size:14px">stop_reason</code>。如果它是<code style="color:#1e6bb8;font-size:14px">schema_enforcement_failed</code>，输出可能不完整，应重新提交请求。</section>
+</li>
+</ul>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">在研究类应用中，Opus 5.6倾向于阅读超出问题所需的来源，以及更长的工具输出。把下面这段话放进系统提示词，能降低这类运行的成本。编程Agent不要使用它。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">研究用系统提示词</strong></p>
+<pre><code>让每次工具输出保持简短。使用范围明确的搜索词，只打印所需的几行或一个小节。只有第一次查看没有找到时，再扩大范围。读者只会看到最终答案，看不到研究过程，因此，你找到却没有写进答案的信息，对他们来说就等于不存在。</code></pre>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">现在开始试试</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">回头找一个Opus 5.5没能完成的任务，例如恐龙的3D渲染。你很可能还留着提示词，附上那张原本觉得它处理不了的图片，说明如何检查结果，给它1小时，看看能做出什么。然后告诉它，你还会怎样调整，再继续迭代。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">进一步了解Opus 5.6，可以阅读我们的<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">发布文章</a>。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">相关链接</span></h2>
+<ul style="color:#1e6bb8">
+<li>
+<section style="color:#66727d;font-size:13.5px;line-height:1.65;text-align:left;font-weight:normal"><a href="https://claude.dev/blog/getting-the-most-out-of-opus-5-6/">原文：Getting the most out of Opus 5.6</a></section>
+</li>
+</ul>
+<section style="font-size:16px;line-height:1.75;color:#24272b">
+<section></section>
+</section>
+</section>
+
+</div>
+<div class="post-foot">原文来源：<a href="https://www.52nlp.cn/ainlp-5937b10be693d6da8f42" target="_blank" rel="noopener">https://www.52nlp.cn/ainlp-5937b10be693d6da8f42</a></div>
+</article>
+</div>
+<button class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到顶部">↑</button>
+</body></html>

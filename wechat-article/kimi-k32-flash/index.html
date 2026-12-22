@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kimi发布K3.2 Flash：总分追平自家Pro，输出却多吐3.4倍</title>
+<meta name="description" content="今天，月之暗面发布了Kimi系列首个轻量模型——Kimi K3.2 Flash。它带着1M上下文，原生支持图像和视频输入。模型先上线Kimi各端产品，API和开源权重将在未来几周放出。 独立评测机构Artificial Analysis（AA）随后放出首轮测试。在Intellig">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb;--code:#f2f4f7;--kw:#0550ae;--str:#0a3069}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff;--code:#262a32;--kw:#79c0ff;--str:#a5d6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+.post-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.post-meta{font-size:13px;color:var(--sub);margin-bottom:8px}
+.post h1{font-size:25px;margin:0 0 10px;line-height:1.45}
+.post-body{font-size:15px;overflow-wrap:anywhere}
+.post-body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.post-body p{margin:12px 0}.post-body strong{color:var(--accent)}
+.post-body a{color:var(--accent)}
+.post-body pre{background:var(--code);border-radius:8px;padding:14px;font-size:13px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;line-height:1.6;border:1px solid var(--line)}
+.post-body code{background:var(--code);border-radius:4px;padding:2px 5px;font-size:13px;color:var(--fg)}
+.post-body pre code{background:transparent;padding:0;color:var(--fg);display:block}
+.post-body h2,.post-body h3{color:var(--accent);margin-top:26px}
+.post-body .kwd{color:var(--kw);font-weight:600}.post-body .str{color:var(--str)}
+.post-body blockquote{margin:14px 0;padding:10px 16px;border-left:4px solid var(--accent);background:var(--code);color:var(--sub);border-radius:0 6px 6px 0}
+.post-foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);word-break:break-all}
+.post-foot a{color:var(--accent)}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:14px}
+.crumb a{color:var(--accent);text-decoration:none}
+@media(max-width:640px){.post{padding:20px}.post h1{font-size:20px}}
+
+</style>
+</head><body><div class="wrap">
+<div class="crumb"><a href="../../index.html">公众号归档</a> / <a href="../index.html">AINLP</a> / 本文</div>
+<article class="post">
+<div class="post-head">
+<div class="post-meta">AINLP · 2026-12-22 · AINLP 官方同步站 52nlp.cn（微信原文链接未检索到，正文同源）</div>
+<h1>Kimi发布K3.2 Flash：总分追平自家Pro，输出却多吐3.4倍</h1>
+</div>
+<div class="post-body">
+<section style="font-size:16px;color:#3d3e3b;line-height:1.82;text-align:justify">
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">今天，月之暗面发布了Kimi系列首个轻量模型——Kimi K3.2 Flash。它带着1M上下文，原生支持图像和视频输入。模型先上线Kimi各端产品，API和开源权重将在未来几周放出。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">独立评测机构Artificial Analysis（AA）随后放出首轮测试。在Intelligence Index v5.1主榜上，这颗日常小模型拿到43分，直接追平自家旗舰Kimi K3.1 Pro。</p>
+<figure><img alt="" decoding="async" src="assets/kimi-k32-flash_img00.png"/></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">官方公布的API报价压得很低。输入0.30美元/百万token，输出1.20美元，缓存命中输入只要0.006美元，直降98%。模型同时完成了华为昇腾950DT、平头哥真武M890等国产芯片的推理适配。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">但细看AA实测数据和官方博客，反差很快就出来了。K3.2 Flash在Max档下把总分拉平Pro，代价是单任务平均输出token涨到了Pro的3.4倍。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#2f4587;text-align:left">办公文档逼近一线</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">AA主榜上，K3.2 Flash以43分追平K3.1 Pro和MiniMax-M4。排在它身后的，有Qwen4 Max、DeepSeek V4.1 Flash，也有GLM-5.4和Mistral 5 Flash。</p>
+<figure><img alt="AA Intelligence Index v5.1综合得分对比" decoding="async" src="assets/kimi-k32-flash_img01.png"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">AA Intelligence Index v5.1综合得分对比</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">具体到细分场景，它强在知识办公和长文档。AA-Briefcase办公测试中，它拿下1,747 Elo，几乎追平GPT-6.3 Astra，超过Claude Sonnet 5.6和自家Pro。复杂文档分析GDP.pdf拿到49.0%，排到全场第三，压过了GPT-6.3 Astra和Claude Opus 5.6。</p>
+<figure><img alt="AA-Briefcase与GDP.pdf实测，办公与文档任务逼近一线旗舰" decoding="async" src="assets/kimi-k32-flash_img02.png"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">AA-Briefcase与GDP.pdf实测，办公与文档任务逼近一线旗舰</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">对比K3.1 Pro，它在高难物理和前沿编程题上也有抬升。FrontierPhysics从5.0%翻倍到10.4%，FrontierCode-AA 2.0从25.5%涨到30.3%。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#2f4587;text-align:left">怎么配Pro一起干活</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">月之暗面没把K3.2 Flash包装成全能旗舰。官方直接把它放进“Pro管编排、Flash做并发执行”的分工里。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">软件工程是最典型的用法。K3.1 Pro负责拆任务、定规划和代码审查。下面派出一批Flash子Agent，并行查代码库、改文件、跑测试。官方拿Blender重建冬季游乐园做了实测：Pro调度10个子Agent，并行生成72个场景再拼成完整工程。相比单跑Pro，总耗时从3.5小时砍到1.8小时，总token少了约65%。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">这里很容易产生一个疑问：为什么一边说单任务输出是Pro的3.4倍，一边并行建Blender反而省了65%的token？差别就在分工和档位。AA主榜测的是单模型开Max档硬啃长任务。工程里把大活拆碎，让Flash在常规档并行执行，刚好避开了旗舰每步深度慢想的开销。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">这套高吞吐长上下文，也直接用进了科研与行研流水线。官方演示里，它用约71分钟把31张头颈癌单细胞Excel表做成14页手稿和26条参考文献，原本估算要40小时人工。另一项演示用两小时半梳理了全球2,160家具身智能公司，直接产出本地交互看板。</p>
+<figure><img alt="Kimi Work中用K3.2 Flash整理的2,160家具身智能公司交互看板" decoding="async" src="assets/kimi-k32-flash_img03.png"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">Kimi Work中用K3.2 Flash整理的2,160家具身智能公司交互看板</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">再看即将开放的API计费结构：</p>
+<table style="font-size:14px;line-height:1.65;color:#3d3e3b">
+<tr>
+<th style="text-align:left;font-weight:700;color:#202428">计费项（每百万token）</th>
+<th style="text-align:left;font-weight:700;color:#202428">价格（美元）</th>
+<th style="text-align:left;font-weight:700;color:#202428">说明</th>
+</tr>
+<tr>
+<td style="text-align:left">普通输入</td>
+<td style="text-align:left">$0.30</td>
+<td style="text-align:left">面向高频批处理与长上下文</td>
+</tr>
+<tr>
+<td style="text-align:left">缓存命中输入</td>
+<td style="text-align:left">$0.006</td>
+<td style="text-align:left">较普通输入直降98%</td>
+</tr>
+<tr>
+<td style="text-align:left">5分钟缓存写入</td>
+<td style="text-align:left">$0.30</td>
+<td style="text-align:left">适合短周期多轮工具调用</td>
+</tr>
+<tr>
+<td style="text-align:left">1小时缓存写入</td>
+<td style="text-align:left">$0.60</td>
+<td style="text-align:left">适合多子Agent长时间共享上下文</td>
+</tr>
+<tr>
+<td style="text-align:left">输出</td>
+<td style="text-align:left">$1.20</td>
+<td style="text-align:left">成本大头主要落在输出长度</td>
+</tr>
+</table>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">十来个子Agent并发干活时，往往要反复读同一份代码库、财报或系统规则。缓存命中价压到0.006美元后，重复读上下文的开销几乎可以忽略。总费用高低，几乎全看输出端怎么控。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#2f4587;text-align:left">藏在Max档里的代价</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">看到43分和0.30美元输入价，如果顺手拿它替掉旗舰，还把推理档拉到Max，实测数据很快会泼一盆冷水。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">AA统计了主榜9项任务的加权平均单任务输出。K3.2 Flash高达277K token，其中思考158K、正文119K。这个体量是K3.1 Pro的3.4倍，比Claude Opus 5.6还能写，全场仅次于Claude Fable 5.2。</p>
+<figure><img alt="AA主榜加权平均单任务输出对比，K3.2 Flash达277K token" decoding="async" src="assets/kimi-k32-flash_img04.png"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">AA主榜加权平均单任务输出对比，K3.2 Flash达277K token</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">按输出1.20美元/百万token折算，平均跑完一个AA主榜任务，光输出就要花约0.33美元，合两块多人民币。真碰上最重度的多步任务，花费只会更高。无脑开着Max档，低单价优势会被超长思考吃掉一大截，等待时间也跟着拉长。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">离开长思考托底，小模型的底子差距照样藏不住。纯终端题Terminal-Bench 4.1上，它拿到57.1%，落后K3.1 Pro超过11个点。衡量知识可靠性和幻觉的AA-Omniscience净分只有16分，比Pro的30分几乎腰斩。没有工具查证、全靠记忆硬答时，它比旗舰更容易编。</p>
+<figure><img alt="Terminal-Bench 4.1与AA-Omniscience实测，终端与知识可靠性仍落后Pro" decoding="async" src="assets/kimi-k32-flash_img05.png"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">Terminal-Bench 4.1与AA-Omniscience实测，终端与知识可靠性仍落后Pro</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">月之暗面在博客里也交代了几个实际毛病。除了Max档容易想太多，日常对话里它也爱过度解释，有时只想要一句话，模型能回出一篇作文，得在提示词里卡死字数和格式。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">更要留神的是，跑Agent任务时它偶尔会越界去翻目录之外的文件。放进真实开发目录前，务必在提示词或AGENTS.md里写清范围，配好沙箱和审批控制。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#2f4587;text-align:left">最后</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">把小模型做成日常主力，一直有个绕不开的难题。要么降智省钱，只敢干分类和摘要；要么靠超长思维链硬拉分数，最后既慢又未必真便宜。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Kimi K3.2 Flash把分工摆得很明白。别拿它开着Max档去硬扛最难的单点推理，日常老老实实用Low或High。把最重头的规划留给旗舰，把高缓存、高并发的脏活累活交给一群Flash子Agent。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">等未来几周API和开源权重落地，再加上国产芯片的推理适配，这套“大杯编排、小杯并发”的用法，大概会比单纯卷旗舰跑分，更早改变普通团队的日常开销。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#2f4587;text-align:left">相关链接</span></h2>
+<ul style="color:#2f4587">
+<li>
+<section style="color:#66727d;font-size:13.5px;line-height:1.65;text-align:left;font-weight:normal">Kimi K3.2 Flash官方技术博客：https://www.kimi.com/blog/kimi-k3-2-flash</section>
+</li>
+<li>
+<section style="color:#66727d;font-size:13.5px;line-height:1.65;text-align:left;font-weight:normal">Artificial Analysis独立评测报告：https://artificialanalysis.ai/articles/kimi-k3-2-flash</section>
+</li>
+<li>
+<section style="color:#66727d;font-size:13.5px;line-height:1.65;text-align:left;font-weight:normal">Kimi官方发布推文：https://x.com/Kimi_Moonshot/status/2135195945151471724</section>
+</li>
+</ul>
+<section style="font-size:16px;line-height:1.75;color:#24272b">
+<section></section>
+</section>
+</section>
+
+</div>
+<div class="post-foot">原文来源：<a href="https://www.52nlp.cn/ainlp-2d415e1da78110cdc1c4" target="_blank" rel="noopener">https://www.52nlp.cn/ainlp-2d415e1da78110cdc1c4</a></div>
+</article>
+</div>
+<button class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到顶部">↑</button>
+</body></html>

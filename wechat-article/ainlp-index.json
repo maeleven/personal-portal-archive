@@ -308,6 +308,61 @@
       "images": 5,
       "pre": 0,
       "source": "52nlp.cn 官方同步站（微信原文链接未检索到）"
+    },
+    {
+      "slug": "kimi-k32-flash",
+      "title": "Kimi发布K3.2 Flash：总分追平自家Pro，输出却多吐3.4倍",
+      "pub": "2026-12-22",
+      "url": "https://www.52nlp.cn/ainlp-2d415e1da78110cdc1c4",
+      "source_type": "52nlp",
+      "file": "wechat-article/kimi-k32-flash/index.html",
+      "images": 6,
+      "pre": 0,
+      "text_len": 2725
+    },
+    {
+      "slug": "stanford-cs329z-agent-course",
+      "title": "斯坦福Agent工程课全公开：禁掉所有框架，逼学生手搓Agent",
+      "pub": "2026-12-22",
+      "url": "https://www.52nlp.cn/ainlp-7b44b1a347bfff95ae30",
+      "source_type": "52nlp",
+      "file": "wechat-article/stanford-cs329z-agent-course/index.html",
+      "images": 5,
+      "pre": 0,
+      "text_len": 3418
+    },
+    {
+      "slug": "gpt-ada-voyager",
+      "title": "OpenAI发布最强模型GPT-Ada，但这次不向普通人开放了",
+      "pub": "2026-12-22",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459773&idx=1&sn=92912ff591ef882e439a4c3d331c839d&chksm=bf1adf6a1c2494b88a1a4511a3dd374d8f8bdb350e8942e9c75ef98bafddd773a1888d579683",
+      "source_type": "wechat",
+      "file": "wechat-article/gpt-ada-voyager/index.html",
+      "images": 5,
+      "pre": 0,
+      "text_len": 3696
+    },
+    {
+      "slug": "opus-56-prompting-guide",
+      "title": "Anthropic官方指南：如何用好Opus 5.6",
+      "pub": "2026-12-22",
+      "url": "https://www.52nlp.cn/ainlp-5937b10be693d6da8f42",
+      "source_type": "52nlp",
+      "file": "wechat-article/opus-56-prompting-guide/index.html",
+      "images": 16,
+      "pre": 14,
+      "text_len": 12218
+    },
+    {
+      "slug": "claude-opus-sonnet-56",
+      "title": "Anthropic发布Claude Opus 5.6与Sonnet 5.6：登顶AA第一，价格不变",
+      "pub": "2026-12-22",
+      "url": "https://www.52nlp.cn/ainlp-498518fee35bc9294cd9",
+      "source_type": "52nlp",
+      "file": "wechat-article/claude-opus-sonnet-56/index.html",
+      "images": 5,
+      "pre": 0,
+      "text_len": 4856
     }
   ],
   "library": 256

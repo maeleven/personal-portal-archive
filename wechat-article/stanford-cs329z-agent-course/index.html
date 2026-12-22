@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>斯坦福Agent工程课全公开：禁掉所有框架，逼学生手搓Agent</title>
+<meta name="description" content="前两天，斯坦福计算机系把秋季新课CS329Z全套公开了。这门名为《Engineering AI Agents》的研究生课，把19节视频、17份课件、两份大作业和104道学生原创评测题全部免费放出。结课没几天，YouTube各讲累计播放量已经破了207万，单是第一讲就有近85万。 ">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb;--code:#f2f4f7;--kw:#0550ae;--str:#0a3069}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff;--code:#262a32;--kw:#79c0ff;--str:#a5d6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+.post-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.post-meta{font-size:13px;color:var(--sub);margin-bottom:8px}
+.post h1{font-size:25px;margin:0 0 10px;line-height:1.45}
+.post-body{font-size:15px;overflow-wrap:anywhere}
+.post-body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.post-body p{margin:12px 0}.post-body strong{color:var(--accent)}
+.post-body a{color:var(--accent)}
+.post-body pre{background:var(--code);border-radius:8px;padding:14px;font-size:13px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;line-height:1.6;border:1px solid var(--line)}
+.post-body code{background:var(--code);border-radius:4px;padding:2px 5px;font-size:13px;color:var(--fg)}
+.post-body pre code{background:transparent;padding:0;color:var(--fg);display:block}
+.post-body h2,.post-body h3{color:var(--accent);margin-top:26px}
+.post-body .kwd{color:var(--kw);font-weight:600}.post-body .str{color:var(--str)}
+.post-body blockquote{margin:14px 0;padding:10px 16px;border-left:4px solid var(--accent);background:var(--code);color:var(--sub);border-radius:0 6px 6px 0}
+.post-foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);word-break:break-all}
+.post-foot a{color:var(--accent)}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:14px}
+.crumb a{color:var(--accent);text-decoration:none}
+@media(max-width:640px){.post{padding:20px}.post h1{font-size:20px}}
+
+</style>
+</head><body><div class="wrap">
+<div class="crumb"><a href="../../index.html">公众号归档</a> / <a href="../index.html">AINLP</a> / 本文</div>
+<article class="post">
+<div class="post-head">
+<div class="post-meta">AINLP · 2026-12-22 · AINLP 官方同步站 52nlp.cn（微信原文链接未检索到，正文同源）</div>
+<h1>斯坦福Agent工程课全公开：禁掉所有框架，逼学生手搓Agent</h1>
+</div>
+<div class="post-body">
+<section style="font-size:16px;color:#3d3e3b;line-height:1.82;text-align:justify">
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">前两天，斯坦福计算机系把秋季新课CS329Z全套公开了。这门名为《Engineering AI Agents》的研究生课，把19节视频、17份课件、两份大作业和104道学生原创评测题全部免费放出。结课没几天，YouTube各讲累计播放量已经破了207万，单是第一讲就有近85万。</p>
+<figure><img alt="" decoding="async" src="assets/stanford-cs329z-agent-course_img00.png"/></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">领衔主讲是斯坦福助理教授杨笛一（Diyi Yang）。她本科毕业于上海交大致远学院ACM班，博士毕业于CMU语言技术研究所。之后先在佐治亚理工任教，2022年加入斯坦福，现在领导SALT实验室。她长期做NLP、计算社会学和人机协作，拿过斯隆研究奖、NSF CAREER奖，也拿过ACL最佳社会影响论文奖。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">跟她一起带这门课的两位博士生，都是写过行业基础设施的熟面孔。John Yang是SWE-bench与SWE-agent核心作者；Michael Ryan是DSPy核心贡献者，做过MIPROv2优化器，也深度参与过Marin开源项目。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">这门课定下的几条规矩挺特别。作业1直接禁掉所有现成框架，只给纯文本接口让学生手搓。作业2反过来逼学生出题，造一道能考倒大模型的评测任务。平时写作业鼓励用AI写代码，交完却要当面接受闭卷口试。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">16节课串起工程主线</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">CS329Z一共11周、16节正课，外加3场嘉宾专场。整门课从模型底层机制讲到数据、评测和安全，一直落到主动式产品形态，没有停在概念科普：</p>
+<table style="font-size:14px;line-height:1.65;color:#3d3e3b">
+<tr>
+<th style="text-align:left;font-weight:700;color:#202428">模块</th>
+<th style="text-align:left;font-weight:700;color:#202428">对应讲次</th>
+<th style="text-align:left;font-weight:700;color:#202428">核心工程内容</th>
+</tr>
+<tr>
+<td style="text-align:left">基础与底层</td>
+<td style="text-align:left">Lecture 1至2</td>
+<td style="text-align:left">复合AI系统演进、解码策略、上下文工程</td>
+</tr>
+<tr>
+<td style="text-align:left">积木与框架</td>
+<td style="text-align:left">Lecture 3至6</td>
+<td style="text-align:left">BM25到Agentic RAG、工具调用与MCP、DSPy与LangGraph、ReAct与Pi脚手架</td>
+</tr>
+<tr>
+<td style="text-align:left">记忆与优化</td>
+<td style="text-align:left">Lecture 7至9</td>
+<td style="text-align:left">四种记忆与MemGPT、多Agent编排与A2A协议、GEPA提示词进化与GRPO权重优化</td>
+</tr>
+<tr>
+<td style="text-align:left">数据与评测</td>
+<td style="text-align:left">Lecture 10至13</td>
+<td style="text-align:left">数据飞轮与SWE-smith、四元组基准设计、LLM裁判与pass@k和pass^k指标</td>
+</tr>
+<tr>
+<td style="text-align:left">安全与前沿</td>
+<td style="text-align:left">Lecture 14至16</td>
+<td style="text-align:left">提示词注入与沙箱护栏、SWE-agent与Claude Code架构、主动式个人Agent</td>
+</tr>
+<tr>
+<td style="text-align:left">嘉宾专场</td>
+<td style="text-align:left">3场特别讲座</td>
+<td style="text-align:left">Terminal-Bench共创者、吴恩达炉边对谈、SWE-bench作者</td>
+</tr>
+</table>
+<figure><img alt="Stanford Online的CS329Z视频合集，各讲累计播放量已超207万" decoding="async" src="assets/stanford-cs329z-agent-course_img01.png"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">Stanford Online的CS329Z视频合集，各讲累计播放量已超207万</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">三场嘉宾课里，播放最高的是杨笛一和吴恩达的对谈。吴恩达提到，花哨的提示词很少能决定成败，真正管用的是错误分析和评测驱动开发。什么时候从快速原型切进黄金测试集，直接决定一个Agent能不能上线。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">聊到拿AI辅助学习时，吴恩达态度很谨慎。现在的聊天机器人都是按替人干活设计的，用来学习很容易变成认知外包，反而把成绩拉低。在可验证任务和开放判断之间，AI的能力落差比多数人想得大。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">禁掉框架手搓底座</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">作业1由Michael Ryan主导，在GitHub上已有273星。开篇第一条死规矩，就是禁掉LangChain、LangGraph和DSPy，连原生工具调用也不让用，只留纯文本接口。刚学Agent就套框架，出了错往往分不清卡在路由、循环还是上下文，课程组干脆先把脚手架全拆了。</p>
+<figure><img alt="CS329Z作业1官方插图：从零手搓Agent Harness" decoding="async" src="assets/stanford-cs329z-agent-course_img02.png"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">CS329Z作业1官方插图：从零手搓Agent Harness</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">作业用的数据来自26,278封Enron真实邮件，外加虚构公司Cardinal Energy的文档。为防模型直接背答案，课程组往里埋了合成探针邮件，放了会被新通知推翻的旧政策，还藏了绕开正则过滤的间接提示词注入。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">整份作业拆成15个工程关卡和两份设计复盘。前半段先搭四条固定流水线：邮件分级、日报摘要、手写BM25和多跳问答。后半段把它们打包成工具，自己定调用协议、写主循环、接沙箱终端，再补齐会话压缩、跨会话记忆、人机审批和防注入护栏。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">验收放在模拟办公环境里。跑完本地确定性测试和真模型测试，最后会派出LLM模拟员工。这些带角色目标的模拟用户会多轮追问，按设定批准或拒绝高危操作，最终由规则脚本和裁判模型共同打分。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">脚手架自带本地缓存、调用账本和预算熔断，不用担心死循环烧穿余额。按官方参考答案实测，真模型测试花0.05美元，模拟员工多轮评估花0.18美元。整套跑完不到两块钱人民币，普通开发者在自己电脑上就能复现。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">逼你造题再闭卷口试</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">作业2由John Yang主导，把学生直接推到了出题人位置。</p>
+<figure><img alt="CS329Z作业2官方插图：构建Agent评测任务" decoding="async" src="assets/stanford-cs329z-agent-course_img03.png"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">CS329Z作业2官方插图：构建Agent评测任务</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">动手出题前，学生先用mini-SWE-agent配Gemini 3.8 Flash，把三代基准跑一遍。从HumanEval到SWE-bench Verified，再到Terminal-Bench 2.1，先看清评测怎么从函数补全走到真实终端。接着基于Harbor框架，按需求、环境、停止条件、评分器四元组，自己造一道新题。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">评分卡得很死：环境必须干净复现，参考解拿满分，验证脚本要挡住模型走捷径。同时在5次Gemini 3.8 Flash实测里，题目得真能测出模型短板，不能靠题意含糊或环境脆弱来凑难度。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">作业2互评阶段，课程组就把学生提交并脱敏的104道题全部开源了。题材覆盖K8s GPU调度、Fortran代码迁移、HTTP漏洞复现，也有日志恢复和账目对账。每道题都留着完整环境、评分脚本、参考解，外加5次模型真实运行轨迹。平时排查线上Agent抽风，翻翻这批真实失败轨迹很直观。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">上这门课，老师不禁止学生用AI写作业代码，期末项目也一样放开。甚至两份官方作业本身，也是老师借助Claude Fable 5.1与Opus 5.5写出来的。唯一不许AI代写的，是各级项目报告。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">为了防学生全程让AI代打、自己一问三不知，课程组加了闭卷口试。两份作业本身合计占15%，交完后必须紧跟两场10分钟闭卷口试，同样占15%。考官当面追问架构取舍和代码细节，蒙混不过去。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">期末项目占总评40%，全程按ICLR论文格式写，每阶段附AI使用披露声明，终稿单划五分之一考核复现性。另有20%同行评审，覆盖论文精讲、评测题互评，还有中期和期末Demo。结课后，课程组把14位学生的论文精讲也放上了官网，每段10到15分钟，拆解了GEPA、MemAgent和Harness²等新工作。</p>
+<figure><img alt="" decoding="async" src="assets/stanford-cs329z-agent-course_img04.png"/></figure>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">怎么跟着自学</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">这门课一共11周，重心全在工具调用、上下文管理、评测和数据飞轮，不涉及大模型预训练或底层推理引擎优化。时间有限的话，没必要从第1讲硬刷到尾，可以按手头需求直接切入：</p>
+<table style="font-size:14px;line-height:1.65;color:#3d3e3b">
+<tr>
+<th style="text-align:left;font-weight:700;color:#202428">你的目标</th>
+<th style="text-align:left;font-weight:700;color:#202428">建议优先看</th>
+<th style="text-align:left;font-weight:700;color:#202428">动手重点</th>
+</tr>
+<tr>
+<td style="text-align:left">刚入门Agent工程</td>
+<td style="text-align:left">Lecture 1至2、Lecture 6</td>
+<td style="text-align:left">花两块钱跑通作业1，把无框架循环写顺</td>
+</tr>
+<tr>
+<td style="text-align:left">排查线上Agent抽风</td>
+<td style="text-align:left">Lecture 10至13、Lecture 15</td>
+<td style="text-align:left">对照作业2开源的104道失败轨迹复盘</td>
+</tr>
+<tr>
+<td style="text-align:left">补前沿论文与新方向</td>
+<td style="text-align:left">14段学生论文精讲、Lecture 16</td>
+<td style="text-align:left">重点看GEPA、MemAgent与主动式Agent</td>
+</tr>
+</table>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">自己动手时有两个细节要留神。两份作业都要自备API Key。作业2重度依赖Docker，用Apple Silicon的Mac跑SWE-bench镜像，因为只有x86_64版本，转译构建会明显偏慢。校外自学没有闭卷口试和同行互评，别跑绿单测就停下，照着设计复盘自己写一遍，收获大得多。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">最后</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">这两年学Agent的人很多，常见路子是先装框架、抄模板，十分钟拼出个能跑的Demo。遇到卡壳的地方，顺手交给AI补全。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">斯坦福这门课却往回退了一步。先撤掉所有现成框架，让你从纯文本接口起步，自己搭起循环和上下文。平时写作业鼓励用AI，交完却得脱稿坐到考官面前，把每处架构取舍当面讲清。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">框架每隔几个月就会换一茬，AI写代码只会越来越快。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">到最后真正留在工程师手里的，其实没那么多花活：脱离黑盒时，理得清系统怎么转；上线前，拿得出兜住质量的评测；AI写完代码后，还能站出来为每行负责。能把这些事踏实教明白的公开课，确实不多见。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">相关链接</span></h2>
+<ul style="color:#1e6bb8">
+<li>
+<section style="color:#66727d;font-size:13.5px;line-height:1.65;text-align:left;font-weight:normal">斯坦福CS329Z课程主页：https://cs329z.stanford.edu/</section>
+</li>
+<li>
+<section style="color:#66727d;font-size:13.5px;line-height:1.65;text-align:left;font-weight:normal">Stanford Online视频合集：https://www.youtube.com/playlist?list=PLPRcF5HR02_U</section>
+</li>
+<li>
+<section style="color:#66727d;font-size:13.5px;line-height:1.65;text-align:left;font-weight:normal">课程作业与104道开源评测题：https://github.com/cs329z</section>
+</li>
+</ul>
+<section style="font-size:16px;line-height:1.75;color:#24272b">
+<section></section>
+</section>
+</section>
+
+</div>
+<div class="post-foot">原文来源：<a href="https://www.52nlp.cn/ainlp-7b44b1a347bfff95ae30" target="_blank" rel="noopener">https://www.52nlp.cn/ainlp-7b44b1a347bfff95ae30</a></div>
+</article>
+</div>
+<button class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到顶部">↑</button>
+</body></html>

@@ -268,3 +268,38 @@
 - 文章：《Anthropic悄悄造了门新语言Rattle，压根没打算让人来学》（2026-12-19）
 - 来源：https://www.52nlp.cn/ainlp-f3f67b82bf7dcb10c14a（AINLP 官方同步站 52nlp.cn；微信原文链接未检索到，正文同源）
 - 目录：`wechat-article/anthropic-rattle/`（正文 HTML + assets/ 本地图片）
+
+
+## kimi-k32-flash 文章归档
+
+- 文章：《Kimi发布K3.2 Flash：总分追平自家Pro，输出却多吐3.4倍》（2026-12-22）
+- 来源：https://www.52nlp.cn/ainlp-2d415e1da78110cdc1c4（AINLP 官方同步站 52nlp.cn；微信原文链接未检索到，正文同源）
+- 目录：`wechat-article/kimi-k32-flash/`（正文 HTML + assets/ 本地图片）
+
+
+## stanford-cs329z-agent-course 文章归档
+
+- 文章：《斯坦福Agent工程课全公开：禁掉所有框架，逼学生手搓Agent》（2026-12-22）
+- 来源：https://www.52nlp.cn/ainlp-7b44b1a347bfff95ae30（AINLP 官方同步站 52nlp.cn；微信原文链接未检索到，正文同源）
+- 目录：`wechat-article/stanford-cs329z-agent-course/`（正文 HTML + assets/ 本地图片）
+
+
+## gpt-ada-voyager 文章归档
+
+- 文章：《OpenAI发布最强模型GPT-Ada，但这次不向普通人开放了》（2026-12-22）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459773&idx=1&sn=92912ff591ef882e439a4c3d331c839d&chksm=bf1adf6a1c2494b88a1a4511a3dd374d8f8bdb350e8942e9c75ef98bafddd773a1888d579683
+- 目录：`wechat-article/gpt-ada-voyager/`（正文 HTML + assets/ 本地图片）
+
+
+## opus-56-prompting-guide 文章归档
+
+- 文章：《Anthropic官方指南：如何用好Opus 5.6》（2026-12-22）
+- 来源：https://www.52nlp.cn/ainlp-5937b10be693d6da8f42（AINLP 官方同步站 52nlp.cn；微信原文链接未检索到，正文同源）
+- 目录：`wechat-article/opus-56-prompting-guide/`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## claude-opus-sonnet-56 文章归档
+
+- 文章：《Anthropic发布Claude Opus 5.6与Sonnet 5.6：登顶AA第一，价格不变》（2026-12-22）
+- 来源：https://www.52nlp.cn/ainlp-498518fee35bc9294cd9（AINLP 官方同步站 52nlp.cn；微信原文链接未检索到，正文同源）
+- 目录：`wechat-article/claude-opus-sonnet-56/`（正文 HTML + assets/ 本地图片）

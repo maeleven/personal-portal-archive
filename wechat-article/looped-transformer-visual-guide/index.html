@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>循环Transformer图解：让模型多想几轮</title>
+<meta name="description" content="Maarten Grootendorst围绕Inkling 2 Mini和GLM-5.4，图解循环Transformer的机制与设计取舍，以下是全文翻译。 原文：A Visual Guide to Looped Transformers 作者：Maarten Grootendorst｜2026年12月22日 探索会循环的大语言模型！ 提升大语言模型的性能，通">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb;--code:#f2f4f7;--kw:#0550ae;--str:#0a3069}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff;--code:#262a32;--kw:#79c0ff;--str:#a5d6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+.post-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.post-meta{font-size:13px;color:var(--sub);margin-bottom:8px}
+.post h1{font-size:25px;margin:0 0 10px;line-height:1.45}
+.post-body{font-size:15px;overflow-wrap:anywhere}
+.post-body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.post-body p,.post-body section,.post-body li{margin:12px 0}
+.post-body strong{color:var(--accent)}
+.post-body a{color:var(--accent)}
+.post-body table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.post-body th,.post-body td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.post-body th{background:var(--code)}
+.post-body pre{background:var(--code);border-radius:8px;padding:14px;font-size:13px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;line-height:1.6;border:1px solid var(--line)}
+.post-body code{background:var(--code);border-radius:4px;padding:2px 5px;font-size:13px;color:var(--fg)}
+.post-body pre code{background:transparent;padding:0;color:var(--fg);display:block}
+.post-body h2,.post-body h3{color:var(--accent);margin-top:26px}
+.post-body .kwd{color:var(--kw);font-weight:600}.post-body .str{color:var(--str)}
+.post-body blockquote{margin:14px 0;padding:10px 16px;border-left:4px solid var(--accent);background:var(--code);color:var(--sub);border-radius:0 6px 6px 0}
+.post-body figcaption{font-size:13px;color:var(--sub);text-align:center;margin:6px 0 14px}
+.post-foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);word-break:break-all}
+.post-foot a{color:var(--accent)}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:14px}
+.crumb a{color:var(--accent);text-decoration:none}
+@media(max-width:640px){.post{padding:20px}.post h1{font-size:20px}}
+</style>
+</head><body><div class="wrap">
+<div class="crumb"><a href="../../index.html">公众号归档</a> / <a href="../index.html">AINLP</a> / 本文</div>
+<article class="post">
+<div class="post-head">
+<div class="post-meta">AINLP · 2026-12-23 · AINLP 官方同步站 52nlp.cn（微信原文链接未检索到，正文同源）</div>
+<h1>循环Transformer图解：让模型多想几轮</h1>
+</div>
+<div class="post-body">
+<section style="font-size:16px;color:#3d3e3b;line-height:1.82;text-align:justify">
+<p style="font-size:16px;line-height:1.82;text-align:justify">Maarten Grootendorst围绕Inkling 2 Mini和GLM-5.4，图解循环Transformer的机制与设计取舍，以下是全文翻译。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify"><strong style="font-weight:700">原文：A Visual Guide to Looped Transformers</strong></p>
+<p style="font-size:16px;line-height:1.82;text-align:justify"><strong style="font-weight:700">作者：Maarten Grootendorst｜2026年12月22日</strong></p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">探索会循环的大语言模型！</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">提升大语言模型的性能，通常依靠两类扩展规律：增加模型规模，例如堆叠更多层；或者增强推理能力，例如生成更长、质量更高的思维链。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">随着Thinking Machines Lab的<a href="https://thinkingmachines.ai/news/inkling-2-mini/">Inkling 2 Mini</a>[1]和Z.ai的<a href="https://www.z.ai/blog/glm-5-4">GLM-5.4</a>[2]发布，开源领域开始关注第三种方法。GLM-5.4尚未开放权重，希望很快就会开放。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">这两个模型都围绕循环Transformer构建。</p>
+<figure><img alt="左：Inkling 2 Mini，约260亿总参数、激活30亿；右：GLM-5.4，约7500亿总参数、激活400亿。循环核心分别重复3轮和2轮。" decoding="async" src="assets/looped-transformer-visual-guide_img00.png" style="max-width:100%;height:auto"/><figcaption style="font-size:12.5px;line-height:1.65;text-align:center">左：Inkling 2 Mini，约260亿总参数、激活30亿；右：GLM-5.4，约7500亿总参数、激活400亿。循环核心分别重复3轮和2轮。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;text-align:justify">循环Transformer会让token反复通过同一组解码器多次，不再只沿着一串各自拥有独立权重的解码器层依次前进。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">探索这些架构让我很开心。我想，弄清它们怎样工作、循环Transformer有哪些特别之处，应该也能帮到一些读者。本指南会用30多幅自制插图，带你了解这些机制。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">我们从头开始，看看循环Transformer怎样工作。;)</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;text-align:left">什么是循环Transformer</span></h2>
+<p style="font-size:16px;line-height:1.82;text-align:justify">要理解循环Transformer，先要看标准的仅解码器Transformer。提示词经过分词、转换为token嵌入后，这些表示会依次通过多组各自拥有独立权重的解码器层。</p>
+<figure><img alt="token嵌入经过解码器，再通过RMSNorm与语言模型头输出预测。解码器内部包含RMSNorm、自注意力与前馈网络。" decoding="async" src="assets/looped-transformer-visual-guide_img01.png" style="max-width:100%;height:auto"/><figcaption style="font-size:12.5px;line-height:1.65;text-align:center">token嵌入经过解码器，再通过RMSNorm与语言模型头输出预测。解码器内部包含RMSNorm、自注意力与前馈网络。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;text-align:justify">每个解码器都有自己的权重，按顺序依次运行。这一直是扩展模型规模的好方法：想增加参数，就多加几层！</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">把这叠解码器层展开，就能看到它们怎样逐个处理信息。每个解码器接收上一层的隐藏状态，用自己独有的权重改进它，再把更新后的状态传给下一层。</p>
+<figure><img alt="" decoding="async" src="assets/looped-transformer-visual-guide_img02.png" style="max-width:100%;height:auto"/></figure>
+<p style="font-size:16px;line-height:1.82;text-align:justify">不过，堆叠层数需要付出代价。解码器堆得太多，运行时就需要太多显存；解码器太少，模型的表现又不够好。</p>
+<figure><img alt="" decoding="async" src="assets/looped-transformer-visual-guide_img03.png" style="max-width:100%;height:auto"/></figure>
+<p style="font-size:16px;line-height:1.82;text-align:justify">这让扩展规模陷入两难：不断增加解码器层，模型就越来越难运行；减少层数，性能又会下降。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">循环Transformer基本上同时解决了这两个问题。它把同一叠解码器层分成三组：</p>
+<ul>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700">前奏层（Prelude）</strong>：位于开头、不参与循环的解码器。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700">循环核心（Core）</strong>：位于中间、重复运行R次的一组解码器。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700">尾声层（Coda）</strong>：位于末尾、不参与循环的解码器。</section>
+</li>
+</ul>
+<p style="font-size:16px;line-height:1.82;text-align:justify">假设一个模型共有8个解码器层，包含以下部分：</p>
+<ul>
+<li style="font-size:16px;line-height:1.72">
+<section>前奏层：2层。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>循环核心：4层。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>尾声层：2层。</section>
+</li>
+</ul>
+<p style="font-size:16px;line-height:1.82;text-align:justify">把一次前向传播在模型中的完整流程画出来，大致如下：</p>
+<figure><img alt="8个真实层展开后执行16层：2层前奏、4层循环核心重复3次、2层尾声。" decoding="async" src="assets/looped-transformer-visual-guide_img04.png" style="max-width:100%;height:auto"/><figcaption style="font-size:12.5px;line-height:1.65;text-align:center">8个真实层展开后执行16层：2层前奏、4层循环核心重复3次、2层尾声。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;text-align:justify">可以看到，这三个阶段用的都是普通解码器，区别在于每个解码器执行多少次。外侧的解码器只运行一次，中间的解码器反复循环。让外侧层保持不循环，通常能更好地兼顾速度和性能。[3]</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">具体来说：</p>
+<ul>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700">早期层，也就是前奏层</strong>：负责编码输入信息。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700">中间层，也就是循环核心</strong>：在多轮循环中反复改进隐藏状态。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700">后期层，也就是尾声层</strong>：把改进后的状态转换成下一个token的预测。</section>
+</li>
+</ul>
+<p style="font-size:16px;line-height:1.82;text-align:justify">因此，每轮循环内的4个解码器，仍像普通Transformer一样逐个执行。解码器的权重保持不变，隐藏状态则在每轮循环中持续变化。</p>
+<figure><img alt="" decoding="async" src="assets/looped-transformer-visual-guide_img05.png" style="max-width:100%;height:auto"/></figure>
+<p style="font-size:16px;line-height:1.82;text-align:justify">这种循环方式让我想起了循环神经网络（RNN）。RNN沿序列时间横向循环，逐个token更新同一个隐藏状态。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">循环Transformer仍然通过自注意力并行处理token，但它沿解码器深度纵向循环。</p>
+<figure><img alt="" decoding="async" src="assets/looped-transformer-visual-guide_img06.png" style="max-width:100%;height:auto"/></figure>
+<p style="font-size:16px;line-height:1.82;text-align:justify">循环Transformer也需要付出代价！让一组解码器循环3次，所需计算量仍是只运行这组解码器一次的3倍。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">这里有一项需要权衡的取舍：循环能节省存放参数所需的显存，却不会减少实际计算量。因此，当内存是瓶颈时，循环Transformer尤其有用。之后仍可以通过在循环核心中加入更多拥有独立权重的解码器层，继续扩展模型。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">有意思的是，在显存固定时，循环Transformer能获得更好的性能，因为存放在显存中的解码器可以反复使用。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">如果固定的是FLOPs，也就是计算量，普通Transformer通常表现更好。循环模型执行的解码器步骤虽然一样多，实际拥有的解码器却更少。因此，普通模型拥有更多互不共享的参数。</p>
+<figure><img alt="" decoding="async" src="assets/looped-transformer-visual-guide_img07.png" style="max-width:100%;height:auto"/></figure>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;text-align:left">潜空间推理</span></h2>
+<p style="font-size:16px;line-height:1.82;text-align:justify">有了解码器循环机制，我们再来看看，每轮循环中究竟发生了什么。为什么要反复使用同一组解码器？</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">原因主要与潜空间推理有关。我们一再看到，更多、质量更高的推理，通常能带来更好的答案。扩展推理有三种方式：</p>
+<ul>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700">思维链</strong>：增加最终答案之前生成的推理token数量。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700">潜空间推理</strong>：用潜在向量承载推理，扩展隐藏状态上的计算。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700">循环Transformer</strong>：反复运行解码器，把更多计算量用于处理输入。</section>
+</li>
+</ul>
+<figure><img alt="思维链和连续潜空间推理都会延长序列；循环Transformer在固定序列长度下增加深度。" decoding="async" src="assets/looped-transformer-visual-guide_img08.png" style="max-width:100%;height:auto"/><figcaption style="font-size:12.5px;line-height:1.65;text-align:center">思维链和连续潜空间推理都会延长序列；循环Transformer在固定序列长度下增加深度。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;text-align:justify">思维链通过增加模型生成的token序列长度来扩展推理。Coconut[4]等潜空间推理方法，则把连续的隐藏状态作为下一次输入的嵌入。循环Transformer保持序列长度不变，在生成单个token的步骤内部反复迭代。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">那么，隐藏状态在这些重复的循环中，究竟发生了什么？</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">研究发现，这些循环的行为类似于迭代改进算法，见参考文献[5]、[6]和[7]。它们让注意力层与前馈层反复衡量上下文，持续让下一个token的概率分布变得更集中。</p>
+<figure><img alt="第1轮置信度较低，概率分散；第2轮分布收窄，偏向36；第3轮高置信度锁定36。" decoding="async" src="assets/looped-transformer-visual-guide_img09.png" style="max-width:100%;height:auto"/><figcaption style="font-size:12.5px;line-height:1.65;text-align:center">第1轮置信度较低，概率分散；第2轮分布收窄，偏向36；第3轮高置信度锁定36。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;text-align:justify">在这个例子中，第1轮循环通过一组解码器后，概率仍分散在不同token上，置信度相对较低。循环次数增加后，模型对答案的置信度大幅提高。效果就像增加更多解码器，不断改进答案！</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">这种方法可以提升性能，却基本不会增加存放在模型参数中的知识。毕竟，模型并没有变大。因此，我们需要区分知识容量与知识运用能力。</p>
+<figure><img alt="左：知识容量，记住的事实；右：知识运用能力，多步逻辑与代码。" decoding="async" src="assets/looped-transformer-visual-guide_img10.png" style="max-width:100%;height:auto"/><figcaption style="font-size:12.5px;line-height:1.65;text-align:center">左：知识容量，记住的事实；右：知识运用能力，多步逻辑与代码。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;text-align:justify">额外循环对性能很有帮助，但不会像增加总参数量那样，增添模型记住的事实。因此，SimpleQA这类以知识为主的基准，并不会从循环中受益。循环尤其擅长的是需要运用已有知识的任务。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">循环特别有吸引力的一点，是你可以决定让某一组解码器，也就是循环核心，重复运行多少次。增加循环次数，就能扩展测试时计算量。</p>
+<figure><img alt="存放同一套权重，循环1、2、3、4轮，对应24、36、48、60层有效深度。" decoding="async" src="assets/looped-transformer-visual-guide_img11.png" style="max-width:100%;height:auto"/><figcaption style="font-size:12.5px;line-height:1.65;text-align:center">存放同一套权重，循环1、2、3、4轮，对应24、36、48、60层有效深度。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;text-align:justify">循环还有一个好处：对于很容易预测的token，可以提前退出。文本里经常出现“the”“this”这类常见词，模型不必花太多时间思考。有了循环机制，当模型对预测已经足够有信心时，就能提前停止。ACT[8]、Ouro[9]和Mixture-of-Recursions（MoR）[10]等论文都探索过这一做法。</p>
+<figure><img alt="" decoding="async" src="assets/looped-transformer-visual-guide_img12.png" style="max-width:100%;height:auto"/></figure>
+<p style="font-size:16px;line-height:1.82;text-align:justify">容易处理的提示词token，只经历一轮循环就会退出；更难的位置会继续在共享的循环解码器中迭代，之后再给出最终答案。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;text-align:left">循环如何衔接</span></h2>
+<p style="font-size:16px;line-height:1.82;text-align:justify">把一组解码器循环几次，似乎就完成了。但事情果然没有这么简单。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">直接让解码器循环的一个大问题，是激活值爆炸。反复运行同一组解码器时，隐藏状态的激活值会迅速累积，逐渐偏离训练时的分布。毕竟，普通模型训练时，信息只沿一条层序列向前传播。循环会让这条持续更新隐藏状态的信息流变得不稳定。</p>
+<figure><img alt="" decoding="async" src="assets/looped-transformer-visual-guide_img13.png" style="max-width:100%;height:auto"/></figure>
+<p style="font-size:16px;line-height:1.82;text-align:justify">2025年，Geiping等人推广了一种称为“锚点”的方法。[11]每轮循环开始时，都重新使用前奏层的输出，让隐藏状态保持稳定。重新注入前奏层输出，有助于稳定小模型。</p>
+<figure><img alt="" decoding="async" src="assets/looped-transformer-visual-guide_img14.png" style="max-width:100%;height:auto"/></figure>
+<p style="font-size:16px;line-height:1.82;text-align:justify">这个方案仍不完美。如果循环内部的过程没有得到稳定控制，后期层仍会受到一定程度的“冲击”。</p>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;text-align:left">Inkling 2 Mini</span></h3>
+<p style="font-size:16px;line-height:1.82;text-align:justify"><a href="https://thinkingmachines.ai/news/inkling-2-mini/">Inkling 2 Mini</a>在这种每轮从前奏层重新开始的思路上，进一步设计了跨循环传递信息的方式。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">要理解它的循环怎样共享信息，需要先了解一个较新的组件：分块注意力残差（Block Attention Residuals，Block AttnRes）。[12]</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">普通Transformer的每个解码器都有一条残差连接，用加法把该解码器的输入，直接加到它输出的隐藏状态上。这条连接让梯度更容易在模型中传播，同时避免信息发生太大变化。不过，层数足够深时，早期输出的作用终究会被稀释。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">注意力残差采用了另一种处理残差连接的方式。每个解码器用softmax注意力给此前的输出分配权重，取代一视同仁的直接相加。它通过一个学得的查询向量，检查早期隐藏状态，计算每个token对应的注意力权重，决定保留每个早期输出的多少信息。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">每个解码器都这样做，开销很快就会变大。分块注意力残差因此把解码器分成若干块，只对每一块做这样的加权。</p>
+<figure><img alt="" decoding="async" src="assets/looped-transformer-visual-guide_img15.png" style="max-width:100%;height:auto"/></figure>
+<p style="font-size:16px;line-height:1.82;text-align:justify">Inkling 2 Mini把中间12个解码器组成的循环核心运行3轮，并通过分块注意力残差，把信息从上一轮传到下一轮。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">与前奏层锚定类似，每轮都从前奏层输出重新开始，不直接接收上一轮末尾未经处理的输出。区别在于，上一轮信息怎样进入下一轮：第1轮运行时，分块注意力残差会保存各个解码器块的输出。第2轮运行时，第1轮保存的这些块输出，会从侧面传入每个参与循环的解码器，不必只在循环开始前统一加一次。</p>
+<figure><img alt="" decoding="async" src="assets/looped-transformer-visual-guide_img16.png" style="max-width:100%;height:auto"/></figure>
+<p style="font-size:16px;line-height:1.82;text-align:justify">每个循环解码器内部，模型会分别为Q、K、V和混合专家模块，混合当前隐藏状态x与上一轮保存的块输出m，不把这些保存的输出合并成一个共用向量。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">这4条路径各有一个低秩门，秩为64。训练开始时，每个门都关闭；随着模型学会需要多少上一轮的信息，这些门会逐渐打开。</p>
+<figure><img alt="" decoding="async" src="assets/looped-transformer-visual-guide_img17.png" style="max-width:100%;height:auto"/></figure>
+<p style="font-size:16px;line-height:1.82;text-align:justify">每个门内部都有一些计算。首先，把x和m这两个隐藏状态压缩到更低维，减少参数量；再将其投影回高维，得到两个控制向量f和g。这两个向量通过<code style="font-size:14px">(1-f)x+gm</code>混合输入，控制门的关闭与打开。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">训练开始时，f和g都为0，所以门处于关闭状态：<code style="font-size:14px">1x+0m=x</code>，上一轮的信息不会传进来。这能避免“激活冲击”，让模型逐渐打开门，把当前隐藏状态与上一轮的信息混合。</p>
+<figure><img alt="" decoding="async" src="assets/looped-transformer-visual-guide_img18.png" style="max-width:100%;height:auto"/></figure>
+<p style="font-size:16px;line-height:1.82;text-align:justify">给混合专家模块单独设置一个门，有充分的理由。当路由器在不同循环中看到相似的隐藏状态时，往往每次都会选中完全相同的专家。给混合专家模块独立的门后，输入会在循环之间发生变化，从而激活不同的专家。</p>
+<figure><img alt="" decoding="async" src="assets/looped-transformer-visual-guide_img19.png" style="max-width:100%;height:auto"/></figure>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;text-align:left">GLM-5.4</span></h3>
+<p style="font-size:16px;line-height:1.82;text-align:justify"><a href="https://www.z.ai/blog/glm-5-4">GLM-5.4</a>采用了另一种跨循环衔接方式。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">它通过一些小门，决定每个token的隐藏状态更新多少，不使用前奏层输出来衔接循环。这些门称为“逐token更新门”（Per-Token Update Gates），会随所处循环动态工作。第1轮以较小的隐藏状态改动，逐步建立上下文；后续循环则允许在更难的问题上作出更大的改动。</p>
+<figure><img alt="" decoding="async" src="assets/looped-transformer-visual-guide_img20.png" style="max-width:100%;height:auto"/></figure>
+<p style="font-size:16px;line-height:1.82;text-align:justify">这3种方法，也就是前奏层锚定、带低秩门的分块注意力残差、逐token更新门，解决的是同一类问题。缺少它们，循环次数增加后，激活值最终会完全偏离训练分布。核心思路是，通过锚定或门控等调节机制，逐步把隐藏状态推向更好的状态。《深度平衡模型》（Deep Equilibrium Models）[13]很适合延伸阅读：它探讨了怎样设定一个目标隐藏状态，并通过增加层数逐渐接近这个目标。</p>
+<figure><img alt="" decoding="async" src="assets/looped-transformer-visual-guide_img21.png" style="max-width:100%;height:auto"/></figure>
+<p style="font-size:16px;line-height:1.82;text-align:justify">当这些更新步长缩小到接近0，表示就已收敛到答案；继续循环，也几乎不会再有变化。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">把这3种方法放在一起，就能看清它们的区别：</p>
+<figure><img alt="" decoding="async" src="assets/looped-transformer-visual-guide_img22.png" style="max-width:100%;height:auto"/></figure>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;text-align:left">KV缓存</span></h2>
+<p style="font-size:16px;line-height:1.82;text-align:justify">稳定激活值和MoE路由之后，循环Transformer仍有一个主要瓶颈：KV缓存。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">普通Transformer会缓存Key和Value张量，让已经处理过的token不必重新计算，从而加速生成。但在循环Transformer中，隐藏状态每经过一轮循环解码器就会变化，每轮因此都会产生不同的Key和Value。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">结果就是，每轮都单独保存一份缓存，会占用相当多的内存！</p>
+<figure><img alt="" decoding="async" src="assets/looped-transformer-visual-guide_img23.png" style="max-width:100%;height:auto"/></figure>
+<p style="font-size:16px;line-height:1.82;text-align:justify">提示词较短时，这当然不是什么大问题。不过，Inkling 2 Mini和GLM-5.4都有100万token的上下文窗口。把100万token的KV缓存再扩大到3倍，显然不利于内存使用……</p>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;text-align:left">Inkling 2 Mini</span></h3>
+<p style="font-size:16px;line-height:1.82;text-align:justify">Thinking Machines Lab通过混合注意力缩减KV缓存，抵消多轮循环增加的开销。每轮只使用2层全局注意力，另外10层局部注意力承担大部分处理；局部注意力采用1024个token的滑动窗口。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">局部注意力与全局注意力的比例为5∶1，因此每轮KV缓存都能比所有层使用全局注意力时更小。</p>
+<figure><img alt="每6层包含5层局部注意力和1层全局注意力，局部滑动窗口为1024个token。" decoding="async" src="assets/looped-transformer-visual-guide_img24.png" style="max-width:100%;height:auto"/><figcaption style="font-size:12.5px;line-height:1.65;text-align:center">每6层包含5层局部注意力和1层全局注意力，局部滑动窗口为1024个token。</figcaption></figure>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;text-align:left">GLM-5.4</span></h3>
+<p style="font-size:16px;line-height:1.82;text-align:justify">GLM-5.4在注意力层中结合了多头潜在注意力（MLA）与DeepSeek稀疏注意力（DSA），这与Inkling 2 Mini不同。它也深得多：循环核心有28层，Inkling 2 Mini则为12层。28层的每轮循环都单独保存一份全局缓存，开销很快就会变大。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">它采用混合缓存，让第2轮直接复用第1轮，避免保存两份全局KV缓存。第2轮同时读取第1轮产生的压缩全局KV缓存，以及DSA注意力的确切索引，省去开销可能很大的重新索引。随后，第2轮把自己生成的KV条目写入局部滑动窗口，只需要为最近的token增加缓存。</p>
+<figure><img alt="" decoding="async" src="assets/looped-transformer-visual-guide_img25.png" style="max-width:100%;height:auto"/></figure>
+<p style="font-size:16px;line-height:1.82;text-align:justify">这里的思路是，不同循环的KV缓存存在重叠。因此，第2轮只需增加一小段局部滑动窗口KV内存，无需复制整份全局缓存。这个局部窗口在实际中很关键：只复用第1轮缓存，会损害质量，因为邻近token需要更新后的Key和Value；再配上一个较小的每轮局部窗口，就能补回大部分质量损失。[3]</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">把两种方案放在一起，更容易理解它们的差异，以及为什么效果好：</p>
+<figure><img alt="直接循环：每轮保存一整份KV缓存；Inkling 2 Mini：每轮分别保存5∶1混合注意力缓存；GLM-5.4：共享全局KV，再加局部窗口。" decoding="async" src="assets/looped-transformer-visual-guide_img26.png" style="max-width:100%;height:auto"/><figcaption style="font-size:12.5px;line-height:1.65;text-align:center">直接循环：每轮保存一整份KV缓存；Inkling 2 Mini：每轮分别保存5∶1混合注意力缓存；GLM-5.4：共享全局KV，再加局部窗口。</figcaption></figure>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;text-align:left">其他方法</span></h3>
+<p style="font-size:16px;line-height:1.82;text-align:justify">其他近期设计进一步缩减了KV缓存。<a href="https://arxiv.org/abs/2507.10524">Mixture-of-Recursions（MoR）</a>[10]只为被路由到更深循环的token缓存Key和Value；<a href="https://arxiv.org/abs/2611.03998">NVIDIA Dory1.0-4B</a>[14]则只保留最后一轮的KV缓存，因此无论循环1轮、2轮还是4轮，内存占用都保持不变。</p>
+<figure><img alt="" decoding="async" src="assets/looped-transformer-visual-guide_img27.png" style="max-width:100%;height:auto"/></figure>
+<p style="font-size:16px;line-height:1.82;text-align:justify">两种方案都让KV缓存保持较小。Mixture-of-Recursions只给仍留在循环中的token增加缓存位置，Dory1.0-4B则直接丢弃早期缓存。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;text-align:left">训练</span></h2>
+<p style="font-size:16px;line-height:1.82;text-align:justify">有了不会引发“冲击”的循环，以及高效的KV缓存，我们已经在探索循环Transformer的路上走了很远！不过，还缺最后一块：训练。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">循环Transformer究竟怎样训练？</p>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;text-align:left">Inkling 2 Mini</span></h3>
+<p style="font-size:16px;line-height:1.82;text-align:justify">Thinking Machines Lab完全从头训练Inkling 2 Mini。训练之前，它们把前面提过的秩为64的门初始化为0。之后，门在训练中逐渐打开，让循环不会给模型带来“冲击”。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">模型这样完成预训练之后，它们大幅裁剪专家数量，从384个降到128个。目标是得到一个更小的模型，能力与教师模型相当，速度却更快。为弥补剪枝带来的影响，它们使用教师模型提供的1万亿个蒸馏token。最后，再像通常的后训练流程一样，进行监督微调和强化学习。</p>
+<figure><img alt="" decoding="async" src="assets/looped-transformer-visual-guide_img28.png" style="max-width:100%;height:auto"/></figure>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;text-align:left">GLM-5.4</span></h3>
+<p style="font-size:16px;line-height:1.82;text-align:justify">GLM-5.4完全避开了从头预训练一个循环模型！</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">它从已经训练好的GLM-5检查点出发。这个模型有78层，它们在训练中选择让中间28层循环。以已有基础模型继续训练，昂贵的预训练工作就已经完成了大半。前面提过，循环主要帮助提升性能，不会增加知识容量。它们似乎把这一点贯彻得很直接，把循环放到了训练的后期阶段。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">让中间28层循环之后，模型的有效层数从78层增加到106层。实际拥有的层数仍然相同，两个模型都是78层。</p>
+<figure><img alt="" decoding="async" src="assets/looped-transformer-visual-guide_img29.png" style="max-width:100%;height:auto"/></figure>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;text-align:left">结语</span></h2>
+<p style="font-size:16px;line-height:1.82;text-align:justify">看过30幅左右的图后，我们再看看这些循环Transformer带来了什么。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">Inkling 2 Mini开放了权重，这让它特别有吸引力：你可以直接打开模型，查看内部怎样工作。模型实际有24个解码器层，循环核心重复3轮后，有效深度达到48层。有意思的是，这与它不循环的同系列模型Inkling 2 Small的层数一样；后者接近6000亿参数，深度为48层！</p>
+<figure><img alt="Inkling 2 Mini包含6层前奏、12层循环核心和6层尾声，共24个真实层。核心重复3轮后，有效深度达到48层，与Inkling 2 Small相同。" decoding="async" src="assets/looped-transformer-visual-guide_img30.png" style="max-width:100%;height:auto"/><figcaption style="font-size:12.5px;line-height:1.65;text-align:center">Inkling 2 Mini包含6层前奏、12层循环核心和6层尾声，共24个真实层。核心重复3轮后，有效深度达到48层，与Inkling 2 Small相同。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;text-align:justify">GLM-5.4则可以与采用基本相同架构的GLM-5 Base比较。它保留了78层，把中间的循环核心运行2轮，有效深度增加到106层。希望它们很快就能开放权重，让所有人都可以一探究竟。;)</p>
+<figure><img alt="" decoding="async" src="assets/looped-transformer-visual-guide_img31.png" style="max-width:100%;height:auto"/></figure>
+<p style="font-size:16px;line-height:1.82;text-align:justify">循环令人兴奋的地方，是它在原有扩展规律之外，又带来了一种新的扩展方式：直接增加循环次数。原有的扩展规律，可以参阅《<a href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-reasoning-llms">推理大语言模型图解</a>》。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">循环Transformer能在不增加参数显存占用的情况下提升性能，对许多显存有限的用户尤其有帮助！</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">想看到更多这样的可视化，也支持本通讯继续写下去，可以看看我们写的那本<a href="https://ai-agents-book.com/">AI Agent图解书</a>！</p>
+<figure><img alt="" decoding="async" src="assets/looped-transformer-visual-guide_img32.png" style="max-width:100%;height:auto"/></figure>
+<p style="font-size:16px;line-height:1.82;text-align:justify">可访问本书<a href="https://ai-agents-book.com/">官方网站</a>，也可在<a href="https://www.amazon.com/Illustrated-Guide-AI-Agents-Concepts/dp/B0GTYL2QSJ">Amazon</a>订购。全部代码已上传<a href="https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents">GitHub</a>。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;text-align:left">参考文献</span></h2>
+<ol>
+<li style="font-size:16px;line-height:1.72">
+<section>Thinking Machines Lab：《Inkling 2 Mini》，2026年。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Z.ai：《GLM-5.4：我们的首个循环Transformer，迈向通用编程》，Z.ai博客，2026年。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Chanakya Ekbote等：《如何让Transformer循环：循环扩展、专业化与并行推理》，arXiv:2610.40325，2026年。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Shibo Hao等：《训练大语言模型在连续潜在空间中推理》，arXiv:2412.06769，2024年。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Angeliki Giannou等：《把循环Transformer用作可编程计算机》，arXiv:2301.13196，2023年。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Liu Yang等：《循环Transformer更善于学习“学习算法”》，arXiv:2311.12424，2023年。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Ying Fan等：《用于长度泛化的循环Transformer》，arXiv:2409.15647，2024年。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Alex Graves：《循环神经网络的自适应计算时间》，arXiv:1603.08983，2016年。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Rui-Jie Zhu等：《通过循环语言模型扩展潜空间推理》，arXiv:2510.25741，2025年。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Sangmin Bae等：《递归混合：学习动态递归深度，实现自适应token级计算》，arXiv:2507.10524，2025年。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Jonas Geiping等：《通过潜空间推理扩展测试时计算：循环深度方法》，arXiv:2502.05171，2025年。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Kimi Team等：《注意力残差》，arXiv:2603.15031，2026年。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Shaojie Bai、J. Zico Kolter、Vladlen Koltun：《深度平衡模型》，arXiv:1909.01377，2019年。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Maxim Fishman等：《Dory1.0-4B：循环归一化GPT》，arXiv:2611.03998，2026年。</section>
+</li>
+</ol>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;text-align:left">相关链接</span></h2>
+<ul>
+<li>
+<section style="font-size:13.5px;line-height:1.65;text-align:left;font-weight:normal"><a href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-looped-transformers">原文：A Visual Guide to Looped Transformers</a></section>
+</li>
+<li>
+<section style="font-size:13.5px;line-height:1.65;text-align:left;font-weight:normal"><a href="https://thinkingmachines.ai/news/inkling-2-mini/">Inkling 2 Mini介绍</a></section>
+</li>
+<li>
+<section style="font-size:13.5px;line-height:1.65;text-align:left;font-weight:normal"><a href="https://www.z.ai/blog/glm-5-4">GLM-5.4介绍</a></section>
+</li>
+</ul>
+
+</section>
+</div>
+<div class="post-foot">原文来源：<a href="https://www.52nlp.cn/ainlp-e383225d78d10fe1d337" target="_blank" rel="noopener">https://www.52nlp.cn/ainlp-e383225d78d10fe1d337</a></div>
+</article>
+</div>
+<button class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到顶部">↑</button>
+</body></html>

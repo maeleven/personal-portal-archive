@@ -303,3 +303,30 @@
 - 文章：《Anthropic发布Claude Opus 5.6与Sonnet 5.6：登顶AA第一，价格不变》（2026-12-22）
 - 来源：https://www.52nlp.cn/ainlp-498518fee35bc9294cd9（AINLP 官方同步站 52nlp.cn；微信原文链接未检索到，正文同源）
 - 目录：`wechat-article/claude-opus-sonnet-56/`（正文 HTML + assets/ 本地图片）
+
+## anthropic-model-8-rsi 文章归档
+
+- 文章：《Anthropic新模型Model 8曝光！AI主导51%研发，代码修改近乎全自动》（2026-12-23）
+- 来源：https://www.52nlp.cn/ainlp-ed245cfeec1005da94ee（AINLP 官方同步站 52nlp.cn；微信原文链接未检索到，正文同源）
+- 目录：`wechat-article/anthropic-model-8-rsi/`（正文 HTML + assets/ 本地图片）
+
+
+## looped-transformer-visual-guide 文章归档
+
+- 文章：《循环Transformer图解：让模型多想几轮》（2026-12-23）
+- 来源：https://www.52nlp.cn/ainlp-e383225d78d10fe1d337（AINLP 官方同步站 52nlp.cn；微信原文链接未检索到，正文同源）
+- 目录：`wechat-article/looped-transformer-visual-guide/`（正文 HTML + assets/ 本地图片）
+
+
+## gemini-posttraining-vp-review 文章归档
+
+- 文章：《谷歌后训练VP复盘：10万工程师盲测，把掉队的Gemini拉回前沿》（2026-12-23）
+- 来源：https://www.52nlp.cn/ainlp-b8784bc7ff0735550f8f（AINLP 官方同步站 52nlp.cn；微信原文链接未检索到，正文同源）
+- 目录：`wechat-article/gemini-posttraining-vp-review/`（正文 HTML + assets/ 本地图片）
+
+
+## gemini-deepmind-posttraining-interview 文章归档
+
+- 文章：《Google DeepMind访谈：我们是如何让Gemini重回前沿的》（2026-12-23）
+- 来源：https://www.52nlp.cn/ainlp-e46ef2391098b7a687cd（AINLP 官方同步站 52nlp.cn；微信原文链接未检索到，正文同源）
+- 目录：`wechat-article/gemini-deepmind-posttraining-interview/`（正文 HTML + assets/ 本地图片）

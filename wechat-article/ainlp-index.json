@@ -363,6 +363,42 @@
       "images": 5,
       "pre": 0,
       "text_len": 4856
+    },
+    {
+      "title": "Anthropic新模型Model 8曝光！AI主导51%研发，代码修改近乎全自动",
+      "url": "https://www.52nlp.cn/ainlp-ed245cfeec1005da94ee",
+      "slug": "anthropic-model-8-rsi",
+      "pub": "2026-12-23",
+      "file": "wechat-article/anthropic-model-8-rsi/index.html",
+      "images": 7,
+      "pre": 0
+    },
+    {
+      "title": "循环Transformer图解：让模型多想几轮",
+      "url": "https://www.52nlp.cn/ainlp-e383225d78d10fe1d337",
+      "slug": "looped-transformer-visual-guide",
+      "pub": "2026-12-23",
+      "file": "wechat-article/looped-transformer-visual-guide/index.html",
+      "images": 33,
+      "pre": 0
+    },
+    {
+      "title": "谷歌后训练VP复盘：10万工程师盲测，把掉队的Gemini拉回前沿",
+      "url": "https://www.52nlp.cn/ainlp-b8784bc7ff0735550f8f",
+      "slug": "gemini-posttraining-vp-review",
+      "pub": "2026-12-23",
+      "file": "wechat-article/gemini-posttraining-vp-review/index.html",
+      "images": 3,
+      "pre": 0
+    },
+    {
+      "title": "Google DeepMind访谈：我们是如何让Gemini重回前沿的",
+      "url": "https://www.52nlp.cn/ainlp-e46ef2391098b7a687cd",
+      "slug": "gemini-deepmind-posttraining-interview",
+      "pub": "2026-12-23",
+      "file": "wechat-article/gemini-deepmind-posttraining-interview/index.html",
+      "images": 1,
+      "pre": 0
     }
   ],
   "library": 256

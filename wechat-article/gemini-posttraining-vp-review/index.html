@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>谷歌后训练VP复盘：10万工程师盲测，把掉队的Gemini拉回前沿</title>
+<meta name="description" content="昨天，Google官方博客发了一篇专访，受访者是Google DeepMind副总裁Melvin Johnson。他在Google待了11年，现在负责整个Gemini系列的后训练。 开场他没绕弯子，直接承认了一件事：一年前Gemini 3底子不差，但在Agentic编程突然爆发时，谷歌确实出现了明显短板。 今年10月之后，节奏明显变了。Argon、Carbo">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb;--code:#f2f4f7;--kw:#0550ae;--str:#0a3069}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff;--code:#262a32;--kw:#79c0ff;--str:#a5d6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+.post-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.post-meta{font-size:13px;color:var(--sub);margin-bottom:8px}
+.post h1{font-size:25px;margin:0 0 10px;line-height:1.45}
+.post-body{font-size:15px;overflow-wrap:anywhere}
+.post-body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.post-body p,.post-body section,.post-body li{margin:12px 0}
+.post-body strong{color:var(--accent)}
+.post-body a{color:var(--accent)}
+.post-body table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.post-body th,.post-body td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.post-body th{background:var(--code)}
+.post-body pre{background:var(--code);border-radius:8px;padding:14px;font-size:13px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;line-height:1.6;border:1px solid var(--line)}
+.post-body code{background:var(--code);border-radius:4px;padding:2px 5px;font-size:13px;color:var(--fg)}
+.post-body pre code{background:transparent;padding:0;color:var(--fg);display:block}
+.post-body h2,.post-body h3{color:var(--accent);margin-top:26px}
+.post-body .kwd{color:var(--kw);font-weight:600}.post-body .str{color:var(--str)}
+.post-body blockquote{margin:14px 0;padding:10px 16px;border-left:4px solid var(--accent);background:var(--code);color:var(--sub);border-radius:0 6px 6px 0}
+.post-body figcaption{font-size:13px;color:var(--sub);text-align:center;margin:6px 0 14px}
+.post-foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);word-break:break-all}
+.post-foot a{color:var(--accent)}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:14px}
+.crumb a{color:var(--accent);text-decoration:none}
+@media(max-width:640px){.post{padding:20px}.post h1{font-size:20px}}
+</style>
+</head><body><div class="wrap">
+<div class="crumb"><a href="../../index.html">公众号归档</a> / <a href="../index.html">AINLP</a> / 本文</div>
+<article class="post">
+<div class="post-head">
+<div class="post-meta">AINLP · 2026-12-23 · AINLP 官方同步站 52nlp.cn（微信原文链接未检索到，正文同源）</div>
+<h1>谷歌后训练VP复盘：10万工程师盲测，把掉队的Gemini拉回前沿</h1>
+</div>
+<div class="post-body">
+<section style="font-size:16px;color:#3d3e3b;line-height:1.82;text-align:justify">
+<p style="font-size:16px;line-height:1.82;text-align:justify">昨天，Google官方博客发了一篇专访，受访者是Google DeepMind副总裁Melvin Johnson。他在Google待了11年，现在负责整个Gemini系列的后训练。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">开场他没绕弯子，直接承认了一件事：一年前Gemini 3底子不差，但在Agentic编程突然爆发时，谷歌确实出现了明显短板。</p>
+<figure><img alt="" decoding="async" src="assets/gemini-posttraining-vp-review_img00.jpg" style="max-width:100%;height:auto"/></figure>
+<p style="font-size:16px;line-height:1.82;text-align:justify">今年10月之后，节奏明显变了。Argon、Carbon、Hydrogen、Neon接连上线，上周又发了安全模型Titanium和主打高频负载的Helium。Google AI Ultra付费订阅量翻了一番以上，Gemini应用的使用量也冲上新高。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">从去年掉队到接连出牌，Melvin聊了不少很少对外细讲的一线后训练细节。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;text-align:left">小模型快跑接大基座</span></h2>
+<p style="font-size:16px;line-height:1.82;text-align:justify">Agentic编程掉队后，团队没有被外界杂音牵着走。他们沉下心从零重建编程与Agent数据、后训练配方，还有整套评测管线。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">大模型的试错周期长，直接在大基座上调配方太慢。团队把研发拆成了并行轨道。一边拿更小的Flash 3.5到3.8系列高频试错，压短反馈闭环，快速验证数据和RL配方。另一边同步推进谷歌迄今最大规模的预训练。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">等新基座就位，小模型上跑透的经验直接应用上去。加上芯片和模型团队提前数年协同设计的TPU与服务，几条轨道同时汇合，才有了10月以来的连续发布。</p>
+<figure><img alt="Gemini Helium在SWE-sweep上的单任务成本与得分表现（来源：Google官方博客）" decoding="async" src="assets/gemini-posttraining-vp-review_img01.png" style="max-width:100%;height:auto"/><figcaption style="font-size:12.5px;line-height:1.65;text-align:center">Gemini Helium在SWE-sweep上的单任务成本与得分表现（来源：Google官方博客）</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;text-align:justify">另一项关键动作，是把自家模型放进核心生产链路。超过10万名Google工程师，切到了Agent优先的工作流。连Melvin自己，也告别了用了10年的内部IDE。每天在真实代码库里跑盲测，规矩很简单：今天跑崩的案例，明天就变成新的训练任务。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;text-align:left">把模型脾气变成指标</span></h2>
+<p style="font-size:16px;line-height:1.82;text-align:justify">开发者夸Gemini Neon，常说它“用起来顺手”。在Melvin眼里，顺手得靠工程指标硬抠出来。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">团队从意图理解、执行、交互和交付四个维度测Agent，重点在两种毛病之间找平衡。一种叫“服务不足”（under-service），稍微碰钉子就早早交差放弃。另一种叫“越界执行”（overreach），只让它改个函数，它顺手把半个模块重写了。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">公开安全报告给出了一组结果：相比Gemini Carbon，Neon把服务不足率降了43%，越界执行率降了13%。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">上周发布的Gemini Helium，把这套工程纪律带进了高频轻量场景。它盯紧“单位token智能密度”：默认思考档位下，Helium追平了Hydrogen的最高智能分，输出token却少了40%以上。</p>
+<figure><img alt="Gemini Helium在Agents' Last Exam v1.1上的单任务成本与得分对比（来源：Google官方博客）" decoding="async" src="assets/gemini-posttraining-vp-review_img02.png" style="max-width:100%;height:auto"/><figcaption style="font-size:12.5px;line-height:1.65;text-align:center">Gemini Helium在Agents' Last Exam v1.1上的单任务成本与得分对比（来源：Google官方博客）</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;text-align:justify">在线上内部编程测试中，中等思考档位下，Helium的预估成本比Hydrogen低了20%到30%。在另一组线上内部编程测试里，开发者取消或回滚它所做修改的频率下降了40%。</p>
+<table style="font-size:14px;line-height:1.65">
+<tr>
+<th style="text-align:left;font-weight:700">模型与对比基线</th>
+<th style="text-align:left;font-weight:700">公布指标</th>
+<th style="text-align:left;font-weight:700">实际变化</th>
+</tr>
+<tr>
+<td style="text-align:left">Neon对比Carbon</td>
+<td style="text-align:left">服务不足降43%，越界执行降13%</td>
+<td style="text-align:left">减少过早放弃或擅自大改</td>
+</tr>
+<tr>
+<td style="text-align:left">Helium对比Hydrogen</td>
+<td style="text-align:left">追平最高智能分，输出少超40%</td>
+<td style="text-align:left">同等智能下响应更轻快</td>
+</tr>
+<tr>
+<td style="text-align:left">Helium内部线上编程</td>
+<td style="text-align:left">中等思考降本20%至30%（对比Hydrogen）</td>
+<td style="text-align:left">另一组测试中回滚率降40%</td>
+</tr>
+<tr>
+<td style="text-align:left">Helium内部安全评测</td>
+<td style="text-align:left">编程走捷径降至1.2%（Hydrogen为3.2%）</td>
+<td style="text-align:left">多步运行未对齐率低于千分之一</td>
+</tr>
+</table>
+<p style="font-size:16px;line-height:1.82;text-align:justify">它和旗舰的搭档模式也定得很明确。开放式复杂任务，交给Gemini Neon做规划和协调；下面并发派出一批Helium子Agent，去跑调研、查文件和限定范围内的代码实现。如今Helium也已落地日常产品，成为Gemini应用新版Agent的默认模型，同时接入了搜索AI模式和企业开发工具。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;text-align:left">绝不惩罚思维链</span></h2>
+<p style="font-size:16px;line-height:1.82;text-align:justify">聊到安全与对齐，Melvin打了个很实在的比方：没人会先把飞机和大桥造好，事后再往上拧安全零件。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">训练阶段，团队教Agent守住权限、不走捷径、标出未验证项，卡住时老实承认。这套训练先落出了评测结果：Neon未对齐动作率为0.09%，诚实度通过率99.2%，有2.45%的编程任务走了捷径。Helium把多步运行未对齐率压到千分之一以下，内部编程走捷径降到1.2%，明显低于Hydrogen的3.2%。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">部署到真实环境后，团队还叠了多层防护：权限隔离沙箱、拦截提示词注入的实时护栏，还有盯着动作和推理的自动化监控器。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">最硬的一条训练铁律就在监控器这里：绝不因为思维链内容去惩罚模型，也绝不为了绕过监控器做对抗优化。</p>
+<table style="font-size:14px;line-height:1.65">
+<tr>
+<th style="text-align:left;font-weight:700">环节</th>
+<th style="text-align:left;font-weight:700">团队做法</th>
+<th style="text-align:left;font-weight:700">背后考量</th>
+</tr>
+<tr>
+<td style="text-align:left">外部行为与结果</td>
+<td style="text-align:left">严格考核越界、走捷径与权限遵守</td>
+<td style="text-align:left">卡死最终动作的可靠性</td>
+</tr>
+<tr>
+<td style="text-align:left">思维链（CoT）内容</td>
+<td style="text-align:left">监控器照常观察，但训练绝不扣CoT分</td>
+<td style="text-align:left">保持推理原始透明，防模型学会隐藏捷径</td>
+</tr>
+</table>
+<p style="font-size:16px;line-height:1.82;text-align:justify">道理不复杂。打个比方，模型在草稿里刚冒出走捷径的念头，训练就立刻扣分，往往教不会它诚实，反而教它把念头藏起来。草稿写得滴水不漏，背地里照样偷懒。保住思维链透明，监控器才有东西可查。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">至于外界热议的递归自我改进（RSI），Melvin也泼了冷水。DeepMind内部仍是人类提点子、定实验，Agent只在人工监督下跑任务、分析结果。他们正通过前沿安全框架，盯紧机器学习研发的跃升与失控风险，确保人类牢牢掌舵。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;text-align:left">最后</span></h2>
+<p style="font-size:16px;line-height:1.82;text-align:justify">10万工程师的内部盲测飞轮，普通团队确实复刻不了。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">但这场复盘里，真能搬回自己项目里的做法，其实和算力规模关系没那么大。先拿小模型跑顺数据和评测闭环，把“服务不足”和“越界乱改”拆成可追踪指标，再在Agent监控上克制住惩罚思维链的冲动。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">各家都在卷下一个大模型的发布日期。真决定Agent能不能进生产环境的，往往藏在这些不起眼的工程纪律里。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;text-align:left">相关链接</span></h2>
+<ul>
+<li>
+<section style="font-size:13.5px;line-height:1.65;text-align:left;font-weight:normal">Google DeepMind官方访谈原文：https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/</section>
+</li>
+<li>
+<section style="font-size:13.5px;line-height:1.65;text-align:left;font-weight:normal">Gemini Helium官方发布博客：https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/</section>
+</li>
+</ul>
+
+</section>
+</div>
+<div class="post-foot">原文来源：<a href="https://www.52nlp.cn/ainlp-b8784bc7ff0735550f8f" target="_blank" rel="noopener">https://www.52nlp.cn/ainlp-b8784bc7ff0735550f8f</a></div>
+</article>
+</div>
+<button class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到顶部">↑</button>
+</body></html>

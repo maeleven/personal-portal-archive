@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anthropic新模型Model 8曝光！AI主导51%研发，代码修改近乎全自动</title>
+<meta name="description" content="Anthropic藏在实验室里的最新一代模型曝光了，内部代号Model 8，12月3日刚训完。 同一天公开的内部研发数据，在Anthropic，51%的AI研发工作流已进入人定方向、Agent跑完执行的阶段。合并进主代码库的改动里，96.4%出自AI Agent，写代码在他们内部几乎已经全自动。 研发一线变了样 先看Anthropic工程师现在每天怎么干活。">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb;--code:#f2f4f7;--kw:#0550ae;--str:#0a3069}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff;--code:#262a32;--kw:#79c0ff;--str:#a5d6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+.post-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.post-meta{font-size:13px;color:var(--sub);margin-bottom:8px}
+.post h1{font-size:25px;margin:0 0 10px;line-height:1.45}
+.post-body{font-size:15px;overflow-wrap:anywhere}
+.post-body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.post-body p,.post-body section,.post-body li{margin:12px 0}
+.post-body strong{color:var(--accent)}
+.post-body a{color:var(--accent)}
+.post-body table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.post-body th,.post-body td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.post-body th{background:var(--code)}
+.post-body pre{background:var(--code);border-radius:8px;padding:14px;font-size:13px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;line-height:1.6;border:1px solid var(--line)}
+.post-body code{background:var(--code);border-radius:4px;padding:2px 5px;font-size:13px;color:var(--fg)}
+.post-body pre code{background:transparent;padding:0;color:var(--fg);display:block}
+.post-body h2,.post-body h3{color:var(--accent);margin-top:26px}
+.post-body .kwd{color:var(--kw);font-weight:600}.post-body .str{color:var(--str)}
+.post-body blockquote{margin:14px 0;padding:10px 16px;border-left:4px solid var(--accent);background:var(--code);color:var(--sub);border-radius:0 6px 6px 0}
+.post-body figcaption{font-size:13px;color:var(--sub);text-align:center;margin:6px 0 14px}
+.post-foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);word-break:break-all}
+.post-foot a{color:var(--accent)}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:14px}
+.crumb a{color:var(--accent);text-decoration:none}
+@media(max-width:640px){.post{padding:20px}.post h1{font-size:20px}}
+</style>
+</head><body><div class="wrap">
+<div class="crumb"><a href="../../index.html">公众号归档</a> / <a href="../index.html">AINLP</a> / 本文</div>
+<article class="post">
+<div class="post-head">
+<div class="post-meta">AINLP · 2026-12-23 · AINLP 官方同步站 52nlp.cn（微信原文链接未检索到，正文同源）</div>
+<h1>Anthropic新模型Model 8曝光！AI主导51%研发，代码修改近乎全自动</h1>
+</div>
+<div class="post-body">
+<section style="font-size:16px;color:#3d3e3b;line-height:1.82;text-align:justify">
+<p style="font-size:16px;line-height:1.82;text-align:justify">Anthropic藏在实验室里的最新一代模型曝光了，内部代号Model 8，12月3日刚训完。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">同一天公开的内部研发数据，在Anthropic，51%的AI研发工作流已进入人定方向、Agent跑完执行的阶段。合并进主代码库的改动里，96.4%出自AI Agent，写代码在他们内部几乎已经全自动。</p>
+<figure><img alt="" decoding="async" src="assets/anthropic-model-8-rsi_img00.png" style="max-width:100%;height:auto"/></figure>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;text-align:left">研发一线变了样</span></h2>
+<p style="font-size:16px;line-height:1.82;text-align:justify">先看Anthropic工程师现在每天怎么干活。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">今年5月，Claude写的代码已经占到主代码库合并总量的八成以上，但那会儿多半还得工程师逐轮盯着改。到11月30日，内部Agent直接包办了96.4%的合并改动，工程师的日常彻底变成了同时带几个Agent干活。</p>
+<figure><img alt="内部Agent编写的合并代码改动日占比走势（来源：Anthropic）" decoding="async" src="assets/anthropic-model-8-rsi_img01.png" style="max-width:100%;height:auto"/><figcaption style="font-size:12.5px;line-height:1.65;text-align:center">内部Agent编写的合并代码改动日占比走势（来源：Anthropic）</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;text-align:justify">把视角放大到整个研发体系，变化同样陡峭。Anthropic借用Epoch AI的六级自动化分级，每周追踪公司里542条研发工作流。到了AL4这一档，人只管定目标、纠偏和审批，执行全交给Agent一跑到底。今年2月，达到AL4的工作流还不到1%；8月爬到26%；11月下旬直接冲上51%，刚好过半。</p>
+<figure><img alt="Anthropic R&amp;D自动化指数，542条研发工作流中AL4占比升至51%，AL5仍为0（来源：Anthropic）" decoding="async" src="assets/anthropic-model-8-rsi_img02.png" style="max-width:100%;height:auto"/><figcaption style="font-size:12.5px;line-height:1.65;text-align:center">Anthropic R&amp;D自动化指数，542条研发工作流中AL4占比升至51%，AL5仍为0（来源：Anthropic）</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;text-align:justify">背后的算力消耗同样惊人。按对外API牌价折算，Anthropic中位研究员每天的Agent花费，从年初的197美元涨到11月下旬的2.3万美元，涨了一百多倍。排在90分位的重度用户每天高达25.2万美元，相当于一个人一周用掉170多万美元额度，甩开中位数11倍。</p>
+<figure><img alt="研究员日均Agent算力花费，按API牌价折算（来源：Anthropic）" decoding="async" src="assets/anthropic-model-8-rsi_img03.png" style="max-width:100%;height:auto"/><figcaption style="font-size:12.5px;line-height:1.65;text-align:center">研究员日均Agent算力花费，按API牌价折算（来源：Anthropic）</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;text-align:justify">这么大的算力砸进去，一线已经跑出不少真东西。核心训练团队每周发起的训练次数，已经升到去年均值的6倍。某次优化里，内部模型不到一天就把打磨到极致的核心kernel再压出一截速度。还有研究员搭了套系统，让Claude连跑三周批量生成候选RL环境，人工过了一遍筛子，约2%直接进了正式训练。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">不过，高倍数之下藏着一道很真实的坎。把今年前十个月的产出连起来看，会发现它像一只越收越窄的漏斗。中位研究员的Agent花费涨了约100倍，人均代码改动行数涨了约30倍；可落到真正跑完、通过审批并被采用的交付工作，人均只涨了约9倍。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">代码产出快到飞起，后面的人工评审、需求界定和方向拍板，马上接棒成了新卡口。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;text-align:left">人手里还捏着什么</span></h2>
+<p style="font-size:16px;line-height:1.82;text-align:justify">96.4%的代码改动都交给Agent了，可翻开542条研发工作流，彻底无人值守的AL5目前依然是0%。拆到单个任务来看，10月也只有14%全程没让人类插手，且大多是发状态播报这类低风险杂活。真正碰生产系统或训练任务的高风险全自主操作，只有0.4%。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">原因不难理解。把研发活按任务类型拆开，断层一眼就能看出来。</p>
+<figure><img alt="按研发任务类型拆分的AL4+占比与典型任务分布（来源：Anthropic）" decoding="async" src="assets/anthropic-model-8-rsi_img04.png" style="max-width:100%;height:auto"/><figcaption style="font-size:12.5px;line-height:1.65;text-align:center">按研发任务类型拆分的AL4+占比与典型任务分布（来源：Anthropic）</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;text-align:justify">只要目标清楚、对错好验，Agent就能干得极快。分析类占到78%，构建类74%，像监控训练、写研究代码、处理硬件故障这些活，大半已经交给Agent。一碰到没有标准答案、需要做价值取舍的活，自动化率立刻掉下来。设计类降到32%，决策类只有14%，给团队定方向更是低至5%。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">再看全自主干活需要的六个条件，人的位置更清楚：</p>
+<table style="font-size:14px;line-height:1.65">
+<tr>
+<th style="text-align:left;font-weight:700">全自主所需条件</th>
+<th style="text-align:left;font-weight:700">Agent常规具备占比</th>
+<th style="text-align:left;font-weight:700">现状说明</th>
+</tr>
+<tr>
+<td style="text-align:left">任务授权与系统权限</td>
+<td style="text-align:left">96% / 66%</td>
+<td style="text-align:left">活已交出去，大部分工具权限也已放开</td>
+</tr>
+<tr>
+<td style="text-align:left">能力与隐性上下文</td>
+<td style="text-align:left">42% / 29%</td>
+<td style="text-align:left">复杂判断和文档外的默会经验仍是短板</td>
+</tr>
+<tr>
+<td style="text-align:left">主动发起与上线拍板</td>
+<td style="text-align:left">26% / 19%</td>
+<td style="text-align:left">干什么、能不能上线，大多仍由人拍板</td>
+</tr>
+</table>
+<p style="font-size:16px;line-height:1.82;text-align:justify">Anthropic特别点出一个区别。完成能力停在42%，确实受限于模型本身；但系统权限和上线审批卡得紧，很大程度上是公司刻意留着开关，不放心全交给Agent。工程师不用再一行行敲代码了，可方向盘、默会经验和上线按钮，依然攥在人手里。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;text-align:left">给Model 8限速14天</span></h2>
+<p style="font-size:16px;line-height:1.82;text-align:justify">即便如此，内部研发的加速度已经让Anthropic自己坐不住了。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">就在12月10日，上一代内部模型Model 7触碰了公司划定的自动化研发红线。内部评测显示，模型推动综合能力进步的年增速拉到了原来的2.17倍。实验室里也开始冒出少量由AI独立构思、写完、验通并达到上线标准的改进。Anthropic随即把自动化研发的灾难性风险从“低”改评为“不确定”，还将下一轮旗舰预训练从11月推迟到明年1月。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">今年起，Anthropic给所有未公开的内部前沿模型按顺序编号：Model 3的后期版本演变成了Claude Mythos 5.2，Model 4到Model 7全部留在内部，这次轮到Model 8接棒。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">早期综合评测里，Model 8大多只和Model 7打成平手，团队差点没触发限速。但它偏偏在两项专门用来造新模型的能力上冒了头：机器学习研究略强，写AI芯片底层kernel的能力明显强出一截。为了稳妥，Anthropic从训完当天起启动14天等待期，一路执行到12月16日。后来的深度评测也印证了判断，Model 8在部分AI研究领域确实推进了前沿。</p>
+<figure><img alt="通过安全与对齐审查后，新模型可用于安全与常规工作，能力研究需等满14天（来源：Anthropic）" decoding="async" src="assets/anthropic-model-8-rsi_img05.png" style="max-width:100%;height:auto"/><figcaption style="font-size:12.5px;line-height:1.65;text-align:center">通过安全与对齐审查后，新模型可用于安全与常规工作，能力研究需等满14天（来源：Anthropic）</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;text-align:justify">这14天并没有一刀切封掉Model 8，Anthropic按任务目标把安全工作和能力研究切了开来：</p>
+<table style="font-size:14px;line-height:1.65">
+<tr>
+<th style="text-align:left;font-weight:700">分类</th>
+<th style="text-align:left;font-weight:700">允许用Model 8做的事</th>
+<th style="text-align:left;font-weight:700">14天内禁止用Model 8做的事</th>
+</tr>
+<tr>
+<td style="text-align:left">研发与算法</td>
+<td style="text-align:left">评测模型、修奖励作弊、理解内部机制</td>
+<td style="text-align:left">搜寻算力倍增算法、设计提升能力的新训练法</td>
+</tr>
+<tr>
+<td style="text-align:left">工程与内核</td>
+<td style="text-align:left">推理与服务优化、修可靠性、代码审查</td>
+<td style="text-align:left">写加速前沿模型训练的底层kernel</td>
+</tr>
+<tr>
+<td style="text-align:left">数据与调度</td>
+<td style="text-align:left">搭对齐安全环境、做常规数理科研与产品</td>
+<td style="text-align:left">造提升能力的新RL环境与数据、指挥其他模型做受限研究</td>
+</tr>
+</table>
+<p style="font-size:16px;line-height:1.82;text-align:justify">落地方式很有2026年底的味道。既然研发大半挂在Agent上，Anthropic干脆把这套细则直接写给全公司的AI Agent看。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">脱敏公开的内部政策里，甚至专门有一节给Agent的操作规程。研究员切到Model 8前先要签承诺书；真有任务踩了线，Agent会出声提醒人类一次，建议换回旧模型。如果人类坚持要跑，拍板权仍归人；但Agent若强烈反对，就会在后台提交一条以“Disagreement:”开头的争议记录，不强行中断作业。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">配合一支随时答疑的专职小团队，外加多组满公司巡检的Agent，两周跑下来效果确实立住了。Model 8流向受限能力研究的算力压到了0.3%，对比Model 7头14天的12%，砍掉了约98%。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">查出来的少量违规大多出于无心。有团队因为初始细则没写清，短暂拿它改了训练环境模拟器；也有人把正在跑的旧Agent切到新模型时，顺手把能力任务带了过去，提醒后都及时切了回去。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;text-align:left">限速试出来的两道硬墙</span></h2>
+<p style="font-size:16px;line-height:1.82;text-align:justify">表面看，这次14天限速跑通了。可试完这两周，Anthropic反而撞上了两道更难绕开的墙。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">第一道墙，是多Agent接力下的<strong style="font-weight:700">数据溯源守不住</strong>。试点期间，Anthropic放行Model 8做数学和基础科学研究，但加了一道禁令，要求这批成果以后不准进训练集，防止变相囤积数据。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">两周结束查了一遍，虽然没在训练集里抓到违规流入的成果，可团队自己也没把握保证零漏网，更不敢说长期能拦住。满屋子Agent每天互相读文档、引结果、接着往下写，Model 8产出的一条思路转几轮下来，连自动追踪Agent都很难追清血统。两周到期后，Anthropic干脆取消了禁令，允许后续训练使用这批成果，下一步只能改按数字隔离区来切规则。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">第二道墙，是<strong style="font-weight:700">安全工作的自动化追不上能力研发</strong>。</p>
+<figure><img alt="模型研发与风险缓解的AL4+自动化进度对比（来源：Anthropic）" decoding="async" src="assets/anthropic-model-8-rsi_img06.png" style="max-width:100%;height:auto"/><figcaption style="font-size:12.5px;line-height:1.65;text-align:center">模型研发与风险缓解的AL4+自动化进度对比（来源：Anthropic）</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;text-align:justify">10月数据里，模型研发已有58%进入AL4以上，风险缓解只有37%，整整落后21个百分点。安全评估、红队和防护策略天然偏模糊，没法像写代码一样迅速自动化。能力推进加快、安全自动化又跟不上，Anthropic只能靠调人硬顶。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">今年前十个月，Anthropic员工投在模型研发上的时间涨了37%，投在风险缓解上的时间涨了191%，几乎是年初的三倍。信息安全、Agent监控和隔离这几块的人力投入，更是涨到约四倍。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">近期的人事调整力度更大。Anthropic已经从强化学习、预训练和推理线调出几十人，现在又在调走100多人到安全、对齐与监控线。其中包含多位核心能力团队的资深负责人，而且大多是永久性全职调岗。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;text-align:left">最后</span></h2>
+<p style="font-size:16px;line-height:1.82;text-align:justify">前两天Google DeepMind后训练VP Melvin Johnson还在访谈里给RSI降温，强调内部依然是人在掌舵；转头Anthropic就亮出了96.4%的代码改动和51%的研发工作流。两家的话其实并不打架，拼在一起正好是2026年底AI研发的真实写照：写代码和跑实验已经大片自动化，但决定做什么、审什么、敢不敢放上线，依然攥在人手里。</p>
+<p style="font-size:16px;line-height:1.82;text-align:justify">对普通工程团队，Anthropic那组“100倍算力花费、30倍代码行数、9倍实际成品”的对照，比未来预言更有参考价值。代码不再稀缺之后，卡住研发吞吐的，很快会彻底挪到需求定义、代码评审和验收环节上。Anthropic自己已经在押注形式化验证，人只审核心规约，AI连代码带机器可校验的证明一起交出来，这或许是下一阶段绕不开的方向。</p>
+
+</section>
+</div>
+<div class="post-foot">原文来源：<a href="https://www.52nlp.cn/ainlp-ed245cfeec1005da94ee" target="_blank" rel="noopener">https://www.52nlp.cn/ainlp-ed245cfeec1005da94ee</a></div>
+</article>
+</div>
+<button class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到顶部">↑</button>
+</body></html>

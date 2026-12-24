@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>栅极界面态：看不见的阈值漂移源</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.9;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.wrap{max-width:920px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:26px;line-height:1.4;margin:0 0 10px}
+.meta{color:var(--muted);font-size:14px;margin-bottom:26px;border-bottom:1px solid var(--border);padding-bottom:14px;display:flex;gap:16px;flex-wrap:wrap}
+.body img{max-width:100%;height:auto;display:block;margin:22px auto;border-radius:4px}
+.body p{margin:14px 0}
+.body a{color:var(--accent)}
+.foot{margin-top:48px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="../index.html">← 返回目录</a></div>
+<div class="wrap">
+  <h1>栅极界面态：看不见的阈值漂移源</h1>
+  <div class="meta"><span>2026-12-23</span><span>氧域纪元</span></div>
+  <div class="body"><p>MOSFET 阈值电压漂移、亚阈值退化、低频噪声异常，本质大多源于Si/SiO₂界面的界面态Dit。</p><p>硅表面晶格悬键、氧化层生长缺陷、表面污染以及刻蚀等离子体损伤，会在界面形成大量禁带陷阱能级。界面陷阱可反复俘获与释放载流子，分摊栅极有效电压，削弱栅控能力，最终造成器件电学特性劣化：Vth漂移、C-V迟滞、SS变差、1/f噪声抬升。</p><p>界面品质贯穿整片栅工艺链路：</p><p>前置HF清洗提供洁净硅基底，热氧化构建原生优质界面；但后续沉积、光刻、刻蚀工艺极易引入界面损伤。FGA形成气退火是降低Dit的关键工艺，通过氢钝化饱和硅悬键，大幅压制界面陷阱密度。</p><p>但半导体工艺永远是权衡博弈：</p><p>退火不足则界面钝化不充分、Dit偏高；热预算过高会导致Si-H键热分解、杂质扩散，反而引发器件参数偏移。</p><p>工程中通过C-V测试、电荷泵浦测试、亚阈值特性、低频噪声表征，四维联合评估界面态质量。</p><p>低Dit、高稳定的栅界面，是MOS器件高可靠性、低噪声、高一致性的根本前提。</p><p><img src="../assets/wx-2247484737-img01.jpg" loading="lazy" alt="图1"></p><p><img src="../assets/wx-2247484737-img02.jpg" loading="lazy" alt="图2"></p><p><img src="../assets/wx-2247484737-img03.jpg" loading="lazy" alt="图3"></p><p><img src="../assets/wx-2247484737-img04.jpg" loading="lazy" alt="图4"></p><p><img src="../assets/wx-2247484737-img05.jpg" loading="lazy" alt="图5"></p><p><img src="../assets/wx-2247484737-img06.jpg" loading="lazy" alt="图6"></p><p><img src="../assets/wx-2247484737-img07.jpg" loading="lazy" alt="图7"></p></div>
+  <div class="foot">氧域纪元文章归档 · 完整正文与图片</div>
+</div>
+</body>
+</html>

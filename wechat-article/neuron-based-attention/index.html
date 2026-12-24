@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>基于神经元的注意力机制，或许真的可行</title>
+<meta name="description" content="Goodfire尝试给注意力机制加入稀疏神经元，让决定“看哪里”的计算也能逐个拆开研究。这篇研究更新同时展示了可解释性案例、能力代价与训练细节，以下是全文翻译。 原文：Neuron-Based Attention Might Just Work 作者：Nick Cammarata、Curt Tigges、Mathild">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb;--code:#f2f4f7;--kw:#0550ae;--str:#0a3069}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff;--code:#262a32;--kw:#79c0ff;--str:#a5d6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+.post-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.post-meta{font-size:13px;color:var(--sub);margin-bottom:8px}
+.post h1{font-size:25px;margin:0 0 10px;line-height:1.45}
+.post-body{font-size:15px;overflow-wrap:anywhere}
+.post-body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.post-body p,.post-body section,.post-body li{margin:12px 0}
+.post-body strong{color:var(--accent)}
+.post-body a{color:var(--accent)}
+.post-body table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.post-body th,.post-body td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.post-body th{background:var(--code)}
+.post-body pre{background:var(--code);border-radius:8px;padding:14px;font-size:13px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;line-height:1.6;border:1px solid var(--line)}
+.post-body code{background:var(--code);border-radius:4px;padding:2px 5px;font-size:13px;color:var(--fg)}
+.post-body pre code{background:transparent;padding:0;color:var(--fg);display:block}
+.post-body h2,.post-body h3{color:var(--accent);margin-top:26px}
+.post-body .kwd{color:var(--kw);font-weight:600}.post-body .str{color:var(--str)}
+.post-body blockquote{margin:14px 0;padding:10px 16px;border-left:4px solid var(--accent);background:var(--code);color:var(--sub);border-radius:0 6px 6px 0}
+.post-body figcaption{font-size:13px;color:var(--sub);text-align:center;margin:6px 0 14px}
+.post-foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);word-break:break-all}
+.post-foot a{color:var(--accent)}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:14px}
+.crumb a{color:var(--accent);text-decoration:none}
+@media(max-width:640px){.post{padding:20px}.post h1{font-size:20px}}
+</style>
+</head><body><div class="wrap">
+<div class="crumb"><a href="../../index.html">公众号归档</a> / <a href="../index.html">AINLP</a> / 本文</div>
+<article class="post">
+<div class="post-head">
+<div class="post-meta">AINLP · 2026-12-24 · AINLP 官方同步站 52nlp.cn（微信原文链接未检索到，正文同源）</div>
+<h1>基于神经元的注意力机制，或许真的可行</h1>
+</div>
+<div class="post-body">
+<section style="font-size:16px;color:#3d3e3b;line-height:1.82;text-align:justify">
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Goodfire尝试给注意力机制加入稀疏神经元，让决定“看哪里”的计算也能逐个拆开研究。这篇研究更新同时展示了可解释性案例、能力代价与训练细节，以下是全文翻译。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">原文：Neuron-Based Attention Might Just Work</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">作者：Nick Cammarata、Curt Tigges、Mathilde Papillon、Aidan Lim、Luna、Tom McGrath。Nick Cammarata与Curt Tigges为共同第一作者；Aidan Lim、Luna为独立研究者，其余作者来自Goodfire。</p>
+<figure><img alt="我们为query和key各自提供一组稀疏的神经元基底，并发现其中大多数神经元都能被直接读懂。紫色词为query，橙色词为key，每条细线从query词指向它回看的一项key。" decoding="async" src="assets/00_89f3e530.png" style="max-width:100%;height:auto"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">我们为query和key各自提供一组稀疏的神经元基底，并发现其中大多数神经元都能被直接读懂。紫色词为query，橙色词为key，每条细线从query词指向它回看的一项key。</figcaption></figure>
+<ul style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">复数与复数</strong>：keys回看queries；在其他文本中，这组配对也把一个复数连接到另一个复数。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">their指什么</strong>：移除一个query神经元，their对keys的注意力从63%降到9%。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">and与and</strong>：同一配对还会连接or与or、and与nor，以及拉丁语的et与et。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">整体的组成部分</strong>：neurons找到neuron，正如molecules找到atoms。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">find这类动词之后</strong>：that寻找前面的动词，如verify that或considered that。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">副词与副词</strong>：directly找到most，正如completely找到totally。</section>
+</li>
+</ul>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我们曾经认为，神经网络架构的可解释性与能力之间存在根本性的取舍。如果任由网络自行学习，它会把概念编织成尽可能高效的结构，而默认得到的结构似乎并不容易读懂。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我们可以约束学习过程，让它更容易解释，但这往往要付出惨重的性能代价。各家实验室都在竞相构建更强的模型，我们很难看出，这种做法如何成为一种有效的安全策略。最后得到的，可能是容易读懂、能力却弱到无人使用的模型。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">另一种做法，是先构建一个强大却难以读懂的模型，再在它上面训练第二个模型，得到更清晰、但存在信息损失的近似。可当我们在第二个模型中发现漂亮而简单的机制时，怎样确认这些机制确实存在于第一个模型中？我们可能理解了一个模型，而人们实际使用的却是另一个。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">在随笔<a href="https://already-clean.goodfire.com/">《神经网络本来就很“干净”》</a>中，我们重新审视了支撑上述观点的一些证据，形成了很不一样的工作假设。第一，即便采用普通训练，神经网络也已经比我们想象的更清晰。第二，可读性与能力之间，或许并不存在这种根本性的取舍。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">在<a href="https://www.goodfire.com/research/neurons-as-an-interpretable-basis">《以神经元为可解释基底》</a>中，我们通过深入研究单个MLP神经元，更系统地检验了第一个想法。我们发现，大多数神经元都有一个可以辨认的主要含义，而且MLP神经元的有效模式数量相对较少。不过，对于多个神经元共同工作时，这些含义如何组合起来，我们的理解仍然很有限。随后不久，一个Anthropic Fellows团队也<a href="https://alignment.anthropic.com/2026/neuron-basis-theory/">独立报告了相关发现</a>。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">这次研究进展将探索第二个想法：我们能否通过改变架构，让模型更容易读懂？如果在模型的其他部分也加入神经元，它们是否同样能学到可以辨认的含义？</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我们从注意力开始。通常，注意力没有MLP神经元那样小而离散、可供研究的单元。它的QK回路决定看哪里，OV回路决定搬运什么信息。Qwen团队已经完成了其中一半：<a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/904e89bb4e632e75fb47f093b620b257-Abstract-Conference.html">他们为OV回路引入了神经元</a>，同时还提高了模型性能。我们也在这些OV神经元中找到了可以辨认的含义。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">剩下的是QK回路，它当时还没有神经元。此前关于<a href="https://www.lesswrong.com/posts/2ep6FGjTQoGDRnhrq/decomposing-the-qk-circuit-with-bilinear-sparse-dictionary">QK转码器</a>的研究，展示了可解释的稀疏查询特征与键特征，它们能够学着重建一层的注意力模式。我们想知道，能否把类似的结构直接放进模型。于是，我们在<a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini">Inkling-2 Mini</a>的全部24层中加入了查询神经元和键神经元。这个近期发布的开源语言模型，已经通过门控注意力拥有了OV神经元。我们鼓励每个token只激活少量神经元，并惩罚激活过于频繁的神经元。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我们用256个神经元生成每个128维的查询或键。较小的扩展幅度，使我们能够先逐层训练这些新投影，再把全部24层放在一起训练，以匹配Inkling对下一个token的预测，模型其余部分保持冻结。我们猜测，联合训练有助于不同层彼此适应。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我们原本预计，可解释的QK注意力神经元会带来很大的代价，结果却令我们惊喜。在32k token上下文的普通文本上，相对于没有QK注意力神经元的原模型，平均每个token的KL散度约为0.05 nat；在留出的推理轨迹上，约为0.09。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">八项基准中，<a href="https://huggingface.co/Goodfire/Inkling-2-Mini-QK-Neurons">我们发布的模型</a>有四项与原模型的差距约为2个百分点以内。MMLU-Pro和GPQA Diamond上的差距更大，分别下降4.8和8.6个百分点。在要求直接作答的长文本检索中，我们在五项任务里的四项上追平原模型。第五项是词频统计任务，得分从100%降到了93.8%。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我们猜测，改进训练，也许再解冻MLP，就能缩小其中很大一部分差距。细看这些差距，许多都像是具体、可以修复的问题，例如模型思考太久，耗尽了token预算。我们很少花时间打磨强化学习设置，因此猜测，更好的训练可以在保留注意力神经元的同时，缩小大部分差距。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">观察模型学到的东西时，我们很意外：这些注意力神经元与MLP神经元非常相似。我们原以为，需要学会用全新的方式理解注意力。我们从注意力头入手，但现在觉得，把它作为最初的研究对象，可能还是太大了。拆成注意力神经元之后，它们看起来很像MLP神经元，而且我们还能看清查询与键如何连接。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">下文将考察Inkling变体中的多组查询—键配对，拆解一个归纳头，并追踪OV神经元搬运的部分信息。我们还会研究稀疏性和弱激活，并简要考察Qwen3.5-2B中的线性注意力——Inkling并不包含这种机制。我们发现，在不修改Qwen3.5-2B的情况下，它的<a href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/4904fad153f6434a7bcf04465d4be2cc-Abstract-Conference.html">Gated DeltaNet</a>也具有相当不错的可解释性。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">注意力与MLP是现代Transformer的两种主要计算机制。对于这两类机制中的神经元如何共同工作，我们距离理解它们还很远。但我们已经觉得，研究MLP有了一条可走的路，现在对注意力也开始有了类似的感觉。我们的Inkling版本令人兴奋之处在于，两种机制中，我们研究的神经元，正是模型实际用来进行预测的神经元。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#2f4587;text-align:left">一点注意力背景知识</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">研究MLP有一个便利之处：它天然划分成了一个个神经元。对于注意力，最自然的研究单元似乎是注意力头。归纳头等某些注意力头很容易解释。但很多头作为整体都很难理解，即便我们大致知道某个头在做什么，也不清楚该如何进一步拆解它。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">按照<a href="https://transformer-circuits.pub/2021/framework/index.html">《Transformer回路的数学框架》</a>，我们可以把注意力头的计算分成两条相对独立的回路。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">QK回路决定关注哪里</strong>。查询矩阵和键矩阵将每个token的残差流投影成查询和键。对查询与键做缩放点积，再应用softmax，就得到了注意力模式。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">OV回路决定搬运什么信息</strong>。值矩阵从每个token的残差流中读出信息，输出矩阵再按注意力模式加权，将这些信息写回目标位置的残差流。</p>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left">为什么单个维度很难解释</span></h3>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">一种自然的初步尝试，是像研究MLP中的单个神经元一样，研究查询、键和值向量中的各个维度。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">困难在于，在最简单的注意力形式中，这些维度并没有什么特殊之处。我们可以同时对查询和键做任意旋转，而不改变任何一个注意力分数。同样，也可以旋转值向量，再在输出矩阵中抵消这个旋转，注意力头的输出仍然不变。这些向量没有哪一组基底具有特殊地位。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">在MLP中，通常不能这样做。在逐元素非线性变换之前旋转激活值，再在变换之后抵消旋转，通常会改变结果。正是这种旋转对称性的破缺，让单个神经元成为自然的研究单元。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">旋转位置编码（<a href="https://arxiv.org/abs/2104.09864">Su等，2021</a>）部分打破了注意力中的这种对称性，让成对的维度具有特殊地位，但我们仍然可以在每一对维度内部自由旋转。Inkling不使用RoPE，而是添加相对位置偏置。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">利用这种自由度，我们可以寻找让注意力头特别容易理解的基底。例如，可以用奇异值分解，在注意力头的权重中寻找可解释的方向（<a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/70e5444e5f331f7f5431f302110b97af-Abstract-Conference.html">Merullo等，2024</a>；<a href="https://proceedings.mlr.press/v306/franco26a.html">Franco等，2026</a>），也可以用独立成分分析（ICA）研究它的激活。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我们还可能发现，某些计算在一个很小的子空间中就相当容易理解。例如，<a href="https://proceedings.mlr.press/v306/lee26b.html">Lee等（2026）</a>发现，通过干预查询和键的一个五维子空间，可以让注意力头在单词列表中的关注对象从水果转向动物。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">MLP中具有特殊地位的基底对我们很有帮助，因此我们想知道，能否让注意力也拥有这样一组基底。</p>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left">为注意力提供神经元基底</span></h3>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">在OV这一侧，<a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/904e89bb4e632e75fb47f093b620b257-Abstract-Conference.html">Qwen团队</a>已经替我们做了很多工作，尽管他们的动机基本与可解释性无关。他们发现，在输出投影之前加入逐元素sigmoid门控，能够稳定提升模型性能。在这个过程中，他们实际上给OV回路引入了神经元。我们在<a href="https://already-clean.goodfire.com/">《神经网络本来就很“干净”》</a>中讲过几个类似的例子：有时，让模型表现更好的改动，也恰好让模型更容易解释。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">在QK这一侧，<a href="https://www.lesswrong.com/posts/2ep6FGjTQoGDRnhrq/decomposing-the-qk-circuit-with-bilinear-sparse-dictionary">QK转码器</a>已经有了一些很有希望的工作。Wynroe和Sharkey（2024）展示了，稀疏查询特征与键特征可以非常接近地复现GPT-2 Small中三层的注意力模式。<a href="https://www.lesswrong.com/posts/nYSuQ8YD3QNCPc6vY/opening-up-attention-a-qk-transcoder-dashboard-for-feature-3">Nuppal（2026）</a>随后为全部12层分别训练了QK转码器。这些字典中有不少有趣、可解释的特征。但我们想知道，能否通过一些改动，让它们更便于研究：给每个注意力头提供自己的神经元；防止少量频繁激活的神经元承担大部分工作；并让重建足够准确，可以直接留在模型里使用。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">研究重建模型有一个困难：即使我们完全理解了转码器为何关注某个token，仍然要追问，原模型关注它是否也出于同样的原因。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我们开始对另一种可能性感兴趣：假设替换后的模型足够好，好到我们自己也愿意使用它。训练转码器时，特征数通常远多于原始层的维度，希望让每个概念都拥有自己的特征。但这会让它在每一层中运行的成本都很高。我们并不打算拆开所有被假定处于叠加状态的特征，只想给模型提供一组数量合理、可供计算的神经元。结果发现，每个头256个神经元就已经很有用。随后，我们就能用研究MLP神经元的方式来研究它们，而且这些正是模型实际用于计算的神经元。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">因此，我们尝试直接给QK回路加入神经元。我们用一层ReLU神经元生成查询和键，并惩罚激活过于频繁的神经元。与QK转码器类似，可以把这些神经元看作一套方向字典：每个神经元的激活值，决定其对应方向以多大权重进入查询或键向量。之后，照常计算点积。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">这些改动让注意力的两侧都拥有了一组具有特殊地位的神经元基底。现在，我们可以逐个神经元地追问：注意力头在寻找什么（Q）、它匹配到了什么（K），以及找到匹配之后做了什么（OV）。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">需要说明，与MLP神经元一样，模型中存储的部分信息，很可能采用复杂的多神经元表示。例如，<a href="https://transformer-circuits.pub/2026/birthyears/">《模型用多少个神经元来存储一个人的生日？》</a>展示了某些类型的记忆。如何解释这些表示，仍是正在研究的问题。我们并未声称，所有模型表示都存储在单个神经元或简单的神经元组合之中。</p>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left">我们如何给Inkling加入查询和键神经元</span></h3>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">思路很简单：在Q和K之前加入一层神经元，并鼓励模型每次只使用其中少数几个。与MLP相似，每个投影先从残差流读入信息，进入一层神经元，再将神经元的输出组合成查询或键向量。注意力头仍然照常计算它们的点积。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我们替换了Inkling全部24个物理层中生成查询和键的两组线性映射。24个查询头各自拥有256个神经元，原始头维度d_head为128。八个键头也各有256个神经元，每个键头由三个查询头共享。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">对于一个注意力头，令x表示原始查询映射读入的信息。查询神经元z与查询向量q分别为：</p>
+<figure><img alt="" decoding="async" src="assets/01_d4142abb.png" style="max-width:100%;height:auto"/></figure>
+<figure><img alt="" decoding="async" src="assets/02_a33e8e5e.png" style="max-width:100%;height:auto"/></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">神经元a写入方向D_a，g是学习得到的增益。键的计算方式相同。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">假设两个神经元共同构成查询，另外两个共同构成键。两个和式做点积，会得到四项，每项对应一对神经元。更一般地，令d_a = g ⊙ D_a，匹配分数就可以写成所有查询—键神经元配对的贡献之和。</p>
+<figure><img alt="" decoding="async" src="assets/03_53f10c35.png" style="max-width:100%;height:auto"/></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Inkling还会将每个键与前三个token的键混合，对两侧重新缩放，并加入位置偏置。技术细节见<a href="https://www.goodfire.com/research/neuron-based-attention-might-just-work#inkling-projections">附录</a>。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我们用独立成分分析找到的方向及其正负副本进行初始化。先分别训练每一层的神经元，再用24亿token将所有层联合训练，以匹配原模型对下一个token的预测。对激活比例超过7%的神经元施加惩罚，模型其余部分保持冻结。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#2f4587;text-align:left">注意力神经元是什么样的</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">考虑句子“The White Rabbit (who was already late) hurried past.”，意思是白兔（它已经迟到了）匆匆跑过。在右括号处，一个注意力头把99%的注意力分配给了左括号。从注意力模式中就能看出这一点。但它怎么知道该看那里？</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">沿着下图最粗的连线看：一个在右括号上激活的查询神经元，与一个在左括号上激活的键神经元配成一对。仅这一对，就贡献了54%的匹配分数。</p>
+<figure><img alt="图1：query神经元为紫色，key神经元为橙色，OV神经元为绿色。条形长度表示激活幅度。在原文中把鼠标移到神经元上，可以查看它还在哪些位置激活。右括号把99%的注意力分给左括号，其中一组query–key神经元对贡献54%的匹配分数。" decoding="async" src="assets/04_0d1e45f5.png" style="max-width:100%;height:auto"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图1：query神经元为紫色，key神经元为橙色，OV神经元为绿色。条形长度表示激活幅度。在原文中把鼠标移到神经元上，可以查看它还在哪些位置激活。右括号把99%的注意力分给左括号，其中一组query–key神经元对贡献54%的匹配分数。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">点积的两侧都有神经元，一个好处是可以把它们配对阅读。有时，只看过它匹配的几个键，就更容易判断一个查询神经元究竟在寻找什么。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">以下面第一组配对为例。单看一个在that上激活的查询神经元，我们得到的线索很少。看到它与一个在so上激活的键神经元配对，就能认出熟悉的句式，例如“so simple and familiar that…”（如此简单又熟悉，以至于……）。</p>
+<figure><img alt="图2：六组格外清晰的query–key神经元对。每组例子下方，分别给出保留和移除该配对时，所示token平均获得的注意力。标签是我们对各神经元最强激活条件的最佳猜测；它们也会在其他词上激活，通常较弱。六组分别关联so与that、if与then、阴性与阳性代词、双层括号、数字4与5、主语与助动词。平均注意力在保留／移除配对时，依次为14%／6%、70%／43%、43%／23%、86%／84%、22%／4%、36%／22%。" decoding="async" src="assets/05_09e99085.png" style="max-width:100%;height:auto"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图2：六组格外清晰的query–key神经元对。每组例子下方，分别给出保留和移除该配对时，所示token平均获得的注意力。标签是我们对各神经元最强激活条件的最佳猜测；它们也会在其他词上激活，通常较弱。六组分别关联so与that、if与then、阴性与阳性代词、双层括号、数字4与5、主语与助动词。平均注意力在保留／移除配对时，依次为14%／6%、70%／43%、43%／23%、86%／84%、22%／4%、36%／22%。</figcaption></figure>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left">具有多重含义的注意力</span></h3>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">到目前为止，我们考察的是一个token为什么关注另一个token。它们之间实际搬运了什么信息？</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">考虑句子“She befriended the bat. The bat had a broken ____.”，意思是她与bat成了朋友，这个bat的____断了。模型读到空白处时，给wing（翅膀）的概率为94%，给handle（把手）的概率不到1%。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我们可以沿OV回路追踪其中一部分计算。在第一个bat处，多个与动物相关的OV神经元强烈激活。关闭这组神经元之后，第二个bat处与鸟类和飞行相关的MLP神经元，其激活强度随之下降。</p>
+<figure><img alt="图3：第一个bat处的OV神经元，以及第二个bat处的MLP神经元，按我们对其激活含义的解读分组。方框越深，激活越强；连线越宽，关闭该组OV神经元时的影响越大。带横杠的灰线表示抑制。作用可以经过其他神经元传递，因此连线未必是直接连接。图中animal为动物，sport为体育；living creatures为生物，birds and flying为鸟类与飞行。模型预测wing的概率为94%，handle不到1%。" decoding="async" src="assets/06_6618c077.png" style="max-width:100%;height:auto"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图3：第一个bat处的OV神经元，以及第二个bat处的MLP神经元，按我们对其激活含义的解读分组。方框越深，激活越强；连线越宽，关闭该组OV神经元时的影响越大。带横杠的灰线表示抑制。作用可以经过其他神经元传递，因此连线未必是直接连接。图中animal为动物，sport为体育；living creatures为生物，birds and flying为鸟类与飞行。模型预测wing的概率为94%，handle不到1%。</figcaption></figure>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left">一个归纳头由什么构成</span></h3>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">拥有神经元基底的一个特别好处是，遇到具有有趣专长的注意力头时，可以把它拆开，看看里面由什么构成。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">以我们修改后的Inkling中的一个<a href="https://arxiv.org/abs/2209.11895">归纳头</a>为例。见过cyber（A）后面跟着security（B）之后，下次再遇到cyber，它就帮助模型预测security。我们通常把这个操作写成A B … A → B。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">在这个注意力头中，一个查询神经元在第二个A上激活，一个键神经元在第一个A上激活。前面提到的相邻键混合，会把匹配位置向后移动一个token，让注意力头关注B。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">识别重复的单词片段，与识别重复的标点符号时，这个头使用的是同一组神经元吗？</p>
+<figure><img alt="图4：每个点代表同一个归纳头中256个query神经元之一。最右一列直接对照词表，显示该头自身输出最偏好的token。五类神经元分别识别字母与大写字母、词片段、实义词、小词、标点与空格，数量为10、33、36、19、49；各行依次显示上一次出现的内容、当前位置和复制结果。cyber再次出现时，这个头复制security。" decoding="async" src="assets/07_16a7ba82.png" style="max-width:100%;height:auto"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图4：每个点代表同一个归纳头中256个query神经元之一。最右一列直接对照词表，显示该头自身输出最偏好的token。五类神经元分别识别字母与大写字母、词片段、实义词、小词、标点与空格，数量为10、33、36、19、49；各行依次显示上一次出现的内容、当前位置和复制结果。cyber再次出现时，这个头复制security。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">在这一个头内部，我们发现了分别专注于字母、单词片段、实义词、小词和标点符号的查询神经元组。五类中都能找到同一种熟悉的操作：A B … A → B。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#2f4587;text-align:left">注意力神经元有多稀疏</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我们希望注意力具有稀疏性，一个原因是想坐下来，亲手算清楚一个具体例子。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">平均而言，在某个单词上，一个头的256个查询神经元中，约有12个激活；256个键神经元中，约有15个激活。即便在这些神经元中，也只有少数承担了大部分工作。全部查询与键神经元中，仅3%–4%就贡献了90%的写入量，与我们在MLP神经元中看到的情况相似，后者约为3%。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我们没有训练OV神经元的稀疏性，因此需要其中54%的神经元，才能达到同样的阈值。不过，在每个单词处只保留幅度最大的一半OV激活，Inkling对下一个词的预测几乎不变，KL散度只有0.02。只保留四分之一时，代价更高，为0.10；只保留八分之一时，代价明显增大，为0.33。</p>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left">沿激活分布向下还能读懂多少</span></h3>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">研究一个神经元时，我们通常先看它激活最强的例子。但在追踪回路的过程中遇到同一个神经元时，我们无法选择它激活得有多强。此前对神经元的理解，在这些情况下还能适用多少？</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">看看下面这个查询神经元。如果只看前几个例子，你可能会很放心地称它为Hmm神经元。再往下，会出现Wait、Nonetheless和Well。等到了Also和So，就很难再说清这些例子有什么共同点了。</p>
+<figure><img alt="图5：沿着一个神经元，从上方最强的激活看到下方最弱的激活。浅灰色表示我们无法辨认共同含义的例子。横线标出一个阈值：移除这类神经元低于阈值的激活，对模型影响相对较小。上半部分的15个神经元，是我们专门挑选的、解释特别清晰的例子；底部面板则为随机抽样。示例从Hmm、Wait逐渐过渡到更不特定的词。底部四组依次为91个随机query、96个随机key、68个随机OV和95个随机MLP神经元，从强激活到弱激活及沉默。" decoding="async" src="assets/08_9a409b2e.png" style="max-width:100%;height:auto"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图5：沿着一个神经元，从上方最强的激活看到下方最弱的激活。浅灰色表示我们无法辨认共同含义的例子。横线标出一个阈值：移除这类神经元低于阈值的激活，对模型影响相对较小。上半部分的15个神经元，是我们专门挑选的、解释特别清晰的例子；底部面板则为随机抽样。示例从Hmm、Wait逐渐过渡到更不特定的词。底部四组依次为91个随机query、96个随机key、68个随机OV和95个随机MLP神经元，从强激活到弱激活及沉默。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">这些较弱的激活，对模型究竟有多重要？为弄清这一点，我们将它们移除，再与移除一组总幅度大致相同的随机激活进行比较。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">移除随机激活，对查询和键造成的损害约为移除这些弱激活的两倍，KL分别为0.16和0.15；对OV造成的损害则超过五倍，KL为0.44。在MLP最弱的一档激活中，我们也看到了类似现象：2.0对0.42。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">这个结果令我们很受鼓舞。沿激活分布往下走，我们的描述越来越不可靠，但这些激活本身的重要性，似乎比它们的幅度所暗示的还要低。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#2f4587;text-align:left">代价是什么</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">沿着此前<a href="https://www.lesswrong.com/posts/2ep6FGjTQoGDRnhrq/decomposing-the-qk-circuit-with-bilinear-sparse-dictionary">QK转码器</a>的研究，我们特别关心的一件事是：能否给Inkling全部24层都加入注意力神经元，同时仍然得到一个我们愿意实际使用的语言模型？</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">结果比我们预期的更接近这个目标。</p>
+<figure><img alt="图6：向Inkling-2 Mini加入query和key神经元后，各基准得分的变化，单位为百分点。分布中的竖线表示实测变化，较深区域为95%置信区间。除GSM8K和MATH-500合并两个分数的区间外，其余区间均逐题配对比较。自上而下为小学数学GSM8K、函数编写HumanEval、常识问答TriviaQA、指令遵循IFEval、竞赛数学MATH-500、短程序MBPP、困难考试MMLU-Pro、研究生科学GPQA。original为原模型，neurons为加入神经元后的模型。" decoding="async" src="assets/09_14a5f6e1.png" style="max-width:100%;height:auto"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图6：向Inkling-2 Mini加入query和key神经元后，各基准得分的变化，单位为百分点。分布中的竖线表示实测变化，较深区域为95%置信区间。除GSM8K和MATH-500合并两个分数的区间外，其余区间均逐题配对比较。自上而下为小学数学GSM8K、函数编写HumanEval、常识问答TriviaQA、指令遵循IFEval、竞赛数学MATH-500、短程序MBPP、困难考试MMLU-Pro、研究生科学GPQA。original为原模型，neurons为加入神经元后的模型。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">在GSM8K、HumanEval、TriviaQA和IFEval上，我们与原模型的差距约为两个百分点以内。MMLU-Pro的差距更明显，下降4.8个百分点；GPQA Diamond下降8.6个百分点。这两项基准的下降，主要来自过长的推理：GPQA Diamond中普遍存在，MMLU-Pro中则主要出现在法律和哲学主题。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我们也测试了长上下文检索。在最长32k token的上下文中，两种模型在五项直接作答任务里的四项上都拿到了100%。第五项是RULER的常见词提取任务，我们的平均得分从100%降到了93.8%。<a href="https://www.goodfire.com/research/neuron-based-attention-might-just-work#inkling-benchmark-errors">附录6.1</a>更详细地考察了一个较早检查点的错误，以及可能的改进办法。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">这种替换带来的额外开销相对较小。用每个头256个神经元替换Inkling的查询和键映射后，查询与键投影的权重约翻了一倍，为原来的2.11倍；全部24个物理层共增加2.52亿参数，不到Inkling-2 Mini的260亿文本参数的1%。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">由于中间12层对每个token会运行三次，在使用标准稠密矩阵乘法时，这些额外投影使每个token的非嵌入活跃参数量与线性计算量增加11.5%；把输出头也算进去，则增加10.4%。关键在于，替换对KV缓存内存和注意力点积本身都没有额外开销：各头的神经元在缓存和注意力计算之前，已经投影回原来的128维查询和键向量。实际并排进行生成基准测试时，即便没有使用稀疏算子，端到端解码也只比原模型慢约3%–7%。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">截至这份阶段性研究更新，我们在恢复Inkling完整能力方面投入的精力还很有限：只在通用公开数据和自行生成的推理轨迹上，用24亿token进行冻结主干的输出KL蒸馏。我们发布的2×检查点完全没有采用强化学习，只在试验分支上短暂探索过GRPO/OPD；也没有使用Inkling的训练数据，没有解冻主干，没有加入注意力模式监督，连续上下文训练长度也没有超过4k。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">上面的分数来自一个更新的检查点，其训练增加了注意力模式监督、连续8k token序列以及同策略蒸馏。两种情况下，我们都只训练新加入的查询与键投影，模型其余部分始终冻结。我们乐观地认为，继续投入训练基于神经元的注意力，有望消除可解释性与能力之间剩余的取舍。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#2f4587;text-align:left">线性注意力呢</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">到这里，我们主要讨论了softmax注意力。不过，Qwen3.5-2B等近期模型的许多层使用了<a href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/4904fad153f6434a7bcf04465d4be2cc-Abstract-Conference.html">Gated DeltaNet</a>这样的线性注意力。我们是否也得想办法给它们加入神经元？</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">结果发现，线性注意力本来就有神经元。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Gated DeltaNet注意力头不会回头查看此前的token。每个token都通过自己的键和查询，向一块小型记忆中写入信息，再从中读取。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">这个头的所有输入都会经过逐元素非线性变换，与我们给softmax注意力加入的变换相似。输出也会经过一个门，与Qwen团队加入的门类似。因此，Gated DeltaNet的QK与OV回路，天然都拥有一组具有特殊地位的基底。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">事实上，它的QK基底比Inkling更简单。在Inkling中，任意键神经元都可以与任意查询神经元配对。Gated DeltaNet中，第n个键神经元只能与第n个查询神经元配对。我们可以把这些一一对应的键神经元和查询神经元，视为组合起来的QK神经元：键这一侧写入记忆，查询这一侧从中读取。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">下图第一个框中，第22层的一个QK神经元会在书写出来的时间上激活。在模型很可能预测am时，它在小时处写入记忆，在分钟处读回记忆。如果擦除这次读取，排在首位的预测就会变成pm。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Qwen的部分OV神经元也能读懂。下图第二行及后续例子中，第21层的少数OV神经元，会被带有性别信息的名词所产生的值触发，写出对应代词。如果把she神经元的值移到he、they或it神经元上，在原本会输出she的情境中，模型就会给对应代词高得多的概率。</p>
+<figure><img alt="图7：Qwen3.5-2B的Gated DeltaNet层中的六个神经元及其例子。紫色箭头回指主要写入位置，绿色箭头向前指向读取位置。前两个是QK神经元，后四个是OV神经元。擦除第一个神经元的读取，使am的平均概率从57%降到32%，pm从8%升到33%；第二个把after与序数词关联。四个OV神经元分别偏好he、she、they、it。" decoding="async" src="assets/10_caee036d.png" style="max-width:100%;height:auto"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图7：Qwen3.5-2B的Gated DeltaNet层中的六个神经元及其例子。紫色箭头回指主要写入位置，绿色箭头向前指向读取位置。前两个是QK神经元，后四个是OV神经元。擦除第一个神经元的读取，使am的平均概率从57%降到32%，pm从8%升到33%；第二个把after与序数词关联。四个OV神经元分别偏好he、she、they、it。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><a href="https://huggingface.co/Qwen/Qwen3.5-2B">Qwen3.5-2B模型</a></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">无需进一步训练，就能如此深入地解释一个已发布的模型，这令我们很受鼓舞。与softmax注意力中的输出门一样，这种原本旨在提升模型能力的架构创新，也使模型变得更容易解释。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#2f4587;text-align:left">结论</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">现代Transformer有两种主要计算机制：MLP与注意力。MLP天然就有神经元，但注意力头内部通常没有简单、离散、可以逐个或成组研究的单元。在我们的Inkling版本中，两者现在都有了这种单元。初步观察表明，这两类单元中的大多数，在强烈激活时都具有可以辨认的含义。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我们原本打算发布关于注意力神经元可解释性的详细审计，但越看越觉得，它们与MLP神经元很相似。即使是难以解释的神经元，其困难之处也很熟悉。这让我们更想开展覆盖整个模型的审计，对比MLP、QK和OV神经元。我们已经开始这项工作，希望很快能够公布结果。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我们也能在一定程度上影响这些神经元的形态。例如，在网络的某些部分，可以用很小的性能代价加入稀疏惩罚，减少模型对弱激活的依赖，或者重新平衡神经元之间的活动，避免少数稠密激活的神经元贡献大部分注意力分数。我们很期待把这些系统放在一起研究，看看哪些模式会反复出现。现在，我们感觉已经可以顺畅地开展这些实验了。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我们加入QK神经元的模型，还没有完全追平基线。但我们猜测，这种差距并非根本性的。我们没有像原团队那样大力打磨训练，而且一直冻结着模型的其余部分。在OV这一侧，Qwen团队已经发现，引入让OV拥有神经元的门控，反而提升了性能。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我们猜测，在回路的两侧使用注意力神经元都是可行的，最终甚至可能几乎不损失能力，就获得可解释性的提升。不过，我们还没有充分证明这一点。目前，我们把这些结果看作力度适中、但前景令人期待的证据，支持继续探索更容易解释的架构。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#2f4587;text-align:left">相关工作</span></h2>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left">给注意力加入神经元</span></h3>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">在我们之前，已有多个团队尝试给注意力加入神经元，动机通常与可解释性无关。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><a href="https://arxiv.org/abs/2111.10017">Ahn等（2021）</a>在小型视觉Transformer的查询、键和值投影中加入一层ReLU神经元，报告了分类准确率的小幅提升。<a href="https://arxiv.org/abs/2310.11398">Zhang（2023）</a>在语言模型中尝试了类似改动，报告了掩码语言建模和机器翻译性能的提升。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">另一些研究关注稀疏性可能带来的计算节省。<a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/4c2092ec0b1370cce3fb5965ab255fae-Abstract-Conference.html">Szatkowski等（2024）</a>把注意力的全部四个投影都替换为小型MLP，发现这会损害语言建模性能。<a href="https://aclanthology.org/2025.emnlp-main.230/">Liu等（2025）</a>在一项范围更大的架构改动中，修改了全部四个投影。<a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/13e386233fe29d15525e7114fede6ce0-Abstract-Conference.html">Xie等（2026）</a>则直接在查询与键向量中引入稀疏性，以降低注意力计算成本。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">动机上最接近我们的，可能是<a href="https://openreview.net/forum?id=W5THmsfVJw">TopKLoRA（Masiak等，2025）</a>：它在微调适配器中加入稀疏神经元，并在查询和键投影中都发现了可解释的特征。<a href="https://proceedings.mlr.press/v306/gao26w.html">Gao等（2026）</a>从零训练了小型权重稀疏Transformer，并沿着单个神经元和残差流通道追踪回路。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">在我们看来，这种架构选择得到的探索还比较少。也许此前的性能提升还不够有吸引力，难以推动更深入的研究。但从可解释性的角度看，判断会很不一样。只要有神经元的注意力，能够与普通注意力表现得一样好，我们就会认为这是一个令人兴奋、也出乎意料的结果。</p>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left">稀疏字典学习与转码器</span></h3>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/2b8f4db0464cc5b6e9d5e6bea4b9f308-Abstract-Conference.html">转码器（Dunefsky等，2024）</a>和<a href="https://transformer-circuits.pub/2025/attribution-graphs/methods.html">跨层转码器（Ameisen等，2025）</a>，用稀疏、可解释的特征近似MLP层的计算。<a href="https://www.lesswrong.com/posts/2ep6FGjTQoGDRnhrq/decomposing-the-qk-circuit-with-bilinear-sparse-dictionary">Wynroe和Sharkey（2024）</a>把稀疏字典学习应用于注意力，学习查询与键的稀疏表示，再由这些表示之间的交互重建注意力模式。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">近期，<a href="https://www.lesswrong.com/posts/nYSuQ8YD3QNCPc6vY/opening-up-attention-a-qk-transcoder-dashboard-for-feature-3">Nuppal（2026）</a>开发了交互式面板，用于探索GPT-2 Small全部12层中的这些交互。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我们的方法建立在Wynroe和Sharkey的工作之上，有两处尤其重要的区别：为每个查询头和键头提供自己的神经元，并跨层联合训练替换结构，以保留原模型对下一个token的预测。<a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/c212c1b88395ab68d5e1671c17883ec6-Abstract-Conference.html">Braun等（2024）</a>已经采用过非常接近的训练目标：训练稀疏自编码器，保留语言模型的下一个token分布。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/7e57d4c3bb2bd2396a551e7aeea19aed-Abstract-Conference.html">He等（2026）</a>提出了Lorsa，用稀疏结构替换整个注意力层。Lorsa引入大量稀疏激活的头，每个头都具有一维OV回路。我们保留原来的头数及其OV回路，只在查询与键投影内部引入稀疏性。</p>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left">与其他学习字典的比较</span></h3>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">目前描述的结果，有多少依赖于我们让注意力稀疏化的具体做法？</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">为大致回答这个问题，我们还尝试了几种方法，替换Qwen3-1.7B第12层的查询和键投影。所有方法采用相同的参数预算，为原查询与键投影参数量的212.6%；每种方法训练1亿token，并用两个独立随机种子重复实验。</p>
+<h4 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left">稀疏字典究竟有多稀疏</span></h4>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">实验中，我们遇到了一件不太符合预期的事。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">假设从<a href="https://transformer-circuits.pub/2025/bulk-update/index.html">MOLT</a>评估期间至少激活过一次的查询神经元中，随机选出一个，它大概率很少激活。查询神经元激活率的中位数，仅为全部token的0.3%。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">现在，改为按照一个神经元让某个token关注另一个token的贡献大小，来决定抽中它的概率。我们把这种贡献称为credit。按这种方式抽样，抽中的神经元，其预期激活率会达到96.9%！</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">实际上，仅30个查询神经元和31个键神经元，就能分别贡献两侧80%的credit。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">这说明，可以让大多数神经元保持稀疏，却把大量工作留给少数极其稠密的神经元。在按照各自标准训练方案训练时，<a href="https://www.goodfire.com/research/neuron-based-attention-might-just-work#table-1">下表五种方法</a>都在不同程度上出现了这种现象。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">表1：在不限制逐神经元激活率的条件下，不同字典的稀疏性与贡献集中度。query与key分别报告，数值顺序为Q／K。在至少20%的token上激活的神经元视为稠密神经元。完整指标定义见附录</strong>。</p>
+<table style="font-size:14px;line-height:1.65;color:#3d3e3b">
+<tr>
+<th style="text-align:left;font-weight:700;color:#202428">方法</th>
+<th style="text-align:left;font-weight:700;color:#202428">激活率中位数Q／K</th>
+<th style="text-align:left;font-weight:700;color:#202428">贡献加权激活率Q／K</th>
+</tr>
+<tr>
+<td style="text-align:left">MOLT</td>
+<td style="text-align:left">0.3% / 0.2%</td>
+<td style="text-align:left">96.9% / 96.9%</td>
+</tr>
+<tr>
+<td style="text-align:left">QK转码器Wynroe–Sharkey</td>
+<td style="text-align:left">0.6% / 0.3%</td>
+<td style="text-align:left">35.6% / 62.0%</td>
+</tr>
+<tr>
+<td style="text-align:left">按头独立TopK</td>
+<td style="text-align:left">3.8% / 1.1%</td>
+<td style="text-align:left">41.1% / 30.7%</td>
+</tr>
+<tr>
+<td style="text-align:left">原始Q/K SAE</td>
+<td style="text-align:left">5.4% / 5.2%</td>
+<td style="text-align:left">25.4% / 26.5%</td>
+</tr>
+<tr>
+<td style="text-align:left">端到端TopK</td>
+<td style="text-align:left">1.7% / 2.7%</td>
+<td style="text-align:left">22.7% / 14.8%</td>
+</tr>
+</table>
+<table style="font-size:14px;line-height:1.65;color:#3d3e3b">
+<tr>
+<th style="text-align:left;font-weight:700;color:#202428">方法</th>
+<th style="text-align:left;font-weight:700;color:#202428">稠密神经元贡献Q／K</th>
+<th style="text-align:left;font-weight:700;color:#202428">前10神经元贡献Q／K</th>
+<th style="text-align:left;font-weight:700;color:#202428">配对抵消</th>
+</tr>
+<tr>
+<td style="text-align:left">MOLT</td>
+<td style="text-align:left">97.1% / 97.3%</td>
+<td style="text-align:left">45.4% / 40.1%</td>
+<td style="text-align:left">7.6×</td>
+</tr>
+<tr>
+<td style="text-align:left">QK转码器Wynroe–Sharkey</td>
+<td style="text-align:left">78.3% / 87.2%</td>
+<td style="text-align:left">22.3% / 25.0%</td>
+<td style="text-align:left">16.3×</td>
+</tr>
+<tr>
+<td style="text-align:left">按头独立TopK</td>
+<td style="text-align:left">71.5% / 64.2%</td>
+<td style="text-align:left">14.9% / 15.9%</td>
+<td style="text-align:left">3.0×</td>
+</tr>
+<tr>
+<td style="text-align:left">原始Q/K SAE</td>
+<td style="text-align:left">66.1% / 64.1%</td>
+<td style="text-align:left">19.0% / 18.1%</td>
+<td style="text-align:left">13.6×</td>
+</tr>
+<tr>
+<td style="text-align:left">端到端TopK</td>
+<td style="text-align:left">48.1% / 26.9%</td>
+<td style="text-align:left">12.3% / 9.8%</td>
+<td style="text-align:left">4.8×</td>
+</tr>
+</table>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><a href="https://www.goodfire.com/research/neuron-based-attention-might-just-work#measuring-sparsity-and-credit-concentration">完整指标定义</a></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">即使在QK转码器中，查询与键神经元的激活率中位数都不到1%，稠密神经元仍然贡献了78%–87%的credit。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">这让比较变得有些棘手。我们在自己的模型中花了不少精力，正是为了避免这种情况。如果也要求其他方法做到这一点，会怎样？</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我们尝试给这五种基线都加入逐神经元激活率上限。仅这一项改动，就让五种方法中来自稠密神经元的credit比例都降到了零。得到的credit加权激活率为2.8%–4.7%；我们自己的5%和7%上限版本，对应值为4.6%–6.4%。</p>
+<h4 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left">不同方法表现如何</span></h4>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我们从四个方面评估各方法：</p>
+<ul style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">保真度</strong>：能够多接近地复现一层的注意力模式，以及完整模型的下一个token分布，分别用注意力模式KL与下一个token KL衡量。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">回路清晰度</strong>：在相同的3935条强注意力连接上，中心化分数中实际由神经元配对承担的比例是多少；正负配对之间发生多少抵消；覆盖80%的正贡献总量，与覆盖80%的净分数，分别需要多少对神经元。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">可复现性</strong>：用两个随机种子训练后，按照留出数据上的激活相关性匹配神经元。Pearson相关系数r &gt; 0.7的匹配，占多大比例，即“两种子稳定性”。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">沿激活曲线向下的可解释性</strong>：每种方法按credit加权抽取80个神经元，用一个不知晓方法身份的前沿LLM充当读者，随机猜测准确率为50%。考察书面特征规则，在峰值激活p99.9、典型的中位强度p50，以及“同词p50”配对中，能多准确地预测未见过的激活。“同词p50”使用完全相同、独立出现的单词，比较它在不同上下文中激活或不激活的情况，并隐藏目标词之后的所有文本。</section>
+</li>
+</ul>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">下面报告<a href="https://www.goodfire.com/research/neuron-based-attention-might-just-work#table-2">前三项比较</a>，<a href="https://www.goodfire.com/research/neuron-based-attention-might-just-work#table-8">可解释性结果</a>见<a href="https://www.goodfire.com/research/neuron-based-attention-might-just-work#inkling-comparison">附录第7节</a>。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">表2：施加激活率上限后，各方法的保真度、回路清晰度与可复现性。↓表示越低越好，↑表示越高越好。正贡献配对数与净贡献配对数均对应80%阈值；两随机种子稳定性按Q／K报告</strong>。</p>
+<table style="font-size:14px;line-height:1.65;color:#3d3e3b">
+<tr>
+<th style="text-align:left;font-weight:700;color:#202428">方法均有上限</th>
+<th style="text-align:left;font-weight:700;color:#202428">下一token KL↓</th>
+<th style="text-align:left;font-weight:700;color:#202428">注意力模式KL↓</th>
+<th style="text-align:left;font-weight:700;color:#202428">神经元对份额↑</th>
+</tr>
+<tr>
+<td style="text-align:left">本文7%上限Inkling方案</td>
+<td style="text-align:left">0.0062</td>
+<td style="text-align:left">0.200</td>
+<td style="text-align:left">100%</td>
+</tr>
+<tr>
+<td style="text-align:left">本文5%上限</td>
+<td style="text-align:left">0.0074</td>
+<td style="text-align:left">0.237</td>
+<td style="text-align:left">100%</td>
+</tr>
+<tr>
+<td style="text-align:left">QK转码器Wynroe–Sharkey</td>
+<td style="text-align:left">0.0087</td>
+<td style="text-align:left">0.197</td>
+<td style="text-align:left">35.4%</td>
+</tr>
+<tr>
+<td style="text-align:left">端到端TopK</td>
+<td style="text-align:left">0.0092</td>
+<td style="text-align:left">0.363</td>
+<td style="text-align:left">93.0%</td>
+</tr>
+<tr>
+<td style="text-align:left">按头独立TopK</td>
+<td style="text-align:left">0.0097</td>
+<td style="text-align:left">0.279</td>
+<td style="text-align:left">72.7%</td>
+</tr>
+<tr>
+<td style="text-align:left">以下保真度较低KL恶化超过3倍</td>
+<td style="text-align:left"></td>
+<td style="text-align:left"></td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left">原始Q/K SAE</td>
+<td style="text-align:left">0.0243</td>
+<td style="text-align:left">0.415</td>
+<td style="text-align:left">40.5%</td>
+</tr>
+<tr>
+<td style="text-align:left">
+<section>MOLT仅门控见<a href="https://www.goodfire.com/research/neuron-based-attention-might-just-work#inkling-comparison">附录第7节</a></section>
+</td>
+<td style="text-align:left">0.0248</td>
+<td style="text-align:left">0.421</td>
+<td style="text-align:left">40.6%</td>
+</tr>
+</table>
+<table style="font-size:14px;line-height:1.65;color:#3d3e3b">
+<tr>
+<th style="text-align:left;font-weight:700;color:#202428">方法均有上限</th>
+<th style="text-align:left;font-weight:700;color:#202428">80%正贡献配对数↓</th>
+<th style="text-align:left;font-weight:700;color:#202428">80%净贡献配对数↓</th>
+<th style="text-align:left;font-weight:700;color:#202428">抵消↓</th>
+</tr>
+<tr>
+<td style="text-align:left">本文7%上限Inkling方案</td>
+<td style="text-align:left">322</td>
+<td style="text-align:left">119</td>
+<td style="text-align:left">1.60×</td>
+</tr>
+<tr>
+<td style="text-align:left">本文5%上限</td>
+<td style="text-align:left">196</td>
+<td style="text-align:left">87</td>
+<td style="text-align:left">1.43×</td>
+</tr>
+<tr>
+<td style="text-align:left">QK转码器Wynroe–Sharkey</td>
+<td style="text-align:left">5,236</td>
+<td style="text-align:left">83</td>
+<td style="text-align:left">6.88×</td>
+</tr>
+<tr>
+<td style="text-align:left">端到端TopK</td>
+<td style="text-align:left">2,008</td>
+<td style="text-align:left">219</td>
+<td style="text-align:left">2.93×</td>
+</tr>
+<tr>
+<td style="text-align:left">按头独立TopK</td>
+<td style="text-align:left">68</td>
+<td style="text-align:left">29</td>
+<td style="text-align:left">1.67×</td>
+</tr>
+<tr>
+<td style="text-align:left">以下保真度较低KL恶化超过3倍</td>
+<td style="text-align:left"></td>
+<td style="text-align:left"></td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left">原始Q/K SAE</td>
+<td style="text-align:left">2,153</td>
+<td style="text-align:left">71</td>
+<td style="text-align:left">5.26×</td>
+</tr>
+<tr>
+<td style="text-align:left">
+<section>MOLT仅门控见<a href="https://www.goodfire.com/research/neuron-based-attention-might-just-work#inkling-comparison">附录第7节</a></section>
+</td>
+<td style="text-align:left">432</td>
+<td style="text-align:left">25</td>
+<td style="text-align:left">3.41×</td>
+</tr>
+</table>
+<table style="font-size:14px;line-height:1.65;color:#3d3e3b">
+<tr>
+<th style="text-align:left;font-weight:700;color:#202428">方法均有上限</th>
+<th style="text-align:left;font-weight:700;color:#202428">两种子稳定性Q／K↑</th>
+</tr>
+<tr>
+<td style="text-align:left">本文7%上限Inkling方案</td>
+<td style="text-align:left">21.1% / 17.1%</td>
+</tr>
+<tr>
+<td style="text-align:left">本文5%上限</td>
+<td style="text-align:left">18.6% / 17.0%</td>
+</tr>
+<tr>
+<td style="text-align:left">QK转码器Wynroe–Sharkey</td>
+<td style="text-align:left">8.1% / 6.1%</td>
+</tr>
+<tr>
+<td style="text-align:left">端到端TopK</td>
+<td style="text-align:left">1.7% / 3.2%</td>
+</tr>
+<tr>
+<td style="text-align:left">按头独立TopK</td>
+<td style="text-align:left">9.5% / 6.7%</td>
+</tr>
+<tr>
+<td style="text-align:left">以下保真度较低KL恶化超过3倍</td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left">原始Q/K SAE</td>
+<td style="text-align:left">9.2% / 9.6%</td>
+</tr>
+<tr>
+<td style="text-align:left">
+<section>MOLT仅门控见<a href="https://www.goodfire.com/research/neuron-based-attention-might-just-work#inkling-comparison">附录第7节</a></section>
+</td>
+<td style="text-align:left">11.7% / 12.1%</td>
+</tr>
+</table>
+<h4 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left">比较中的三个主要发现</span></h4>
+<ul style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">即使只进行局部训练，也能在不牺牲注意力模式的情况下获得更高保真度</strong>。这项单层比较中，我们的模型只在第12层进行局部训练，同时匹配该层的注意力模式及其按值加权的注意力块输出，不使用下一个token的logits。我们的7%上限版本，与按局部注意力模式KL训练的Wynroe–Sharkey QK转码器相比，注意力模式的复现程度相当，KL为0.200对0.197；下一个token KL则降低28%，为0.0062对0.0087。这种差距并不完全来自训练目标。即使把完全相同的Wynroe–Sharkey TopK QK转码器架构，直接按下一个token KL进行端到端训练，我们这个纯局部训练的7%上限模型，下一个token KL仍低33%，为0.0062对0.0092；注意力模式KL低45%，为0.200对0.363。与采用完全相同局部目标训练的按头独立TopK相比，下一个token KL低36%，为0.0062对0.0097；注意力模式KL低28%，为0.200对0.279。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">回路贡献完整、正负抵消较少，减少了偏置项承载分数和正负对抗的问题</strong>。在强注意力连接上，我们100%的中心化注意力分数都由查询—键神经元配对承担，抵消程度较低，为1.43–1.60倍；覆盖80%的正贡献总量，需要的配对数中位数为196–322。相比之下，QK转码器的神经元配对仅承担35.4%的中心化分数，其余约三分之二落在静态解码器偏置项中。剩余配对项还存在6.88倍的正负抵消，覆盖80%的正贡献总量，需要的配对数中位数为5236。</section>
+</li>
+</ul>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">为什么要单独统计正贡献？假设一对神经元给注意力分数增加+10，另一对减去9，净分数就只有+1。只看第一对，就已轻松超过净分数的80%。因此，QK转码器按净分数统计时，所需配对数看起来会小得有些误导，为83对，相比我们119对；但若就此停下，就会漏掉这条连接上90%的实际活跃机制。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">这里也确实存在取舍：按头独立TopK每条连接需要的正贡献配对更少，为68对，相比我们的196–322对；代价是下一个token KL恶化31%–56%，达到0.0097，另有27%的分数来自偏置项，可复现性也更低。</p>
+<ul style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">不同随机种子之间的可复现性显著提高</strong>。独立训练之间，我们能匹配17%–21%的神经元；QK转码器为6%–8%，端到端TopK为1.7%–3.2%。</section>
+</li>
+</ul>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left">分解现有模型中的注意力</span></h3>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我们关注如何改变注意力架构，使它更容易解释。同时，对于现有注意力头本身在多大程度上已经可以进行可解释的分解，也有一些令人鼓舞的工作。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/70e5444e5f331f7f5431f302110b97af-Abstract-Conference.html">Merullo等（2024）</a>表明，研究注意力头的奇异向量，可以揭示不同头如何通信。Franco与Crovella（<a href="https://arxiv.org/abs/2410.00340">2024</a>、<a href="https://proceedings.nips.cc/paper_files/paper/2025/hash/3486e35eb33b5463e25d00b765edf229-Abstract-Conference.html">2025</a>）用这种方法追踪头与头之间的信号，并分离出影响注意力头关注位置的信号。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><a href="https://proceedings.mlr.press/v306/franco26a.html">Franco等（2026）</a>发现了这些奇异向量本身与可解释特征对齐的证据。在视觉Transformer中，<a href="https://arxiv.org/abs/2601.05328">Doshi等（2026）</a>用相关分解方法，区分了位置与内容对注意力的影响。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><a href="https://transformer-circuits.pub/2025/attention-qk/index.html">Kamath等（2025）</a>把注意力分数分解为特征之间的交互，并将这些交互纳入归因图。<a href="https://proceedings.mlr.press/v306/lee26b.html">Lee等（2026）</a>用对比协方差，找出QK回路中可解释的子空间，再有选择地将注意力转向不同主题。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#2f4587;text-align:left">参考文献</span></h2>
+<ol style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section>Cammarata (2026). <a href="https://already-clean.goodfire.com/">神经网络本来就很“干净”</a>.</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>GuideLabs et al. (2026). <a href="https://arxiv.org/abs/2608.07594">扩展内在可解释语言模型的规模</a>.</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Tigges et al. (2026). <a href="https://www.goodfire.com/research/neurons-as-an-interpretable-basis">以神经元为可解释基底</a>.</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Shone &amp; Dunlap (2026). <a href="https://alignment.anthropic.com/2026/neuron-basis-theory/">回归神经元基底开展可解释性研究，第一部分：回应三个反对意见</a>.</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Qiu et al. (2025). <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/904e89bb4e632e75fb47f093b620b257-Abstract-Conference.html">面向大语言模型的门控注意力：非线性、稀疏性与消除注意力汇聚</a>.</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Wynroe &amp; Sharkey (2024). <a href="https://www.lesswrong.com/posts/2ep6FGjTQoGDRnhrq/decomposing-the-qk-circuit-with-bilinear-sparse-dictionary">用双线性稀疏字典学习分解QK回路</a>.</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Elhage et al. (2021). <a href="https://transformer-circuits.pub/2021/framework/index.html">Transformer回路的数学框架</a>.</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Su et al. (2021). <a href="https://arxiv.org/abs/2104.09864">RoFormer：用旋转位置嵌入增强Transformer</a>.</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Merullo et al. (2024). <a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/70e5444e5f331f7f5431f302110b97af-Abstract-Conference.html">会交流的注意力头：理解Transformer语言模型中的层间通信</a>.</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Franco et al. (2026). <a href="https://proceedings.mlr.press/v306/franco26a.html">注意力头的奇异向量与特征对齐</a>.</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Lee et al. (2026). <a href="https://proceedings.mlr.press/v306/lee26b.html">使用对比协方差分解query–key特征交互</a>.</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Nuppal (2026). <a href="https://www.lesswrong.com/posts/nYSuQ8YD3QNCPc6vY/opening-up-attention-a-qk-transcoder-dashboard-for-feature-3">打开注意力：面向特征配对的QK转码器面板</a>.</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Pearce &amp; Batson (2026). <a href="https://transformer-circuits.pub/2026/birthyears/">模型用多少个神经元来存储一个人的生日？</a></section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Olsson et al. (2022). <a href="https://arxiv.org/abs/2209.11895">上下文学习与归纳头</a>.</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Yang et al. (2025). <a href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/4904fad153f6434a7bcf04465d4be2cc-Abstract-Conference.html">门控Delta网络：用Delta规则改进Mamba2</a>.</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Ahn et al. (2021). <a href="https://arxiv.org/abs/2111.10017">在微型模型约束下重新思考视觉Transformer的query、key和value嵌入</a>.</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Zhang (2023). <a href="https://arxiv.org/abs/2310.11398">神经注意力：用神经网络增强自注意力机制中的QKV计算</a>.</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Szatkowski et al. (2024). <a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/4c2092ec0b1370cce3fb5965ab255fae-Abstract-Conference.html">通过从稠密模型到动态k混合专家模型的转换利用激活稀疏性</a>.</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Liu et al. (2025). <a href="https://aclanthology.org/2025.emnlp-main.230/">CoLA：通过低秩激活实现高效的大语言模型预训练</a>.</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Xie et al. (2026). <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/13e386233fe29d15525e7114fede6ce0-Abstract-Conference.html">通过特征稀疏性扩展注意力</a>.</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Masiak et al. (2025). <a href="https://openreview.net/forum?id=W5THmsfVJw">TopKLoRA</a>.</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Gao et al. (2026). <a href="https://proceedings.mlr.press/v306/gao26w.html">权重稀疏Transformer拥有可解释的回路</a>.</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Dunefsky et al. (2024). <a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/2b8f4db0464cc5b6e9d5e6bea4b9f308-Abstract-Conference.html">转码器发现可解释的大语言模型特征回路</a>.</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Ameisen et al. (2025). <a href="https://transformer-circuits.pub/2025/attribution-graphs/methods.html">回路追踪：揭示语言模型中的计算图</a>.</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Braun et al. (2024). <a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/c212c1b88395ab68d5e1671c17883ec6-Abstract-Conference.html">通过端到端稀疏字典学习识别功能上重要的特征</a>.</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>He et al. (2026). <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/7e57d4c3bb2bd2396a551e7aeea19aed-Abstract-Conference.html">通过低秩稀疏分解理解注意力的本质</a>.</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Franco &amp; Crovella (2024). <a href="https://arxiv.org/abs/2410.00340">用于回路追踪的稀疏注意力分解</a>.</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Franco &amp; Crovella (2025). <a href="https://proceedings.nips.cc/paper_files/paper/2025/hash/3486e35eb33b5463e25d00b765edf229-Abstract-Conference.html">精确定位语言模型中由注意力产生的因果通信</a>.</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Doshi et al. (2026). <a href="https://arxiv.org/abs/2601.05328">视觉Transformer的双正交因子分解</a>.</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Kamath et al. (2025). <a href="https://transformer-circuits.pub/2025/attention-qk/index.html">通过特征交互追踪注意力计算</a>.</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>a9lim &amp; treetown (2026). <a href="https://neuron-lens.com">Neuron Lens：开放大语言模型中的每个神经元与注意力头在做什么</a>. <a href="https://github.com/stdlogits/neuron-lens">代码</a>.</section>
+</li>
+</ol>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#2f4587;text-align:left">附录</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><a href="https://www.goodfire.com/research/neuron-based-attention-might-just-work#meanings-not-single-words">图8–11</a> · <a href="https://www.goodfire.com/research/neuron-based-attention-might-just-work#inkling-projections">Inkling的query与key投影</a> · <a href="https://www.goodfire.com/research/neuron-based-attention-might-just-work#measuring-sparsity-and-credit-concentration">指标定义</a></p>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left">关联含义而非单个词</span></h3>
+<figure><img alt="图8：六组关联含义的配对，均为手工挑选，效果强于平均水平。紫色词回看赭色词，小条形表示query与key神经元的激活强度。六组依次为him寻找her、姓氏寻找职位、姓名寻找此前的代词、比较词寻找另一比较词、时间词寻找另一时间词、与工作有关的词寻找另一工作词。例句中的单次注意力依次为95%、74%、47%、84%、66%、53%；平均注意力在保留／移除配对时，依次为40%／15%、23%／12%、12%／3%、20%／4%、16%／7%、22%／7%。" decoding="async" src="assets/11_60d64d45.png" style="max-width:100%;height:auto"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图8：六组关联含义的配对，均为手工挑选，效果强于平均水平。紫色词回看赭色词，小条形表示query与key神经元的激活强度。六组依次为him寻找her、姓氏寻找职位、姓名寻找此前的代词、比较词寻找另一比较词、时间词寻找另一时间词、与工作有关的词寻找另一工作词。例句中的单次注意力依次为95%、74%、47%、84%、66%、53%；平均注意力在保留／移除配对时，依次为40%／15%、23%／12%、12%／3%、20%／4%、16%／7%、22%／7%。</figcaption></figure>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left">同一个词的两种解读</span></h3>
+<figure><img alt="图9：最后一个April指朋友，还是四月？我们专门挑了这个接近难分高下的句子：“我的朋友April喜欢聚会。我们计划在四月开一场恶作剧派对。海报上写着：庆祝April……”最后一个April把40%的注意力分给朋友姓名，把25%分给月份；模型随后预测所有格’s的概率为38%，预测Fools（接愚人节）的概率为20%。key侧可见人名、以A开头的词、文本首个主要词等神经元，query侧也有寻找以A开头的词及名字与数字的神经元。" decoding="async" src="assets/12_e1edefd0.png" style="max-width:100%;height:auto"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图9：最后一个April指朋友，还是四月？我们专门挑了这个接近难分高下的句子：“我的朋友April喜欢聚会。我们计划在四月开一场恶作剧派对。海报上写着：庆祝April……”最后一个April把40%的注意力分给朋友姓名，把25%分给月份；模型随后预测所有格’s的概率为38%，预测Fools（接愚人节）的概率为20%。key侧可见人名、以A开头的词、文本首个主要词等神经元，query侧也有寻找以A开头的词及名字与数字的神经元。</figcaption></figure>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left">一组配对嵌套在另一组之中</span></h3>
+<figure><img alt="图10：白兔注意力头能区分嵌套括号。例句由我们编写：“白兔（它赴茶会迟到了（非常迟））匆匆跑过。”蓝条表示该query神经元对每次匹配的贡献，但没有任何单个神经元独自承担整个功能。内层右括号把近100%的注意力分给相应左括号，外层为89%。示例key神经元130识别嵌套在另一括号中的左括号；query神经元250识别另一括号尚未闭合时的右括号；query神经元188识别位于已完成配对之后的位置。" decoding="async" src="assets/13_badaf1fa.png" style="max-width:100%;height:auto"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图10：白兔注意力头能区分嵌套括号。例句由我们编写：“白兔（它赴茶会迟到了（非常迟））匆匆跑过。”蓝条表示该query神经元对每次匹配的贡献，但没有任何单个神经元独自承担整个功能。内层右括号把近100%的注意力分给相应左括号，外层为89%。示例key神经元130识别嵌套在另一括号中的左括号；query神经元250识别另一括号尚未闭合时的右括号；query神经元188识别位于已完成配对之后的位置。</figcaption></figure>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left">线性注意力</span></h3>
+<figure><img alt="图11：用neuron-lens在Qwen3.5-2B的Gated DeltaNet层中找到的四组配对，来自Qwen而非Inkling。箭头从读取记忆槽的token指向其主要写入者。大多数配对并没有这么清晰。条形分别显示正常情况下，以及将那个query神经元置零后，下一词的预测概率。四例为序数词与after、10:30与am／pm、from django.conf与import／.urls、God与Him／him：关闭query后，after由45%降至10%；am由84%降至50%，pm由3%升至34%；import由98%降至2%，.urls由2%升至85%；Him由56%降至35%，him由3%升至10%。" decoding="async" src="assets/14_9940a1e6.png" style="max-width:100%;height:auto"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图11：用neuron-lens在Qwen3.5-2B的Gated DeltaNet层中找到的四组配对，来自Qwen而非Inkling。箭头从读取记忆槽的token指向其主要写入者。大多数配对并没有这么清晰。条形分别显示正常情况下，以及将那个query神经元置零后，下一词的预测概率。四例为序数词与after、10:30与am／pm、from django.conf与import／.urls、God与Him／him：关闭query后，after由45%降至10%；am由84%降至50%，pm由3%升至34%；import由98%降至2%，.urls由2%升至85%；Him由56%降至35%，him由3%升至10%。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><a href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/4904fad153f6434a7bcf04465d4be2cc-Abstract-Conference.html">Gated DeltaNet论文</a> · <a href="https://neuron-lens.com">neuron-lens</a></p>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left">Inkling的query与key投影</span></h3>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">这里介绍2倍宽度、正负拆分ICA ReLU模型的架构、初始化、训练和评估。对应检查点为cap7_v2_native1b，模型见<a href="https://huggingface.co/Goodfire/Inkling-2-Mini-QK-Neurons">Goodfire/Inkling-2-Mini-QK-Neurons</a>。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><a href="https://www.goodfire.com/research/neuron-based-attention-might-just-work#inkling-architecture">1. 架构</a> · <a href="https://www.goodfire.com/research/neuron-based-attention-might-just-work#inkling-equations">2. 方程</a> · <a href="https://www.goodfire.com/research/neuron-based-attention-might-just-work#inkling-initialization">3. 初始化</a> · <a href="https://www.goodfire.com/research/neuron-based-attention-might-just-work#inkling-training">4. 训练</a> · <a href="https://www.goodfire.com/research/neuron-based-attention-might-just-work#inkling-cost">5. 成本与稀疏性</a> · <a href="https://www.goodfire.com/research/neuron-based-attention-might-just-work#inkling-benchmarks">6. 基准测试</a> · <a href="https://www.goodfire.com/research/neuron-based-attention-might-just-work#inkling-comparison">7. 对比</a></p>
+<h4 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left">1. 神经元位于Inkling-2 Mini的什么位置</span></h4>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini">thinkingmachines/Inkling-2-Mini</a>是一个文本部分含<strong style="font-weight:700;color:#202428">260亿参数</strong>的循环混合专家语言模型。其d_model为2,304，128个路由专家中每个token激活8个。模型有<strong style="font-weight:700;color:#202428">24个物理层</strong>，执行时对应<strong style="font-weight:700;color:#202428">48次逻辑层调用</strong>：L0–L5运行一次，位于循环之前；L6–L17在3轮循环中各运行三次，对应逻辑层6–17、18–29和30–41；L18–L23在循环之后运行一次。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">每个注意力块有<strong style="font-weight:700;color:#202428">24个query头</strong>和<strong style="font-weight:700;color:#202428">8个key/value头</strong>，采用3∶1分组查询注意力，head_dim为128。Inkling-2 Mini原生采用<strong style="font-weight:700;color:#202428">NoPE</strong>，在Q/K点积周围执行四项专门操作：第一，对key进行4抽头因果短卷积sconv；第二，对Q和K施加可学习的逐维缩放与L2范数裁剪ScaledL2Clip，并对Q额外施加依赖位置的LogScale；第三，加入由隐藏状态决定的相对位置偏置；第四，在softmax分母中加入可学习的逐头注意力汇聚项attention sink。24个物理层中，20层使用滑动窗口局部注意力，L5、L11、L17、L23这4层使用完整的全局注意力。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我们<strong style="font-weight:700;color:#202428">只替换</strong>24个物理层中每层的两个线性映射q_proj.linear和k_proj.linear，换成2倍宽度的稀疏ReLU神经元层。每个头有256个神经元，每个物理层有6,144个Q神经元、2,048个K神经元；Q+K合计为196,608个物理神经元，按逻辑层调用计为393,216个<strong style="font-weight:700;color:#202428">。模型其余所有参数都严格冻结</strong>，包括嵌入、归一化、sconv、ScaledL2Clip、LogScale、RelativePositionBias、sink_proj、V、带门控的O、全部128个MoE专家和输出头。</p>
+<figure><img alt="图12：Inkling-2 Mini每个物理层内部的数据流，共24层。只训练替代q_proj.linear和k_proj.linear的两个紫色块。它们接收归一化残差，分别生成query和key，再经过原来的缩放、key卷积与注意力计算。所有后续操作，包括sconv、ScaledL2Clip、LogScale、RelativePositionBias、sink_proj、V及带门控的O，都保持冻结且不作修改。" decoding="async" src="assets/15_62ec9eb6.png" style="max-width:100%;height:auto"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">图12：Inkling-2 Mini每个物理层内部的数据流，共24层。只训练替代q_proj.linear和k_proj.linear的两个紫色块。它们接收归一化残差，分别生成query和key，再经过原来的缩放、key卷积与注意力计算。所有后续操作，包括sconv、ScaledL2Clip、LogScale、RelativePositionBias、sink_proj、V及带门控的O，都保持冻结且不作修改。</figcaption></figure>
+<h4 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left">2. 精确的前向方程与双线性神经元对分解</span></h4>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">考虑单个query头h及其对应的KV头g。令x_t表示token t处经过RMS归一化的2,304维残差流。每个头有M=256个神经元，即2×head_dim。头的编号关系、向量空间以及将增益折叠后的逐神经元写入方向，定义如下：</p>
+<figure><img alt="" decoding="async" src="assets/16_d8cd1c09.png" style="max-width:100%;height:auto"/></figure>
+<figure><img alt="" decoding="async" src="assets/17_d790624b.png" style="max-width:100%;height:auto"/></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">没有解码器偏置，也没有稠密的线性跳连</strong>。每个query和key向量，都是活跃神经元写入方向的加权和，权重为非负的ReLU激活值。在Qwen3-1.7B上，这保证中心化注意力分数的<strong style="font-weight:700;color:#202428">100.0%</strong>都可以分解到神经元对，偏置泄漏为零。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">得到q_t和k_s后，Inkling还执行三项冻结的操作：</p>
+<ul style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">对key施加4抽头因果短卷积</strong>：sconv的kernel_size为4。位置s处key向量的每个通道，都是当前key与<strong style="font-weight:700;color:#202428">前3个token</strong>的因果加权和。c_δ是Inkling冻结的128维逐通道卷积权重：</section>
+</li>
+</ul>
+<figure><img alt="" decoding="async" src="assets/18_334d3dad.png" style="max-width:100%;height:auto"/></figure>
+<ul style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">逐维缩放、L2裁剪与长度的对数缩放</strong>：两侧分别乘以冻结的逐维缩放；若头向量的L2范数超过22.6274，则用标量λ进行裁剪。全局注意力的query还要乘以依赖位置的τ。相应定义和结果为：</section>
+</li>
+</ul>
+<figure><img alt="" decoding="async" src="assets/19_ef39f6ea.png" style="max-width:100%;height:auto"/></figure>
+<ul style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">带相对位置偏置和sink的注意力logit</strong>：内容点积除以√128，再加上相对位置偏置。在softmax之前，把可学习的标量注意力sink拼接到logit向量中，softmax之后再丢弃这一项：</section>
+</li>
+</ul>
+<figure><img alt="" decoding="async" src="assets/20_1f9008c6.png" style="max-width:100%;height:auto"/></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">sconv与逐维缩放都是线性操作，L2裁剪和对数缩放又都是逐头的标量乘法，因此整个内容点积⟨q̃_t,k̃_s⟩都可以<strong style="font-weight:700;color:#202428">精确</strong>分解为稀疏的query–key神经元对，并涵盖δ∈{0,1,2,3}这4个卷积抽头：</p>
+<figure><img alt="" decoding="async" src="assets/21_d2c78861.png" style="max-width:100%;height:auto"/></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">训练期间，key神经元使用可微的K-pinning，见<a href="https://www.goodfire.com/research/neuron-based-attention-might-just-work#inkling-k-pinning">第4.1节</a>；两侧都把单位球面上的解码器D与可学习增益g分开。导出时，freeze_k_pin()会通过代数折叠，把所有增益和K-pinning统计量合并成每层6个普通bfloat16张量：</p>
+<figure><img alt="" decoding="async" src="assets/22_eab1fed8.png" style="max-width:100%;height:auto"/></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">折叠后的导出文件qk_neurons.safetensors大小为956.7MB。在GPU上与未冻结的神经元集合比较，<strong style="font-weight:700;color:#202428">logit最大差异为0.00000000，KL为0.0000000000</strong>。</p>
+<h4 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left">3. 精确恒等的2倍宽度正负拆分ICA初始化</span></h4>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">随机初始化的稀疏Q/K字典会遇到神经元死亡、不同随机种子间特征复现率低至1%–4%、收敛缓慢等问题。我们改用<strong style="font-weight:700;color:#202428">按偏度定向的白化FastICA</strong>，直接从原生模型的注意力几何结构初始化：</p>
+<ul style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">在校准激活上对每个KV头执行ICA</strong>：对物理层L中的8个KV头分别收集原生k_proj.linear输出，组成N×128的矩阵K，跳过前16个token；L6–L17则合并3次循环访问的激活。随后在GPU上运行FastICA，得到128×128的解混矩阵W及其逆W⁻¹，并调整方向，使每个分量呈正偏度。符号向量s有128个取±1的分量，尺度τ为单位尺度。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">对偶Q/K基变换</strong>：把ICA解混变换应用到每个KV头的原生W_K；对与之绑定的3个query头的原生W_Q，应用精确的逆转置对偶变换，并配上相应解码器D_K和D_Q。对偶变换为：</section>
+</li>
+</ul>
+<figure><img alt="" decoding="async" src="assets/23_fd799b9e.png" style="max-width:100%;height:auto"/></figure>
+<ul style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">保持精确恒等的正负拆分扩宽</strong>：把每条带符号的ICA轴u拆成两个非负ReLU神经元，配上成对的正负权重与解码器，宽度由128变为256。在偏置为零时，下面的恒等式可以在引入稀疏性之前精确复现原模型的Q和K投影：</section>
+</li>
+</ul>
+<figure><img alt="" decoding="async" src="assets/24_c2d61493.png" style="max-width:100%;height:auto"/></figure>
+<ul style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">分位数偏置与原生RMS增益校准</strong>：将偏置b^Q、b^K初始化为校准预激活的第(1−0.07)=93百分位，让神经元一开始就处于7%的目标激活率。逐头设置初始q_gain、k_gain，并裁剪到[0.8,2.5]，使进入对尺度敏感的sconv与L2Clip之前的RMS范数恢复到原生值。</section>
+</li>
+</ul>
+<h4 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left">4. 训练方法：K-pinning、NorMuonH与两阶段蒸馏</span></h4>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">训练期间，key预激活在ReLU阈值之前按神经元标准化：</p>
+<figure><img alt="" decoding="async" src="assets/25_c5917b87.png" style="max-width:100%;height:auto"/></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">对非循环层，均值μ_K和方差σ_K²是跳过位置0后计算的批统计量，用动量为0.05的EMA追踪。第二阶段中，L6–L17这12个循环层的3次访问都使用<strong style="font-weight:700;color:#202428">同一组共享EMA</strong>，即pin_mean_k、pin_var_k，与推理时的freeze_k_pin()完全一致；每一步再把3次访问汇总的统计量累积到EMA中。这样可以防止key神经元成批死亡，24层的<strong style="font-weight:700;color:#202428">K神经元存活率达到100.0%</strong>。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">全部三维矩阵参数wq、wk、dec_q、dec_k的形状均为[H,R,C]，采用<strong style="font-weight:700;color:#202428">逐头NorMuonH</strong>优化，动量为0.95，β₂=0.95：</p>
+<ul style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section>对每个头经动量平滑后的梯度执行5步Newton–Schulz矩阵正交化，系数a=3.4445、b=−4.7750、c=2.0315，然后进行二阶矩归一化。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>把更新投影到每个头初始固定Frobenius范数球面的切空间，用3步幂迭代得到的谱范数σ归一化，再以√(R/C)缩放步长更新，最后收回到球面上。spec_v由确定性的CPU随机种子生成，以保证DDP按位一致。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>学习率采用<strong style="font-weight:700;color:#202428">WSD+rsqrt</strong>调度：2%线性预热、75%平坦平台、1/√step衰减，以及最后25%的(1−√u)冷却。偏置和增益bq、bk、q_gain、k_gain使用AdamW。</section>
+</li>
+</ul>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">如果不明确限制逐神经元激活率，我们的5个基线中，在至少20%的token上激活的神经元会占据26.9%–97.3%的注意力贡献，见<a href="https://www.goodfire.com/research/neuron-based-attention-might-just-work#table-1">表1</a>和<a href="https://www.goodfire.com/research/neuron-based-attention-might-just-work#inkling-comparison">第7节</a>。我们对激活率超过0.07的每个神经元施加直通估计的铰链损失ReLU(r_j−0.07)²，统计范围为全局DDP批次。关键在于，对L6–L17这些循环层，RateCapCollector会<strong style="font-weight:700;color:#202428">先对每个物理神经元在3次循环访问中的激活率取平均，再施加铰链惩罚</strong>。这样，专门负责某一轮循环的神经元可以在该轮更频繁地激活，在另外两轮保持沉默，不会因此受到人为惩罚。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">表3：query与key投影的两阶段训练流程</strong>。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">阶段1局部训练</strong></p>
+<table style="font-size:14px;line-height:1.65;color:#3d3e3b">
+<tr>
+<th style="text-align:left;font-weight:700;color:#202428">项目</th>
+<th style="text-align:left;font-weight:700;color:#202428">内容</th>
+</tr>
+<tr>
+<td style="text-align:left">范围</td>
+<td style="text-align:left">24个物理层分别独立训练</td>
+</tr>
+<tr>
+<td style="text-align:left">token数</td>
+<td style="text-align:left">每层1亿</td>
+</tr>
+<tr>
+<td style="text-align:left">目标与数据混合</td>
+<td style="text-align:left">匹配每层原生注意力输出与模式；L6–L17合并3次访问，rate_cap=0.07。</td>
+</tr>
+</table>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">阶段2a基础端到端</strong></p>
+<table style="font-size:14px;line-height:1.65;color:#3d3e3b">
+<tr>
+<th style="text-align:left;font-weight:700;color:#202428">项目</th>
+<th style="text-align:left;font-weight:700;color:#202428">内容</th>
+</tr>
+<tr>
+<td style="text-align:left">范围</td>
+<td style="text-align:left">24个物理层联合训练，主干冻结</td>
+</tr>
+<tr>
+<td style="text-align:left">token数</td>
+<td style="text-align:left">10亿</td>
+</tr>
+<tr>
+<td style="text-align:left">目标与数据混合</td>
+<td style="text-align:left">端到端分块softcap下一token KL(p_native∥p_neurons)，加全局批次激活率上限。</td>
+</tr>
+</table>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">阶段2b长上下文4K</strong></p>
+<table style="font-size:14px;line-height:1.65;color:#3d3e3b">
+<tr>
+<th style="text-align:left;font-weight:700;color:#202428">项目</th>
+<th style="text-align:left;font-weight:700;color:#202428">内容</th>
+</tr>
+<tr>
+<td style="text-align:left">范围</td>
+<td style="text-align:left">24个物理层联合训练</td>
+</tr>
+<tr>
+<td style="text-align:left">token数</td>
+<td style="text-align:left">+4亿</td>
+</tr>
+<tr>
+<td style="text-align:left">目标与数据混合</td>
+<td style="text-align:left">4k-token序列，随机位置偏移pos_offset≤28,672，校准远距离相对位置偏置与对数缩放。</td>
+</tr>
+</table>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">阶段2c广泛原生续训</strong></p>
+<table style="font-size:14px;line-height:1.65;color:#3d3e3b">
+<tr>
+<th style="text-align:left;font-weight:700;color:#202428">项目</th>
+<th style="text-align:left;font-weight:700;color:#202428">内容</th>
+</tr>
+<tr>
+<td style="text-align:left">范围</td>
+<td style="text-align:left">24个物理层联合训练，使用56块H100</td>
+</tr>
+<tr>
+<td style="text-align:left">token数</td>
+<td style="text-align:left">+10亿</td>
+</tr>
+<tr>
+<td style="text-align:left">目标与数据混合</td>
+<td style="text-align:left">使用重新映射的Inkling特殊token与tracebank_v2开展广泛原生续训。后者含26.7万条原生Inkling-2 Mini推理轨迹、4.64亿token，严格排除与MMLU、MMLU-Pro、MATH-500、GSM8K、ARC的重合。</td>
+</tr>
+</table>
+<h4 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left">5. 参数与计算开销、稀疏性及因果分档</span></h4>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">为了测量不同激活强度上实际承载的因果作用，我们在32,768个留出token上，分别对Q和K进行了覆盖48次层调用的精确累积消融，以及互不重叠的单档消融。累积消融保留≥τ的激活，单档消融仅删除当前档。Q使用精确的1亿token atlas-v4.1逐神经元分位数；K使用65,536个独立token校准。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">表4：48次层调用中，按激活强度分档的query与key因果贡献。分档括号内为Q／K激活次数占比。累积保留KL只保留达到指定阈值的激活；单档删除KL仅移除当前档。单次作用以&lt;p50为基准</strong>。</p>
+<table style="font-size:14px;line-height:1.65;color:#3d3e3b">
+<tr>
+<th style="text-align:left;font-weight:700;color:#202428">分位数档及激活占比Q／K</th>
+<th style="text-align:left;font-weight:700;color:#202428">Q累积保留KL↓</th>
+<th style="text-align:left;font-weight:700;color:#202428">Q单档删除KL</th>
+</tr>
+<tr>
+<td style="text-align:left">&lt; p50；52.0% Q / 47.9% K</td>
+<td style="text-align:left">0.0240；保留≥p50</td>
+<td style="text-align:left">0.0240</td>
+</tr>
+<tr>
+<td style="text-align:left">p50–p75；24.0% Q / 23.2% K</td>
+<td style="text-align:left">0.1758；保留≥p75</td>
+<td style="text-align:left">
+<section><strong style="font-weight:700;color:#202428">0.1441</strong></section>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">p75–p90；14.6% Q / 16.3% K</td>
+<td style="text-align:left">0.2938；保留≥p90</td>
+<td style="text-align:left">
+<section><strong style="font-weight:700;color:#202428">0.1367</strong></section>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">p90–p95；4.9% Q / 5.3% K</td>
+<td style="text-align:left">0.4526；保留≥p95</td>
+<td style="text-align:left">0.0898</td>
+</tr>
+<tr>
+<td style="text-align:left">p95–p99；4.0% Q / 4.8% K</td>
+<td style="text-align:left">0.7854；保留≥p99</td>
+<td style="text-align:left">0.0448</td>
+</tr>
+<tr>
+<td style="text-align:left">p99+；1.4% Q / 1.9% K</td>
+<td style="text-align:left">0.9780；全部置零</td>
+<td style="text-align:left">0.0464</td>
+</tr>
+</table>
+<table style="font-size:14px;line-height:1.65;color:#3d3e3b">
+<tr>
+<th style="text-align:left;font-weight:700;color:#202428">分位数档及激活占比Q／K</th>
+<th style="text-align:left;font-weight:700;color:#202428">Q总份额</th>
+<th style="text-align:left;font-weight:700;color:#202428">Q单次作用</th>
+</tr>
+<tr>
+<td style="text-align:left">&lt; p50；52.0% Q / 47.9% K</td>
+<td style="text-align:left">4.9%</td>
+<td style="text-align:left">1×</td>
+</tr>
+<tr>
+<td style="text-align:left">p50–p75；24.0% Q / 23.2% K</td>
+<td style="text-align:left">
+<section><strong style="font-weight:700;color:#202428">29.7%</strong></section>
+</td>
+<td style="text-align:left">13×</td>
+</tr>
+<tr>
+<td style="text-align:left">p75–p90；14.6% Q / 16.3% K</td>
+<td style="text-align:left">
+<section><strong style="font-weight:700;color:#202428">28.1%</strong></section>
+</td>
+<td style="text-align:left">20×</td>
+</tr>
+<tr>
+<td style="text-align:left">p90–p95；4.9% Q / 5.3% K</td>
+<td style="text-align:left">18.5%</td>
+<td style="text-align:left">40×</td>
+</tr>
+<tr>
+<td style="text-align:left">p95–p99；4.0% Q / 4.8% K</td>
+<td style="text-align:left">9.2%</td>
+<td style="text-align:left">24×</td>
+</tr>
+<tr>
+<td style="text-align:left">p99+；1.4% Q / 1.9% K</td>
+<td style="text-align:left">9.5%</td>
+<td style="text-align:left">
+<section><strong style="font-weight:700;color:#202428">70×</strong></section>
+</td>
+</tr>
+</table>
+<table style="font-size:14px;line-height:1.65;color:#3d3e3b">
+<tr>
+<th style="text-align:left;font-weight:700;color:#202428">分位数档及激活占比Q／K</th>
+<th style="text-align:left;font-weight:700;color:#202428">K累积保留KL↓</th>
+<th style="text-align:left;font-weight:700;color:#202428">K单档删除KL</th>
+</tr>
+<tr>
+<td style="text-align:left">&lt; p50；52.0% Q / 47.9% K</td>
+<td style="text-align:left">0.0717；保留≥p50</td>
+<td style="text-align:left">0.0717</td>
+</tr>
+<tr>
+<td style="text-align:left">p50–p75；24.0% Q / 23.2% K</td>
+<td style="text-align:left">0.1315；保留≥p75</td>
+<td style="text-align:left">0.0476</td>
+</tr>
+<tr>
+<td style="text-align:left">p75–p90；14.6% Q / 16.3% K</td>
+<td style="text-align:left">0.2034；保留≥p90</td>
+<td style="text-align:left">
+<section><strong style="font-weight:700;color:#202428">0.0744</strong></section>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">p90–p95；4.9% Q / 5.3% K</td>
+<td style="text-align:left">0.2951；保留≥p95</td>
+<td style="text-align:left">0.0177</td>
+</tr>
+<tr>
+<td style="text-align:left">p95–p99；4.0% Q / 4.8% K</td>
+<td style="text-align:left">0.5546；保留≥p99</td>
+<td style="text-align:left">0.0258</td>
+</tr>
+<tr>
+<td style="text-align:left">p99+；1.4% Q / 1.9% K</td>
+<td style="text-align:left">0.9780；全部置零</td>
+<td style="text-align:left">
+<section><strong style="font-weight:700;color:#202428">0.0578</strong></section>
+</td>
+</tr>
+</table>
+<table style="font-size:14px;line-height:1.65;color:#3d3e3b">
+<tr>
+<th style="text-align:left;font-weight:700;color:#202428">分位数档及激活占比Q／K</th>
+<th style="text-align:left;font-weight:700;color:#202428">K总份额</th>
+<th style="text-align:left;font-weight:700;color:#202428">K单次作用</th>
+</tr>
+<tr>
+<td style="text-align:left">&lt; p50；52.0% Q / 47.9% K</td>
+<td style="text-align:left">24.3%</td>
+<td style="text-align:left">1×</td>
+</tr>
+<tr>
+<td style="text-align:left">p50–p75；24.0% Q / 23.2% K</td>
+<td style="text-align:left">16.1%</td>
+<td style="text-align:left">1.4×</td>
+</tr>
+<tr>
+<td style="text-align:left">p75–p90；14.6% Q / 16.3% K</td>
+<td style="text-align:left">
+<section><strong style="font-weight:700;color:#202428">25.2%</strong></section>
+</td>
+<td style="text-align:left">3.0×</td>
+</tr>
+<tr>
+<td style="text-align:left">p90–p95；4.9% Q / 5.3% K</td>
+<td style="text-align:left">6.0%</td>
+<td style="text-align:left">2.2×</td>
+</tr>
+<tr>
+<td style="text-align:left">p95–p99；4.0% Q / 4.8% K</td>
+<td style="text-align:left">8.7%</td>
+<td style="text-align:left">3.6×</td>
+</tr>
+<tr>
+<td style="text-align:left">p99+；1.4% Q / 1.9% K</td>
+<td style="text-align:left">
+<section><strong style="font-weight:700;color:#202428">19.6%</strong></section>
+</td>
+<td style="text-align:left">
+<section><strong style="font-weight:700;color:#202428">20×</strong></section>
+</td>
+</tr>
+</table>
+<table style="font-size:14px;line-height:1.65;color:#3d3e3b">
+<tr>
+<th style="text-align:left;font-weight:700;color:#202428">分位数档及激活占比Q／K</th>
+<th style="text-align:left;font-weight:700;color:#202428">注意力加权K质量</th>
+</tr>
+<tr>
+<td style="text-align:left">&lt; p50；52.0% Q / 47.9% K</td>
+<td style="text-align:left">11.1%</td>
+</tr>
+<tr>
+<td style="text-align:left">p50–p75；24.0% Q / 23.2% K</td>
+<td style="text-align:left">21.4%</td>
+</tr>
+<tr>
+<td style="text-align:left">p75–p90；14.6% Q / 16.3% K</td>
+<td style="text-align:left">
+<section><strong style="font-weight:700;color:#202428">27.1%</strong></section>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">p90–p95；4.9% Q / 5.3% K</td>
+<td style="text-align:left">14.7%</td>
+</tr>
+<tr>
+<td style="text-align:left">p95–p99；4.0% Q / 4.8% K</td>
+<td style="text-align:left">17.9%</td>
+</tr>
+<tr>
+<td style="text-align:left">p99+；1.4% Q / 1.9% K</td>
+<td style="text-align:left">7.7%</td>
+</tr>
+</table>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">因果结论：单次激活的作用与总量</strong>。按单次激活看，强激活的影响远大于弱激活：Q中一次p99+激活造成的KL影响，约为一次&lt;p50激活的<strong style="font-weight:700;color:#202428">70倍</strong>，为p50–p75的5.4倍；K中分别约为<strong style="font-weight:700;color:#202428">20倍</strong>和15倍。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">中等强度的激活出现得频繁得多，p50–p75档的激活次数是p99+的<strong style="font-weight:700;color:#202428">17倍</strong>，因此它们在Q上的<strong style="font-weight:700;color:#202428">累计</strong>KL份额占主导。删除所有&lt;p50的激活，约占激活事件的52%，只会造成KL=0.024，top-1一致率仍为95.1%；p50–p90则占边际KL总量的<strong style="font-weight:700;color:#202428">57.8%</strong>，其中仅p50–p75就占29.7%。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">K上的累计份额更接近双峰分布：p99+仅占激活次数的1.9%，却造成19.6%的边际KL。若按接收的注意力加权，即K_attn=z_k·α_max，则67.4%的质量位于≥p75，88.9%位于≥p50。</p>
+<h4 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left">6. Inkling-2 Mini基准测试结果</span></h4>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">表5：Inkling-2 Mini在保留原注意力与加入query、key神经元后的基准结果。这里使用的检查点比第1–5节介绍的更新。Δ为百分点变化，附原文给出的95%置信区间</strong>。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">保真度KL↓</strong></p>
+<table style="font-size:14px;line-height:1.65;color:#3d3e3b">
+<tr>
+<th style="text-align:left;font-weight:700;color:#202428">基准</th>
+<th style="text-align:left;font-weight:700;color:#202428">原模型</th>
+<th style="text-align:left;font-weight:700;color:#202428">Q/K神经元</th>
+<th style="text-align:left;font-weight:700;color:#202428">Δ百分点及95%区间</th>
+</tr>
+<tr>
+<td style="text-align:left">基础KL 512／1k／4k</td>
+<td style="text-align:left">0</td>
+<td style="text-align:left">0.0485 / 0.0360 / 0.0567</td>
+<td style="text-align:left">—</td>
+</tr>
+<tr>
+<td style="text-align:left">长上下文KL 8k／16k／32k</td>
+<td style="text-align:left">0</td>
+<td style="text-align:left">0.0680 / 0.0473 / 0.0624</td>
+<td style="text-align:left">—</td>
+</tr>
+<tr>
+<td style="text-align:left">留出轨迹KL同策略CoT</td>
+<td style="text-align:left">0</td>
+<td style="text-align:left">0.0912</td>
+<td style="text-align:left">—</td>
+</tr>
+</table>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">长上下文</strong></p>
+<table style="font-size:14px;line-height:1.65;color:#3d3e3b">
+<tr>
+<th style="text-align:left;font-weight:700;color:#202428">基准</th>
+<th style="text-align:left;font-weight:700;color:#202428">原模型</th>
+<th style="text-align:left;font-weight:700;color:#202428">Q/K神经元</th>
+<th style="text-align:left;font-weight:700;color:#202428">Δ百分点及95%区间</th>
+</tr>
+<tr>
+<td style="text-align:left">口令检索4k–32k</td>
+<td style="text-align:left">100%</td>
+<td style="text-align:left">100%</td>
+<td style="text-align:left">0.0</td>
+</tr>
+<tr>
+<td style="text-align:left">RULER MK-NIAH直接作答8k／16k／32k</td>
+<td style="text-align:left">100%</td>
+<td style="text-align:left">100%</td>
+<td style="text-align:left">0.0</td>
+</tr>
+<tr>
+<td style="text-align:left">RULER MV-NIAH直接作答8k／16k／32k</td>
+<td style="text-align:left">100%</td>
+<td style="text-align:left">100%</td>
+<td style="text-align:left">0.0</td>
+</tr>
+<tr>
+<td style="text-align:left">RULER VT-4hop直接作答8k／16k／32k</td>
+<td style="text-align:left">100%</td>
+<td style="text-align:left">100%</td>
+<td style="text-align:left">0.0</td>
+</tr>
+<tr>
+<td style="text-align:left">RULER CWE直接作答8k／16k／32k</td>
+<td style="text-align:left">100% / 100% / 100%</td>
+<td style="text-align:left">95.8%／97.9%／87.5%，平均93.75%</td>
+<td style="text-align:left">−6.25 ± 4.20</td>
+</tr>
+</table>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">数学与推理</strong></p>
+<table style="font-size:14px;line-height:1.65;color:#3d3e3b">
+<tr>
+<th style="text-align:left;font-weight:700;color:#202428">基准</th>
+<th style="text-align:left;font-weight:700;color:#202428">原模型</th>
+<th style="text-align:left;font-weight:700;color:#202428">Q/K神经元</th>
+<th style="text-align:left;font-weight:700;color:#202428">Δ百分点及95%区间</th>
+</tr>
+<tr>
+<td style="text-align:left">GSM8K @ 16k ，n=1,319</td>
+<td style="text-align:left">95.38%</td>
+<td style="text-align:left">93.86%</td>
+<td style="text-align:left">−1.52</td>
+</tr>
+<tr>
+<td style="text-align:left">MATH-500 @ 16k ，n=500</td>
+<td style="text-align:left">97.60%</td>
+<td style="text-align:left">95.40%</td>
+<td style="text-align:left">−2.20</td>
+</tr>
+<tr>
+<td style="text-align:left">GPQA Diamond @ 16k ，n=198, 推理力度0.5</td>
+<td style="text-align:left">78.79%</td>
+<td style="text-align:left">70.20%</td>
+<td style="text-align:left">−8.59 ± 6.24</td>
+</tr>
+<tr>
+<td style="text-align:left">GPQA Diamond @ 16k ，n=198, 推理力度0.9</td>
+<td style="text-align:left">71.72%</td>
+<td style="text-align:left">61.62%</td>
+<td style="text-align:left">−10.10 ± 7.56</td>
+</tr>
+<tr>
+<td style="text-align:left">MMLU-Pro @ 16k ，n=500</td>
+<td style="text-align:left">78.00%</td>
+<td style="text-align:left">73.20%</td>
+<td style="text-align:left">−4.80 ± 3.61</td>
+</tr>
+</table>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">编程</strong></p>
+<table style="font-size:14px;line-height:1.65;color:#3d3e3b">
+<tr>
+<th style="text-align:left;font-weight:700;color:#202428">基准</th>
+<th style="text-align:left;font-weight:700;color:#202428">原模型</th>
+<th style="text-align:left;font-weight:700;color:#202428">Q/K神经元</th>
+<th style="text-align:left;font-weight:700;color:#202428">Δ百分点及95%区间</th>
+</tr>
+<tr>
+<td style="text-align:left">HumanEval ，n=164</td>
+<td style="text-align:left">96.95%</td>
+<td style="text-align:left">95.12%</td>
+<td style="text-align:left">−1.83 ± 3.59</td>
+</tr>
+<tr>
+<td style="text-align:left">HumanEval+ ，n=164</td>
+<td style="text-align:left">90.85%</td>
+<td style="text-align:left">89.02%</td>
+<td style="text-align:left">−1.83 ± 3.59</td>
+</tr>
+<tr>
+<td style="text-align:left">MBPP ，n=257</td>
+<td style="text-align:left">92.61%</td>
+<td style="text-align:left">89.49%</td>
+<td style="text-align:left">−3.11 ± 3.22</td>
+</tr>
+</table>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">指令</strong></p>
+<table style="font-size:14px;line-height:1.65;color:#3d3e3b">
+<tr>
+<th style="text-align:left;font-weight:700;color:#202428">基准</th>
+<th style="text-align:left;font-weight:700;color:#202428">原模型</th>
+<th style="text-align:left;font-weight:700;color:#202428">Q/K神经元</th>
+<th style="text-align:left;font-weight:700;color:#202428">Δ百分点及95%区间</th>
+</tr>
+<tr>
+<td style="text-align:left">IFEval提示级严格标准n=541</td>
+<td style="text-align:left">80.96%</td>
+<td style="text-align:left">78.93%</td>
+<td style="text-align:left">−2.03 ± 2.63</td>
+</tr>
+<tr>
+<td style="text-align:left">IFEval指令级严格标准n=834</td>
+<td style="text-align:left">85.97%</td>
+<td style="text-align:left">85.13%</td>
+<td style="text-align:left">−0.84</td>
+</tr>
+</table>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">记忆</strong></p>
+<table style="font-size:14px;line-height:1.65;color:#3d3e3b">
+<tr>
+<th style="text-align:left;font-weight:700;color:#202428">基准</th>
+<th style="text-align:left;font-weight:700;color:#202428">原模型</th>
+<th style="text-align:left;font-weight:700;color:#202428">Q/K神经元</th>
+<th style="text-align:left;font-weight:700;color:#202428">Δ百分点及95%区间</th>
+</tr>
+<tr>
+<td style="text-align:left">TriviaQA ，n=500</td>
+<td style="text-align:left">61.00%</td>
+<td style="text-align:left">59.00%</td>
+<td style="text-align:left">−2.00 ± 2.66</td>
+</tr>
+<tr>
+<td style="text-align:left">逐字记忆22篇文本，教师强制／贪心解码</td>
+<td style="text-align:left">93.79% / 52.97%</td>
+<td style="text-align:left">94.21% / 65.03%</td>
+<td style="text-align:left">+0.42 / +12.06</td>
+</tr>
+</table>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">*本节分析第1–5节介绍的早期检查点，因此数值与表5不同。*</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">要判断后续训练可能弥补多少差距，一种办法是看看哪些具体题目Inkling答对了，而我们的模型答错了。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">以HumanEval和MBPP为例。在这类题目的31道中，有17道根本没有代码可看，我们的模型把全部4,096个token都用来思考了。其中一个格外明显的例子是：它提出一个递推式，算了一个例子，说服自己这个递推式不对，接着又一遍遍提出完全相同的递推式。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我们发现，在多项基准测试中，用尽token额度都相当常见。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">表6：基准测试中的分歧与token上限。前两项分别为只有Inkling通过、只有本文模型通过的题数；最后一项是在只有Inkling通过的题目中，本文模型耗尽token的题数及比例</strong>。</p>
+<table style="font-size:14px;line-height:1.65;color:#3d3e3b">
+<tr>
+<th style="text-align:left;font-weight:700;color:#202428">基准</th>
+<th style="text-align:left;font-weight:700;color:#202428">仅Inkling通过</th>
+<th style="text-align:left;font-weight:700;color:#202428">仅本文模型通过</th>
+<th style="text-align:left;font-weight:700;color:#202428">其中本文模型耗尽token</th>
+</tr>
+<tr>
+<td style="text-align:left">MMLU-Pro</td>
+<td style="text-align:left">56</td>
+<td style="text-align:left">21</td>
+<td style="text-align:left">41 ，73%</td>
+</tr>
+<tr>
+<td style="text-align:left">MBPP</td>
+<td style="text-align:left">20</td>
+<td style="text-align:left">4</td>
+<td style="text-align:left">12 ，60%</td>
+</tr>
+<tr>
+<td style="text-align:left">HumanEval</td>
+<td style="text-align:left">11</td>
+<td style="text-align:left">2</td>
+<td style="text-align:left">5 ，45%</td>
+</tr>
+<tr>
+<td style="text-align:left">IFEval</td>
+<td style="text-align:left">34</td>
+<td style="text-align:left">18</td>
+<td style="text-align:left">14 ，41%</td>
+</tr>
+</table>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">推理</strong>。在MMLU-Pro上，我们的模型比Inkling多花约12%的思考token，25%的题目触及16k token上限，Inkling为19%。在测试的500道题中，Inkling比我们的模型多答对35道。但在两个模型都完成的354道题中，它只多答对6道，正确率分别为91.2%和89.5%。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">指令遵循</strong>。在IFEval上，我们的模型在51条提示上用尽token，Inkling为40条。查看它确实完成的回答时，我们发现不少错误来自需要计数的指令，比如写指定段落数，或把某个词使用指定次数。大小写和格式也有一些问题。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">数学</strong>。在MATH-500上，给模型更多思考空间对两者的帮助大体相同。4k token下差距为3.2个百分点，16k下为3.6个百分点。我们的模型在前4个难度级别的正确率为95%–100%，第5级为87%。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">长上下文检索</strong>。两个模型在其他所有长上下文检索题目上都答对了，因此我们尤其想知道RULER常见词提取任务出了什么问题。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">这项任务要求模型找出长文本中形如<code style="color:#2f4587;font-size:14.5px;line-height:1.7">[TAG:word]</code>的标签内部出现次数最多的3个词。48次试验中，我们的模型返回了21个错误词，其中16个是harbor、timber或buoys。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">回头检查作为标签背景的文本后，我们发现这3个词在标签<strong style="font-weight:700;color:#202428">之外</strong>各出现了50–200次。我们怀疑模型把其中一部分也计数了。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">其他基准</strong>。在GSM8K、GPQA Diamond和TriviaQA上，两个模型差异较小，分别为0.4、0.5和1.2个百分点。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">下一轮有两件事特别值得尝试。我们目前让模型一次推理最多16k token，但其注意力神经元训练时使用的序列最长只有4k。在留出推理轨迹上，两个模型下一token预测之间的KL散度为0.1043，约为512-token普通文本上0.0536的两倍。我们想看看，如果让它在长推理轨迹上多练习，结果会怎样。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">我们也想在联合训练中，除了要求模型复现Inkling的下一token预测，还要求它复现注意力模式。常见词提取似乎就是那种需要准确还原大量微小注意力权重的任务。<a href="https://www.goodfire.com/research/neuron-based-attention-might-just-work#table-5">表5</a>中的较新检查点，是同时尝试这两项改进的第一步。</p>
+<h4 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left">7. 受控架构对比：Qwen3-1.7B第12层</span></h4>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">为了单独考察架构和训练方法的影响，我们在<strong style="font-weight:700;color:#202428">Qwen3-1.7B的第12层</strong>开展受控对比。参数量为原生Q+K的212.6%，训练使用1亿token，每种方法各用2个随机种子。我们比较了自己的7%与5%激活率上限模型，以及<strong style="font-weight:700;color:#202428">Wynroe–Sharkey QK Transcoders、端到端TopK QK Transcoders、Head-Isolated TopK、原始Q/K SAE和MOLT</strong>。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">在<a href="https://www.goodfire.com/research/neuron-based-attention-might-just-work#table-1">5个不受激活率约束的基线</a>中，激活率中位数为0.2%–5.4%，但在至少20%的token上激活的神经元占据26.9%–97.3%的注意力贡献。下方对比对所有方法施加了相同的激活率上限。可解释性分数采用前沿模型盲读评估的AUC，每种方法按贡献加权抽取80个单元，随机水平为50%。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">表7：保真度与注意力分数贡献。所有方法均施加激活率上限；正贡献配对数n80与净贡献配对数n_suff对应80%阈值</strong>。</p>
+<table style="font-size:14px;line-height:1.65;color:#3d3e3b">
+<tr>
+<th style="text-align:left;font-weight:700;color:#202428">方法均有上限</th>
+<th style="text-align:left;font-weight:700;color:#202428">下一token KL↓</th>
+<th style="text-align:left;font-weight:700;color:#202428">注意力KL↓</th>
+<th style="text-align:left;font-weight:700;color:#202428">配对份额↑</th>
+</tr>
+<tr>
+<td style="text-align:left">本文7%上限Inkling方案</td>
+<td style="text-align:left">0.0062</td>
+<td style="text-align:left">0.200</td>
+<td style="text-align:left">100%</td>
+</tr>
+<tr>
+<td style="text-align:left">本文5%上限</td>
+<td style="text-align:left">0.0074</td>
+<td style="text-align:left">0.237</td>
+<td style="text-align:left">100%</td>
+</tr>
+<tr>
+<td style="text-align:left">QK转码器Wynroe–Sharkey</td>
+<td style="text-align:left">0.0087</td>
+<td style="text-align:left">0.197</td>
+<td style="text-align:left">35.4%</td>
+</tr>
+<tr>
+<td style="text-align:left">端到端TopK</td>
+<td style="text-align:left">0.0092</td>
+<td style="text-align:left">0.363</td>
+<td style="text-align:left">93.0%</td>
+</tr>
+<tr>
+<td style="text-align:left">按头独立TopK</td>
+<td style="text-align:left">0.0097</td>
+<td style="text-align:left">0.279</td>
+<td style="text-align:left">72.7%</td>
+</tr>
+<tr>
+<td style="text-align:left">原始Q/K SAE</td>
+<td style="text-align:left">0.0243</td>
+<td style="text-align:left">0.415</td>
+<td style="text-align:left">40.5%</td>
+</tr>
+<tr>
+<td style="text-align:left">MOLT仅门控调节多秩UVx</td>
+<td style="text-align:left">0.0248</td>
+<td style="text-align:left">0.421</td>
+<td style="text-align:left">40.6%</td>
+</tr>
+</table>
+<table style="font-size:14px;line-height:1.65;color:#3d3e3b">
+<tr>
+<th style="text-align:left;font-weight:700;color:#202428">方法均有上限</th>
+<th style="text-align:left;font-weight:700;color:#202428">80%正配对数↓</th>
+<th style="text-align:left;font-weight:700;color:#202428">80%净配对数↓</th>
+<th style="text-align:left;font-weight:700;color:#202428">抵消↓</th>
+</tr>
+<tr>
+<td style="text-align:left">本文7%上限Inkling方案</td>
+<td style="text-align:left">322</td>
+<td style="text-align:left">119</td>
+<td style="text-align:left">1.60×</td>
+</tr>
+<tr>
+<td style="text-align:left">本文5%上限</td>
+<td style="text-align:left">196</td>
+<td style="text-align:left">87</td>
+<td style="text-align:left">1.43×</td>
+</tr>
+<tr>
+<td style="text-align:left">QK转码器Wynroe–Sharkey</td>
+<td style="text-align:left">5,236</td>
+<td style="text-align:left">83</td>
+<td style="text-align:left">6.88×</td>
+</tr>
+<tr>
+<td style="text-align:left">端到端TopK</td>
+<td style="text-align:left">2,008</td>
+<td style="text-align:left">219</td>
+<td style="text-align:left">2.93×</td>
+</tr>
+<tr>
+<td style="text-align:left">按头独立TopK</td>
+<td style="text-align:left">68</td>
+<td style="text-align:left">29</td>
+<td style="text-align:left">1.67×</td>
+</tr>
+<tr>
+<td style="text-align:left">原始Q/K SAE</td>
+<td style="text-align:left">2,153</td>
+<td style="text-align:left">71</td>
+<td style="text-align:left">5.26×</td>
+</tr>
+<tr>
+<td style="text-align:left">MOLT仅门控调节多秩UVx</td>
+<td style="text-align:left">432</td>
+<td style="text-align:left">25</td>
+<td style="text-align:left">3.41×</td>
+</tr>
+</table>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">表8：可复现性与可解释性。所有方法均施加激活率上限，两随机种子稳定性按Q／K报告；p99.9、p50及同词p50为盲读可解释性AUC，越高越好</strong>。</p>
+<table style="font-size:14px;line-height:1.65;color:#3d3e3b">
+<tr>
+<th style="text-align:left;font-weight:700;color:#202428">方法均有上限</th>
+<th style="text-align:left;font-weight:700;color:#202428">两种子稳定性↑</th>
+</tr>
+<tr>
+<td style="text-align:left">本文7%上限Inkling方案</td>
+<td style="text-align:left">21.1% / 17.1%</td>
+</tr>
+<tr>
+<td style="text-align:left">本文5%上限</td>
+<td style="text-align:left">18.6% / 17.0%</td>
+</tr>
+<tr>
+<td style="text-align:left">QK转码器Wynroe–Sharkey</td>
+<td style="text-align:left">8.1% / 6.1%</td>
+</tr>
+<tr>
+<td style="text-align:left">端到端TopK</td>
+<td style="text-align:left">1.7% / 3.2%</td>
+</tr>
+<tr>
+<td style="text-align:left">按头独立TopK</td>
+<td style="text-align:left">9.5% / 6.7%</td>
+</tr>
+<tr>
+<td style="text-align:left">原始Q/K SAE</td>
+<td style="text-align:left">9.2% / 9.6%</td>
+</tr>
+<tr>
+<td style="text-align:left">MOLT仅门控调节多秩UVx</td>
+<td style="text-align:left">11.7% / 12.1%</td>
+</tr>
+</table>
+<table style="font-size:14px;line-height:1.65;color:#3d3e3b">
+<tr>
+<th style="text-align:left;font-weight:700;color:#202428">方法均有上限</th>
+<th style="text-align:left;font-weight:700;color:#202428">p99.9↑</th>
+<th style="text-align:left;font-weight:700;color:#202428">p50↑</th>
+<th style="text-align:left;font-weight:700;color:#202428">同词p50↑</th>
+</tr>
+<tr>
+<td style="text-align:left">本文7%上限Inkling方案</td>
+<td style="text-align:left">86.2%</td>
+<td style="text-align:left">65.1%</td>
+<td style="text-align:left">61.1%</td>
+</tr>
+<tr>
+<td style="text-align:left">本文5%上限</td>
+<td style="text-align:left">86.3%</td>
+<td style="text-align:left">68.3%</td>
+<td style="text-align:left">64.5%</td>
+</tr>
+<tr>
+<td style="text-align:left">QK转码器Wynroe–Sharkey</td>
+<td style="text-align:left">89.0%</td>
+<td style="text-align:left">61.3%</td>
+<td style="text-align:left">61.5%</td>
+</tr>
+<tr>
+<td style="text-align:left">端到端TopK</td>
+<td style="text-align:left">86.9%</td>
+<td style="text-align:left">62.6%</td>
+<td style="text-align:left">61.4%</td>
+</tr>
+<tr>
+<td style="text-align:left">按头独立TopK</td>
+<td style="text-align:left">85.8%</td>
+<td style="text-align:left">67.2%</td>
+<td style="text-align:left">61.8%</td>
+</tr>
+<tr>
+<td style="text-align:left">原始Q/K SAE</td>
+<td style="text-align:left">91.0%</td>
+<td style="text-align:left">66.8%</td>
+<td style="text-align:left">64.4%</td>
+</tr>
+<tr>
+<td style="text-align:left">MOLT仅门控调节多秩UVx</td>
+<td style="text-align:left">91.7%</td>
+<td style="text-align:left">71.0%</td>
+<td style="text-align:left">70.3%</td>
+</tr>
+</table>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">最后两个基线，即原始Q/K SAE和MOLT，下一token KL超过我们7%上限模型的3倍，偏置泄漏约为60%。</p>
+<h3 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left">衡量稀疏性与贡献集中度</span></h3>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">以下定义适用于Qwen3-1.7B第12层不同字典的受控对比。我们在24篇各含1,024个token的留出文档中，评估3,935条强注意力连接的贡献与抵消情况。纳入条件为：原模型的某个注意力头在query位置t≥32时，向某个非sink的key位置s&gt;0分配了至少30%的注意力权重。所有满足条件的连接均纳入。</p>
+<h4 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left">神经元的贡献究竟指什么</span></h4>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">假设我们给某个头的每个注意力分数都加5。softmax对统一加上一个常数保持不变，因此这个头关注哪里完全不会改变。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">因此，我们关心某个key的注意力分数比全部可用key的平均分数高多少。我们把它称为<strong style="font-weight:700;color:#202428">中心化注意力logit优势</strong>。</p>
+<figure><img alt="" decoding="async" src="assets/26_815d10f7.png" style="max-width:100%;height:auto"/></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">其中，ℓ(t,p)=⟨q(t),k(p)⟩/√128，是softmax之前的注意力分数。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">固定前向传播时的RMSNorm分母后，就能精确计算每个query神经元a与key神经元b对这个量带符号的贡献。</p>
+<figure><img alt="" decoding="async" src="assets/27_da6567bd.png" style="max-width:100%;height:auto"/></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">这里，q̃_a和k̃_b是经过RoPE旋转与RMSNorm缩放后，各个神经元的写入向量。涉及静态解码器偏置的项不计入神经元对贡献矩阵C。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">要计算单个query神经元的贡献，就把它对所有key神经元的带符号贡献相加；key神经元同理。</p>
+<figure><img alt="" decoding="async" src="assets/28_5c914cec.png" style="max-width:100%;height:auto"/></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">随后只保留正贡献，并在query侧与key侧分别归一化，让每条注意力连接在评估中的权重相同。</p>
+<figure><img alt="" decoding="async" src="assets/29_48d377e5.png" style="max-width:100%;height:auto"/></figure>
+<figure><img alt="" decoding="async" src="assets/30_37db01cd.png" style="max-width:100%;height:auto"/></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">在全部3,935条注意力连接上对这些份额取平均，就得到每个神经元的整体<strong style="font-weight:700;color:#202428">贡献</strong>p_i；query侧与key侧分别满足Σ_i p_i=1。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">这里还有两个细节需要说明。</p>
+<ul style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">key神经元保持沉默也可能获得贡献</strong>。注意力分数经过中心化，因此key神经元在被关注的token上激活，可以产生正贡献；另一种较少见的情况是，它在该token上保持沉默，却在其他token上激活并拉低它们的平均分数，同样可以产生正贡献。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">MOLT单元写入多秩输出</strong>。秩一神经元写入z_a d_a，MOLT单元则写入g_a(x)U_aV_ax。我们把这一输出的精确贡献分配给对应的门。</section>
+</li>
+</ul>
+<h4 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left">稀疏性与贡献集中度</span></h4>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">令r_i表示神经元i在24篇留出文档上的激活率，p_i表示其整体贡献。我们分别对query和key神经元计算以下指标。</p>
+<ul style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">激活率中位数</strong>：评估中至少激活过一次的神经元的激活率中位数，median{r_i:r_i&gt;0}。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">贡献加权激活率</strong>：按贡献比例抽取神经元时，其激活率的期望，即Σ_i p_i r_i。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">稠密神经元的贡献</strong>：在至少20%的token上激活的神经元所占贡献份额，即Σ_{i:r_i≥0.20}p_i。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">前10个神经元的贡献份额</strong>：最大的10个神经元贡献份额p_i之和。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">承担80%贡献所需的神经元数量</strong>：合计贡献达到总量80%所需的最少神经元数。</section>
+</li>
+</ul>
+<h4 style="text-align:left"><span style="font-size:17px;line-height:1.55;font-weight:700;color:#252724;text-align:left">神经元对的相互抵消</span></h4>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">不同神经元对可能对同一个注意力分数作出符号相反的贡献。为了衡量它们相互抵消的程度，我们对每条注意力连接计算以下比值。</p>
+<figure><img alt="" decoding="async" src="assets/31_1c1cb826.png" style="max-width:100%;height:auto"/></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">数值为1倍，表示所有作出贡献的神经元对都在同一方向推动注意力分数。数值越大，抵消程度越高。我们报告全部3,935条注意力连接上的中位数。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#2f4587;text-align:left">相关链接</span></h2>
+<ul style="color:#2f4587">
+<li>
+<section style="color:#66727d;font-size:13.5px;line-height:1.65;text-align:left;font-weight:normal"><a href="https://www.goodfire.com/research/neuron-based-attention-might-just-work">Goodfire原文</a></section>
+</li>
+<li>
+<section style="color:#66727d;font-size:13.5px;line-height:1.65;text-align:left;font-weight:normal"><a href="https://huggingface.co/Goodfire/Inkling-2-Mini-QK-Neurons">QK神经元模型</a></section>
+</li>
+<li>
+<section style="color:#66727d;font-size:13.5px;line-height:1.65;text-align:left;font-weight:normal"><a href="https://neuron-lens.com">Neuron Lens</a></section>
+</li>
+</ul>
+<section style="font-size:16px;line-height:1.75;color:#24272b">
+<section></section>
+</section>
+</section>
+</div>
+<div class="post-foot">原文来源：<a href="https://www.52nlp.cn/ainlp-4ae8d98eec700e7c6a39" target="_blank" rel="noopener">https://www.52nlp.cn/ainlp-4ae8d98eec700e7c6a39</a></div>
+</article>
+</div>
+<button class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到顶部">↑</button>
+</body></html>

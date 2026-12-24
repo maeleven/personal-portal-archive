@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>将Agent投入生产环境所需的一切</title>
+<meta name="description" content="LangChain的Ishaan Lal从真实服务场景出发，梳理了Agent上线前需要确定的七项设计决策，适合拿来检查原型距离生产环境还缺什么，以下是全文翻译。 作者：Ishaan Lal｜2026年12月23日 过去几年，在本地机器上构建一个能力不错的 持久化Agent ，已经容易了很多。借助更先进的编程Agent和">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb;--code:#f2f4f7;--kw:#0550ae;--str:#0a3069}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff;--code:#262a32;--kw:#79c0ff;--str:#a5d6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+.post-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.post-meta{font-size:13px;color:var(--sub);margin-bottom:8px}
+.post h1{font-size:25px;margin:0 0 10px;line-height:1.45}
+.post-body{font-size:15px;overflow-wrap:anywhere}
+.post-body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.post-body p,.post-body section,.post-body li{margin:12px 0}
+.post-body strong{color:var(--accent)}
+.post-body a{color:var(--accent)}
+.post-body table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.post-body th,.post-body td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.post-body th{background:var(--code)}
+.post-body pre{background:var(--code);border-radius:8px;padding:14px;font-size:13px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;line-height:1.6;border:1px solid var(--line)}
+.post-body code{background:var(--code);border-radius:4px;padding:2px 5px;font-size:13px;color:var(--fg)}
+.post-body pre code{background:transparent;padding:0;color:var(--fg);display:block}
+.post-body h2,.post-body h3{color:var(--accent);margin-top:26px}
+.post-body .kwd{color:var(--kw);font-weight:600}.post-body .str{color:var(--str)}
+.post-body blockquote{margin:14px 0;padding:10px 16px;border-left:4px solid var(--accent);background:var(--code);color:var(--sub);border-radius:0 6px 6px 0}
+.post-body figcaption{font-size:13px;color:var(--sub);text-align:center;margin:6px 0 14px}
+.post-foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);word-break:break-all}
+.post-foot a{color:var(--accent)}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:14px}
+.crumb a{color:var(--accent);text-decoration:none}
+@media(max-width:640px){.post{padding:20px}.post h1{font-size:20px}}
+</style>
+</head><body><div class="wrap">
+<div class="crumb"><a href="../../index.html">公众号归档</a> / <a href="../index.html">AINLP</a> / 本文</div>
+<article class="post">
+<div class="post-head">
+<div class="post-meta">AINLP · 2026-12-24 · AINLP 官方同步站 52nlp.cn（微信原文链接未检索到，正文同源）</div>
+<h1>将Agent投入生产环境所需的一切</h1>
+</div>
+<div class="post-body">
+<section style="font-size:16px;color:#3d3e3b;line-height:1.82;text-align:justify">
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">LangChain的Ishaan Lal从真实服务场景出发，梳理了Agent上线前需要确定的七项设计决策，适合拿来检查原型距离生产环境还缺什么，以下是全文翻译。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><strong style="font-weight:700;color:#202428">作者：Ishaan Lal｜2026年12月23日</strong></p>
+<figure><img alt="" decoding="async" src="assets/00_a79a8359.png" style="max-width:100%;height:auto"/></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">过去几年，在本地机器上构建一个能力不错的<a href="https://www.langchain.com/blog/building-persistent-agents">持久化Agent</a>，已经容易了很多。借助更先进的编程Agent和<a href="https://www.langchain.com/blog/the-anatomy-of-an-agent-harness">Agent执行框架</a>，开发者能比以往更快地做出可用原型。部署Agent的流程也越来越简洁，有时<a href="https://docs.langchain.com/langsmith/python/managed-agents-deploy#deploy-to-langsmith">一条命令</a>就能完成。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">仍然困难的是<strong style="font-weight:700;color:#202428">让Agent持续提供服务</strong>：在真实、有时难以预料的环境中，始终为依赖它的用户正常工作。生产环境中的Agent可能遇到这样的情况：</p>
+<ul style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section>用户的Agent任务需要运行20分钟，服务器却在任务进行到一半时重启了。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Agent还在处理用户的第一条消息，用户又发来了第二条。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>两名用户在同一时刻向Agent提出请求。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Agent暂停下来等待用户批准，对方直到周一才会回复。它不应该为此占着一台服务器等上整个周末。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>Agent需要使用用户的凭据访问第三方服务，同时又不能把凭据存放在可能因程序错误或恶意提示词而泄露的位置。</section>
+</li>
+</ul>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">围绕这些情况做设计，最好从动手构建之前就开始。本文是一份开发前的检查清单，提出了设计和部署Agent之前应当回答的七个问题，以及由此带来的设计选择。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">LangChain构建了<a href="https://docs.langchain.com/langsmith/python/managed-agents-overview">LangSmith Managed Agents</a>，让团队无需从零解决这些问题。它的运行时Agent Server负责本文讨论的服务基础设施，你可以专注于Agent本身要完成的工作。LangSmith Agent Server的免费试用将持续到2026年12月31日，拥有LangSmith Plus账户即可使用。如果你已经有免费的开发者账户，也可以免费升级到Plus。<a href="http://smith.langchain.com">从LangSmith Plus开始</a>，今天就部署你的第一个Agent。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">为什么生产环境中的Agent更难提供服务</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">生产环境中的持久化Agent具有几个共同特点，这也让提供服务变得更加困难：</p>
+<ul style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">长时间运行</strong>。一次运行可能花上几分钟甚至几小时，持续读取资料、推理和调用工具。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">有状态</strong>。系统会跟踪对话，Agent也必须记住自己学到的内容。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">多用户</strong>。多人可以与Agent交流，而且经常同时进行，各自的上下文和工具调用仍需相互隔离。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">操作真实系统</strong>。它们会发送消息、访问外部服务、运行代码，并使用真实凭据。</section>
+</li>
+</ul>
+<figure><img alt="生产Agent的五项特点：长时间运行、记住状态、服务多人、操作真实系统，以及每次运行路径可能不同。图中的时间轴以0分钟到3小时作示意。" decoding="async" src="assets/01_94ae652e.png" style="max-width:100%;height:auto"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">生产Agent的五项特点：长时间运行、记住状态、服务多人、操作真实系统，以及每次运行路径可能不同。图中的时间轴以0分钟到3小时作示意。</figcaption></figure>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">问题1：人们和其他系统如何访问你的Agent</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">好用的生产级Agent会出现在多个入口。用户在哪儿工作，Agent就应当能在哪儿提供服务。用户可能在Slack中给Agent发消息，其他服务通过API调用它，监控工具的告警会自动触发它，还有一些工作按计划定时运行。每种来源发送消息的方式不同，对回复的要求也不同。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">例如，Slack中的一次提及需要在同一个话题串中得到回复；定时任务则没有发送者，运行结果必须另行指定接收位置。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">一种做法是在Agent前面放一个小型API服务器，让所有来源都经过它。每种来源都配一个<strong style="font-weight:700;color:#202428">适配器</strong>，负责在该来源与Agent之间转换消息。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">要把回复送回原来的发送方，服务器还必须记录每段对话从哪里开始，例如Slack频道，或者Webhook的回调地址。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">设计Agent时，应当让它无需关心消息来自哪里。它每次接收相同的简单输入：说了什么、谁说的、属于哪段对话。Agent只需返回回复，其余工作交给适配器处理。</p>
+<figure><img alt="Slack、Webhook和定时任务经适配器接入API服务器，统一为消息、用户和会话信息，再按话题串、回调地址或频道路由回复。虚线还标出了邮件来源与收件箱回复路由。" decoding="async" src="assets/02_f2ca7bfd.png" style="max-width:100%;height:auto"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">Slack、Webhook和定时任务经适配器接入API服务器，统一为消息、用户和会话信息，再按话题串、回调地址或频道路由回复。虚线还标出了邮件来源与收件箱回复路由。</figcaption></figure>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">问题2：运行时间很长或中途失败时怎么办</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Agent承担的工作越复杂，单次运行就越可能持续数小时甚至数天。需要人工批准的Agent还会中途停下来等待，耗时就更长了。用户的任务运行期间，后台环境也在不断变化：服务器重启、新版本部署、机器发生故障。这些变化都不应该让用户丢掉已经完成的工作。任务应当能从中断处继续，最终完成。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">团队通常会把*接收消息*与*执行工作*分开，让长任务不会拖住其他流程。这里需要几项关键能力：</p>
+<ul style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">后台运行</strong>：服务器使用Redis或SQS之类的系统，将每条消息放入队列，并立即返回响应。称为worker的独立工作进程取出任务，再运行Agent。需要同时处理更多任务时，就增加工作进程。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">保存进度</strong>：Agent在工作过程中把进度存入数据库。某个工作进程崩溃后，另一个进程可以从最近一次保存的位置继续。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">暂停等待批准</strong>：运行需要人工批准时，先保存状态，再释放工作进程。批准到来后，将这次运行重新放回队列。</section>
+</li>
+</ul>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">工作在后台执行，因此应当给每次运行分配一个ID，让Agent在执行时不断发出进度事件，例如“正在编辑文件”或“正在读取项目”。把这些事件存放在对应的运行ID下面。客户端即使断开连接，也能在重新连接后接着接收进度。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Agent的各个步骤还应当设计成可以安全地重复执行。如果一个工作进程已经发出了邮件，却在保存进度之前崩溃，恢复后就会从上一次保存的位置继续，把那封邮件再发一遍。</p>
+<figure><img alt="后台运行：API服务器接收请求，任务进入队列，工作进程执行并保存检查点；等待人工批准时释放工作进程，批准后重新入队。" decoding="async" src="assets/03_d8b4db08.png" style="max-width:100%;height:auto"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">后台运行：API服务器接收请求，任务进入队列，工作进程执行并保存检查点；等待人工批准时释放工作进程，批准后重新入队。</figcaption></figure>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">问题3：很多人同时使用Agent时怎么办</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">生产环境中的Agent通常要服务多名用户。两个人可能同时发来消息，也可能有人在Agent尚未处理完第一条请求时，又补充了一条消息。除此之外，Agent自己还有定期报告、长时间运行的任务等后台工作。这些工作与等待回复的用户，都在争用同一批处理资源。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">其中很多工作由任务队列处理：有空闲工作进程之前，新任务先在队列中等待。不过，每种打断情况仍然需要明确的规则：</p>
+<ul style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">每段对话同时只运行一个任务</strong>：不同对话可以并行运行。同一段对话中，一次只让一个任务工作，否则两个任务会写入同一份历史记录，覆盖彼此的进度。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">为补充消息制定策略</strong>：已有任务仍在运行时，如果新消息到来，系统可以将它排队，带上这条新消息重新启动任务，或者拒绝它。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">优先服务正在等待的用户</strong>：需求超出处理能力时，给运行任务标上优先级，让工作进程优先处理等待中的用户，再处理后台工作。</section>
+</li>
+</ul>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">定义Agent系统时，要先决定“被打断”对它意味着什么。如果一条补充消息应当改变Agent正在做的事，Agent就需要能够在任务中途干净地停止，连同已经开始执行的工具调用一起处理好。如果补充消息只需排队等待，Agent可以设计得更简单，但用户也会等得更久。</p>
+<figure><img alt="任务队列的三种调度规则：不同会话并行；补充消息可以排队、中断或拒绝；等待中的用户优先于后台任务。" decoding="async" src="assets/04_a6be1789.png" style="max-width:100%;height:auto"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">任务队列的三种调度规则：不同会话并行；补充消息可以排队、中断或拒绝；等待中的用户优先于后台任务。</figcaption></figure>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">问题4：Agent该记住什么，又是为谁记住</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><a href="https://www.langchain.com/blog/how-to-give-your-agent-memory">Agent记忆</a>让Agent在一次运行中保存重要知识，并用这些信息改善未来的表现。在一段对话内部，Agent需要了解本次会话到目前为止发生了什么。跨越多段对话时，它还需要更普遍的经验，例如团队如何运作、以前哪里出过问题，以及每位用户的偏好。记忆负责管理这些内容。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">记忆通常分为两类，分别存储：</p>
+<ul style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">短期历史记录</strong>保存在数据库中，往往与检查点使用同一个数据库。新消息到来后，Agent会先从数据库加载对话历史，再开始工作。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">长期记忆</strong>保存Agent跨对话学到的内容。根据存储内容的不同，团队可以选择普通数据库、Agent可读写的一组文件，或者支持对历史笔记进行语义搜索的向量数据库。</section>
+</li>
+</ul>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">时间一长，Agent的记忆里会积累重复和过期的笔记，因此也需要维护。许多团队会安排定期清理任务，称为<a href="https://docs.langchain.com/langsmith/python/managed-agents-dreaming"><strong style="font-weight:700;color:#202428">dreaming</strong></a>，对记忆进行合并、更新和删减。记忆可能包含个人信息，隐私保护水平应当与其他数据保持一致，并明确哪些内容绝不能存储，例如密码或客户记录。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">长期记忆还需要明确归属。有些知识适用于所有用户，有些偏好则属于个人。应当将记忆分成不同层次：</p>
+<ul style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">Agent记忆</strong>保存共享知识，例如“计费API在请求超过100条记录时会超时”。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">用户记忆</strong>保存某个人的偏好，例如“我的摘要要简短”。</section>
+</li>
+</ul>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">按用户ID存放每个人的记忆，就能让不同用户的偏好彼此独立。</p>
+<figure><img alt="短期历史记录与长期记忆分开保存。长期记忆包含共享知识，以及Ana、Ben、Cam各自的用户记忆；dreaming将重复、过期的笔记整理干净。" decoding="async" src="assets/05_c463647a.png" style="max-width:100%;height:auto"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">短期历史记录与长期记忆分开保存。长期记忆包含共享知识，以及Ana、Ben、Cam各自的用户记忆；dreaming将重复、过期的笔记整理干净。</figcaption></figure>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">问题5：Agent使用谁的权限，凭据存在哪里</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">发送邮件、创建拉取请求或查询数据库，这些操作都需要凭据。Agent还必须知道该用谁的凭据：自己的，还是提出请求的那个人的。它绝不能拿着一个人的凭据，替另一个人办事。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">要安全地处理这些事情，需要做到三点：</p>
+<ul style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">验证身份</strong>：Agent采取行动之前，先检查请求者是谁。API请求可以用API密钥，或者Okta、Auth0等身份提供方签发的登录令牌来验证。Slack消息则需要匹配到系统中的账户。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">区分代表用户还是代表Agent行动</strong>：有些操作代表用户执行，用户通过OAuth授权一次，系统负责保存和刷新令牌。其他操作，例如读取共享仪表盘，则使用Agent自己的服务账户。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">让凭据留在Agent之外</strong>：程序错误或恶意指令，可能导致Agent泄露自己持有的密钥。密钥应当放在机密信息管理服务中，只在Agent调用外部服务时附加到请求上，让Agent始终看不到密钥。</section>
+</li>
+</ul>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">实际系统通常通过<a href="https://www.langchain.com/blog/langsmith-tool-gateway">工具网关</a>把这三件事结合起来。这个代理服务位于Agent与外部服务之间。Agent把每次工具调用发给网关，网关判断请求代表谁，取出相应凭据并附加到请求上，再将调用转发出去。</p>
+<figure><img alt="工具网关按身份注入凭据：以Ana的身份访问收件箱，以Agent的身份读取仪表盘；密钥留在机密信息存储中，Agent不直接持有。" decoding="async" src="assets/06_1fdacb81.png" style="max-width:100%;height:auto"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">工具网关按身份注入凭据：以Ana的身份访问收件箱，以Agent的身份读取仪表盘；密钥留在机密信息存储中，Agent不直接持有。</figcaption></figure>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">问题6：Agent能执行什么，哪些操作需要人批准</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">随着Agent的自主性不断提高，安全约束也需要超出提示词指令的范围。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">可以分层实施这些约束：</p>
+<ul style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">隔离执行代码</strong>：Agent编写的代码，应当在与服务器隔离的<a href="https://docs.langchain.com/oss/python/deepagents/sandboxes">沙箱</a>、容器或轻量级虚拟机中运行，并限制网络访问和资源使用。使用托管沙箱服务，可以省去自行搭建的工作。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">高风险操作需要批准</strong>：为敏感工具加入<a href="https://docs.langchain.com/oss/python/deepagents/human-in-the-loop">人工介入</a>机制，Agent就会在采取行动之前等待人工批准。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">对每次请求应用规则</strong>：通过<a href="https://docs.langchain.com/oss/python/langchain/middleware/overview">中间件</a>，在代码层面对Agent执行策略，例如在个人信息进入模型之前将其隐去，或者限制每次请求可以调用模型的次数。</section>
+</li>
+</ul>
+<figure><img alt="中间件执行整体策略；邮件操作先等待人工批准，搜索直接调用，代码在沙箱中执行。图中沙箱允许指定的数据访问，并拦截其他网络访问。" decoding="async" src="assets/07_ccd885bc.png" style="max-width:100%;height:auto"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">中间件执行整体策略；邮件操作先等待人工批准，搜索直接调用，代码在沙箱中执行。图中沙箱允许指定的数据访问，并拦截其他网络访问。</figcaption></figure>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">问题7：如何看清Agent做了什么，并安全地改进它</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Agent的能力来自非确定性，但这也让相同的请求可能走出不同的步骤，给出不同的答案。在真实用户开始使用之前，你无法完全知道Agent会表现如何。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">因此，监控Agent与监控传统软件有所不同。对于传统软件，大多数时候可以预测代码会做什么，运行可用率、延迟和单元测试就能说明大部分情况。Agent即使可用率和延迟都不错，仍然可能给出错误答案。出错时，你需要准确知道它做了什么。修改提示词或修复工具之后，还需要知道这次变化是否改善了整体表现，不能只盯着刚修好的那个案例。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">团队通常会形成这样的循环：</p>
+<ul style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">追踪每次运行</strong>。一条trace会记录运行的每一步，包括输入、模型调用、工具调用、输出、每一步的耗时和费用。普通日志往往漏掉步骤之间的推理过程，因此团队会采用为Agent设计的追踪系统，并针对错误、变慢和费用骤增设置告警。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">对真实运行做在线评测</strong>。没有人能读完每一条trace。在线评测通过规则或评分模型，对实际发生的对话进行打分。结合用户反馈，就能看出Agent在哪些地方失败，以及失败有多频繁。</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section><strong style="font-weight:700;color:#202428">用离线评测检验修复</strong>。一次修复可能破坏原本正常的功能。离线评测会把失败的对话变成测试用例，让每次改动都在上线前跑过这些测试。改动上线后，再由追踪和在线评测接着观察。</section>
+</li>
+</ul>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">本文其他问题，都需要在上线之前作出决定。追踪和评测则用于检验这些决定是否真的有效。它们应当在第一位用户到来之前就准备好，别等到第一次事故发生之后再补。</p>
+<figure><img alt="改进循环：追踪线上运行，进行在线评测，将失败案例加入离线评测，验证后发布修复，再回到线上观察。" decoding="async" src="assets/08_d93fe5b9.png" style="max-width:100%;height:auto"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">改进循环：追踪线上运行，进行在线评测，将失败案例加入离线评测，验证后发布修复，再回到线上观察。</figcaption></figure>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">使用运行时</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">回顾一下，生产环境中的Agent需要：</p>
+<ul style="color:#3d3e3b">
+<li style="font-size:16px;line-height:1.72">
+<section>为每种来源配有适配器的API服务器</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>任务队列和工作进程</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>存储检查点与记忆的数据库</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>调度器</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>登录流程，以及处理凭据的工具网关</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>沙箱</section>
+</li>
+<li style="font-size:16px;line-height:1.72">
+<section>追踪和评测</section>
+</li>
+</ul>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">这些基础设施加在一起，搭建和维护的工作量很大。大多数团队都更愿意把时间花在改进Agent上，而非维持基础设施运转。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">另一种选择，是基于运行时构建Agent，把提供服务的工作交给运行时处理。这正是<a href="https://docs.langchain.com/langsmith/python/managed-agents-overview">LangSmith Managed Agents</a>要做的事。它的运行时<a href="https://docs.langchain.com/langsmith/agent-server">Agent Server</a>通过持久化任务队列运行Agent，并在执行过程中保存检查点。长任务因此能够在服务器重启后继续，客户端也能重新连接到尚在执行的运行任务。它允许你决定如何处理运行中途到来的消息，并优先服务正在等待的用户，再处理后台工作。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">在此基础上，Managed Agents还提供Slack与Webhook接入、定时任务、共享记忆和用户个人记忆、保存在Agent之外的凭据、按对话隔离的沙箱，以及每次运行的追踪。这些能力各自只需几行代码就能声明。</p>
+<figure><img alt="左侧自行连接追踪、API、队列、检查点、记忆、调度器、网关、机密信息和沙箱；右侧由运行时统一提供接入渠道、后台运行、多用户、记忆、凭据、安全约束、追踪与评测。" decoding="async" src="assets/09_ee06be17.png" style="max-width:100%;height:auto"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">左侧自行连接追踪、API、队列、检查点、记忆、调度器、网关、机密信息和沙箱；右侧由运行时统一提供接入渠道、后台运行、多用户、记忆、凭据、安全约束、追踪与评测。</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Managed Agents的不同之处在于，获得这些能力的同时，你仍然保有控制权。Agent运行在开源的<a href="https://docs.langchain.com/oss/python/deepagents/overview">Deep Agents</a>执行框架之上，你写的代码不会被我们的托管服务绑住。你可以部署到LangSmith Cloud、自己的云账户，或者自行托管的LangSmith实例。因此，即使团队有严格的合规要求，也不必为了满足这些要求而从零搭建运行时。它本身就是LangSmith的一部分，每次运行都会被追踪，也能在同一个地方评测和排查问题。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">本文提出的这些问题，越早回答越容易。运行时决定Agent如何被触发、如何保存进度，以及如何处理身份。围绕运行时编写Agent，要比日后再把Agent搬到某个运行时上容易得多。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">LangSmith Plus的免费使用活动将持续到2026年12月31日，你今天就能<a href="https://smith.langchain.com/">部署第一个Agent</a>。想进一步了解Managed Agents、Agent Server和生产级Agent，可以看看LangChain Academy的<a href="https://academy.langchain.com/courses/managed-agents">《构建与部署Managed Agents》课程</a>。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#1f6f68;text-align:left">相关链接</span></h2>
+<ul style="color:#1e6bb8">
+<li>
+<section style="color:#66727d;font-size:13.5px;line-height:1.65;text-align:left;font-weight:normal"><a href="https://www.langchain.com/blog/everything-you-need-to-take-an-agent-to-production">LangChain原文</a></section>
+</li>
+<li>
+<section style="color:#66727d;font-size:13.5px;line-height:1.65;text-align:left;font-weight:normal"><a href="https://docs.langchain.com/langsmith/python/managed-agents-overview">Managed Agents文档</a></section>
+</li>
+<li>
+<section style="color:#66727d;font-size:13.5px;line-height:1.65;text-align:left;font-weight:normal"><a href="https://academy.langchain.com/courses/managed-agents">官方课程</a></section>
+</li>
+</ul>
+<section style="font-size:16px;line-height:1.75;color:#24272b">
+<section></section>
+</section>
+</section>
+</div>
+<div class="post-foot">原文来源：<a href="https://www.52nlp.cn/ainlp-ba67ee4e5d2b9eb04776" target="_blank" rel="noopener">https://www.52nlp.cn/ainlp-ba67ee4e5d2b9eb04776</a></div>
+</article>
+</div>
+<button class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到顶部">↑</button>
+</body></html>

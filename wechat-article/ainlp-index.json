@@ -399,6 +399,60 @@
       "file": "wechat-article/gemini-deepmind-posttraining-interview/index.html",
       "images": 1,
       "pre": 0
+    },
+    {
+      "title": "12万收藏！Claude Code之父公开最新12条玩法，去年那套几乎全废了",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459970&idx=1&sn=e91819092cd0751955748c4d491dd463&chksm=bfa6843cb676fed26d6bc7d274719dab1db18245430ce5a67bfc12f9b578fd51b7d8ce7af245",
+      "slug": "boris-cherny-claude-code-12-tips",
+      "pub": "2026-12-24",
+      "file": "wechat-article/boris-cherny-claude-code-12-tips/index.html",
+      "images": 10,
+      "pre": 0
+    },
+    {
+      "title": "基于神经元的注意力机制，或许真的可行",
+      "url": "https://www.52nlp.cn/ainlp-4ae8d98eec700e7c6a39",
+      "slug": "neuron-based-attention",
+      "pub": "2026-12-24",
+      "file": "wechat-article/neuron-based-attention/index.html",
+      "images": 32,
+      "pre": 0
+    },
+    {
+      "title": "Opus 5.6最火玩法盘点，附官方公开过夜提示词",
+      "url": "https://www.52nlp.cn/ainlp-10ed881eeecd0c869138",
+      "slug": "opus-56-overnight-prompts",
+      "pub": "2026-12-24",
+      "file": "wechat-article/opus-56-overnight-prompts/index.html",
+      "images": 7,
+      "pre": 0
+    },
+    {
+      "title": "腾讯开源混元Hy4.1 flash：编程Agent榜冲到开源第6",
+      "url": "https://www.52nlp.cn/ainlp-beab0c5f6397d2c0185a",
+      "slug": "hunyuan-hy41-flash-open",
+      "pub": "2026-12-24",
+      "file": "wechat-article/hunyuan-hy41-flash-open/index.html",
+      "images": 5,
+      "pre": 0
+    },
+    {
+      "title": "将Agent投入生产环境所需的一切",
+      "url": "https://www.52nlp.cn/ainlp-ba67ee4e5d2b9eb04776",
+      "slug": "agent-to-production-guide",
+      "pub": "2026-12-24",
+      "file": "wechat-article/agent-to-production-guide/index.html",
+      "images": 10,
+      "pre": 0
+    },
+    {
+      "title": "智谱开源GLM-5.4：754B循环架构全拆解",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459927&idx=1&sn=e6ee4fa07781ad8b3e6588e4d61e9b72&chksm=bfede3c5e0a398cfb992ac44a5411de38395c45c370ec31c58e4139c983074b971642204403f",
+      "slug": "glm54-loop-architecture",
+      "pub": "2026-12-24",
+      "file": "wechat-article/glm54-loop-architecture/index.html",
+      "images": 6,
+      "pre": 0
     }
   ],
   "library": 256

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>腾讯开源混元Hy4.1 flash：编程Agent榜冲到开源第6</title>
+<meta name="description" content="今天，腾讯混元开源了多模态模型Hy4.1 flash，一并放出原版和INT4量化权重。 Arena.ai同步放出了它在Agent Arena编程榜的成绩。拿到1147分，排在开源第6，离昨天刚开源的754B模型GLM-5.4只差4分。真正拉开差距的是花费——单任务中位成本只有0.06美元，约合人民币4毛多，是开源前15">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb;--code:#f2f4f7;--kw:#0550ae;--str:#0a3069}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff;--code:#262a32;--kw:#79c0ff;--str:#a5d6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+.post-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.post-meta{font-size:13px;color:var(--sub);margin-bottom:8px}
+.post h1{font-size:25px;margin:0 0 10px;line-height:1.45}
+.post-body{font-size:15px;overflow-wrap:anywhere}
+.post-body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.post-body p,.post-body section,.post-body li{margin:12px 0}
+.post-body strong{color:var(--accent)}
+.post-body a{color:var(--accent)}
+.post-body table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.post-body th,.post-body td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.post-body th{background:var(--code)}
+.post-body pre{background:var(--code);border-radius:8px;padding:14px;font-size:13px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;line-height:1.6;border:1px solid var(--line)}
+.post-body code{background:var(--code);border-radius:4px;padding:2px 5px;font-size:13px;color:var(--fg)}
+.post-body pre code{background:transparent;padding:0;color:var(--fg);display:block}
+.post-body h2,.post-body h3{color:var(--accent);margin-top:26px}
+.post-body .kwd{color:var(--kw);font-weight:600}.post-body .str{color:var(--str)}
+.post-body blockquote{margin:14px 0;padding:10px 16px;border-left:4px solid var(--accent);background:var(--code);color:var(--sub);border-radius:0 6px 6px 0}
+.post-body figcaption{font-size:13px;color:var(--sub);text-align:center;margin:6px 0 14px}
+.post-foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);word-break:break-all}
+.post-foot a{color:var(--accent)}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:14px}
+.crumb a{color:var(--accent);text-decoration:none}
+@media(max-width:640px){.post{padding:20px}.post h1{font-size:20px}}
+</style>
+</head><body><div class="wrap">
+<div class="crumb"><a href="../../index.html">公众号归档</a> / <a href="../index.html">AINLP</a> / 本文</div>
+<article class="post">
+<div class="post-head">
+<div class="post-meta">AINLP · 2026-12-24 · AINLP 官方同步站 52nlp.cn（微信原文链接未检索到，正文同源）</div>
+<h1>腾讯开源混元Hy4.1 flash：编程Agent榜冲到开源第6</h1>
+</div>
+<div class="post-body">
+<section style="font-size:16px;color:#3d3e3b;line-height:1.82;text-align:justify">
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>今天，腾讯混元开源了多模态模型Hy4.1 flash，一并放出原版和INT4量化权重。</span></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>Arena.ai同步放出了它在Agent Arena编程榜的成绩。拿到1147分，排在开源第6，离昨天刚开源的754B模型GLM-5.4只差4分。真正拉开差距的是花费——单任务中位成本只有0.06美元，约合人民币4毛多，是开源前15名里最低的一个。</span></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>拿同台对手比一下就更直观。排第1的DeepSeek-V4.1-Flash单任务要0.26美元，自家旗舰Hy4要0.93美元。排在它前一位的GLM-5.4去到2.21美元，贵了近37倍。</span></p>
+<figure><span><img alt="" decoding="async" src="assets/00_b69eb889.jpg" style="max-width:100%;height:auto"/></span></figure>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#2f4587;text-align:left"><span>办公和电脑操控越级</span></span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>Hy4.1 flash的API没涨价，延续了上一代标价：每百万输入0.07美元、输出0.28美元，折合人民币约5毛和2块。</span></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>价格不动，改动全在后训练。混元把自家的WorkBuddy Harness接进强化学习闭环，大幅扩展了训练规模。同一时间，旗舰Hy4也做了静默更新，主要减少过度思考、提升token效率。</span></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>看官方内部WorkIndex 2.0办公评测，变化很直接。Hy4.1 flash从上一代50分出头涨到接近59分，单任务仍只要三四毛钱。</span></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>排在右侧、高出不到2分的两个对手，花费完全是另一档：DeepSeek-V4.1-Flash-1214约2.5元，自家旗舰Hy4超过6元。花7倍到近20倍的钱，换来的分差不到2分。</span></p>
+<figure><span><img alt="混元内部WorkIndex 2.0得分与单任务成本对比" decoding="async" src="assets/01_a17108cc.png" style="max-width:100%;height:auto"/></span><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center"><span>混元内部WorkIndex 2.0得分与单任务成本对比</span></figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>落到具体任务上，PPT编辑、Word文档和表格处理涨分最明显。单条提示词写前端也有惊喜，SVG、2D动画、Code2Img和视觉设计，小杯反而超过了自家旗舰Hy4。</span></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>电脑操作能力也已接进WorkBuddy。OSWorld 2.1桌面评测里，它的任务成功率达到74.9%，比上一代涨了6.8个百分点。</span></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>网页浏览、填表和文件整理已经跑得挺稳。至于跨应用协作和精细化专业流程，官方也写明还在补强。</span></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>再看Arena.ai其余几项分榜，它全进了开源前10，综合总榜排在开源第7。</span></p>
+<figure><span><img alt="" decoding="async" src="assets/02_29a00f31.png" style="max-width:100%;height:auto"/></span></figure>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#2f4587;text-align:left"><span>12B激活的底盘设计</span></span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>既要吃下图文和百万上下文，又要压低多轮Agent花费，底层架构必须瘦身。全模型总参约220B，单token只激活11.3B文本参数，图像输入另配0.43B视觉编码器。</span></p>
+<table style="font-size:14px;line-height:1.65;color:#3d3e3b">
+<tbody>
+<tr>
+<th style="text-align:left;font-weight:700;color:#202428">
+<section><span>核心维度</span></section>
+</th>
+<th style="text-align:left;font-weight:700;color:#202428">
+<section><span>Hy4.1 flash配置</span></section>
+</th>
+</tr>
+<tr>
+<td style="text-align:left">
+<section><span>参数与激活</span></section>
+</td>
+<td style="text-align:left">
+<section><span>总参约220B，含63.5B Engram；文本单token激活11.3B</span></section>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+<section><span>上下文与模态</span></section>
+</td>
+<td style="text-align:left">
+<section><span>原生100万上下文，图文输入、文本输出，配SigLIP2视觉编码器</span></section>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+<section><span>注意力布局</span></section>
+</td>
+<td style="text-align:left">
+<section><span>42层主干，前2层稀疏MLA，其余40层按3比1交替滑窗与稀疏</span></section>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+<section><span>专家与加速</span></section>
+</td>
+<td style="text-align:left">
+<section><span>512路由专家每token选16个配1共享专家；内置0.85B草稿模型DFly2.1</span></section>
+</td>
+</tr>
+</tbody>
+</table>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>全模型里，有63.5B参数专做Engram条件记忆。它每隔10层嵌一层，一共4层，存的是二元和三元词组的多头哈希表。遇到高频短语和固定搭配，模型直接按哈希查表取走，省下矩阵乘法，把算力留给推理。</span></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>长上下文则靠混合注意力压显存。42层主干中，30层只看紧邻的512个token。剩下12层负责跨百万上下文做组级稀疏检索，每层最多挑出2,048个token。</span></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>前馈层改用了LatentMoE。模型先把3,072维特征压到1,536维隐空间，再交给512选16的路由专家计算，用更低维度撑起更细的分工。</span></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>几项改动叠在一起，从预训练基座就显出了效率差。官方内部验证集上，同套基座的Hy4 Flash Base把每字节比特数压到0.198。这个成绩低于49B激活的DeepSeek-V4-Pro-Base，也低于32B激活的Kimi-K2-Base。</span></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>公开few-shot跑分有胜有负。它在U-MATH和SuperGPQA上超过了DeepSeek-V4-Pro-Base，在MMLU、SimpleQA和纯代码MBPP-plus上小幅落后。官方也注明，基座混入了不少合成指令数据，few-shot答题格式偶有失真。</span></p>
+<figure><span><img alt="预训练基座在代码与Agent验证集上的BPB与激活参数对比" decoding="async" src="assets/03_f0856bde.png" style="max-width:100%;height:auto"/></span><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center"><span>预训练基座在代码与Agent验证集上的BPB与激活参数对比</span></figcaption></figure>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#2f4587;text-align:left"><span>长文本加速与自托管</span></span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>百万上下文Agent跑进生产，最怕越聊越慢、卡在逐字解码。Hy4.1 flash在主干外内置了草稿模型DFly2.1，只有5层、0.85B参数。它直接复用主模型最后5个稀疏层的KV缓存，连同2,048个稀疏索引一起借来用。</span></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>草稿层既不另存KV，扫描范围也不随长度膨胀。哪怕上下文撑到百万token，每步草稿开销依旧恒定，零额外KV显存。它还跳过预填充阶段，做分离部署时多传一个末层隐状态就能接上。</span></p>
+<figure><span><img alt="DFly2.1复用主模型稀疏KV缓存与索引位置的结构示意" decoding="async" src="assets/04_9f51f1ca.png" style="max-width:100%;height:auto"/></span><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center"><span>DFly2.1复用主模型稀疏KV缓存与索引位置的结构示意</span></figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>工程配套这次给得很全。原版和INT4量化权重已上架Hugging Face、ModelScope和AtomGit，vLLM与SGLang均提供零日官方镜像。镜像开箱支持DFly投机解码和工具调用解析，压缩工具AngelSlim与微调脚手架也一并公开。默认开启思考模式，简单请求可切到不思考档位降延迟。</span></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>商用协议是改自Apache 2.0的Tencent Hy License 1.0。企业内部自用且不对外输出，或者嵌进具体终端产品功能里，均可免费使用。只有对外提供通用API或微调托管的MaaS服务商，在公司全球总营收超5,000万美元、或产品月活破1亿时，才需另行申请授权。</span></p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#2f4587;text-align:left"><span>最后</span></span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>真要把Agent接进日常业务，卡住多数团队的往往是高频调用的费用。每天几万次文档整理、填表、前端改版和轻量代码巡检，全交给大杯旗舰跑，开销很快压不住。</span></p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify"><span>Hy4.1 flash的定位很清晰。啃复杂跨库重构留给顶级旗舰，它专吃高频干活场景，把稳定交付的Agent单任务成本打进了4毛钱。如果你正在给办公自动化、桌面操作或日常前端挑一款便宜、够快、又能自托管的底座，这套开源权重值得直接拉下来试一遍。</span></p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#2f4587;text-align:left"><span>相关链接</span></span></h2>
+<ul style="color:#2f4587">
+<li>
+<section style="color:#66727d;font-size:13.5px;line-height:1.65;text-align:left;font-weight:normal"><span>GitHub开源项目：https://github.com/Tencent-Hunyuan/Hy4.1-flash</span></section>
+</li>
+<li>
+<section style="color:#66727d;font-size:13.5px;line-height:1.65;text-align:left;font-weight:normal"><span>Hugging Face权重：https://huggingface.co/tencent/Hy4.1-flash</span></section>
+</li>
+<li>
+<section style="color:#66727d;font-size:13.5px;line-height:1.65;text-align:left;font-weight:normal"><span>INT4量化版：https://huggingface.co/tencent/Hy4.1-flash-INT4</span></section>
+</li>
+</ul>
+<section style="font-size:16px;line-height:1.75;color:#24272b">
+<section></section>
+</section>
+</section>
+</div>
+<div class="post-foot">原文来源：<a href="https://www.52nlp.cn/ainlp-beab0c5f6397d2c0185a" target="_blank" rel="noopener">https://www.52nlp.cn/ainlp-beab0c5f6397d2c0185a</a></div>
+</article>
+</div>
+<button class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到顶部">↑</button>
+</body></html>

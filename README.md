@@ -330,3 +330,45 @@
 - 文章：《Google DeepMind访谈：我们是如何让Gemini重回前沿的》（2026-12-23）
 - 来源：https://www.52nlp.cn/ainlp-e46ef2391098b7a687cd（AINLP 官方同步站 52nlp.cn；微信原文链接未检索到，正文同源）
 - 目录：`wechat-article/gemini-deepmind-posttraining-interview/`（正文 HTML + assets/ 本地图片）
+
+
+## boris-cherny-claude-code-12-tips 文章归档
+
+- 文章：《12万收藏！Claude Code之父公开最新12条玩法，去年那套几乎全废了》（2026-12-24）
+- 来源：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459970&idx=1&sn=e91819092cd0751955748c4d491dd463&chksm=bfbc9d1c5d9c79432af89d576f0187177b83555b3363f097ed1606507c31ea72876bf463（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/boris-cherny-claude-code-12-tips/`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## neuron-based-attention 文章归档
+
+- 文章：《基于神经元的注意力机制，或许真的可行》（2026-12-24）
+- 来源：https://www.52nlp.cn/ainlp-4ae8d98eec700e7c6a39（AINLP 官方同步站 52nlp.cn（微信原文链接未检索到，正文同源））
+- 目录：`wechat-article/neuron-based-attention/`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## opus-56-overnight-prompts 文章归档
+
+- 文章：《Opus 5.6最火玩法盘点，附官方公开过夜提示词》（2026-12-24）
+- 来源：https://www.52nlp.cn/ainlp-10ed881eeecd0c869138（AINLP 官方同步站 52nlp.cn（微信原文链接未检索到，正文同源））
+- 目录：`wechat-article/opus-56-overnight-prompts/`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## hunyuan-hy41-flash-open 文章归档
+
+- 文章：《腾讯开源混元Hy4.1 flash：编程Agent榜冲到开源第6》（2026-12-24）
+- 来源：https://www.52nlp.cn/ainlp-beab0c5f6397d2c0185a（AINLP 官方同步站 52nlp.cn（微信原文链接未检索到，正文同源））
+- 目录：`wechat-article/hunyuan-hy41-flash-open/`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## agent-to-production-guide 文章归档
+
+- 文章：《将Agent投入生产环境所需的一切》（2026-12-24）
+- 来源：https://www.52nlp.cn/ainlp-ba67ee4e5d2b9eb04776（AINLP 官方同步站 52nlp.cn（微信原文链接未检索到，正文同源））
+- 目录：`wechat-article/agent-to-production-guide/`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## glm54-loop-architecture 文章归档
+
+- 文章：《智谱开源GLM-5.4：754B循环架构全拆解》（2026-12-24）
+- 来源：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459927&idx=1&sn=e6ee4fa07781ad8b3e6588e4d61e9b72&chksm=bf18dba9cd0d1da1c4bee778a2036cf9165ae2464fb95f435cd18672fea2dd8b604cbe689380（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/glm54-loop-architecture/`（正文 HTML + assets/ 本地图片，含代码块）

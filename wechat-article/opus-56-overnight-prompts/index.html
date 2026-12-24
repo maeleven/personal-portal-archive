@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opus 5.6最火玩法盘点，附官方公开过夜提示词</title>
+<meta name="description" content="Claude Opus 5.6上线才三天，外网已经没人拿它测写贪吃蛇了。 先看这段冲上413万播放的雨天F1赛车。它出自Anthropic研究产品经理Alex Albert之手，画面里连轮胎卷起的水雾，全是模型一口气用纯代码算出来的。 今年1月，同样的提示词丢给当时的Opus 4.5，画一只“骑自行车的鹈鹕”还是扁平的">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb;--code:#f2f4f7;--kw:#0550ae;--str:#0a3069}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff;--code:#262a32;--kw:#79c0ff;--str:#a5d6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+.post-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.post-meta{font-size:13px;color:var(--sub);margin-bottom:8px}
+.post h1{font-size:25px;margin:0 0 10px;line-height:1.45}
+.post-body{font-size:15px;overflow-wrap:anywhere}
+.post-body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.post-body p,.post-body section,.post-body li{margin:12px 0}
+.post-body strong{color:var(--accent)}
+.post-body a{color:var(--accent)}
+.post-body table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.post-body th,.post-body td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.post-body th{background:var(--code)}
+.post-body pre{background:var(--code);border-radius:8px;padding:14px;font-size:13px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;line-height:1.6;border:1px solid var(--line)}
+.post-body code{background:var(--code);border-radius:4px;padding:2px 5px;font-size:13px;color:var(--fg)}
+.post-body pre code{background:transparent;padding:0;color:var(--fg);display:block}
+.post-body h2,.post-body h3{color:var(--accent);margin-top:26px}
+.post-body .kwd{color:var(--kw);font-weight:600}.post-body .str{color:var(--str)}
+.post-body blockquote{margin:14px 0;padding:10px 16px;border-left:4px solid var(--accent);background:var(--code);color:var(--sub);border-radius:0 6px 6px 0}
+.post-body figcaption{font-size:13px;color:var(--sub);text-align:center;margin:6px 0 14px}
+.post-foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);word-break:break-all}
+.post-foot a{color:var(--accent)}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:14px}
+.crumb a{color:var(--accent);text-decoration:none}
+@media(max-width:640px){.post{padding:20px}.post h1{font-size:20px}}
+</style>
+</head><body><div class="wrap">
+<div class="crumb"><a href="../../index.html">公众号归档</a> / <a href="../index.html">AINLP</a> / 本文</div>
+<article class="post">
+<div class="post-head">
+<div class="post-meta">AINLP · 2026-12-24 · AINLP 官方同步站 52nlp.cn（微信原文链接未检索到，正文同源）</div>
+<h1>Opus 5.6最火玩法盘点，附官方公开过夜提示词</h1>
+</div>
+<div class="post-body">
+<section style="font-size:16px;color:#3d3e3b;line-height:1.82;text-align:justify">
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Claude Opus 5.6上线才三天，外网已经没人拿它测写贪吃蛇了。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">先看这段冲上413万播放的雨天F1赛车。它出自Anthropic研究产品经理Alex Albert之手，画面里连轮胎卷起的水雾，全是模型一口气用纯代码算出来的。</p>
+<figure><img alt="" decoding="async" src="assets/00_0f09887a.gif" style="max-width:100%;height:auto"/></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">今年1月，同样的提示词丢给当时的Opus 4.5，画一只“骑自行车的鹈鹕”还是扁平的2D简笔画；到年底的Opus 5.6，直接变成了带光影和运动的完整3D动画。在专门考“写代码、看渲染图、自己改错”的BenchCAD评测里，Opus 5.6的通过率也从Opus 5.5的49.0%跃升到89.5%。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#2f4587;text-align:left">体感滑雪和纯代码游戏</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">画面能自己检查、自己修，玩法就彻底放开了。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">Anthropic员工Max Leiter用Opus 5.6配合3D软件，做了款单板滑雪游戏。趁着Claude Artifacts刚开放摄像头和麦克风权限（全系Claude都能用），玩家对着电脑歪身子就能操控滑行。视频很快冲到28.6万播放，人站在屋里左右晃，雪道上的小人就跟着切弯。</p>
+<figure><img alt="Anthropic员工Max Leiter借助Artifacts摄像头与Opus 5.6做的体感滑雪游戏" decoding="async" src="assets/01_9692517c.gif" style="max-width:100%;height:auto"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">Anthropic员工Max Leiter借助Artifacts摄像头与Opus 5.6做的体感滑雪游戏</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">社区玩家也很快跟上了节奏。开发者DreW让一组Opus 5.6忙活了一天，没碰游戏引擎，也没下载现成模型，单靠Three.js把狼、剑、城堡和纹理全敲成代码，拼出4,560帧60fps的完整动画。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">最让我有触动的是技术博主Theo的体验。他断断续续喂了四天审美偏好和bug反馈，让Opus 5.6做出一款完全由大模型生成的游戏。发帖前一晚，他窝在沙发上连玩了两个多小时，专门感慨了一句：很难形容那种感觉，但这是他头一次真的沉迷进一个纯AI做的游戏里。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#2f4587;text-align:left">睡一觉收电影和玩具</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">把“睡前交代一句、醒来收成品”玩得最彻底的，是沃顿商学院教授Ethan Mollick。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">第一天晚上，他让Opus 5.6造一台极其复杂但真能运转的机器。睡醒一看，模型用虚拟黄铜齿轮、滑轮和绳索，搭出了一台能实际推理的微型语言模型。权重刻在滑轮位置和铜片缺口上，开机靠齿轮咬合转动，真能一个词一个词算出“你的茶是不是热的”，词表有24个词。它还顺手生成了12分钟科普片，画面纯代码渲染，旁白调ElevenLabs配音。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">接着他把胆子放大，让模型只靠写代码，把洛夫克拉夫特的《克苏鲁的呼唤》拍成电影。Opus 5.6写下8.7万行代码，跑出一部49分钟成片。榆树怎么长、雨水怎么冲出山坡、衣服怎么垂下来，甚至水花里20万个气泡的声响全靠数学模拟；片中的手写信，是让一支虚拟钢笔定时蘸墨写出来的。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">有意思的是模型自己的审美取舍。它知道纯代码捏不好人脸，整部电影干脆一个正脸都不给；怪兽也被处理成仿佛刮在胶片上的物理划痕。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">他另外花三个半小时跑出的游戏《Times Table》也很有巧思。玩到一半，你可以随时切换年代和游戏类型。碰上需要特定颜色钥匙的锁门，把年代切回1978年黑白画面，颜色限制消失，随便哪把钥匙都能开锁。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">这套空间能力还延伸到了桌面实物。同期测试上线的Claude 3D Builds，让你用大白话报出尺寸和用途，直接在网页里建出可拆解的3D模型、跑物理仿真和弯折受力测试，确认后再导出打印。官方演示里，Opus 5.6做出了带爆炸视图的LED壁挂外壳。另一段250万播放的齿轮独角兽，由Fable 5.2配合3D Builds设计。玩具不装电机，手推着走就能靠齿轮带动四条腿奔跑、翅膀扇动。</p>
+<figure><img alt="Claude 3D Builds官方演示：手推无电机齿轮独角兽的网页物理仿真" decoding="async" src="assets/02_024c101c.gif" style="max-width:100%;height:auto"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">Claude 3D Builds官方演示：手推无电机齿轮独角兽的网页物理仿真</figcaption></figure>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#2f4587;text-align:left">20小时写穿GPU内核</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">做游戏和拍电影看着热闹，真正让系统工程师坐直身子的，是一场20多小时的GPU内核优化。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">KernelBench榜单作者Elliot Arledge把一台单卡RTX PRO 6000交给了Opus 5.6，开最高思考档位跑KernelBench-Mega，只给一个硬目标：把W4A16量化的Kimi线性解码融合内核压到最快。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">挂机20.5小时（中途触发过1.3小时限流暂停）后，Opus 5.6交出64.22倍加速。此前全场最高纪录是Gemini 4 Neon的36.66倍，Opus 5.6一口气甩开七成多。</p>
+<figure><img alt="KernelBench-Mega上Opus 5.6耗时20.5小时冲至64.22倍加速的优化轨迹" decoding="async" src="assets/03_1bdc4af4.jpg" style="max-width:100%;height:auto"/><figcaption style="color:#7d7972;font-size:12.5px;line-height:1.65;text-align:center">KernelBench-Mega上Opus 5.6耗时20.5小时冲至64.22倍加速的优化轨迹</figcaption></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">看它的优化日志，每一步都像老练的底层工程师。把非专家权重钉进L2缓存后，它察觉驱逐不均，自己从底层摸出Blackwell显卡的L2缓存组着色规律，现场写了套2MB物理页放置竞速程序。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">做自适应投机专家预取时，它主动拒绝只对评测脚本生效的作弊捷径。为了自证清白，它往预测器里灌入纯随机噪声连跑2,400次，确认输出按位一模一样。中途它跑出过一个108倍的超高分，一眼看出日志里显卡争抢拖慢了基线，反手把假高分扔掉重测。它甚至自己写了随机延迟抖动器抓竞态漏洞，顺手修掉一个47 token以下才会触发的NaN bug，哪怕评测本身从2048 token才起跑。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">这种死磕性能的劲头，在日常开发里同样管用。Theo用Opus 5.6把自己的Rust版TypeScript编译器<code style="color:#2f4587;font-size:14.5px;line-height:1.7">tsc-rs</code>一路调优到跑赢Bun，直呼这代模型在性能优化上变了个人。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#2f4587;text-align:left">官方过夜提示词怎么用</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">同样用Opus 5.6，为什么有人一晚上收大片，有人三分钟拿到个半拉子网页？Alex Albert在27万播放的帖子里，公开了他经常贴在提示词末尾的一段话。</p>
+<figure><img alt="" decoding="async" src="assets/04_b1b811b1.png" style="max-width:100%;height:auto"/></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">整段话可以直接照抄，起作用的其实就两件事。第一，明着告诉它时间管够、允许推倒重做，别为了省步数糊弄交卷。第二，逼它跳出盲写，先看渲染图、查帧间闪烁、自己上手试玩，完工后再拉一个全新子代理当挑剔外行复查一轮。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">换到Opus 5.6后，老用户还有一件事别忘：清理旧的<code style="color:#2f4587;font-size:14.5px;line-height:1.7">CLAUDE.md</code>。Theo在33.9万播放的帖子里劝大家干脆删掉旧文件，早期写给老模型的强硬语气指令，留到5.6上反而容易把输出带偏。Claude开发者关系成员Ado给出一条现成命令，升级后直接跑一遍就能给旧配置做体检。</p>
+<figure><img alt="" decoding="async" src="assets/05_7c61b2a3.png" style="max-width:100%;height:auto"/></figure>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#2f4587;text-align:left">几个绕不开的真毛病</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">这几天高强度实测下来，Opus 5.6的几处毛病也藏不住。Theo下面这条63.6万播放的帖子，吐槽得非常不客气。</p>
+<figure><img alt="" decoding="async" src="assets/06_be3a7336.png" style="max-width:100%;height:auto"/></figure>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">人脸建模翻车这一条，刚好和Mollick拍《克苏鲁的呼唤》时全程藏起正脸对上了。Theo在另一条笔记里还顺嘴提了一句：Opus 5.6动手比前代激进，放权让它跑终端命令时，偶尔会顺手把跑得好好的开发服务器给杀掉。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">算算花费，心里也得有底。Mollick估算，《Times Table》折合API大约1,900美元，49分钟纯代码电影更是要烧掉4,000美元，差不多3万块人民币。个人根本扛不住API裸跑，只能靠每月200美元的Ultra订阅慢慢磨额度，而一部片子就能吃光两周配额。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#2f4587;text-align:left">最后</span></h2>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">能玩出花的项目都有个共同点：结果肉眼看得见、程序测得出，比如渲染画面、游戏手感、3D受力和内核耗时。只要验收标准明确，你可以放手把打草稿、找毛病、推倒重写这整套苦活外包给模型挂机跑完。</p>
+<p style="font-size:16px;line-height:1.82;color:#3d3e3b;text-align:justify">手头有Claude Code或Opus 5.6额度的话，这几天不用再拿它测常规问答。先跑一遍<code style="color:#2f4587;font-size:14.5px;line-height:1.7">/doctor prompt-audit</code>清掉旧规则，挑一个验收标准清楚的硬活，把Alex Albert那段过夜提示词贴在末尾，睡一觉起来看看它能做到哪一步。</p>
+<h2><span style="font-size:22px;line-height:1.45;font-weight:700;color:#2f4587;text-align:left">相关链接</span></h2>
+<ul style="color:#2f4587">
+<li>
+<section style="color:#66727d;font-size:13.5px;line-height:1.65;text-align:left;font-weight:normal">Alex Albert过夜提示词原帖：https://x.com/alexalbert__/status/2135109365401309225</section>
+</li>
+<li>
+<section style="color:#66727d;font-size:13.5px;line-height:1.65;text-align:left;font-weight:normal">Ethan Mollick过夜实验全文：https://www.oneusefulthing.org/p/machines-i-built-in-my-sleep</section>
+</li>
+<li>
+<section style="color:#66727d;font-size:13.5px;line-height:1.65;text-align:left;font-weight:normal">Elliot Arledge 64倍GPU优化记录：https://x.com/elliotarledge/status/2135559428527317016</section>
+</li>
+</ul>
+<section style="font-size:16px;line-height:1.75;color:#24272b">
+<section></section>
+</section>
+</section>
+</div>
+<div class="post-foot">原文来源：<a href="https://www.52nlp.cn/ainlp-10ed881eeecd0c869138" target="_blank" rel="noopener">https://www.52nlp.cn/ainlp-10ed881eeecd0c869138</a></div>
+</article>
+</div>
+<button class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到顶部">↑</button>
+</body></html>

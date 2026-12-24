@@ -6,7 +6,7 @@
       "short": "yuyu-jiyuan",
       "biz": "MzYzODk5NjQyNg==",
       "gh_id": "gh_19a9887c67db",
-      "count": 20
+      "count": 21
     },
     {
       "name": "AI论文补给站",
@@ -17,6 +17,14 @@
     }
   ],
   "articles": [
+    {
+      "title": "栅极界面态：看不见的阈值漂移源",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzYzODk5NjQyNg==&mid=2247484737&idx=1&sn=e9240a8b1c4d74c41e3c4370c96f471b&chksm=f0d81fe4c7af96f2b3ed9909ed9808286e3c8b9e81cdcd86b6b212b8fdac39b13bce0624c526#rd",
+      "date": "2026-12-23",
+      "account": "氧域纪元",
+      "dir": "wechat-library/yuyu-jiyuan/yuyu-20261223-76812e",
+      "images": 5
+    },
     {
       "title": "一文看懂离子注入｜CMOS芯片核心掺杂工艺",
       "url": "https://mp.weixin.qq.com/s?__biz=MzYzODk5NjQyNg==&mid=2247484342&idx=1&sn=f5da817e91ab95e20f9f483fbeecd5ae&chksm=f0d81913c7af900501a7e9a647b122930a90de43a5e39ef669f4d4ba20aaaaa076722b19adc2#rd",

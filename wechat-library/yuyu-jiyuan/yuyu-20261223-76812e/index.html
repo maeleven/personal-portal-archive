@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>栅极界面态：看不见的阈值漂移源</title><meta name="description" content="氧域纪元 公众号文章归档：栅极界面态：看不见的阈值漂移源">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb;--code:#f2f4f7;--kw:#0550ae;--str:#0a3069}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff;--code:#262a32;--kw:#79c0ff;--str:#a5d6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+.post-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.post-meta{font-size:13px;color:var(--sub);margin-bottom:8px}
+.post h1{font-size:25px;margin:0 0 10px;line-height:1.45}
+.post-body{font-size:15px;overflow-wrap:anywhere}
+.post-body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.post-body p{margin:12px 0}.post-body strong{color:var(--accent)}
+.post-body a{color:var(--accent)}
+.post-body pre{background:var(--code);border-radius:8px;padding:14px;font-size:13px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;line-height:1.6;border:1px solid var(--line)}
+.post-body code{background:var(--code);border-radius:4px;padding:2px 5px;font-size:13px;color:var(--fg)}
+.post-body pre code{background:transparent;padding:0;color:var(--fg)}
+.post-body h2,.post-body h3{color:var(--accent);margin-top:26px}
+.post-body .kwd{color:var(--kw)}.post-body .str{color:var(--str)}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:14px}
+.crumb a{color:var(--accent);text-decoration:none}
+@media(max-width:640px){.post{padding:20px}.post h1{font-size:20px}}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:24px}
+.card{display:block;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--text)}
+.card:hover{border-color:var(--accent)}
+.card h3{font-size:16px;margin:8px 0;line-height:1.5}
+.card .meta{font-size:12px;color:var(--sub)}
+</style></head><body><div class="wrap">
+<div class="crumb"><a href="../index.html">氧域纪元归档</a> / 文章</div>
+<article class="post">
+<div class="post-head"><div class="post-meta"><span class="date">2026-12-23</span> · 氧域纪元 · 全文归档</div>
+<h1>栅极界面态：看不见的阈值漂移源</h1></div>
+<div class="post-body"><p>MOSFET 阈值电压漂移、亚阈值退化、低频噪声异常，本质大多源于Si/SiO₂界面的界面态Dit。</p><p>硅表面晶格悬键、氧化层生长缺陷、表面污染以及刻蚀等离子体损伤，会在界面形成大量禁带陷阱能级。界面陷阱可反复俘获与释放载流子，分摊栅极有效电压，削弱栅控能力，最终造成器件电学特性劣化：Vth漂移、C-V迟滞、SS变差、1/f噪声抬升。</p><p>界面品质贯穿整片栅工艺链路：</p><p>前置HF清洗提供洁净硅基底，热氧化构建原生优质界面；但后续沉积、光刻、刻蚀工艺极易引入界面损伤。FGA形成气退火是降低Dit的关键工艺，通过氢钝化饱和硅悬键，大幅压制界面陷阱密度。</p><p>但半导体工艺永远是权衡博弈：</p><p>退火不足则界面钝化不充分、Dit偏高；热预算过高会导致Si-H键热分解、杂质扩散，反而引发器件参数偏移。</p><p>工程中通过C-V测试、电荷泵浦测试、亚阈值特性、低频噪声表征，四维联合评估界面态质量。</p><p>低Dit、高稳定的栅界面，是MOS器件高可靠性、低噪声、高一致性的根本前提。</p>
+<div class="gallery"><figure><img src="assets/img_01.jpg" alt="栅极界面态：看不见的阈值漂移源 图 1" loading="lazy"><figcaption>图 1</figcaption></figure><figure><img src="assets/img_02.jpg" alt="栅极界面态：看不见的阈值漂移源 图 2" loading="lazy"><figcaption>图 2</figcaption></figure><figure><img src="assets/img_03.jpg" alt="栅极界面态：看不见的阈值漂移源 图 3" loading="lazy"><figcaption>图 3</figcaption></figure><figure><img src="assets/img_04.jpg" alt="栅极界面态：看不见的阈值漂移源 图 4" loading="lazy"><figcaption>图 4</figcaption></figure><figure><img src="assets/img_05.jpg" alt="栅极界面态：看不见的阈值漂移源 图 5" loading="lazy"><figcaption>图 5</figcaption></figure></div>
+</div>
+<div class="post-foot" style="margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)">原文：<a href="https://mp.weixin.qq.com/s?__biz=MzYzODk5NjQyNg==&amp;mid=2247484737&amp;idx=1&amp;sn=e9240a8b1c4d74c41e3c4370c96f471b&amp;chksm=f0d81fe4c7af96f2b3ed9909ed9808286e3c8b9e81cdcd86b6b212b8fdac39b13bce0624c526" target="_blank" rel="noopener">微信公众平台 · 氧域纪元</a> · 归档时间 2026-12-24</div>
+</article></div><button class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到顶部">↑</button></body></html>

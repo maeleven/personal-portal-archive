@@ -453,6 +453,33 @@
       "file": "wechat-article/glm54-loop-architecture/index.html",
       "images": 6,
       "pre": 0
+    },
+    {
+      "title": "OpenAI上线音效模型顺手封杀Codex写MIDI，24小时被骂到滑跪",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650460043&idx=1&sn=ce6ae6b66590e1ad8b80608b9b20656c&chksm=bf5495077750a311ade174bcb18f8621e1e6fdb72ddd8bab4ada8753bb92e129096c9defa30d",
+      "slug": "openai-sound-midi-backlash",
+      "pub": "2026-12-25",
+      "file": "wechat-article/openai-sound-midi-backlash/index.html",
+      "images": 5,
+      "pre": 0
+    },
+    {
+      "title": "拿DeepSeek-V4基座重训，他们做出反超官方的开源Agent模型",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650460020&idx=1&sn=38fd90809464955bd04b695863930643&chksm=bfa7c219c30c7601fa0968753c46fce1b2df1b6207657c00dc34bdc6010480a638639641721c",
+      "slug": "intellect-4-deepseek-v4-agent",
+      "pub": "2026-12-25",
+      "file": "wechat-article/intellect-4-deepseek-v4-agent/index.html",
+      "images": 12,
+      "pre": 0
+    },
+    {
+      "title": "英伟达测出后训练缩放定律：1%RL换1.84倍收益",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459994&idx=1&sn=750a567d4881d447e98019693dc477f0&chksm=bf59fc843a163372fbf730a1e60f657bf8199224c762aa3a35537f2d518039014575946b7287",
+      "slug": "nvidia-posttraining-scaling-law",
+      "pub": "2026-12-25",
+      "file": "wechat-article/nvidia-posttraining-scaling-law/index.html",
+      "images": 7,
+      "pre": 0
     }
   ],
   "library": 256

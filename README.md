@@ -372,3 +372,23 @@
 - 文章：《智谱开源GLM-5.4：754B循环架构全拆解》（2026-12-24）
 - 来源：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459927&idx=1&sn=e6ee4fa07781ad8b3e6588e4d61e9b72&chksm=bf18dba9cd0d1da1c4bee778a2036cf9165ae2464fb95f435cd18672fea2dd8b604cbe689380（微信公众号原文（AINLP / nlpjob））
 - 目录：`wechat-article/glm54-loop-architecture/`（正文 HTML + assets/ 本地图片，含代码块）
+
+## openai-sound-midi-backlash 文章归档
+
+- 文章：《OpenAI上线音效模型顺手封杀Codex写MIDI，24小时被骂到滑跪》（2026-12-25）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650460043&idx=1&sn=ce6ae6b66590e1ad8b80608b9b20656c&chksm=bf5495077750a311ade174bcb18f8621e1e6fdb72ddd8bab4ada8753bb92e129096c9defa30d（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/openai-sound-midi-backlash/`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## intellect-4-deepseek-v4-agent 文章归档
+
+- 文章：《拿DeepSeek-V4基座重训，他们做出反超官方的开源Agent模型》（2026-12-25）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650460020&idx=1&sn=38fd90809464955bd04b695863930643&chksm=bfa7c219c30c7601fa0968753c46fce1b2df1b6207657c00dc34bdc6010480a638639641721c（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/intellect-4-deepseek-v4-agent/`（正文 HTML + assets/ 本地图片）
+
+
+## nvidia-posttraining-scaling-law 文章归档
+
+- 文章：《英伟达测出后训练缩放定律：1%RL换1.84倍收益》（2026-12-25）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459994&idx=1&sn=750a567d4881d447e98019693dc477f0&chksm=bf59fc843a163372fbf730a1e60f657bf8199224c762aa3a35537f2d518039014575946b7287（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/nvidia-posttraining-scaling-law/`（正文 HTML + assets/ 本地图片）

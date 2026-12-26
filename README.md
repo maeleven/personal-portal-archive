@@ -392,3 +392,24 @@
 - 文章：《英伟达测出后训练缩放定律：1%RL换1.84倍收益》（2026-12-25）
 - 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459994&idx=1&sn=750a567d4881d447e98019693dc477f0&chksm=bf59fc843a163372fbf730a1e60f657bf8199224c762aa3a35537f2d518039014575946b7287（微信公众号原文（AINLP / nlpjob））
 - 目录：`wechat-article/nvidia-posttraining-scaling-law/`（正文 HTML + assets/ 本地图片）
+
+
+## deepseek-v41-flash-pro6000 文章归档
+
+- 文章：《告别Qwen，我在单张Pro6000上部署了DeepSeek V4.1 Flash最新版》（2026-12-26）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650460152&idx=1&sn=27166f9c34cf15916eb4dc3ba8b0bfda&chksm=bfaafdb40683ba990fda7f4326ef491926c56741814f7d47120ac132a188954a2da967c60bd4（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/deepseek-v41-flash-pro6000/`（正文 HTML + assets/ 本地图片）
+
+
+## agi-nihilism 文章归档
+
+- 文章：《模型1分钟干完3天的活：“AGI虚无主义”刷屏》（2026-12-26）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650460086&idx=1&sn=c060cd8df76844c311fa75838c538eb5&chksm=bf3ea0a21dd204d3f7e51fd5c086ac5498a5641345f7ffe11b92d68a14f6db0c3d7b2cd8748e（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/agi-nihilism/`（正文 HTML + assets/ 本地图片）
+
+
+## cmu-11768-agent-course 文章归档
+
+- 文章：《CMU硬核Agent课：手搓底座，直接上4张H100训模型》（2026-12-26）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650460075&idx=1&sn=0cd155215e8903c96b1277e4d531eb17&chksm=bf6a6a6c7de695ea63ab971d3357e9647dc0a0b75d6fb4fa77ac2814fefefd65c6783c949260（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/cmu-11768-agent-course/`（正文 HTML + assets/ 本地图片）

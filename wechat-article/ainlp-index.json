@@ -480,6 +480,33 @@
       "file": "wechat-article/nvidia-posttraining-scaling-law/index.html",
       "images": 7,
       "pre": 0
+    },
+    {
+      "title": "告别Qwen，我在单张Pro6000上部署了DeepSeek V4.1 Flash最新版",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650460152&idx=1&sn=27166f9c34cf15916eb4dc3ba8b0bfda&chksm=bfaafdb40683ba990fda7f4326ef491926c56741814f7d47120ac132a188954a2da967c60bd4",
+      "slug": "deepseek-v41-flash-pro6000",
+      "pub": "2026-12-26",
+      "file": "wechat-article/deepseek-v41-flash-pro6000/index.html",
+      "images": 19,
+      "pre": 0
+    },
+    {
+      "title": "模型1分钟干完3天的活：“AGI虚无主义”刷屏",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650460086&idx=1&sn=c060cd8df76844c311fa75838c538eb5&chksm=bf3ea0a21dd204d3f7e51fd5c086ac5498a5641345f7ffe11b92d68a14f6db0c3d7b2cd8748e",
+      "slug": "agi-nihilism",
+      "pub": "2026-12-26",
+      "file": "wechat-article/agi-nihilism/index.html",
+      "images": 2,
+      "pre": 0
+    },
+    {
+      "title": "CMU硬核Agent课：手搓底座，直接上4张H100训模型",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650460075&idx=1&sn=0cd155215e8903c96b1277e4d531eb17&chksm=bf6a6a6c7de695ea63ab971d3357e9647dc0a0b75d6fb4fa77ac2814fefefd65c6783c949260",
+      "slug": "cmu-11768-agent-course",
+      "pub": "2026-12-26",
+      "file": "wechat-article/cmu-11768-agent-course/index.html",
+      "images": 6,
+      "pre": 0
     }
   ],
   "library": 256

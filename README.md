@@ -413,3 +413,45 @@
 - 文章：《CMU硬核Agent课：手搓底座，直接上4张H100训模型》（2026-12-26）
 - 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650460075&idx=1&sn=0cd155215e8903c96b1277e4d531eb17&chksm=bf6a6a6c7de695ea63ab971d3357e9647dc0a0b75d6fb4fa77ac2814fefefd65c6783c949260（微信公众号原文（AINLP / nlpjob））
 - 目录：`wechat-article/cmu-11768-agent-course/`（正文 HTML + assets/ 本地图片）
+
+
+## looped-deepseek-v41-flash 文章归档
+
+- 文章：《翻车半月后，前谷歌VP又给DeepSeek-V4.1-Flash加了循环架构》（2026-12-27）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650460218&idx=1&sn=0c1af98bb567b22910914662e9ec8d3a&chksm=bfbaf312ee6d07eeea2a8b50185bd604fd91abdc2db0c14ebf012d172215ebf35ebd6cbd1233（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/looped-deepseek-v41-flash/`（正文 HTML + assets/ 本地图片）
+
+
+## claude-code-12-practices 文章归档
+
+- 文章：《Anthropic工程师最新公开：Claude Code接大活的12条玩法》（2026-12-27）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650460211&idx=1&sn=9095aeadce787d581f4e35b94ec4de69&chksm=bf8bc70b7f4afd44a7dc40d87f2a5ecbf5401ece3b92579c02bd9f7f6ac0d84a144815abc376（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/claude-code-12-practices/`（正文 HTML + assets/ 本地图片）
+
+
+## o1-kv-cache-27mb 文章归档
+
+- 文章：《35B模型128K上下文压到27MB：O(1) KV缓存到底藏了什么》（2026-12-27）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650460179&idx=1&sn=f71571eab3b4609feacc412c79c2f84d&chksm=bf96914f491979e3d528fb2902c70c3129dc5c9d99229266208ea432633604a3aabf8fa7ec12（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/o1-kv-cache-27mb/`（正文 HTML + assets/ 本地图片）
+
+
+## ling-3-3-flash 文章归档
+
+- 文章：《蚂蚁开源Ling-3.3-flash：AA榜冲到开源第2》（2026-12-27）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650460186&idx=1&sn=2a5cc88a9cfece4a05398e0d874a9148&chksm=bf8830bcb86f62f8b8029f9dc59c5a9a9b9ae534e57d6c09da58d62130036d89907cac515341（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/ling-3-3-flash/`（正文 HTML + assets/ 本地图片）
+
+
+## langsmith-chat-agent 文章归档
+
+- 文章：《LangChain实战复盘：如何把LangSmith Chat改造成常驻Agent》（2026-12-24）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459960&idx=1&sn=b37700e46cb7e80ecc5185c0b2cf2709&chksm=bffa8a20b94813f96bbd081226ee6eb9e03e4f3b12c1e1f87b5fda5c12086b049f8cb70c9b74（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/langsmith-chat-agent/`（正文 HTML + assets/ 本地图片）
+
+
+## medevo-medical-reasoning 文章归档
+
+- 文章：《MedEvo：用知识导航引导医疗推理进化》（2026-12-23）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459850&idx=2&sn=1c4f0d981648b707446cd10322db49f6&chksm=bf200eb2414b4bece79739da279b2081c45d8c04b7313b9cc63b8ce3ed044c63c86d1f976480（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/medevo-medical-reasoning/`（正文 HTML + assets/ 本地图片）

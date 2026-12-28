@@ -455,3 +455,24 @@
 - 文章：《MedEvo：用知识导航引导医疗推理进化》（2026-12-23）
 - 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459850&idx=2&sn=1c4f0d981648b707446cd10322db49f6&chksm=bf200eb2414b4bece79739da279b2081c45d8c04b7313b9cc63b8ce3ed044c63c86d1f976480（微信公众号原文（AINLP / nlpjob））
 - 目录：`wechat-article/medevo-medical-reasoning/`（正文 HTML + assets/ 本地图片）
+
+
+## ai-benchmark-audit 文章归档
+
+- 文章：《19个主流AI榜单12个有缺陷：跑分是怎么骗过所有人的》（2026-12-28）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650460304&idx=1&sn=29be35d7d2a665a778a324577347e66c&chksm=bf8d06951ed25d1ceb7ca0e6b1a474d6d216533dd482dfc399a57077e7e76e27fd7985d8714a（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/ai-benchmark-audit/`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## localmaxxer-8gb-inference 文章归档
+
+- 文章：《8GB显卡跑通DeepSeek V4.1和Qwen 4，扒开LocalMaxxer源码看懂了》（2026-12-28）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650460279&idx=1&sn=b79cfc5585608cf2f53c422a9a4858c3&chksm=bf832e43820efff8b964f1b007e8206a34afecc98ef370723d84275a850c422c9d64041e24af（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/localmaxxer-8gb-inference/`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## openai-bsd-full-proof 文章归档
+
+- 文章：《6天补齐千禧年难题BSD完整证明，OpenAI又放出2478页论文》（2026-12-28）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650460254&idx=1&sn=ea3bda889b143df37f37594fd80c9da7&chksm=bf60141fcf5712f9402c0e3e728f8fb34ab64eeed061d6a653450429774728512d2439420838（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/openai-bsd-full-proof/`（正文 HTML + assets/ 本地图片，含代码块）

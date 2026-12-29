@@ -476,3 +476,234 @@
 - 文章：《6天补齐千禧年难题BSD完整证明，OpenAI又放出2478页论文》（2026-12-28）
 - 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650460254&idx=1&sn=ea3bda889b143df37f37594fd80c9da7&chksm=bf60141fcf5712f9402c0e3e728f8fb34ab64eeed061d6a653450429774728512d2439420838（微信公众号原文（AINLP / nlpjob））
 - 目录：`wechat-article/openai-bsd-full-proof/`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## evowiki-aaai2027 文章归档
+
+- 文章：《AAAI 2027｜腾讯微信团队提出 EvoWiki，用状态覆盖提升跨会议问答的可靠性》（2026-12-18）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459402&idx=2&sn=07f980622d6e73f23c12b0c2de6c85f0&chksm=bfba034da160ba8f90b5f4ebfc78da60719ec15dd6fbc2afaf2c5c23f1cfb6b1dc056f67c2bd&scene=0&xtrack=1#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/evowiki-aaai2027/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## codex-12-skills-sci 文章归档
+
+- 文章：《这12个skill配上Codex，分分钟完成一篇SCI初稿！》（2026-12-21）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459358&idx=1&sn=1bfb0629f0cf382e032197298bfd56e6&chksm=bfb651f2df7b03f046b390cbb563fee8cc43ba41a0b24a003d5d7fc97b463ba8e5d07748d870&scene=0&xtrack=1#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/codex-12-skills-sci/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## claude-desktop-umber-finch 文章归档
+
+- 文章：《Claude桌面端被指植入木马，Anthropic承认后连夜删除》（2026-12-29）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650460353&idx=1&sn=5029c2c4bbe3c011ce9f1471ff2b2169&chksm=bfbd1805194161eb3235e5abea550903364dc3e0f603233d94d2f3d7231e572b9f94a16ee1f3&scene=0&xtrack=1#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/claude-desktop-umber-finch/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## anthropic-claude-code-best-practices 文章归档
+
+- 文章：《Anthropic：重新思考Claude Code最佳实践》（2026-12-18）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459402&idx=1&sn=b6e728f9b8fb10a61a0f47985337a49e&chksm=bf9642232c934ad7dfa437fb737cd0a3c3e483f2001a5315704773f1636e101069609c04e010&scene=0&xtrack=1#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/anthropic-claude-code-best-practices/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## gpt-6-3-astra-video 文章归档
+
+- 文章：《用GPT-6.3 Astra做完这些视频后，我仿佛看到了AI绘画的“六指时刻”》（2026-12-17）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459305&idx=1&sn=f33daff9ce94380864464d61e7dd3160&chksm=bfacee7cadc0232516b6a4f834386338c25f378448aea1d2b388deb3237ac67add9561aff199&scene=0&xtrack=1#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/gpt-6-3-astra-video/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## jepa-zju-debate 文章归档
+
+- 文章：《浙大博士生宣称彻底解决JEPA，LeCun回应了，吵翻天的JEPA到底卡在哪》（2026-12-15）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459065&idx=1&sn=6da4bb466787aaac3e6dc17d726d9b68&chksm=bf3f9964b56498a1c4ce1e3bfe675c5e577b0a3a4504eb32b1beb7d0206a111cb87ff6f507b2&scene=0&xtrack=1#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/jepa-zju-debate/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## gpt-6-3-astra-review 文章归档
+
+- 文章：《GPT-6.3 Astra 实测后，不得不说。。》（2026-12-13）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650458855&idx=1&sn=bbe8f0e6ca40f9ed2bc92c24b208f922&chksm=bffaf9e867a3c895902730cdc8e8d1d4728054a668d92b20d85f9bbc15c8fc425d2b762d6244&scene=0&xtrack=1#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/gpt-6-3-astra-review/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## unsloth-gguf-finetune-qwen4 文章归档
+
+- 文章：《GGUF终于能直接微调了！Unsloth让8GB显存也能训Qwen4-35B》（2026-12-14）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650458951&idx=1&sn=f3868c8b3802cb7eeb533421bbf06c79&chksm=bfcdd977cb93b51141aade77d399148132cd14ef217cb060313885a6211f9d5041824f7d42fd&scene=0&xtrack=1#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/unsloth-gguf-finetune-qwen4/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## tencent-terminal-rsi 文章归档
+
+- 文章：《腾讯开源Terminal-RSI：Qwen3.8-27B在Terminal-Bench暴涨34.8分》（2026-12-09）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650458474&idx=1&sn=56df8469816d4c002163e58176d00e15&chksm=bf05bb4591c43b333faff6a1d2172be4dc40564543e3c9dab7554173ad9ba5d87b9b7d01355b&scene=0&xtrack=1#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/tencent-terminal-rsi/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## agent-goal-hijack-888-plans 文章归档
+
+- 文章：《明明在认真干活，智能体怎么一步步被带偏？888份攻击计划揭开目标操纵风险》（2026-12-09）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650458474&idx=2&sn=5d1790d225d1ef104b8b7d547ef88334&chksm=bfd20750134b15bd09aee84155728a4d2e49909e46ceed711fad85c80e075442e4c809757cb7&scene=0&xtrack=1#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/agent-goal-hijack-888-plans/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## rtx2080ti-qwen4-local 文章归档
+
+- 文章：《魔改2080 Ti续命，单卡跑起Qwen4-35B-A3B》（2026-12-08）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650458376&idx=1&sn=03d6bca42a4a32478c82ad66b465a777&chksm=bf2c519b35e6b457a017cee69d3604eb3fd93255dad5857e112c07d00616f421724993ff9a87&scene=0&xtrack=1#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/rtx2080ti-qwen4-local/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## ai-bug-bounty-409k 文章归档
+
+- 文章：《两位漏洞赏金猎人，通过AI赚了40.9万美元》（2026-12-07）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650458323&idx=1&sn=13f2d03be9284783a0253cf2e8615a08&chksm=bf64073e10f21d49904d358f3887053240924ca665093a6df96c4723aaa28ecb14c09e6817b2&scene=0&xtrack=1#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/ai-bug-bounty-409k/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## looped-deepseek-v4-1 文章归档
+
+- 文章：《Looped DeepSeek-V4.1：让 552B 模型更聪明更快》（2026-12-06）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650458279&idx=1&sn=bb9808d044492ba226774bea4f3103a6&chksm=bf1c606ddb9ca478033d2a22b60deb10c6d5f4cf90cf77ed8fb3d35ba7c6b547d7d8f37784aa&scene=0&xtrack=1#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/looped-deepseek-v4-1/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## emnlp2026-chinese-safety-guard 文章归档
+
+- 文章：《Findings of EMNLP 2026 | 首套细粒度中文内容安全护栏与数据集，1.7B 跑赢 27B》（2026-12-08）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650458376&idx=2&sn=8421063d54366d0878c12670eb7deb2c&chksm=bf7d94e632937195b8feded42231d823aeaedf2b5f0d7c9dc5fb54bee9d77d1240f822dac0b2&scene=0&xtrack=1#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/emnlp2026-chinese-safety-guard/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## step-5-first-try 文章归档
+
+- 文章：《第一次用 Step 5，真的可以！！》（2026-12-03）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650458114&idx=1&sn=fcce44f43bb340501db312a8dd3c6ade&chksm=bf2ca683504082a05c6508665f6513aa016d8f88ed7216dd062200069b0949143b6f9b95ab11&scene=0&xtrack=1#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/step-5-first-try/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## agent-jobs-80k 文章归档
+
+- 文章：《大厂Agent岗位开到8万，什么人这么值钱？？》（2026-12-04）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650458056&idx=1&sn=bc66c695f9f37b3cd90c6bc8a3d63501&chksm=bfaf6e04863859870dac08597be1ddfedcf7cc3ab6a36170533ec6c2af3c3e509a83484d3b81&scene=0&xtrack=1#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/agent-jobs-80k/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## gpt-6-2-research-skills 文章归档
+
+- 文章：《GPT-6.2爆火！全球80w+下载量科研skills同步开源！》（2026-12-01）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457881&idx=1&sn=29be0f7b024caa52488ae23f0b633e55&chksm=bfac592b871ba66ec83d2ed22ad0107b7f5e20f5906905728d480ddf3793fb920f875b78e0c7&scene=0&xtrack=1#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/gpt-6-2-research-skills/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## buffett-96-years 文章归档
+
+- 文章：《巴菲特的96年，股神谢幕。》（2026-12-02）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457975&idx=1&sn=c8518ec6421b47434e0491d835a6ea1d&chksm=bfc15a7fa0e931d2d2d63f765cacceef4710133e56bc81826070cb7e0bc132f4d74a8d1eecd1&scene=0&xtrack=1#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/buffett-96-years/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## 24kb-assembly-qwen3 文章归档
+
+- 文章：《24KB 纯汇编系统，开机直接跑 Qwen3-0.6B》（2026-11-29）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457821&idx=1&sn=d5c620f921660a0f2ca729db42d4b65c&chksm=bf162468d69f22882863a563fd5b1d8a452483a78f4f376086c9d91fe3fb9a54a81040273583&scene=0&xtrack=1#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/24kb-assembly-qwen3/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## chatgpt-four-years 文章归档
+
+- 文章：《ChatGPT：原来才过去四年！！》（2026-11-30）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457876&idx=1&sn=6927687bab2b15afc5ed8f4c7a535227&chksm=bff1b9caf2ff1f7e50824281c2eea6954261f20ab765b6e97326588ff0a2560ac14bdef99486&scene=0&xtrack=1#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/chatgpt-four-years/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## v100-cuda13 文章归档
+
+- 文章：《英伟达 V100 又续命了！九年老卡跑上 CUDA 13》（2026-11-27）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457739&idx=1&sn=d0550fe5375365ae49f3a7fc7ebf75a6&chksm=bf962080f4478f7b92e258df583291b125d6faab70e5030ebbaf3838510e60a887c3b21e4ff4&scene=0&xtrack=1#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/v100-cuda13/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## anthropic-neuron-audit 文章归档
+
+- 文章：《Anthropic 重回神经元：用神经元检测风险与审计模型》（2026-11-28）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457773&idx=1&sn=b3c3e0f93f5dedaa73b2eb3965bd2ec5&chksm=bf3cd16f6b692dcc7814791e016aa3421a7c52f4ddb0a64ec30e82e5baec05a99edadd4cac0e&scene=0&xtrack=1#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/anthropic-neuron-audit/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## musk-spacex-stock 文章归档
+
+- 文章：《马斯克要给美国孩子发 SpaceX 股票，一人两股》（2026-11-26）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457704&idx=1&sn=64421d0c3697c88cbe408f600382d7ea&chksm=bf54ec41242ef144f333d1587c9d9c3dc537538f9673a2249909a6de054784fdddbb98634a4b&scene=0&xtrack=1#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/musk-spacex-stock/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## memt-1-native-memory 文章归档
+
+- 文章：《MemT-1.0 详解：英伟达联手 MemTensor 让大模型自带原生记忆》（2026-11-25）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457628&idx=1&sn=fb15ea63a2a6e62899b45dba2d080c9c&chksm=bfdb651ac26466330ae1d0ef4b8580821b09a4b0736860f40ed9e340c31194e47130c4290ff7&scene=0&xtrack=1#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/memt-1-native-memory/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## us-genesis-anniversary 文章归档
+
+- 文章：《美国「创世纪」一周年，「人类拓界计划」来了！！》（2026-11-24）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457570&idx=1&sn=3ad81d5086e4d3b7fee63b4c1496eafc&chksm=bffd6a0a4293b6e3b472d6b90ddc70b80eb35fea68ca80a2999d870b5ae515f35c7da3c770ce&scene=0&xtrack=1#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/us-genesis-anniversary/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## inkling-2-mini 文章归档
+
+- 文章：《前 OpenAI CTO 开源 Inkling 2 Mini，循环模型也能拿来干活了》（2026-11-23）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457504&idx=1&sn=4ef9019cd406bb4dc750db443f0ebf29&chksm=bf9719bf1b09eb7b638c29502808b79458f93c2d105d83a4427386ca37579b4e51d4076690f7&scene=0&xtrack=1#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/inkling-2-mini/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## riemann-hypothesis-lean 文章归档
+
+- 文章：《黎曼猜想证明获确认，Lean 到底是个啥》（2026-11-22）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457430&idx=1&sn=6467348827cca9593ffb316f9644c255&chksm=bfb8587665444e4604d298099c39f2a88c3386a1f3c972156235dd7a37c145c3ffe8b09c5b9b&scene=0&xtrack=1#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/riemann-hypothesis-lean/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## realcli-agent-benchmark 文章归档
+
+- 文章：《你的 CLI Agent 真的靠谱吗？REALCLI 论文解读》（2026-11-22）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457430&idx=2&sn=a0fa28a9316b8094eab01d0470cfa089&chksm=bf2d6d533cf1d1df3fe6b18d262b15b9cef94c46903e61e9c850400a1e19df773770ae6b8516&scene=0&xtrack=1#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/realcli-agent-benchmark/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## riemann-claude-17m-lines 文章归档
+
+- 文章：《黎曼猜想被证明了？Claude 交出 1700 万行代码》（2026-11-21）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457355&idx=1&sn=496eab385c4dcff74ff33a068929385f&chksm=bf086fc54e2e8aa3062acfb0f0a8a72852f678b388c0b3ff0bd19582d0a846d8b6931949aed2&scene=0&xtrack=1#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/riemann-claude-17m-lines/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## anthropic-ai-code-verification 文章归档
+
+- 文章：《Anthropic揭秘：AI写的代码究竟怎么验证？》（2026-11-20）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457298&idx=1&sn=3b9b9c093f35b5359c43ee35cf8fd82e&chksm=bfe75744e13be732508642bcb4d65fdee7711555e90d7c971af70488324c811f1ad9a747bcdf&scene=0&xtrack=1#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/anthropic-ai-code-verification/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## deepseek-kimi-blackwell 文章归档
+
+- 文章：《前 OpenAI 研究员用权重验证：DeepSeek、Kimi 用了 Blackwell？》（2026-11-17）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457175&idx=1&sn=0bd9119cfd0dca2c4d08f8238a57692f&chksm=bff656ed2674d5d1afbdb3d3b8105e4ae2966d5153743d9f7e6ee0cd37c9b3d34c543fd0b449&scene=0&xtrack=1#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/deepseek-kimi-blackwell/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## tencent-higr-inference 文章归档
+
+- 文章：《推理提速5倍，腾讯 HiGR 详解》（2026-11-18）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457196&idx=1&sn=e947e900b3af213b699f00995ef39a63&chksm=bf4f44ddd2d6d4074f705c302d2cfbb9bacd25f768b4dce77355440e3d763ebd3a73fc68f843&scene=0&xtrack=1#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/tencent-higr-inference/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## anthropic-five-years 文章归档
+
+- 文章：《Anthropic 的五年，从 OpenAI 出走到上市前夜》（2026-11-19）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457276&idx=1&sn=c0f162d0b51117be0198b49712a04041&chksm=bfda3e461674c4631caec7b07c836959a736776725c2c24ea1088cfe4cfed672aa684171d8d9&scene=0&xtrack=1#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/anthropic-five-years/index.html`（正文 HTML + assets/ 本地图片，含代码块）

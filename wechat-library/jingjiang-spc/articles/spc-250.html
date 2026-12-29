@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我为什么开发一款工业测量数据模拟器</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+body[data-theme="dark"]{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}
+body[data-theme="light"]{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow)}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.topbar .actions{display:flex;gap:8px}
+button{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 11px;font-size:13px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.wrap{max-width:860px;margin:24px auto;padding:0 16px}
+h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+.article{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:24px 28px;box-shadow:var(--shadow)}
+.article p,.article section,.article li,.article blockquote{margin:0 0 16px}
+.article h2{font-size:21px;margin:28px 0 14px;padding-left:10px;border-left:4px solid var(--accent)}
+.article h3,.article h4{font-size:18px;margin:24px 0 12px}
+.article ul,.article ol{padding-left:24px}
+.article li{margin-bottom:8px}
+.article blockquote{border-left:4px solid var(--accent);background:var(--code-bg);padding:12px 16px;border-radius:0 6px 6px 0;color:var(--muted)}
+.article img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.article pre{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+.article code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+.article :not(pre)>code{background:var(--code-bg);padding:2px 5px;border-radius:4px;font-size:13.5px}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.article th,.article td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+.article th{background:var(--code-bg)}
+#toTop{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:18px;background:var(--accent);color:#fff;border:none;box-shadow:var(--shadow)}
+#toTop.show{display:flex}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin:28px 0}
+@media(max-width:600px){.article{padding:16px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="../index.html">← 返回目录</a>
+  <div class="actions">
+    <button onclick="toggleTheme()" id="themeBtn">切换主题</button>
+  </div>
+</div>
+<div class="wrap">
+  <h1>我为什么开发一款工业测量数据模拟器</h1>
+  <div class="article">
+<div class="timeline-body">
+<p>开发斌果 SPC 的时候，我有个愿望，估计车间主任听了不会太高兴。</p>
+<p>我希望下一件产品刚好超差 1 微米。</p>
+<p>而且，等我改完程序，还想让它再超一次。</p>
+<p>假设传动轴的直径上限是 20.030 毫米。我想让采集程序先后收到 <strong>20.029、20.030、20.031</strong> 三个数。一个差一点到上限，一个刚好压线，一个刚好超差。</p>
+<p>如果屏幕上连着出现三次 20.03，我就有事干了。到底是界面只显示两位小数，还是第三位在保存之前就被舍掉了？</p>
+<p>改完程序，我得用同样的读数再试一遍。把同一根轴拿来重新测量，读数可能会变。可我希望这两次输入，连最后一位都别变。</p>
+<figure style="margin:24px 0 12px"><img alt="G03 的规格上限为 20.030 mm。第 50 和第 100 个直径都是 20.031 mm，图中用橙色标出。" loading="lazy" src="../assets/250_img01.png" style="display:block;max-width:100%;width:auto;height:auto;max-height:580px;margin:0 auto"/><figcaption style="font-size:14px;line-height:1.7;color:#506571;text-align:center;margin:10px auto 0">图 1　G03 的规格上限为 20.030 mm。第 50 和第 100 个直径都是 20.031 mm，图中用橙色标出。</figcaption></figure>
+<p>只试三个数，手工发几次也就够了。可要是每隔 5 秒测一次，直径、长度、温度一起采，A、B 两台机床加工出来的轴还有点差别，我该怎么准备这一批数据？</p>
+<p>这就是我开发 <strong>NexSPC Sim（斌果SPC数据模拟与发送器）</strong> 的原因。我想把一次试验保存下来，随时重做。既能决定第 50 件发生什么，也能让前面 49 件保持原来的波动。</p>
+<p>它是一个可以在 Windows 上独立运行的小工具。没有量具、没有安装斌果 SPC，也可以先在本机生成数据、预览报文和导出文件。</p>
+<h2>同一组读数，四种送法</h2>
+<p>拿软件自带的“传动轴 · 综合检测”做个试验。第 24 次采样，直径 <strong>20.005 毫米</strong>，长度 <strong>79.969 毫米</strong>，温度 <strong>24.7 ℃</strong>。要把这些读数交给另一套软件，先得看看对方平时怎么收数据。</p>
+<h3>01　模拟键盘，让软件替我按 Tab 和回车</h3>
+<p>有些检测软件只有几个输入框。检验员读一次千分尺，敲一个数，再按回车。要测试这种录入方式，怎么办？</p>
+<p><strong>模拟键盘，就是由软件代替人敲键盘。你选好窗口，把光标放进输入框，软件就能逐个键入数字，还能按 Tab 和回车。</strong></p>
+<p>比如把光标放在空白 Excel 工作簿的 A1 单元格。录入刚才那根轴时，模拟器先输入 20.005，按一下 Tab 到 B1，输入 79.969，再按 Tab 到 C1，输入 24.7，最后按回车。</p>
+<figure style="margin:24px 0 12px"><img alt="官网用传动轴第 24 条数据演示三列录入。Tab 换列，Enter 确认。" loading="lazy" src="../assets/250_img02.png" style="display:block;max-width:100%;width:auto;height:auto;max-height:580px;margin:0 auto"/><figcaption style="font-size:14px;line-height:1.7;color:#506571;text-align:center;margin:10px auto 0">图 2　官网用传动轴第 24 条数据演示三列录入。Tab 换列，Enter 确认。</figcaption></figure>
+<p>软件设置</p>
+<p>Tab 和回车是实际的按键动作。回车以后光标停在哪里，取决于接收软件的设置。所以我会先绑定一个空白测试窗口，只试一行，确认第二行能从正确的位置开始。切换窗口、焦点丢失时，模拟器会暂停输入。</p>
+<p>这样一来，即使对方没有提供导入接口，我也能先试试它的录入框能否接住连续送来的读数。</p>
+<h3>02　串口，让采集程序读一条设备报文</h3>
+<p>如果对方一直在等串口数据，我就把输出切到串口。还是那三个数，这次接收程序看到的是一行字符。</p>
+<p style="overflow-wrap:anywhere;white-space:normal"><code style="white-space:normal">D=20.005,L=79.969,T=24.7&lt;CR&gt;&lt;LF&gt;</code></p>
+<p>末尾的 <code>&lt;CR&gt;&lt;LF&gt;</code> 表示回车和换行两个控制字符。算上它们，这条 ASCII 报文共 26 字节。</p>
+<figure style="margin:24px 0 12px"><img alt="传动轴工作台右下角显示第 24 条报文。此时串口尚未连接。" loading="lazy" src="../assets/250_img03.png" style="display:block;max-width:100%;width:auto;height:auto;max-height:580px;margin:0 auto"/><figcaption style="font-size:14px;line-height:1.7;color:#506571;text-align:center;margin:10px auto 0">图 3　传动轴工作台右下角显示第 24 条报文。此时串口尚未连接。</figcaption></figure>
+<p>软件给串口和模拟键盘准备了 63 种内置格式。我可以按设备型号找模板，也可以自己定义字段顺序、分隔符和结束符。</p>
+<p>需要试收发时，用一对配好的空闲虚拟串口，模拟器往一端发，采集程序从另一端收。碰到“明明收到了数字，怎么迟迟不换行”的问题，我会先看最后两个字节。</p>
+<p>还有个问题，光看这条报文，<strong>你知道这根轴是哪台机床加工的吗？</strong></p>
+<p>数据表上写着 B 机，报文里却只有三个读数。要保留来源，可以约定把机台编号一起发过去。设备格式固定时，也可以让采集程序按通道补上机台号。</p>
+<h3>03　接口，把检测项目、时间和机台一起交给系统</h3>
+<p>联调 MES 或质量管理系统时，我更关心一件事。直径和长度一起发过去，会不会都记到直径这个项目下面？</p>
+<p>用<strong>通用 HTTP 接口</strong>，可以按对方的要求设置请求地址、认证、请求头和 JSON 正文。官网案例把数据分成三层，先列检测项目，再列每次采样，最后放这一组的全部测量值。哪怕一个子组有 5 件，也能在请求发出前逐个核对。</p>
+<figure style="margin:24px 0 12px"><img alt="左侧按项目、采样行、组内读数组织字段，右侧预览生成的 JSON。" loading="lazy" src="../assets/250_img04.png" style="display:block;max-width:100%;width:auto;height:auto;max-height:580px;margin:0 auto"/><figcaption style="font-size:14px;line-height:1.7;color:#506571;text-align:center;margin:10px auto 0">图 4　左侧按项目、采样行、组内读数组织字段，右侧预览生成的 JSON。</figcaption></figure>
+<p>对接<strong>斌果 SPC 标准接口</strong>时，我可以直接填入已有测试项目的编号，指定检测开始时间，再把机台映射到约定的附加字段。这样就能把串口例子里缺少的来源信息一并带上。</p>
+<figure style="margin:24px 0 12px"><img alt="直径和长度对应测试项目 111、112，机台映射到 field01，检测时间从早上 8 点开始。" loading="lazy" src="../assets/250_img05.png" style="display:block;max-width:100%;width:auto;height:auto;max-height:580px;margin:0 auto"/><figcaption style="font-size:14px;line-height:1.7;color:#506571;text-align:center;margin:10px auto 0">图 5　直径和长度对应测试项目 111、112，机台映射到 field01，检测时间从早上 8 点开始。</figcaption></figure>
+<p>图中是离线配置。实际联调时，我会在测试环境先发一条，按项目核对写入、更新、跳过和失败的数量，再到接收端查这条记录。只看到 HTTP 200，还回答不了“直径究竟存到哪里去了”。</p>
+<h3>04　Excel 和 CSV，一次生成全天的测量数据</h3>
+<p>如果只是想拿一天的数据做分析，我会直接导出 Excel 文件。生成 XLSX 不需要打开 Excel，也不需要安装 Office。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>回归方程用来看工艺，该先调哪个参数，可以从结果里读出来。</li><li>读到尚未建档的检测项目会自动创建，实测值接着进入控制图。</li><li>监控告警、质量洞察或人工发起，都会收成一张待处理的处置单。</li></ul></aside>
+<p>从早上 8 点开始，每 5 秒采一次，一天就是 <strong>17,280 行</strong>。最后一行是第二天早上 7 点 59 分 55 秒。软件按这个间隔填写采样时间，文件可以一次生成。</p>
+<figure style="margin:24px 0 12px"><img alt="屏幕预览 24 行，右上角的“导出 Excel”显示完整的 17,280 行。" loading="lazy" src="../assets/250_img06.png" style="display:block;max-width:100%;width:auto;height:auto;max-height:580px;margin:0 auto"/><figcaption style="font-size:14px;line-height:1.7;color:#506571;text-align:center;margin:10px auto 0">图 6　屏幕预览 24 行，右上角的“导出 Excel”显示完整的 17,280 行。</figcaption></figure>
+<p>另一种情况是，设备每攒够几条记录就往共享目录放一个 CSV，采集程序定时去读。测试这种程序，我会用“文件采集 · 每 5 行一个 CSV”模板，把 25 条记录拆成 5 个文件。表头、列顺序、编码和分隔符都可以调整。</p>
+<figure style="margin:24px 0 12px"><img alt="选择“按批生成多个文件”，每批 5 行。下方的文件样例可用来核对表头和列顺序。" loading="lazy" src="../assets/250_img07.png" style="display:block;max-width:100%;width:auto;height:auto;max-height:580px;margin:0 auto"/><figcaption style="font-size:14px;line-height:1.7;color:#506571;text-align:center;margin:10px auto 0">图 7　选择“按批生成多个文件”，每批 5 行。下方的文件样例可用来核对表头和列顺序。</figcaption></figure>
+<p>这时有个很实用的验收题。明明只准备了 25 条数据，接收端怎么数出了 30 条？先看看它有没有把 5 个文件的表头也当成了检测记录。</p>
+<h2>怎样让模拟数据带上工艺和测量的特点</h2>
+<p>写到这里，可能有人会问，用 Excel 也能生成随机数，为什么还要专门开发一款软件？</p>
+<p>对我来说，最费工夫的是把试验条件说清楚。比如，B 机的轴要稍微粗一点，波动也大一点，但长度不受影响。又比如，温度先变，过了 25 秒，直径才跟着变。</p>
+<p>下面是我放在官网的十个小实验。每个实验都有一套独立方案，可以单独打开，改一个条件，再看结果。</p>
+<h3>一次采样，可以只有一个数，也可以有好几组数</h3>
+<p>只想模拟一把千分尺，就启用直径这一项。要是检验单上写着“每次抽 3 件量直径，其中 2 件量长度，环境温度记一次”，又该怎么填？</p>
+<p>在 G01 里，我把三个项目的“每组件数”分别设成 3、2、1。这样一行就有 6 个测量值，共用同一个采样时间和机台。每个项目可以单独设置每组 1 至 50 件，也可以各自设置小数位数。</p>
+<figure style="margin:24px 0 12px"><img alt="G01 第一次采样来自 B 机，三个直径、两个长度和一个温度排在同一行。" loading="lazy" src="../assets/250_img08.png" style="display:block;max-width:100%;width:auto;height:auto;max-height:580px;margin:0 auto"/><figcaption style="font-size:14px;line-height:1.7;color:#506571;text-align:center;margin:10px auto 0">图 8　G01 第一次采样来自 B 机，三个直径、两个长度和一个温度排在同一行。</figcaption></figure>
+<p>每组件数</p>
+<h3>正态、均匀、对数正态，还是固定值</h3>
+<p>我给 G02 里的四个项目各选了一种生成规则。哪怕都是围绕 10 做试验，我想观察的东西也不一样。</p>
+<ul>
+<li><strong>正态分布</strong>用均值 10、标准差 3，让多数读数聚在中间，偶尔出现离中心较远的值。</li>
+<li><strong>均匀分布</strong>把范围设为 4 到 16，范围内等宽的区间被抽到的机会相同。</li>
+<li><strong>对数正态分布</strong>取均值 10、标准差 4，适合演示大部分读数较小、少数读数偏大的右偏数据。</li>
+<li><strong>固定值</strong>每次都给 10。排查某一列有没有错位时，我反倒最喜欢用它。</li>
+</ul>
+<figure style="margin:24px 0 12px"><img alt="G02 的 1,000 个正态读数，均值设为 10，标准差设为 3。纵向比较各区间内的读数个数。" loading="lazy" src="../assets/250_img09.png" style="display:block;max-width:100%;width:auto;height:auto;max-height:580px;margin:0 auto"/><figcaption style="font-size:14px;line-height:1.7;color:#506571;text-align:center;margin:10px auto 0">图 9　G02 的 1,000 个正态读数，均值设为 10，标准差设为 3。纵向比较各区间内的读数个数。</figcaption></figure>
+<p>均匀　·　对数正态　·　固定值　·　工作台</p>
+<p>有个区别值得留意。给均匀分布设上下界，会限制生成范围。给直径填规格上限，软件仍然允许自然产生超差值。否则，我想测试的那些数据就先被模拟器删掉了。</p>
+<h3>我可以指定第几个读数出问题</h3>
+<p>开头那张图用的是 G03。双击直径，勾选“定期产生异常值”，设为每 50 个测量值中有 1 个高于规格上限 0.001 毫米。也可以直接指定异常值，或者让它偏离均值若干个标准差。</p>
+<figure style="margin:24px 0 12px"><img alt="G03 在“定期产生异常值”中选择“高于上限”，超出量为 0.001 mm。" loading="lazy" src="../assets/250_img10.png" style="display:block;max-width:100%;width:auto;height:auto;max-height:580px;margin:0 auto"/><figcaption style="font-size:14px;line-height:1.7;color:#506571;text-align:center;margin:10px auto 0">图 10　G03 在“定期产生异常值”中选择“高于上限”，超出量为 0.001 mm。</figcaption></figure>
+<p>第 50 行</p>
+<p>这里程序按<strong>测量值的个数</strong>计数。每行测 1 件，第 50 个就落在第 50 行。如果改成每行测 3 件，前 16 行已经测了 48 件，第 50 个就落在<strong>第 17 行第 2 件</strong>。这一件替换成异常值，整张表不用另插一行。</p>
+<h3>相关性和函数关系，怎么选？</h3>
+<p>假设我想让直径偏大的轴，长度也倾向于偏大，但量完直径，仍然猜不准它究竟有多长。</p>
+<p>在 G04 里，我右键点击直径，打开“关联、相关性和滞后”，把直径和长度的目标相关系数设成 <strong>0.8</strong>。两项各有自己的均值和标准差。把系数改成负数，就可以观察一个偏大、另一个倾向于偏小的情形。</p>
+<figure style="margin:24px 0 12px"><img alt="G04 的 100 对读数。横轴为直径，纵轴为长度，单位均为 mm。目标为正时，散点整体向右上方延伸。" loading="lazy" src="../assets/250_img11.png" style="display:block;max-width:100%;width:auto;height:auto;max-height:580px;margin:0 auto"/><figcaption style="font-size:14px;line-height:1.7;color:#506571;text-align:center;margin:10px auto 0">图 11　G04 的 100 对读数。横轴为直径，纵轴为长度，单位均为 mm。目标为正时，散点整体向右上方延伸。</figcaption></figure>
+<p>目标 0　·　目标 −0.8　·　实机散点图</p>
+<p>回到目标为 0.8 的那组数据，工作台上前 100 对读数的相关系数是 <strong>0.751</strong>。把数据表里保留三位小数的读数拿出来再算，约为 <strong>0.753</strong>。工作台用的是未舍入的数。0.8 是我给模型的目标，后两个数才是从这一批样本中算出来的结果。</p>
+<p>如果还要加上温度，可以用相关矩阵，分别指定直径与长度、直径与温度、长度与温度的关系。参加这组约束的项目要使用固定参数的正态分布，每组件数也要固定且相同。</p>
+<figure style="margin:24px 0 12px"><img alt="在独立的三项目示例中，按直径、长度、温度的顺序填写矩阵，对角线为 1，其余位置均为 0.8。" loading="lazy" src="../assets/250_img12.png" style="display:block;max-width:100%;width:auto;height:auto;max-height:580px;margin:0 auto"/><figcaption style="font-size:14px;line-height:1.7;color:#506571;text-align:center;margin:10px auto 0">图 12　在独立的三项目示例中，按直径、长度、温度的顺序填写矩阵，对角线为 1，其余位置均为 0.8。</figcaption></figure>
+<p>换一个要求。<strong>如果项目 A 本来就由项目 B 通过函数计算得到呢？</strong></p>
+<p>在 G05 里，我把直径当作来源，给长度写了一条公式。</p>
+<p style="overflow-wrap:anywhere;white-space:normal"><code style="white-space:normal">长度 = 4 × 直径 + 随机噪声</code></p>
+<p>这是一条用来讲解公式的假设关系。长度项目里填 <code>4 * v1</code>，其中 <code>v1</code> 是直径。软件先用未舍入的直径计算，再加上均值为 0、标准差为 0.01 毫米的独立正态噪声。</p>
+<figure style="margin:24px 0 12px"><img alt="G05 在长度项目上写入 4 * v1，独立噪声选择加性正态，均值为 0，标准差为 0.01 mm。" loading="lazy" src="../assets/250_img13.png" style="display:block;max-width:100%;width:auto;height:auto;max-height:580px;margin:0 auto"/><figcaption style="font-size:14px;line-height:1.7;color:#506571;text-align:center;margin:10px auto 0">图 13　G05 在长度项目上写入 4 * v1，独立噪声选择加性正态，均值为 0，标准差为 0.01 mm。</figcaption></figure>
+<p>把噪声关掉，散点紧贴着一条直线。打开以后，同样的直径附近会出现好几个不同的长度。两种情形用的是同一批直径。</p>
+<figure style="margin:24px 0 12px"><img alt="G05 横轴为直径，纵轴为长度，单位均为 mm。蓝色虚线表示长度等于直径的 4 倍。" loading="lazy" src="../assets/250_img14.png" style="display:block;max-width:100%;width:auto;height:auto;max-height:580px;margin:0 auto"/><figcaption style="font-size:14px;line-height:1.7;color:#506571;text-align:center;margin:10px auto 0">图 14　G05 横轴为直径，纵轴为长度，单位均为 mm。蓝色虚线表示长度等于直径的 4 倍。</figcaption></figure>
+<p>关闭噪声</p>
+<p>除了加上一个随机偏差，也可以让噪声按比例作用，或随来源值大小变化。公式可以引用组内均值、首件，也可以用平方、对数等函数。同一个项目一旦交给公式生成，就不能再同时给它指定相关系数。</p>
+<h3>温度先变，直径过一会儿才变</h3>
+<p>在 G10 里，我让直径引用 5 行以前的温度。每 5 秒采样一次，正好相隔 25 秒。软件先生成 5 行预热数据，给开头几行提供历史值。</p>
+<p style="overflow-wrap:anywhere;white-space:normal"><code style="white-space:normal">直径 = 20 + 0.016 × (5 行前的温度 − 25) + 随机噪声</code></p>
+<p>按这个模拟设定，温度每升高 1 ℃，25 秒后直径的计算值就增加 0.016 毫米，再叠加标准差为 0.002 毫米的噪声。</p>
+<figure style="margin:24px 0 12px"><img alt="G10 把温度与 5 行之后的直径配在一起，100 行可见数据能组成 95 对。" loading="lazy" src="../assets/250_img15.png" style="display:block;max-width:100%;width:auto;height:auto;max-height:580px;margin:0 auto"/><figcaption style="font-size:14px;line-height:1.7;color:#506571;text-align:center;margin:10px auto 0">图 15　G10 把温度与 5 行之后的直径配在一起，100 行可见数据能组成 95 对。</figcaption></figure>
+<p>公式设置</p>
+<p>所以我看这张表时，会把第 1 行的温度和第 6 行的直径配在一起。只看同一行，恰好把我事先安排好的时间差给忽略了。</p>
+<h3>让机台和班次真正影响每一行读数</h3>
+<p>如果先生成一千个直径，再随手给每行填上 A 或 B，分组后能看出两台机床有什么区别吗？</p>
+<p>在 G06 里，我先让模拟器按 7∶3 的权重为每行随机选一台机床，再根据选中的机台生成这一行的读数。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>CPK和判异由统计引擎计算，大模型只根据结果写解读和根因。</li><li>SPI和AOI的测量点入库后，用P图、C图和柏拉图看不良波动。</li><li>取出历史数据，一次生成控制图、CPK/PPK、正态性和方差分析。</li></ul></aside>
+<ul>
+<li><strong>A 机</strong>的直径均值为 20.000 毫米，标准差为 0.006 毫米。</li>
+<li><strong>B 机</strong>的均值增加 0.012 毫米，标准差增加 0.002 毫米。生效后分别为 20.012 和 0.008 毫米。</li>
+</ul>
+<figure style="margin:24px 0 12px"><img alt="G06 的机台属性整行共用，均值和标准差的偏移只应用于 B 机的直径。" loading="lazy" src="../assets/250_img16.png" style="display:block;max-width:100%;width:auto;height:auto;max-height:580px;margin:0 auto"/><figcaption style="font-size:14px;line-height:1.7;color:#506571;text-align:center;margin:10px auto 0">图 16　G06 的机台属性整行共用，均值和标准差的偏移只应用于 B 机的直径。</figcaption></figure>
+<p>对照读数</p>
+<p>机台是整行共用的属性。我只给直径设置偏移，长度和温度就沿用原来的参数。换成早班、晚班，也可以用同样的办法，只让指定班次的某个项目产生差异。</p>
+<p>这次生成的 1,000 行里，A 机有 707 行，B 机有 293 行。7∶3 决定的是每次抽到哪台机的概率。</p>
+<p>在另一组对照实验里，我先把 B 机的直径均值设得比 A 机大 12 微米，再从这个参照方案另存两个副本。一份只调高 B 机的直径均值，另一份只提高抽到 B 机产品的概率。两份数据的平均直径都比参照组大了约 3 微米。</p>
+<p>开头那三个数，我生怕程序少留一位小数。到了这里，<strong>就算给平均值再多留三位小数，也补不回那一列机台号。</strong></p>
+<h3>能不能倒过来，先指定 Cpk 或 Ppk，再生成数据</h3>
+<p>讲过程能力时，我很想做一个试验。假设规格和均值都不变，组内的几件产品很接近，但一组和另一组之间有差异，整批数据会是什么样？</p>
+<p><strong>先给一个目标。</strong> 在 G07 里，我把直径规格设为 19.970 至 20.030 毫米，均值设为 20 毫米。选择“理论单目标”，填入 Cpk 1.33，软件反推出正态分布的标准差约为 0.007519 毫米。这里也可以改选 Ppk。</p>
+<figure style="margin:24px 0 12px"><img alt="G07 选择 Cpk 1.33。界面下方的“基线参数”显示反推得到的标准差。" loading="lazy" src="../assets/250_img17.png" style="display:block;max-width:100%;width:auto;height:auto;max-height:580px;margin:0 auto"/><figcaption style="font-size:14px;line-height:1.7;color:#506571;text-align:center;margin:10px auto 0">图 17　G07 选择 Cpk 1.33。界面下方的“基线参数”显示反推得到的标准差。</figcaption></figure>
+<p><strong>再把组内波动和整体波动分开。</strong> G08 一共生成 200 组，每组 5 件。我把 Cpk 设为 2.00，Ppk 设为 1.33。对应的组内标准差是 0.005 毫米，整体标准差约为 0.007519 毫米。在这个模型里，Ppk 要大于零且不超过 Cpk。复算时要保留这 200 个子组的边界。</p>
+<figure style="margin:24px 0 12px"><img alt="G08 每组 5 件，用 Cpk 2.00 与 Ppk 1.33 分别约束组内和整体波动。" loading="lazy" src="../assets/250_img18.png" style="display:block;max-width:100%;width:auto;height:auto;max-height:580px;margin:0 auto"/><figcaption style="font-size:14px;line-height:1.7;color:#506571;text-align:center;margin:10px auto 0">图 18　G08 每组 5 件，用 Cpk 2.00 与 Ppk 1.33 分别约束组内和整体波动。</figcaption></figure>
+<p><strong>如果我需要一份复算结果接近 1.33 的练习数据呢？</strong> 这就要区分理论目标和实际样本。前两种设置决定怎样生成数据，抽到手的这一批会有随机波动。</p>
+<p>G09 用的是“批量样本校准”。我指定 Ppk 为 1.33，容差为 ±0.01，生成 1,000 个直径，保留 4 位小数。按导出的读数和样本标准差（n−1）复算，这一次得到的 <strong>Ppk 约为 1.329857</strong>。</p>
+<figure style="margin:24px 0 12px"><img alt="G09 将 Ppk 目标设为 1.33，容差为 ±0.01，输出保留 4 位小数。" loading="lazy" src="../assets/250_img19.png" style="display:block;max-width:100%;width:auto;height:auto;max-height:580px;margin:0 auto"/><figcaption style="font-size:14px;line-height:1.7;color:#506571;text-align:center;margin:10px auto 0">图 19　G09 将 Ppk 目标设为 1.33，容差为 ±0.01，输出保留 4 位小数。</figcaption></figure>
+<p>校准报告</p>
+<p>目前批量校准针对有限批次的 Ppk。改了样本数量、随机种子或小数位数，都要重新看校准报告。</p>
+<h2>最后，把第 50 件再发一遍</h2>
+<p>我给自己留了一道验收题。把 G03 的 100 条数据交给采集程序，再把同一批数据导成 Excel。对照文件和接收端的记录，找出第 50 件和第 100 件。它们的直径都应该是 20.031 毫米。</p>
+<p>如果文件里写着 20.031，系统里却只剩 20.03，我就有了一个可以重复检查的起点。改完程序，保留原来的方案和随机种子，把同一批读数再送一遍。</p>
+<p>至于车间主任，倒是可以放心了。为了试这段程序，不用特意加工一根超差的轴。</p>
+<hr/>
+<p>查看四种输出方式的图文教程，下载 G01–G10 十套模拟方案</p>
+<p>在模拟器左上角点方案名称，选择“导入全部方案”，直接选下载的 ZIP。想核对文中的数字，请保留原方案的随机种子。“重新生成”会换一批数据。</p>
+ </div>
+
+  </div>
+  <div class="foot">文章归档 · 第 202 / 203 篇</div>
+</div>
+<button id="toTop" title="回到顶部">↑</button>
+<script>
+const btn=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{btn.classList.toggle('show',window.scrollY>400)});
+btn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+function toggleTheme(){
+  const b=document.body, cur=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  const dark=cur==='#0d1117'||b.dataset.theme==='dark';
+  b.dataset.theme=dark?'light':'dark';
+}
+</script>
+</body>
+</html>

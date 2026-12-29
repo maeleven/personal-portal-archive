@@ -1206,6 +1206,12 @@
   "images": 5
  },
  {
+  "id": 250,
+  "title": "我为什么开发一款工业测量数据模拟器",
+  "file": "articles/spc-250.html",
+  "images": 19
+ },
+ {
   "id": 20261209,
   "title": "什么样的业务适合做SPC？记住三个关键词",
   "file": "articles/spc-20261209.html",

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>选择性SiGe外延｜读懂PMOS应变与负载效应</title><meta name="description" content="氧域纪元 公众号文章归档：选择性SiGe外延｜读懂PMOS应变与负载效应"><meta name="description" content="氧域纪元 公众号文章归档：栅极界面态：看不见的阈值漂移源">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2329;--sub:#646a73;--line:#e5e6eb;--accent:#2563eb;--code:#f2f4f7;--kw:#0550ae;--str:#0a3069}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--fg:#e8eaed;--sub:#9aa0a6;--line:#333842;--accent:#7aa2ff;--code:#262a32;--kw:#79c0ff;--str:#a5d6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 36px}
+.post-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.post-meta{font-size:13px;color:var(--sub);margin-bottom:8px}
+.post h1{font-size:25px;margin:0 0 10px;line-height:1.45}
+.post-body{font-size:15px;overflow-wrap:anywhere}
+.post-body img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:6px}
+.post-body p{margin:12px 0}.post-body strong{color:var(--accent)}
+.post-body a{color:var(--accent)}
+.post-body pre{background:var(--code);border-radius:8px;padding:14px;font-size:13px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;line-height:1.6;border:1px solid var(--line)}
+.post-body code{background:var(--code);border-radius:4px;padding:2px 5px;font-size:13px;color:var(--fg)}
+.post-body pre code{background:transparent;padding:0;color:var(--fg)}
+.post-body h2,.post-body h3{color:var(--accent);margin-top:26px}
+.post-body .kwd{color:var(--kw)}.post-body .str{color:var(--str)}
+.back{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:14px}
+.crumb a{color:var(--accent);text-decoration:none}
+@media(max-width:640px){.post{padding:20px}.post h1{font-size:20px}}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:18px}
+.gallery figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center}
+.gallery img{width:100%;height:auto;display:block;margin:0;border-radius:6px}
+.gallery figcaption{font-size:12px;color:var(--sub);margin-top:6px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:24px}
+.card{display:block;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--text)}
+.card:hover{border-color:var(--accent)}
+.card h3{font-size:16px;margin:8px 0;line-height:1.5}
+.card .meta{font-size:12px;color:var(--sub)}
+</style></head><body><div class="wrap">
+<div class="crumb"><a href="../index.html">氧域纪元归档</a> / 文章</div>
+<article class="post">
+<div class="post-head"><div class="post-meta"><span class="date">2026-12-29</span> · 氧域纪元 · 全文归档</div>
+<h1>选择性SiGe外延｜读懂PMOS应变与负载效应</h1></div>
+<div class="post-body"><p>嵌入式SiGe:B选择性外延，是芯片工艺里提升PMOS性能的经典技术。SiGe原子排列间距比硅更大，把它长在源漏凹槽里，就会挤压中间的沟道，产生压应变，让空穴跑得更快，提升管子驱动能力。</p>
+<p>标准工艺步骤：做好栅极与侧墙 → 刻蚀出源漏凹槽 → 清洗干净表面 → 选择性生长SiGe。选择性的意思是：只在单晶硅上生长，STI、氮化硅这类介质表面不长出薄膜。</p>
+<p>微加载效应是工艺管控难点：版图稀疏区域，反应原料充足，SiGe长得对称均匀，给到沟道的应力稳定，器件一致性好；高密度密集区域，原料快速消耗、副产物堆积，SiGe长不够、两边形貌不对称，沟道应力就乱了。</p>
+<p>应力不均匀会带来一系列问题：空穴迁移速度起伏，阈值电压、驱动电流参差不齐，源漏电阻变大，最终影响芯片良率。</p>
+<p>工艺里需要权衡：提高Ge占比，挤压效果更强，但更容易出现晶格失配、位错等缺陷；清洗不干净、温度或者气体配比不对，还会出现乱生长、硼掺杂不均匀的问题。</p>
+<p>工程师借助TEM、Raman、SIMS、电性Mapping做测试验证，调整凹槽形状、气体流量、温度，同时兼顾版图疏密带来的负载差异，长出对称、成分均匀的SiGe，平衡器件性能和良率。</p>
+<p>这套晶面生长、原料供给、应力传递的原理，也是理解FinFET、GAA等先进芯片器件的基础。</p>
+<div class="gallery"><figure><img src="assets/img_01.jpg" alt="选择性SiGe外延｜读懂PMOS应变与负载效应 图 1" loading="lazy"><figcaption>图 1</figcaption></figure><figure><img src="assets/img_02.jpg" alt="选择性SiGe外延｜读懂PMOS应变与负载效应 图 2" loading="lazy"><figcaption>图 2</figcaption></figure><figure><img src="assets/img_03.jpg" alt="选择性SiGe外延｜读懂PMOS应变与负载效应 图 3" loading="lazy"><figcaption>图 3</figcaption></figure><figure><img src="assets/img_04.jpg" alt="选择性SiGe外延｜读懂PMOS应变与负载效应 图 4" loading="lazy"><figcaption>图 4</figcaption></figure><figure><img src="assets/img_05.jpg" alt="选择性SiGe外延｜读懂PMOS应变与负载效应 图 5" loading="lazy"><figcaption>图 5</figcaption></figure></div>
+</div>
+<div class="post-foot" style="margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)">原文：<a href="https://mp.weixin.qq.com/s?__biz=MzYzODk5NjQyNg==&amp;mid=2247484747&amp;idx=1&amp;sn=831bce5cf123407864eb2277ee695a5f&amp;chksm=f0d81feec7af96f8a08c6921d5a7aa28e46636dac88f3d5ae9434a36ec1f2f1e2cb14bbd7966" target="_blank" rel="noopener">微信公众平台 · 氧域纪元</a> · 归档时间 2026-12-30</div>
+</article></div><button class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到顶部">↑</button></body></html>

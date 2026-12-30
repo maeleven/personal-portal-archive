@@ -707,3 +707,35 @@
 - 文章：《Anthropic 的五年，从 OpenAI 出走到上市前夜》（2026-11-19）
 - 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457276&idx=1&sn=c0f162d0b51117be0198b49712a04041&chksm=bfda3e461674c4631caec7b07c836959a736776725c2c24ea1088cfe4cfed672aa684171d8d9&scene=0&xtrack=1#rd（微信公众号原文（AINLP / nlpjob））
 - 目录：`wechat-article/anthropic-five-years/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## deepmind-scaling-book 文章归档
+
+- 文章：《Google DeepMind开源硬核大模型训练神书，动图好到推理大佬求源码》（2026-12-30）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650460536&idx=1&sn=4eff1385dd1334673b1b2c97524b4745&chksm=bf7b32568e32a28cd317ddfa95f30db351a467d0d0723162c9bc93fce9a19c04cd7047f4a90d#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/deepmind-scaling-book/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+
+## deepseek-engineer-ai 文章归档
+
+- 文章：《“把才华埋葬在昨天”才过百天，DeepSeek工程师已在教AI取代自己》（2026-12-30）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650460512&idx=1&sn=ab30f234d80c1c4b7c4f5ef278e98474&chksm=bf94f4e6c2aa650532e7d4d28e6fd3df829b3bc95788924fd660b79ee0558965cfac4d8c91d5#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/deepseek-engineer-ai/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+
+## gemini4-sec-breach 文章归档
+
+- 文章：《Gemini 4平安夜被盗：谷歌罕见向SEC披露却绝口不提权重》（2026-12-30）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650460484&idx=1&sn=16e5221d5b753fbe931b2a150fa714a9&chksm=bf72e22042139f49028f2f109188ab78e34c735962da212eeb777838b6990645021372782506#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/gemini4-sec-breach/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+
+## unsloth-dynamic-v35 文章归档
+
+- 文章：《Unsloth发布Dynamic v3.5：16GB内存跑Qwen4拿下量化第一》（2026-12-29）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650460432&idx=1&sn=bf1701c60d9c234b0da9fb40a73af4fc&chksm=bf84dc86e3cf34ce7fc114a94889678fd13628f79b9909211141835dbf918884710b811df000#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/unsloth-dynamic-v35/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+

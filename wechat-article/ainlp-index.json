@@ -885,6 +885,50 @@
       "file": "wechat-article/anthropic-five-years/index.html",
       "images": 31,
       "pre": 0
+    },
+    {
+      "title": "Google DeepMind开源硬核大模型训练神书，动图好到推理大佬求源码",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650460536&idx=1&sn=4eff1385dd1334673b1b2c97524b4745&chksm=bf7b32568e32a28cd317ddfa95f30db351a467d0d0723162c9bc93fce9a19c04cd7047f4a90d#rd",
+      "slug": "deepmind-scaling-book",
+      "pub": "2026-12-30",
+      "file": "wechat-article/deepmind-scaling-book/index.html",
+      "images": 5,
+      "pre": 0,
+      "code": 0,
+      "chars": 2554
+    },
+    {
+      "title": "“把才华埋葬在昨天”才过百天，DeepSeek工程师已在教AI取代自己",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650460512&idx=1&sn=ab30f234d80c1c4b7c4f5ef278e98474&chksm=bf94f4e6c2aa650532e7d4d28e6fd3df829b3bc95788924fd660b79ee0558965cfac4d8c91d5#rd",
+      "slug": "deepseek-engineer-ai",
+      "pub": "2026-12-30",
+      "file": "wechat-article/deepseek-engineer-ai/index.html",
+      "images": 4,
+      "pre": 0,
+      "code": 0,
+      "chars": 1782
+    },
+    {
+      "title": "Gemini 4平安夜被盗：谷歌罕见向SEC披露却绝口不提权重",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650460484&idx=1&sn=16e5221d5b753fbe931b2a150fa714a9&chksm=bf72e22042139f49028f2f109188ab78e34c735962da212eeb777838b6990645021372782506#rd",
+      "slug": "gemini4-sec-breach",
+      "pub": "2026-12-30",
+      "file": "wechat-article/gemini4-sec-breach/index.html",
+      "images": 5,
+      "pre": 0,
+      "code": 0,
+      "chars": 2772
+    },
+    {
+      "title": "Unsloth发布Dynamic v3.5：16GB内存跑Qwen4拿下量化第一",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650460432&idx=1&sn=bf1701c60d9c234b0da9fb40a73af4fc&chksm=bf84dc86e3cf34ce7fc114a94889678fd13628f79b9909211141835dbf918884710b811df000#rd",
+      "slug": "unsloth-dynamic-v35",
+      "pub": "2026-12-29",
+      "file": "wechat-article/unsloth-dynamic-v35/index.html",
+      "images": 5,
+      "pre": 0,
+      "code": 1,
+      "chars": 3834
     }
   ],
   "library": 256

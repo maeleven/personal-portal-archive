@@ -929,6 +929,17 @@
       "pre": 0,
       "code": 1,
       "chars": 3834
+    },
+    {
+      "title": "DeepSeek 开源昇腾生产代码，国产算力跑出 138 Tokens/s",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457945&idx=1&sn=4c0fa767128f4d1246081e468673d993&chksm=bf9bfcc197a87c1fcbf81ac93f6d9f8a1372f22646a4c94699813caa7abbc629f251853d10ab#rd",
+      "slug": "deepseek-deepinfer-ascend",
+      "pub": "2026-12-01",
+      "file": "wechat-article/deepseek-deepinfer-ascend/index.html",
+      "images": 3,
+      "pre": 1,
+      "code": 1,
+      "chars": 2482
     }
   ],
   "library": 256

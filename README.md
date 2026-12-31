@@ -738,3 +738,9 @@
 - 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650460432&idx=1&sn=bf1701c60d9c234b0da9fb40a73af4fc&chksm=bf84dc86e3cf34ce7fc114a94889678fd13628f79b9909211141835dbf918884710b811df000#rd（微信公众号原文（AINLP / nlpjob））
 - 目录：`wechat-article/unsloth-dynamic-v35/index.html`（正文 HTML + assets/ 本地图片，含代码块）
 
+
+## deepseek-deepinfer-ascend 文章归档
+
+- 文章：《DeepSeek 开源昇腾生产代码，国产算力跑出 138 Tokens/s》（2026-12-01）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457945&idx=1&sn=4c0fa767128f4d1246081e468673d993&chksm=bf9bfcc197a87c1fcbf81ac93f6d9f8a1372f22646a4c94699813caa7abbc629f251853d10ab#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/deepseek-deepinfer-ascend/index.html`（正文 HTML + assets/ 本地图片，含代码块）

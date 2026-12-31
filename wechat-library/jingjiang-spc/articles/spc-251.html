@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>20个质量岗位，究竟该如何使用SPC？不同岗位的工作重点，一篇讲清楚</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+body[data-theme="dark"]{--bg:#0d1117;--card:#161b22;--text:#c9d1d9;--muted:#8b949e;--border:#30363d;--accent:#58a6ff;--code-bg:#0d1117;--shadow:0 1px 3px rgba(0,0,0,.4)}
+body[data-theme="light"]{--bg:#f7f8fa;--card:#fff;--text:#24292f;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--code-bg:#f6f8fa;--shadow:0 1px 3px rgba(0,0,0,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow)}
+.topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+.topbar .actions{display:flex;gap:8px}
+button{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 11px;font-size:13px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.wrap{max-width:860px;margin:24px auto;padding:0 16px}
+h1{font-size:26px;line-height:1.4;margin:0 0 20px;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+.article{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:24px 28px;box-shadow:var(--shadow)}
+.article p,.article section,.article li,.article blockquote{margin:0 0 16px}
+.article h2{font-size:21px;margin:28px 0 14px;padding-left:10px;border-left:4px solid var(--accent)}
+.article h3,.article h4{font-size:18px;margin:24px 0 12px}
+.article ul,.article ol{padding-left:24px}
+.article li{margin-bottom:8px}
+.article blockquote{border-left:4px solid var(--accent);background:var(--code-bg);padding:12px 16px;border-radius:0 6px 6px 0;color:var(--muted)}
+.article img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.article pre{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+.article code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+.article :not(pre)>code{background:var(--code-bg);padding:2px 5px;border-radius:4px;font-size:13.5px}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.article th,.article td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+.article th{background:var(--code-bg)}
+#toTop{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:18px;background:var(--accent);color:#fff;border:none;box-shadow:var(--shadow)}
+#toTop.show{display:flex}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin:28px 0}
+@media(max-width:600px){.article{padding:16px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="../index.html">← 返回目录</a>
+  <div class="actions">
+    <button onclick="toggleTheme()" id="themeBtn">切换主题</button>
+  </div>
+</div>
+<div class="wrap">
+  <h1>20个质量岗位，究竟该如何使用SPC？不同岗位的工作重点，一篇讲清楚</h1>
+  <div class="article">
+<div class="timeline-body">
+<p>很多人一提到SPC，就想到控制图、Cpk、UCL、LCL，觉得这是质量工程师或者质量数据分析人员才需要掌握的工具。</p>
+<p>其实并不是。</p>
+<p>从来料检验、制程巡检，到供应商管理、客户质量、体系审核，再到质量主管和质量经理，SPC都可能出现在不同岗位的工作中。</p>
+<p>只不过，不同岗位使用SPC的目的并不相同：</p>
+<ul>
+<li>一线检验人员：用SPC及时发现质量异常。</li>
+<li>质量工程师：用SPC分析过程波动、寻找改善方向。</li>
+<li>供应商和客户质量人员：用SPC评价质量表现、提供数据依据。</li>
+<li>体系和审核人员：用SPC证明过程是否得到有效监控。</li>
+<li>质量管理人员：用SPC掌握整体质量趋势，推动管理决策。</li>
+</ul>
+<p>下面，我们按照20个常见质量岗位，看看SPC在每个岗位中究竟能发挥什么作用。</p>
+<p><img alt="image.png" src="../assets/251_img01.png"/></p>
+<h2>一、质量检验类：从发现不良，到提前发现过程异常</h2>
+<h3>1. IQC｜来料质量检验员</h3>
+<p><strong>工作中如何使用SPC？</strong></p>
+<p>IQC主要负责原材料、零部件进厂检验。日常工作通常包括尺寸测量、外观检查、性能测试和抽样检验。</p>
+<p>如果供应商提供了连续的尺寸、重量、硬度等计量数据，IQC就可以通过SPC观察来料质量的变化趋势，而不只是判断某一批产品合格还是不合格。</p>
+<p><strong>使用SPC的侧重点：</strong></p>
+<ul>
+<li>统计不同供应商、不同批次的质量数据。</li>
+<li>观察关键质量特性是否存在明显波动。</li>
+<li>结合过程能力指标，了解供应商过程是否具备稳定生产能力。</li>
+<li>发现质量趋势恶化时，及时要求供应商调查。</li>
+</ul>
+<p><strong>斌果SPC能帮到什么？</strong></p>
+<p>可以将来料检测数据集中记录和分析，通过控制图观察数据变化，结合过程能力分析了解供应商质量表现，为供应商质量评价和异常沟通提供数据依据。</p>
+<p>需要注意：如果只有零散的抽检结果，不能简单地把它们当成连续过程数据来判断过程稳定性。</p>
+<h3>2. IPQC｜制程质量检验员</h3>
+<p><strong>工作中如何使用SPC？</strong></p>
+<p>IPQC主要负责生产过程中的首件检验、巡回检验、工艺参数核对和异常反馈。</p>
+<p>例如，某条生产线每隔一小时测量一次产品直径。传统方式可能是记录数据，发现超差后通知生产人员；使用SPC后，还可以观察数据是否出现持续上升、下降或异常波动。</p>
+<p><strong>使用SPC的侧重点：</strong></p>
+<ul>
+<li>首件确认后，持续监控制程数据。</li>
+<li>巡检时不仅看数据是否超规格，还要关注过程变化。</li>
+<li>发现异常趋势时及时反馈，避免不良品持续产生。</li>
+<li>记录异常发生的时间和相关生产信息。</li>
+</ul>
+<p><strong>斌果SPC能帮到什么？</strong></p>
+<p>通过数据录入、控制图实时更新和判异规则识别，帮助IPQC更及时地发现过程异常。系统支持11条判异规则，可以根据检测项目设置适用的判异规则，并通过相应通知渠道传递异常信息。</p>
+<h3>3. PQC｜过程质量控制员</h3>
+<p><strong>工作中如何使用SPC？</strong></p>
+<p>PQC更关注整个制造过程的质量状态，而不仅仅是某一次巡检结果。</p>
+<p>例如，同一产品连续生产了几天，虽然每次测量都没有超出规格，但数据波动越来越大，过程已经出现不稳定迹象。</p>
+<p>这时，SPC就能帮助PQC从连续数据中识别过程波动和质量趋势。</p>
+<p><strong>使用SPC的侧重点：</strong></p>
+<ul>
+<li>按照控制计划监控关键质量特性。</li>
+<li>观察控制图，识别过程是否稳定。</li>
+<li>跟踪不良趋势和过程能力变化。</li>
+<li>为现场质量控制和改善提供数据依据。</li>
+</ul>
+<p><strong>斌果SPC能帮到什么？</strong></p>
+<p>自动生成相应控制图，识别异常波动，并通过过程能力分析了解过程表现。PQC可以从单纯记录检测结果，进一步转向持续监控过程质量。</p>
+<h3>4. FQC｜成品质量检验员</h3>
+<p><strong>工作中如何使用SPC？</strong></p>
+<p>FQC负责产品制造完成后的检验，确认成品是否符合检验标准。</p>
+<p>SPC并不能代替成品检验，但可以帮助FQC分析成品关键质量特性的长期表现。</p>
+<p>例如，某产品的最终尺寸合格率一直较高，但尺寸数据是否集中、波动是否变大，也值得持续关注。</p>
+<p><strong>使用SPC的侧重点：</strong></p>
+<ul>
+<li>关注成品关键尺寸和性能指标的分布。</li>
+<li>分析不同批次的质量变化。</li>
+<li>识别成品质量是否存在持续恶化趋势。</li>
+<li>为成品质量问题追溯提供数据。</li>
+</ul>
+<p><strong>斌果SPC能帮到什么？</strong></p>
+<p>通过数据集中管理、直方图、控制图和过程能力分析，让成品质量评价不再只停留在合格与不合格两个结果上。</p>
+<h3>5. OQC｜出货质量检验员</h3>
+<p><strong>工作中如何使用SPC？</strong></p>
+<p>OQC主要负责出货前的质量检查，确认产品、包装、标签和出货要求是否符合规定。</p>
+<p>OQC并不是SPC应用最频繁的岗位，但对于有连续质量数据的关键产品特性，可以通过SPC了解近期生产质量趋势。</p>
+<p><strong>使用SPC的侧重点：</strong></p>
+<ul>
+<li>关注出货产品关键质量特性的历史表现。</li>
+<li>查看近期是否出现异常波动。</li>
+<li>为客户质量沟通提供历史数据。</li>
+<li>配合质量工程师判断是否需要进一步调查。</li>
+</ul>
+<p><strong>斌果SPC能帮到什么？</strong></p>
+<p>帮助企业积累和查询连续质量数据，通过趋势图表和历史记录，为出货质量分析提供依据。</p>
+<p><img alt="image.png" src="../assets/251_img02.png"/></p>
+<h2>二、质量工程类：用SPC分析问题、推动改善</h2>
+<p>这一类岗位是SPC应用最深入的群体之一。</p>
+<p>如果说检验岗位主要关注“有没有异常”，那么质量工程师更需要回答：</p>
+<p><strong>为什么发生异常？过程是否稳定？改善措施有没有效果？</strong></p>
+<h3>6. QE｜质量工程师</h3>
+<p><strong>工作中如何使用SPC？</strong></p>
+<p>QE需要处理质量异常、分析质量数据、跟踪纠正措施和推动改善项目。</p>
+<p>SPC是QE进行过程分析的重要工具。</p>
+<p><strong>使用SPC的侧重点：</strong></p>
+<ul>
+<li>通过控制图识别过程异常。</li>
+<li>结合5Why、鱼骨图等方法分析异常原因。</li>
+<li>通过Cpk、Ppk等指标评价过程能力。</li>
+<li>对比改善前后的数据，验证改善效果。</li>
+</ul>
+<p><strong>斌果SPC能帮到什么？</strong></p>
+<p>提供控制图、过程能力分析、数据分布、趋势分析等功能，帮助QE减少手工整理数据和制作图表的工作量，把更多精力放在异常原因分析和改善措施上。</p>
+<h3>7. SQE｜供应商质量工程师</h3>
+<p><strong>工作中如何使用SPC？</strong></p>
+<p>SQE不仅要处理供应商来料异常，还要关注供应商制造过程的质量能力。</p>
+<p>例如，供应商提交的PPAP资料中，可能包含关键尺寸的过程能力数据。SQE需要判断这些数据是否能够反映真实的过程表现。</p>
+<p><strong>使用SPC的侧重点：</strong></p>
+<ul>
+<li>分析供应商关键特性的过程稳定性。</li>
+<li>评价供应商提供的过程能力数据。</li>
+<li>跟踪供应商改善前后的质量变化。</li>
+<li>对供应商质量异常进行数据化分析。</li>
+</ul>
+<p><strong>斌果SPC能帮到什么？</strong></p>
+<p>通过控制图和过程能力分析，为供应商质量评价提供数据工具。如果供应商也使用SPC系统，还可以推动双方建立更规范的过程数据监控方式。</p>
+<h3>8. PQE｜过程质量工程师</h3>
+<p><strong>工作中如何使用SPC？</strong></p>
+<p>PQE是与SPC联系非常紧密的岗位之一。</p>
+<p>PQE负责生产过程质量控制和改善，需要关注工艺参数、关键质量特性、过程异常以及过程能力。</p>
+<p><strong>使用SPC的侧重点：</strong></p>
+<ul>
+<li>对关键工序建立SPC监控项目。</li>
+<li>根据数据特点选择合适的控制图。</li>
+<li>监控过程稳定性，识别异常波动。</li>
+<li>分析Cpk、Ppk，判断过程能力。</li>
+<li>验证工艺调整和改善措施是否有效。</li>
+</ul>
+<p><strong>斌果SPC能帮到什么？</strong></p>
+<p>斌果SPC支持多种计量型和计数型控制图，可以根据数据类型和子组情况选择合适的分析方式；同时支持自动计算或自定义控制限、判异规则、过程能力分析和数据看板，帮助PQE持续掌握生产过程状态。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>实验分析留在统计软件里，当班控制图和判异放在车间SPC里看。</li><li>上课对着系统菜单，讲判异规则和过程能力在屏幕上该怎么读。</li><li>服务器一次买断，不限用户和检测点，升级和上门在合同里另计。</li></ul></aside>
+<h3>9. CQE｜客户质量工程师</h3>
+<p><strong>工作中如何使用SPC？</strong></p>
+<p>CQE负责客户投诉、质量异常分析、8D报告和客户沟通。</p>
+<p>当客户反馈产品尺寸波动、性能不稳定或批次质量异常时，CQE需要收集生产数据，判断问题发生的时间、范围和变化趋势。</p>
+<p><strong>使用SPC的侧重点：</strong></p>
+<ul>
+<li>分析客户投诉涉及的质量特性。</li>
+<li>通过历史数据判断异常是否具有持续性。</li>
+<li>对比问题发生前后的过程表现。</li>
+<li>为8D报告中的问题分析和改善验证提供数据。</li>
+</ul>
+<p><strong>斌果SPC能帮到什么？</strong></p>
+<p>帮助企业保存和查询连续质量数据，通过控制图、趋势分析和过程能力分析，为客诉调查提供更直观的数据证据，减少仅凭经验判断的情况。</p>
+<h3>10. DQE｜设计质量工程师</h3>
+<p><strong>工作中如何使用SPC？</strong></p>
+<p>DQE主要负责产品设计开发阶段的质量保证。这个岗位并不是日常生产SPC的主要执行者，但SPC数据可以成为设计质量评估的重要输入。</p>
+<p>例如，产品量产后，某个尺寸长期波动较大，可能需要重新评估设计公差、工艺方案或关键质量特性的设定。</p>
+<p><strong>使用SPC的侧重点：</strong></p>
+<ul>
+<li>关注量产阶段关键设计特性的实际波动。</li>
+<li>评估设计公差与制造过程能力之间的关系。</li>
+<li>识别设计阶段可能被忽略的质量风险。</li>
+<li>将量产质量数据反馈给研发设计。</li>
+</ul>
+<p><strong>斌果SPC能帮到什么？</strong></p>
+<p>通过过程数据和能力分析，为DQE提供量产质量表现的反馈依据，帮助设计人员了解设计要求在实际制造过程中的可实现程度。</p>
+<h3>11. NPI QE｜新产品导入质量工程师</h3>
+<p><strong>工作中如何使用SPC？</strong></p>
+<p>NPI QE负责新产品从开发到量产阶段的质量管理。</p>
+<p>新产品试产时，质量人员需要确认关键尺寸、性能和工艺参数是否稳定。SPC可以帮助团队尽早发现试产过程中的波动问题。</p>
+<p><strong>使用SPC的侧重点：</strong></p>
+<ul>
+<li>试产阶段收集关键质量特性数据。</li>
+<li>观察试产过程是否存在异常波动。</li>
+<li>评估关键特性的初步过程能力。</li>
+<li>跟踪问题改善，判断是否具备量产条件。</li>
+</ul>
+<p><strong>斌果SPC能帮到什么？</strong></p>
+<p>帮助企业在试产阶段建立检测项目，持续积累质量数据，通过控制图和过程能力分析辅助评估过程表现，为量产准备和质量问题闭环提供依据。</p>
+<h3>12. QRE｜质量可靠性工程师</h3>
+<p><strong>工作中如何使用SPC？</strong></p>
+<p>QRE主要关注产品可靠性验证、寿命分析和失效分析。</p>
+<p>SPC与可靠性分析并不是同一件事，但在可靠性试验和制造过程数据监控中，SPC可以发挥辅助作用。</p>
+<p><strong>使用SPC的侧重点：</strong></p>
+<ul>
+<li>监控可靠性试验中的连续测量数据。</li>
+<li>观察关键性能指标是否出现异常波动。</li>
+<li>分析制造过程波动对产品性能一致性的影响。</li>
+<li>为失效分析提供过程质量数据。</li>
+</ul>
+<p><strong>斌果SPC能帮到什么？</strong></p>
+<p>通过控制图和数据分析，帮助QRE观察试验或制造过程中的数据变化。但寿命分布、Weibull分析等可靠性专用分析，仍需要使用相应的可靠性分析方法和工具。</p>
+<p><img alt="image.png" src="../assets/251_img03.png"/></p>
+<h2>三、质量体系类：让质量管理有数据、有记录、可追溯</h2>
+<h3>13. QMS工程师｜质量体系工程师</h3>
+<p><strong>工作中如何使用SPC？</strong></p>
+<p>QMS工程师负责质量体系建立、维护、内部审核和体系改进。</p>
+<p>SPC可以作为企业过程监控和质量数据管理的一种工具，帮助体系要求落实到实际生产过程中。</p>
+<p><strong>使用SPC的侧重点：</strong></p>
+<ul>
+<li>推动关键过程建立数据监控机制。</li>
+<li>关注质量数据是否得到持续记录和分析。</li>
+<li>检查异常是否得到识别和处理。</li>
+<li>为体系审核和管理评审提供过程质量数据。</li>
+</ul>
+<p><strong>斌果SPC能帮到什么？</strong></p>
+<p>通过检测数据记录、控制图、异常识别和操作日志，帮助企业形成更规范的过程监控与追溯机制，让质量管理不只是文件规定，而是能够在实际生产中留下数据记录。</p>
+<h3>14. QA｜质量保证工程师</h3>
+<p><strong>工作中如何使用SPC？</strong></p>
+<p>QA关注质量保证活动和过程是否按照既定要求运行。</p>
+<p>与检验岗位不同，QA更关注过程监控机制是否有效，以及企业是否能够及时发现和处理质量风险。</p>
+<p><strong>使用SPC的侧重点：</strong></p>
+<ul>
+<li>检查关键过程是否建立SPC监控。</li>
+<li>关注控制图和异常处理是否得到落实。</li>
+<li>观察过程质量指标的变化。</li>
+<li>通过数据验证质量预防措施的有效性。</li>
+</ul>
+<p><strong>斌果SPC能帮到什么？</strong></p>
+<p>帮助QA了解不同检测项目的过程状态，查看质量数据和异常记录，为过程审核、质量风险管理和持续改进提供辅助依据。</p>
+<h3>15. 质量审核员｜内部审核/供应商审核</h3>
+<p><strong>工作中如何使用SPC？</strong></p>
+<p>审核员并不一定每天操作SPC，但在审核制造过程时，SPC往往是值得关注的证据之一。</p>
+<p>例如，审核员不仅要看企业有没有控制图，还要关注控制图是否真实反映过程、异常发生后有没有处理，以及相关记录能否追溯。</p>
+<p><strong>使用SPC的侧重点：</strong></p>
+<ul>
+<li>检查关键质量特性是否得到有效监控。</li>
+<li>查看控制图是否持续更新。</li>
+<li>检查异常识别和处理记录。</li>
+<li>追溯数据修改、异常处理等操作记录。</li>
+</ul>
+<p><strong>斌果SPC能帮到什么？</strong></p>
+<p>系统能够集中保存检测数据，并通过操作日志记录操作者、操作路径、操作内容和原始值等信息，为企业内部检查和质量追溯提供辅助证据。</p>
+<p>需要说明的是，SPC系统可以帮助企业提供审核所需的数据和记录，但不能代替审核员对实际过程的审核，也不能单独证明企业符合某项认证要求。</p>
+<p><img alt="image.png" src="../assets/251_img04.png"/></p>
+<h2>四、质量技术支持类：用SPC提升数据分析能力</h2>
+<h3>16. 计量工程师</h3>
+<p><strong>工作中如何使用SPC？</strong></p>
+<p>计量工程师负责测量设备管理、校准、计量溯源和测量系统分析。</p>
+<p>SPC使用的前提之一，是测量数据具有足够的可信度。因此，计量工程师需要确保测量设备和测量系统能够满足数据分析要求。</p>
+<p><strong>使用SPC的侧重点：</strong></p>
+<ul>
+<li>关注测量设备状态和测量数据可靠性。</li>
+<li>配合MSA分析测量系统能力。</li>
+<li>关注测量数据的长期变化。</li>
+<li>协助识别测量系统波动与实际过程波动。</li>
+</ul>
+<p><strong>斌果SPC能帮到什么？</strong></p>
+<p>可以利用系统进行质量数据统计和过程分析，并支持MSA相关分析功能，为测量系统评价和过程数据分析提供工具支持。</p>
+<h3>17. 实验室质量工程师</h3>
+<p><strong>工作中如何使用SPC？</strong></p>
+<p>实验室质量工程师负责检测流程、检测方法和实验室质量记录管理。</p>
+<p>对于重复性较高的检测项目，可以使用SPC监控检测结果的变化，帮助实验室观察检测过程是否稳定。</p>
+<p><strong>使用SPC的侧重点：</strong></p>
+<ul>
+<li>监控重复检测项目的数据变化。</li>
+<li>观察检测结果是否存在异常波动。</li>
+<li>分析检测过程的稳定性。</li>
+<li>为实验室质量控制提供数据依据。</li>
+</ul>
+<p><strong>斌果SPC能帮到什么？</strong></p>
+<p>通过数据录入、控制图和趋势分析，帮助实验室对连续检测数据进行统计监控。不过，实验室的质量控制要求还需要结合具体检测方法、标准物质和实验室管理规范执行。</p>
+<h3>18. 质量数据分析工程师</h3>
+<p><strong>工作中如何使用SPC？</strong></p>
+<p>这是SPC应用最直接、最深入的岗位之一。</p>
+<p>质量数据分析工程师需要收集质量数据、分析质量指标、识别不良趋势，并评估改善效果。</p><aside aria-label="延伸阅读" class="kb-nav-promo"><p class="kb-nav-promo__label">延伸阅读</p><ul><li>知识库按控制图和过程能力收文章，用来把算法名称和术语对齐。</li><li>质检电脑用浏览器访问，Windows、统信或麒麟都不必装客户端。</li><li>可接入DeepSeek或ChatGPT，让模型写过程能力诊断。</li></ul></aside>
+<p><strong>使用SPC的侧重点：</strong></p>
+<ul>
+<li>根据数据类型选择合适的控制图。</li>
+<li>分析过程稳定性和过程能力。</li>
+<li>识别异常波动及质量趋势。</li>
+<li>进行数据分布和统计分析。</li>
+<li>通过改善前后数据对比评价效果。</li>
+</ul>
+<p><strong>斌果SPC能帮到什么？</strong></p>
+<p>斌果SPC可以将数据录入、控制图、判异规则、过程能力分析、数据看板等功能整合在一个系统中，减少人工使用Excel或不同统计工具反复整理数据的工作量，让质量数据分析更加连续和规范。</p>
+<p><img alt="image.png" src="../assets/251_img05.png"/></p>
+<h2>五、质量管理类：从单个检测项目，看到整个工厂的质量表现</h2>
+<h3>19. 质量主管</h3>
+<p><strong>工作中如何使用SPC？</strong></p>
+<p>质量主管既要管理团队，也要协调生产、工程、采购等部门处理质量异常。</p>
+<p>因此，质量主管不需要每天亲自计算每一个控制图，但需要知道哪些过程出现了异常、哪些质量问题正在恶化、哪些改善项目需要重点跟进。</p>
+<p><strong>使用SPC的侧重点：</strong></p>
+<ul>
+<li>查看重点产品和关键工序的质量状态。</li>
+<li>关注异常发生频率和质量趋势。</li>
+<li>跟踪异常处理和改善进度。</li>
+<li>通过质量看板掌握团队和生产现场的整体情况。</li>
+</ul>
+<p><strong>斌果SPC能帮到什么？</strong></p>
+<p>通过多个检测项目的数据看板和图表分析，帮助主管快速了解重点过程的质量状态，减少逐个询问、汇总Excel和人工制作报表的时间。</p>
+<h3>20. 质量经理｜质量负责人</h3>
+<p><strong>工作中如何使用SPC？</strong></p>
+<p>质量经理关注的已经不只是某个产品是否合格，而是整个企业的质量管理水平。</p>
+<p>例如，哪些产品过程能力不足？哪些生产线波动较大？哪些质量问题反复发生？质量改善是否真正带来了效果？</p>
+<p>这些都需要长期、系统的质量数据作为决策依据。</p>
+<p><strong>使用SPC的侧重点：</strong></p>
+<ul>
+<li>掌握工厂关键过程的整体质量表现。</li>
+<li>关注过程稳定性和能力水平。</li>
+<li>识别质量风险较高的产品、工序和检测项目。</li>
+<li>评估质量改善的实际效果。</li>
+<li>推动企业建立数据驱动的质量管理机制。</li>
+</ul>
+<p><strong>斌果SPC能帮到什么？</strong></p>
+<p>通过集中管理多个检测项目的数据，结合控制图、过程能力分析和可视化看板，让质量经理能够从整体层面了解生产过程的质量表现，为质量目标管理和改善决策提供数据支持。</p>
+<h2>六、20个质量岗位，使用SPC的侧重点有什么不同？</h2>
+<p>如果把上面20个岗位放在一起看，其实可以归纳为五种不同的使用方向。</p>
+<p><img alt="image.png" src="../assets/251_img06.png"/></p>
+<h2>七、为什么质量岗位越来越需要掌握SPC？</h2>
+<p>过去，很多质量工作依赖人工记录、Excel统计和经验判断。</p>
+<p>这种方式并不是完全不能用，但当企业的检测项目越来越多、生产数据越来越庞大时，人工管理就容易遇到几个问题：</p>
+<ol>
+<li><strong>数据分散：</strong> 不同人员、不同产线各自记录，难以统一查看。</li>
+<li><strong>发现异常不及时：</strong> 数据需要人工汇总和分析，过程异常可能已经持续了一段时间。</li>
+<li><strong>分析工作繁琐：</strong> 制作控制图、计算过程能力、整理报表需要反复操作。</li>
+<li><strong>改善效果难追踪：</strong> 改善前后的数据分散，难以持续对比。</li>
+<li><strong>管理层缺少整体视角：</strong> 质量数据虽然很多，却很难快速了解工厂真实的过程状态。</li>
+</ol>
+<p>这也是企业引入SPC系统的价值所在。</p>
+<h2>八、斌果SPC：让不同质量岗位，都能用数据做好自己的工作</h2>
+<p>斌果SPC并不是只给某一个质量岗位使用的统计软件，而是希望帮助企业把不同岗位的质量数据监控和分析工作连接起来。</p>
+<p>对于一线检验人员，可以通过数据录入和控制图及时发现异常；</p>
+<p>对于质量工程师，可以利用判异规则、过程能力分析和数据图表分析过程问题；</p>
+<p>对于供应商和客户质量人员，可以利用历史数据和分析结果，为质量沟通提供依据；</p>
+<p>对于体系和审核人员，可以通过数据记录与操作日志辅助过程追溯；</p>
+<p>对于质量主管和经理，可以通过数据看板掌握不同检测项目的质量表现。</p>
+<p>同时，斌果SPC支持多种控制图、11条判异规则、自动或自定义控制限、过程能力分析、MSA分析、数据看板，以及多种数据采集和通知方式，帮助企业逐步建立更系统的过程质量监控机制。</p>
+<p><strong>真正有价值的SPC，不只是把数据变成一张控制图，而是让每个质量岗位都能从数据中找到自己需要的信息，并据此采取行动。</strong></p>
+<p>从检验员到质量工程师，从体系人员到质量经理，岗位不同，关注点不同，但最终目标是一致的：</p>
+<p><strong>让质量问题更早被发现，让过程改善有数据依据，让企业的质量管理从经验驱动逐步走向数据驱动。</strong></p> </div>
+  </div>
+  <div class="foot">文章归档 · 第 203 / 204 篇</div>
+</div>
+<button id="toTop" title="回到顶部">↑</button>
+<script>
+const btn=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{btn.classList.toggle('show',window.scrollY>400)});
+btn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+function toggleTheme(){
+  const b=document.body, cur=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  const dark=cur==='#0d1117'||b.dataset.theme==='dark';
+  b.dataset.theme=dark?'light':'dark';
+}
+</script>
+</body>
+</html>

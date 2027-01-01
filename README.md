@@ -744,3 +744,17 @@
 - 文章：《DeepSeek 开源昇腾生产代码，国产算力跑出 138 Tokens/s》（2026-12-01）
 - 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457945&idx=1&sn=4c0fa767128f4d1246081e468673d993&chksm=bf9bfcc197a87c1fcbf81ac93f6d9f8a1372f22646a4c94699813caa7abbc629f251853d10ab#rd（微信公众号原文（AINLP / nlpjob））
 - 目录：`wechat-article/deepseek-deepinfer-ascend/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## grok-5-1-8t-circular 文章归档
+
+- 文章：《2027第一发：马斯克放出1.8万亿循环模型Grok 5》（2027-01-01）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650460599&idx=1&sn=594366cd9594ca01720a2c6cb69e4ac1&chksm=bfb20c9bc60597bb616bb0fe44d8c0e11a082252239348c5c358592fa86d073a9f78fbe9ed5f#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/grok-5-1-8t-circular/index.html`（正文 HTML + assets/ 本地图片，含代码块）
+
+
+## ainlp-2026-year-review 文章归档
+
+- 文章：《2026：原来只过去了一年。》（2026-12-31）
+- 原文：https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650460581&idx=1&sn=851e69169de2cd7af8b859dcf534c6ce&chksm=bf5e827bc714d46419f91db205ce3f546e2583214c3e4d2f1bca078cb7279979005b055179ba#rd（微信公众号原文（AINLP / nlpjob））
+- 目录：`wechat-article/ainlp-2026-year-review/index.html`（正文 HTML + assets/ 本地图片，含代码块）
